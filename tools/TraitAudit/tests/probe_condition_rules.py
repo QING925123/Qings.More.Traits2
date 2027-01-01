@@ -83,6 +83,11 @@ class ConditionCheckContext : Pawn {
 }
 class RaceProperties { public Body body=new(); public bool Animal; public bool Humanlike=>!Animal; }
 class PawnKindDef : Def {}
+// 核对履历和事件入口转发的对象与次数，不在条件探针里模拟挚友机制。
+static class BestFriend {
+    public static readonly List<(Pawn owner,Pawn animal)> Changes = [];
+    public static void RelationChanged(Pawn owner,Pawn animal) => Changes.Add((owner,animal));
+}
 class PawnRelationDef {}
 class PawnRelationDefOf { public static PawnRelationDef Bond = new(); }
 enum QING_EventTriggerNodeType { BondWithAnimal }
@@ -491,6 +496,12 @@ class Probe {
         const string E="PawnExploration", Q="QuestHistory", D="PawnAnimalBond";
         var game=Current.Game;
         var manager=game.history=new GameComponent_TraitHistory(game);
+        int discoveries = 0;
+        GameComponent_TraitHistory.AwayChanged += (owner, row, map) => {
+            if (map == null) return;
+            Expect(owner == c && row.Away.Maps.Contains(map.uniqueID) && !map.IsPlayerHome);
+            discoveries++;
+        };
         var dog=new Pawn {thingIDNumber=55,MapHeld=c.MapHeld,def=new(){defName="Dog",race=new(){Animal=true}},
                           kindDef=new(){defName="Husky"}};
         DefDatabase<ThingDef>.AllDefsListForReading.Add(dog.def);
@@ -517,16 +528,19 @@ class Probe {
         NodePatch_BondWithAnimal.Prefix(c.relations,new PawnRelationDef(),dog,out change);
         Expect(!change);
         HistoryBondRemovalPatch.Postfix(c,bond,dog,false,true);
+        Expect(BestFriend.Changes.Count==0);
         Expect(!lost.Check(c));
         c.relations.DirectRelations.Clear();
         dog.relations.DirectRelations.Clear();
         HistoryBondRemovalPatch.Postfix(dog,bond,c,true,true);
+        Expect(BestFriend.Changes.Count==1 && BestFriend.Changes[0]==(c,dog));
         Expect(lost.Check(c) && !deaths.Check(c));
         NodePatch_BondWithAnimal.Prefix(dog.relations,bond,c,out change);
         dog.relations.DirectRelations.Add(new(bond,c));
         c.relations.DirectRelations.Add(new(bond,dog));
         NodePatch_BondWithAnimal.Postfix(dog.relations,dog,bond,c,change,true);
         Expect(change && bondEvents==1 && historical.Check(c));
+        Expect(BestFriend.Changes.Count==2 && BestFriend.Changes[1]==(c,dog));
         var owners=GameComponent_TraitHistory.CaptureOwners(dog);
         Expect(owners.Count==1 && owners[0]==c);
         dog.Dead=true;
@@ -546,6 +560,7 @@ class Probe {
         var visits=Make(E,"biomeDef=Orbit landmarkDef=Site mutatorDef=Crater minTileCount=2 requireSpace=true");
         manager.Visit(c,orbit);
         manager.Visit(c,orbit);
+        Expect(discoveries == 1);
         Expect(visits.Check(c) && !visits.Check(peer));
         Expect(!Make(E,"excludeHome=true minMapCount=2").Check(c));
         Expect(manager.FindPerson(c).All.Maps.Count==2 && manager.FindPerson(c).All.Tiles.Count==2);

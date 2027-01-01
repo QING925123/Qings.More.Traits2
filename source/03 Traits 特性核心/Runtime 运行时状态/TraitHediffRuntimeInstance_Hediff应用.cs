@@ -337,7 +337,11 @@ namespace QING_Traits
         private int tick = -1, count, revision;
         private int[] heads = [], next = [], bucket = [];
         private int width, height;
-        private bool hasLarge;
+        private ulong[] selected = [];
+        // 旧版从 4096 个候选开始精筛。保留此边界，独立选择执行方式。
+        private const int ExactThreshold = 4096;
+        private const int JobThreshold = 65536;
+        private const int JobBatch = 4096;
         private readonly List<int> hits = new();
         private readonly Distances math = new();
         private static bool jobsDisabled;
@@ -354,99 +358,146 @@ namespace QING_Traits
             }
         }
 
+        // 只用于选择查询路径。命中时仍须检查位置，名单版本不覆盖同刻传送。
+        internal static bool IsWarm(Map map, int size) =>
+            grids.TryGetValue(map, out var g) && g.tick == GenTicks.TicksGame &&
+            g.count == size && g.revision == MapTraitCache.RosterRevision;
+
         internal static bool Collect(Map map, IReadOnlyList<Pawn> list, IntVec3 center, float radius, List<Pawn> output, bool requireSingleCell = false)
         {
             using var sample = PerfMonitor.Measure(PerfModule.RadiusGrid);
             var g = grids.GetValue(map, static _ => new RadiusGrid());
-            if (g.tick != GenTicks.TicksGame || g.count != list.Count || g.revision != MapTraitCache.RosterRevision || !g.SameBuckets(list))
-                g.Build(map, list);
-            else PerfMonitor.Add(PerfCounter.GridReuse);
-            if (requireSingleCell && g.hasLarge) return false;
-            g.Query(list, center, radius, output);
-            return true;
-        }
-
-        // 同刻传送、换位或名单重排不一定触发成员变更。只核对格区，不保留 Pawn 引用。
-        private bool SameBuckets(IReadOnlyList<Pawn> list)
-        {
-            for (int i = 0; i < count; i++)
+            int width = (map.Size.x + 15) >> 4, height = (map.Size.z + 15) >> 4;
+            int r = (int)System.Math.Ceiling(radius);
+            int left = System.Math.Max(0, (center.x - r) >> 4), right = System.Math.Min(width - 1, (center.x + r) >> 4);
+            int top = System.Math.Max(0, (center.z - r) >> 4), bottom = System.Math.Min(height - 1, (center.z + r) >> 4);
+            bool all = (right - left + 1) * (bottom - top + 1) * 2 >= width * height;
+            // 大范围本来就按原名单查询，不必构建或核对桶。附近检测仍须排除多格角色。
+            if (!all || requireSingleCell)
             {
-                var target = list[i];
-                if (target == null) return false;
-                var size = target.def.size;
-                if (!hasLarge && (size.x > 1 || size.z > 1)) return false;
-                var pos = target.Position;
-                if (bucket[i] != (pos.x >> 4) + (pos.z >> 4) * width) return false;
+                if (!g.Validate(list, width, height, requireSingleCell)) return false;
+                if (!all) g.Gather(left, right, top, bottom);
             }
+            g.Query(list, center, radius, output, all);
             return true;
         }
 
-        private void Build(Map map, IReadOnlyList<Pawn> list)
+        // 每个位置只读一次。跨桶时直接用本轮序号重建链表，避免重新访问整张角色名单。
+        private bool Validate(IReadOnlyList<Pawn> list, int columns, int rows, bool requireSingleCell)
         {
-            hasLarge = false;
-            width = (map.Size.x + 15) >> 4;
-            height = (map.Size.z + 15) >> 4;
+            bool changed = tick != GenTicks.TicksGame || count != list.Count ||
+                revision != MapTraitCache.RosterRevision || width != columns || height != rows;
+            int size = list.Count;
+            using (PerfMonitor.Measure(PerfModule.GridValidate))
+            {
+                if (bucket.Length < size) bucket = new int[System.Math.Max(size, bucket.Length * 2)];
+                for (int i = 0; i < size; i++)
+                {
+                    var target = list[i];
+                    int cell = -1;
+                    if (target != null)
+                    {
+                        if (requireSingleCell)
+                        {
+                            var dims = target.def.size;
+                            if (dims.x > 1 || dims.z > 1)
+                            {
+                                // 前缀可能已覆盖，下一次不能复用旧链表。
+                                tick = -1;
+                                PerfMonitor.Add(PerfCounter.GridChecked, i + 1);
+                                return false;
+                            }
+                        }
+                        var pos = target.Position;
+                        int x = pos.x >> 4, z = pos.z >> 4;
+                        if ((uint)x < columns && (uint)z < rows) cell = x + z * columns;
+                    }
+                    if (changed || bucket[i] != cell)
+                    {
+                        changed = true;
+                        bucket[i] = cell;
+                    }
+                }
+                PerfMonitor.Add(PerfCounter.GridChecked, size);
+            }
+            if (changed) Build(columns, rows, size);
+            else PerfMonitor.Add(PerfCounter.GridReuse);
+            return true;
+        }
+
+        private void Build(int columns, int rows, int size)
+        {
+            width = columns;
+            height = rows;
             if (heads.Length != width * height) heads = new int[width * height];
             System.Array.Fill(heads, -1);
-            if (next.Length < list.Count) next = new int[System.Math.Max(list.Count, next.Length * 2)];
-            if (bucket.Length < list.Count) bucket = new int[next.Length];
-            for (int i = 0; i < list.Count; i++)
+            if (next.Length < size) next = new int[bucket.Length];
+            for (int i = 0; i < size; i++)
             {
-                bucket[i] = -1;
-                var target = list[i];
-                if (target == null) continue;
-                var size = target.def.size;
-                if (size.x > 1 || size.z > 1) hasLarge = true;
-                var pos = target.Position;
-                int x = pos.x >> 4, z = pos.z >> 4;
-                if ((uint)x >= width || (uint)z >= height) continue;
-                int cell = x + z * width;
-                bucket[i] = cell;
+                int cell = bucket[i];
+                if (cell < 0) continue;
                 next[i] = heads[cell];
                 heads[cell] = i;
             }
-            count = list.Count;
+            count = size;
             revision = MapTraitCache.RosterRevision;
             tick = GenTicks.TicksGame;
             PerfMonitor.Add(PerfCounter.GridBuild);
         }
 
-        private void Query(IReadOnlyList<Pawn> list, IntVec3 center, float radius, List<Pawn> output)
+        // 按名单序号置位，再顺序取出命中项，避免对密集区域的候选做比较排序。
+        private void Gather(int left, int right, int top, int bottom)
         {
-            int r = (int)System.Math.Ceiling(radius);
-            int left = System.Math.Max(0, (center.x - r) >> 4), right = System.Math.Min(width - 1, (center.x + r) >> 4);
-            int top = System.Math.Max(0, (center.z - r) >> 4), bottom = System.Math.Min(height - 1, (center.z + r) >> 4);
+            using var sample = PerfMonitor.Measure(PerfModule.GridOrder);
+            int words = (count + 63) >> 6;
+            if (selected.Length < words) selected = new ulong[System.Math.Max(words, selected.Length * 2)];
+            System.Array.Clear(selected, 0, words);
+            for (int z = top; z <= bottom; z++)
+                for (int x = left; x <= right; x++)
+                    for (int i = heads[z * width + x]; i >= 0; i = next[i])
+                        selected[i >> 6] |= 1UL << (i & 63);
             hits.Clear();
-            bool all = (right-left+1) * (bottom-top+1) * 2 >= heads.Length;
-            if (!all)
-            {
-                for (int z = top; z <= bottom; z++)
-                    for (int x = left; x <= right; x++)
-                        for (int i = heads[z * width + x]; i >= 0; i = next[i]) hits.Add(i);
-                hits.Sort();
-            }
+            for (int word = 0; word < words; word++)
+                for (ulong bits = selected[word]; bits != 0; bits &= bits - 1)
+                    hits.Add((word << 6) + System.Numerics.BitOperations.TrailingZeroCount(bits));
+        }
+
+        private void Query(IReadOnlyList<Pawn> list, IntVec3 center, float radius, List<Pawn> output, bool all)
+        {
             int n = all ? list.Count : hits.Count;
-            bool parallel = n >= 4096 && !jobsDisabled;
+            // 小范围保留原来的粗筛，应用效果时还会实时复查目标位置。
+            if (n < ExactThreshold)
+            {
+                PerfMonitor.Add(PerfCounter.GridCoarse);
+                for (int i = 0; i < n; i++) output.Add(list[all ? i : hits[i]]);
+                return;
+            }
+            bool parallel = n >= JobThreshold && !jobsDisabled;
             if (parallel)
             {
                 using var timer = PerfMonitor.Measure(PerfModule.DistanceJob);
-                if (math.x.Length < n)
+                using (PerfMonitor.Measure(PerfModule.JobPrepare))
                 {
-                    math.x = new int[n * 2];
-                    math.z = new int[n * 2];
-                    math.squared = new float[n * 2];
-                }
-                math.cx = center.x;
-                math.cz = center.z;
-                for (int i = 0; i < n; i++)
-                {
-                    var pos = list[all ? i : hits[i]]?.Position ?? center;
-                    math.x[i] = pos.x;
-                    math.z[i] = pos.z;
+                    if (math.x.Length < n)
+                    {
+                        math.x = new int[n * 2];
+                        math.z = new int[n * 2];
+                        math.squared = new float[n * 2];
+                    }
+                    math.cx = center.x;
+                    math.cz = center.z;
+                    for (int i = 0; i < n; i++)
+                    {
+                        var pos = list[all ? i : hits[i]]?.Position ?? center;
+                        math.x[i] = pos.x;
+                        math.z[i] = pos.z;
+                    }
                 }
                 try
                 {
-                    Waylith.Jobs.WaylithJobRuntime.For(0, n, math.Compute, 512);
+                    using (PerfMonitor.Measure(PerfModule.JobRun))
+                        Waylith.Jobs.WaylithJobRuntime.For(0, n, math.Compute, JobBatch);
+                    PerfMonitor.Add(PerfCounter.DistanceParallel);
                     PerfMonitor.Add(PerfCounter.JobPoints, n);
                 }
                 catch (System.Exception ex)
@@ -456,9 +507,24 @@ namespace QING_Traits
                     Log.Warning("[QING] Distance jobs disabled: " + ex.Message);
                 }
             }
+            float limit = radius * radius;
+            using var finish = PerfMonitor.Measure(parallel ? PerfModule.JobCollect : PerfModule.DistanceSerialScan);
+            if (!parallel) PerfMonitor.Add(PerfCounter.DistanceSerial);
             for (int i = 0; i < n; i++)
-                if (!parallel || math.squared[i] <= radius * radius)
-                    output.Add(list[all ? i : hits[i]]);
+            {
+                var target = list[all ? i : hits[i]];
+                if (parallel)
+                {
+                    if (math.squared[i] <= limit) output.Add(target);
+                }
+                else
+                {
+                    // 任务不可用时也按原顺序精筛，绝不读取可能只写了一部分的结果。
+                    var pos = target?.Position ?? center;
+                    float dx = pos.x - center.x, dz = pos.z - center.z;
+                    if (dx * dx + dz * dz <= limit) output.Add(target);
+                }
+            }
         }
     }
 }

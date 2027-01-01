@@ -1,0 +1,9 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!-- 1.7 中文来源 MoreTraits/1.7/Defs/HediffDefs/QING_Hover.xml -->
+
+	<!-- EN: 悬浮 -->
+	<QING_Hediff_Hovering.label>Hovering</QING_Hediff_Hovering.label>
+	<!-- EN: 身体仿佛摆脱了地形的束缚，无论踩在泥沼、雪原还是碎石上，脚步都不再被拖慢。 -->
+	<QING_Hediff_Hovering.description>The body floats just above the ground. Mud, snow and rubble no longer slow movement.</QING_Hediff_Hovering.description>
+</LanguageData>

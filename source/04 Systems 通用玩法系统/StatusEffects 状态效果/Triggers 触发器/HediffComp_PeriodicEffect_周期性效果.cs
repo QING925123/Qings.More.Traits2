@@ -948,5 +948,15 @@ namespace QING_Traits
         }
 
         #endregion
+
+        // 只读面板接口，复用现有状态。
+        // 面板不补建计时器，也不推进随机组。读档尚未恢复时不显示倒计时。
+        internal int? PanelRemaining(int index)
+        {
+            if (Props.effectConfigs == null || index < 0 || index >= Props.effectConfigs.Count ||
+                Props.effectConfigs[index] is not { } config) return null;
+            var timers = config.useRandomSelection ? groupRemainingTicksDict : remainingTicksDict;
+            return timers.TryGetValue(config.useRandomSelection ? config.intervalTicks : index, out int left) ? left : null;
+        }
     }
 }

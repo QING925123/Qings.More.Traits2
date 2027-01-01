@@ -1,0 +1,84 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<!-- MoreTraits/1.7/Defs/TraitDefs/Qing_Traits_UR.xml -->
+	<!-- EN: 超凡智能 -->
+	<QING_CFZN.degreeDatas.0.label>Archotech Intelligence</QING_CFZN.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}的神经系统已与一种高度有序的超凡微械集群深度共生。这些结构精密的纳米单元持续运行，将其认知过程提升至远超常规生物脑的维度。{PAWN_possessive}意识能够在瞬间并行处理海量数据流，无论是分析机械蓝图、计算轨道参数还是解析加密协议，{PAWN_pronoun}的思维效率都呈现出非人级的精准与速度。\n\n可一旦要和人打交道，{PAWN_pronoun}连一句寒暄都得反复推演。 -->
+	<QING_CFZN.degreeDatas.0.description>A highly organised swarm of archotech micromachines lives in symbiosis with {PAWN_nameDef}'s nervous system. The nanites never stop working. {PAWN_possessive} mind can process vast streams of data in parallel, analysing mechanical blueprints, calculating orbits and deciphering coded signals with inhuman speed and precision.\n\nGet {PAWN_objective} talking to another person, though, and even a simple “hello” takes several rehearsals.</QING_CFZN.degreeDatas.0.description>
+	<!-- EN: 无法从事社交工作。 -->
+	<QING_CFZN.modExtensions.1.description>Incapable of social work.</QING_CFZN.modExtensions.1.description>
+	<!-- EN: 使自己或另一名类人角色的远程暴击率提高100个百分点，持续200秒。冷却10天。 -->
+	<QING_CFZN.modExtensions.1.skillDescription>Increase ranged critical hit chance by 100 percentage points for yourself or another humanlike pawn for 200 seconds. Cooldown: 10 days.</QING_CFZN.modExtensions.1.skillDescription>
+	<!-- EN: 先古遗血 -->
+	<QING_XGYX.degreeDatas.0.label>Blood of the Ancients</QING_XGYX.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}是从永冻冰川深处挖掘出的黄金时代最后的生物兵器。其基因模板经过黄金时代的战争科技极致优化，骨骼密度与神经传导速度均达到理论极限。肌肉记忆深处封存着完整的近身格斗程序与战术机动模式，无需思考，躯体便能自主执行最致命的攻击序列与最精准的防御姿态。\n\n然而，这份完美的战争天赋却与时代格格不入。{PAWN_possessive}的战斗逻辑建立在早已失传的战场协议之上。面对依靠电子迷雾掩护的无人机集群、基于灵能的心灵打击，或是完全不遵循任何交战规则的虫群生物，那些刻入本能的反应有时会显得低效甚至危险。其存在本身是对古代战争艺术的活体诠释，但在这个连“战争”定义都已全然改变的时代，这副为旧日战场铸造的身躯，必须重新学习如何在全新的地狱中存活并取胜。 -->
+	<QING_XGYX.degreeDatas.0.description>Recovered from deep inside a glacier, {PAWN_nameDef} is the last living weapon of the Golden Age. Military engineers refined {PAWN_possessive} genetic template until bone density and nerve conduction speed reached their theoretical limits. Entire systems of close combat and tactical manoeuvre lie buried in {PAWN_possessive} muscle memory. Before {PAWN_pronoun} has time to think, {PAWN_possessive} body has already struck with lethal precision or settled into the perfect guard.\n\nThat mastery belongs to another age. {PAWN_possessive} instincts follow battlefield protocols lost long ago. Against drone swarms veiled in electronic fog, psychic strikes or insectoids with no concept of the rules of engagement, those reflexes can be useless or downright dangerous. {PAWN_nameDef} embodies the ancient art of war. In an age when even the meaning of “war” has changed, a body built for yesterday's battles must learn all over again how to survive and win in a new kind of hell.</QING_XGYX.degreeDatas.0.description>
+	<!-- EN: 先古裔影 -->
+	<QING_XGYY.degreeDatas.0.label>Shadow of the Ancients</QING_XGYY.degreeDatas.0.label>
+	<!-- EN: 与那些被冰川封存的近战同类不同，{PAWN_nameDef}是黄金时代为“绝对远程优势”概念而塑造的活体兵器原型。{PAWN_pronoun}作为一个仍在运转的观测与猎杀单元，在漫长的时光中以最低代谢状态持续迭代自身的远程猎杀逻辑，完全放弃了低效的近战猎杀。\n如今重返现世，这副为“绝对距离优势”而生的古老身躯，必须重新学习如何在灵能干扰、电子迷雾与虫群风暴中，继续证明黄金时代的远程作战理论。 -->
+	<QING_XGYY.degreeDatas.0.description>While {PAWN_possessive} close-combat counterparts lay sealed in glacial ice, {PAWN_nameDef} stayed online. A prototype living weapon built to achieve the Golden Age ideal of “absolute ranged superiority”, {PAWN_pronoun} spent the ages watching and hunting. With {PAWN_possessive} metabolism at a bare minimum, {PAWN_pronoun} kept refining the art of killing at a distance and abandoned the inefficiencies of close combat altogether.\nNow, amid psychic interference, electronic fog and raging insect swarms, {PAWN_nameDef} must learn how to put the old theories of ranged warfare to the test all over again.</QING_XGYY.degreeDatas.0.description>
+	<!-- EN: {PAWN}杀戮正酣..... -->
+	<QING_XGYY.modExtensions.0.hediffApplications.0.customHediffAddedMessage>{PAWN} is revelling in the slaughter...</QING_XGYY.modExtensions.0.hediffApplications.0.customHediffAddedMessage>
+	<!-- EN: 击杀 -->
+	<QING_XGYY.modExtensions.1.keywords.0.label>Killing</QING_XGYY.modExtensions.1.keywords.0.label>
+	<!-- EN: 「击杀」 -->
+	<QING_XGYY.modExtensions.1.keywords.0.heading>"Killing"</QING_XGYY.modExtensions.1.keywords.0.heading>
+	<!-- EN: 帝国之御 -->
+	<QING_DGZY.degreeDatas.0.label>Imperial Aegis</QING_DGZY.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}曾在一个被虫群吞噬的闪耀世界担任指挥官，负责守卫最后的堡垒。当虫海涌过融化的合金城墙时，指挥序列仅剩{PAWN_pronoun}一人的声音仍在战术网络中回响。{PAWN_pronoun}坚守的每一条走廊、炸毁的每一个节点闸门，都在为平民撤退争取毫秒级的时间。直到王庭内殿的支柱在酸蚀中倾覆，{PAWN_pronoun}才接过近卫指挥官递来的、浸透生物血液的逃生舱密钥——那是全舰队列出的最后一张离场许可。\n\n{PAWN_nameDef}的使命从未改变：构筑防线，计算牺牲，在绝对的毁灭到来前守住最后一方空间。只是如今，{PAWN_pronoun}要守护的，不再是辉煌的帝国王庭，而是一处简陋的殖民地边界。 -->
+	<QING_DGZY.degreeDatas.0.description>{PAWN_nameDef} commanded the last stronghold on a glitterworld overrun by insectoids. As the swarm poured over the melting alloy walls, {PAWN_possessive} voice was the last one left on the command channel. Every corridor {PAWN_pronoun} held, every blast door {PAWN_pronoun} blew, bought a few more milliseconds for the fleeing civilians. Only when acid ate through the pillars of the inner court did {PAWN_pronoun} accept the blood-soaked escape pod key from the captain of the guard. It was the last departure clearance the fleet ever issued.\n\nN's orders have never changed. Build a line of defence. Weigh the cost in lives. Hold that last patch of ground until everything falls. These days, where the splendour of the imperial court once stood, there's just the rough perimeter of a little colony.</QING_DGZY.degreeDatas.0.description>
+	<!-- EN: 无法从事大部分工作。 -->
+	<QING_DGZY.modExtensions.1.description>Most work types are disabled.</QING_DGZY.modExtensions.1.description>
+	<!-- EN: 巧夺天工 -->
+	<QING_QDTG.degreeDatas.0.label>Hands to Rival Heaven</QING_QDTG.degreeDatas.0.label>
+	<!-- EN: 在{PAWN_nameDef}手中，材料仿佛拥有了生命。{PAWN_possessive}每个动作都精确、稳定，经过无数次重复与校准，已化为无需思考的本能。无论是组装精密零件时的毫厘不差，还是缝合生物组织时的细腻妥帖，{PAWN_pronoun}总能以超越规格说明书标准的方式完成工作。\n\n{PAWN_nameDef}的作品在聚居地中流传：由废弃零件重组而成却运行得比原厂更顺滑的自动感应门、严丝合缝到能隔绝外界极端气温的复合装甲——它们没有多余的装饰，却因极致的完成度而散发出一种冰冷而可靠的美感。 -->
+	<QING_QDTG.degreeDatas.0.description>In {PAWN_nameDef}'s hands, materials seem to come alive. Countless repetitions and tiny adjustments have made each steady, precise movement second nature. Whether fitting delicate components together or stitching living tissue, {PAWN_pronoun} always exceeds specifications.\n\nYou can see {PAWN_possessive} work all over the settlement. An autodoor rebuilt from scrap glides open more smoothly than it did fresh from the factory. The seams of a suit of composite armour fit so snugly they keep out extremes of heat and cold. There's no ornament anywhere, just the cool, dependable beauty of a perfect fit.</QING_QDTG.degreeDatas.0.description>
+	<!-- EN: 物品制造品质偏移+1 -->
+	<QING_QDTG.modExtensions.0.description>Crafted item quality +1</QING_QDTG.modExtensions.0.description>
+	<!-- EN: 鸿图华构 -->
+	<QING_HTHG.degreeDatas.0.label>Architect of Wonders</QING_HTHG.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}的视野里容纳着文明自身的轮廓。{PAWN_possessive}思维能够整合前代文明的建筑蓝图穿透单间棚屋的简易框架，在脑海中直接构筑起一座功能完备、层级分明的聚居地整体的系统性方案。 -->
+	<QING_HTHG.degreeDatas.0.description>Where others see the bare frame of a shack, {PAWN_nameDef} sees the beginnings of a civilisation. Drawing on the blueprints of ages past, {PAWN_pronoun} can build an entire settlement in {PAWN_possessive} head, every district in its place and every part working together.</QING_HTHG.degreeDatas.0.description>
+	<!-- EN: 建筑制造品质偏移+1 -->
+	<QING_HTHG.modExtensions.0.description>Building quality +1</QING_HTHG.modExtensions.0.description>
+	<!-- EN: 折冲尊俎 -->
+	<QING_ZCZZ.degreeDatas.0.label>Victory Through Diplomacy</QING_ZCZZ.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}精通在通讯台前处理复杂的对话协议。多年的经验让{PAWN_pronoun}能从贸易商含糊的报价中剥离出真实意图，区分情绪性言辞与实质性要求，也能在派系代表充满威胁性的通牒里准确辨别出对方实际可接受的条款底线，计算每一次让步的长期成本，并在恰当的时机给出最佳选项。 -->
+	<QING_ZCZZ.degreeDatas.0.description>{PAWN_nameDef} is in {PAWN_possessive} element at the comms console. Years of negotiation have taught {PAWN_objective} to hear what a trader really wants behind a vague offer and pick out the genuine demands in an angry tirade. Even the most menacing ultimatum tells {PAWN_objective} how far an envoy is willing to bend. {PAWN_pronoun} weighs the long-term cost of each concession and waits for just the right moment to make an offer.</QING_ZCZZ.degreeDatas.0.description>
+	<!-- EN: 施法6秒，将指定位置半径4.5格内除自己外的玩家阵营单位传送到身边，需预留空间。 -->
+	<QING_ZCZZ.modExtensions.1.skillDescription>After 6 seconds, teleport other player-faction pawns within 4.5 cells of the chosen spot to your side. Leave room for them.</QING_ZCZZ.modExtensions.1.skillDescription>
+	<!-- EN: “完美循环”豁免食物、休息、舒适、室外、室内、娱乐及美观需求。其他需求仍可能存在。\n死亡后若遗体可用，满血复活并获得5秒伤害保护，冷却5天。每次随机永久失去一项豁免，最多7次。万象归墟的化身不触发。\n每次重构从3项强化中保留1项。第7次重构且选完全部强化后，升变为“空白特性•异常”，获得永久状态“完整的人”，同时激活7项强化。 -->
+	<QING_CYJC.modExtensions.2.statusDescription>“Perfect cycle” removes the need for food, rest, comfort, time outdoors, time indoors, recreation and beauty. Other needs may still apply.\nOn death, if the body is available, revive at full health with 5 seconds of damage protection. Cooldown: 5 days. Each revival permanently removes a random exemption, up to 7 times. Avatars created by “Where All Forms Return” cannot trigger this effect.\nChoose 1 of 3 enhancements per reconstruction. After the 7th reconstruction and the final choice, this trait becomes “Blank Trait • Anomalous”. Gain the permanent condition “A whole person”, which activates all 7 enhancements at once.</QING_CYJC.modExtensions.2.statusDescription>
+	<!-- EN: 超逸绝尘 -->
+	<QING_CYJC.degreeDatas.0.label>Transcendent</QING_CYJC.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}的体内装着七组微型循环单元。那台远古的黑暗超凡智能为每一组都写下了同一条最终指令。必要时，拆解自身，确保宿主存活。\n\n{PAWN_nameDef}已经很久没有做过梦了。也许有一天，{PAWN_pronoun}还会想起困意是什么滋味。 -->
+	<QING_CYJC.degreeDatas.0.description>An ancient dark archotech built seven tiny life-support modules into {PAWN_nameDef}’s body. Each carries the same final instruction. If necessary, dismantle yourself to keep the host alive.\n\n{PAWN_nameDef} hasn’t dreamed in years. Perhaps one day {PAWN_pronoun} will remember what it feels like to be sleepy.</QING_CYJC.degreeDatas.0.description>
+	<!-- EN: 全域感知 -->
+	<QING_QYGZ.degreeDatas.0.label>Global Perception</QING_QYGZ.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}的感官神经呈现出一种罕见的超敏化状态。这种神经系统的异常生理特征能让{PAWN_pronoun}的视觉能解析更高帧率的光线变化，听觉可接收更宽频谱的声波，嗅觉与触觉也远超常人。 -->
+	<QING_QYGZ.degreeDatas.0.description>{PAWN_nameDef}'s sensory nerves are extraordinarily sensitive. {PAWN_possessive} eyes catch flickers of light too fast for most people to see. {PAWN_pronoun} can hear a much wider range of frequencies, and {PAWN_possessive} senses of smell and touch are just as acute.</QING_QYGZ.degreeDatas.0.description>
+	<!-- EN: 一位超然卓识之人"{PAWN}"来到了你的殖民地 -->
+	<QING_QYGZ.modExtensions.0.messageText>"{PAWN}", a person of extraordinary perception, has arrived at your colony.</QING_QYGZ.modExtensions.0.messageText>
+	<!-- EN: 刹那永恒 -->
+	<QING_QYGZ.modExtensions.2.skills.0.label>Starblink</QING_QYGZ.modExtensions.2.skills.0.label>
+	<!-- EN: 点击感知条开关。开启时移动速度提高50%，每秒消耗3点，规避普通子弹或近战攻击另耗15或25点。余量不足仍可规避最后一次。耗尽时强制关闭，冷却与虚弱均持续6小时。 -->
+	<QING_QYGZ.modExtensions.2.skills.0.description>Click the reserve bar to toggle. Move 50% faster for 3 points per second. Dodging a regular bullet costs another 15 points and dodging a melee strike costs 25. Even a partial reserve allows one last dodge. Depletion forces shutdown, with 6 hours of cooldown and weakness.</QING_QYGZ.modExtensions.2.skills.0.description>
+	<!-- EN: 意识+100%\n每1%意识提供1点感知容量。关闭3秒后，每秒恢复上限的5%。 -->
+	<QING_QYGZ.modExtensions.2.statusDescription>Consciousness +100%\nEach 1% consciousness grants 1 reserve point. Regeneration starts 3 seconds after deactivation at 5% of maximum per second.</QING_QYGZ.modExtensions.2.statusDescription>
+	<!-- EN: 万象归墟 -->
+	<QING_WXGX.degreeDatas.0.label>Where All Forms Return</QING_WXGX.degreeDatas.0.label>
+	<!-- EN: 一颗无光的星辰寄宿在{PAWN_nameDef}体内。每当它吞没一具躯壳，星海中便会多出一道能再次睁开双眼的倒影。 -->
+	<QING_WXGX.degreeDatas.0.description>A lightless star sleeps within {PAWN_nameDef}. Each time it swallows a body, another reflection opens its eyes in the sea of stars.</QING_WXGX.degreeDatas.0.description>
+	<!-- EN: 星渊吞噬 -->
+	<QING_WXGX.modExtensions.0.skills.0.label>Devour</QING_WXGX.modExtensions.0.skills.0.label>
+	<!-- EN: 仅真身可用。引导15秒吞噬一具类人尸体，获得1点噬星点，成功后冷却1天。无法吞噬异常尸体、星骸化身或其他万象归墟持有者。若真身能使用死者最擅长的技能，还会获得该技能累计经验的5%。 -->
+	<QING_WXGX.modExtensions.0.skills.0.description>In your true body, channel for 15 seconds to consume a humanlike corpse and gain 1 star point. Cooldown on success: 1 day. Unnatural corpses, stellar avatars and other pawns with “Where All Forms Return” are ineligible. If your true body can use the deceased’s best skill, you also gain 5% of its total XP.</QING_WXGX.modExtensions.0.skills.0.description>
+	<!-- EN: 星骸化身 -->
+	<QING_WXGX.modExtensions.0.skills.1.label>Assume avatar</QING_WXGX.modExtensions.0.skills.1.label>
+	<!-- EN: 在真身与当前化身之间切换。化身无法学习或遗忘技能。化身死亡时回归真身，失去该化身及其强化，10天内无法再次化形。 -->
+	<QING_WXGX.modExtensions.0.skills.1.description>Switch between your true body and the current avatar. Avatars neither learn nor forget skills. If an avatar dies, you return to your true body and lose that avatar and its upgrades. You cannot transform again for 10 days.</QING_WXGX.modExtensions.0.skills.1.description>
+	<!-- EN: 万象星录 -->
+	<QING_WXGX.modExtensions.0.skills.2.label>Stellar archive</QING_WXGX.modExtensions.0.skills.2.label>
+	<!-- EN: 除当前化身外，可永久保存1名角色，暂存3名角色。每消耗10点噬星点可强化当前化身一级，战斗、生存、生产各限5级。当前化身三系满级后，吞噬不再获得噬星点。 -->
+	<QING_WXGX.modExtensions.0.skills.2.description>Keep 1 permanent and 3 temporary records in addition to the current avatar. Each upgrade costs 10 star points. Combat, survival and production each have 5 ranks. Devouring grants no star points while the current avatar has mastered all three branches.</QING_WXGX.modExtensions.0.skills.2.description>
+</LanguageData>

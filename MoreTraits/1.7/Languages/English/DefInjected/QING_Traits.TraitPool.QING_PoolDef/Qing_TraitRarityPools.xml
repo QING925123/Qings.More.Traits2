@@ -1,0 +1,74 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!-- 1.7 中文来源 MoreTraits/1.7/Defs/TraitPool/Qing_TraitRarityPools.xml -->
+
+	<!-- EN: B 级特性池 -->
+	<QING_Pool_Rarity_B.label>B-Tier Trait Pool</QING_Pool_Rarity_B.label>
+	<!-- EN: 稀有度为 B（劣等）的全部特性，不限来源 mod。 -->
+	<QING_Pool_Rarity_B.description>All B (Poor) traits from any mod.</QING_Pool_Rarity_B.description>
+
+	<!-- EN: N 级特性池 -->
+	<QING_Pool_Rarity_N.label>N-Tier Trait Pool</QING_Pool_Rarity_N.label>
+	<!-- EN: 稀有度为 N（普通）的全部特性，不限来源 mod。 -->
+	<QING_Pool_Rarity_N.description>Every trait of rarity N (normal), regardless of source mod.</QING_Pool_Rarity_N.description>
+
+	<!-- EN: R 级特性池 -->
+	<QING_Pool_Rarity_R.label>R-Tier Trait Pool</QING_Pool_Rarity_R.label>
+	<!-- EN: 稀有度为 R（稀有）的全部特性，不限来源 mod。特性提纯剂的默认来源。 -->
+	<QING_Pool_Rarity_R.description>Every trait of rarity R (rare), regardless of source mod. The default source of the trait purifier.</QING_Pool_Rarity_R.description>
+
+	<!-- EN: SR 级特性池 -->
+	<QING_Pool_Rarity_SR.label>SR-Tier Trait Pool</QING_Pool_Rarity_SR.label>
+	<!-- EN: 稀有度为 SR（史诗）的全部特性，不限来源 mod。 -->
+	<QING_Pool_Rarity_SR.description>Every trait of rarity SR (epic), regardless of source mod.</QING_Pool_Rarity_SR.description>
+
+	<!-- EN: SSR 级特性池 -->
+	<QING_Pool_Rarity_SSR.label>SSR-Tier Trait Pool</QING_Pool_Rarity_SSR.label>
+	<!-- EN: 稀有度为 SSR（传说）的全部特性，不限来源 mod。 -->
+	<QING_Pool_Rarity_SSR.description>Every trait of rarity SSR (legendary), regardless of source mod.</QING_Pool_Rarity_SSR.description>
+
+	<!-- EN: UR 级特性池 -->
+	<QING_Pool_Rarity_UR.label>UR-Tier Trait Pool</QING_Pool_Rarity_UR.label>
+	<!-- EN: 稀有度为 UR（异常）的全部特性，不限来源 mod。 -->
+	<QING_Pool_Rarity_UR.description>Every trait of rarity UR (anomalous), regardless of source mod.</QING_Pool_Rarity_UR.description>
+
+	<!-- EN: 任意已标注稀有度的特性池 -->
+	<QING_Pool_Rarity_Any.label>Any Rated Trait Pool</QING_Pool_Rarity_Any.label>
+	<!-- EN: 六个档位（B / N / R / SR / SSR / UR）的合集。稀有度显示为「未设置」的特性不在其中，适合「只出有档位的货」的场合。 -->
+	<QING_Pool_Rarity_Any.description>Union of all six rarity tiers (B / N / R / SR / SSR / UR). Traits shown as "not set" are not included; suited for "only rated goods" cases.</QING_Pool_Rarity_Any.description>
+
+	<!-- EN: 已标注稀有度的特性池 -->
+	<QING_Pool_RarityDeclared.label>Traits With a Declared Rarity</QING_Pool_RarityDeclared.label>
+	<!-- EN: 只包含作者或玩家显式定过档的特性：要么自己挂了 TraitRarityExtension，要么在某个 TraitRarityListDef 里被列出。没标注、只靠全局默认档位兜底的不算。特性磁盘用这个池。 -->
+	<QING_Pool_RarityDeclared.description>Only traits whose rarity was explicitly assigned — either via their own TraitRarityExtension or by being listed in a TraitRarityListDef. Traits that merely fall back to the global default rarity are excluded. Used by the trait disk.</QING_Pool_RarityDeclared.description>
+
+	<!-- EN: B 级及以上特性池 -->
+	<QING_Pool_Rarity_AtLeast_B.label>Tier B and Above Trait Pool</QING_Pool_Rarity_AtLeast_B.label>
+	<!-- EN: 稀有度为 B 及以上的全部特性（实际等于六档全含）。任务特性赋予的保底池。 -->
+	<QING_Pool_Rarity_AtLeast_B.description>Every trait of rarity B or higher (effectively all six tiers). Fallback pool for quest trait rewards.</QING_Pool_Rarity_AtLeast_B.description>
+
+	<!-- EN: N 级及以上特性池 -->
+	<QING_Pool_Rarity_AtLeast_N.label>Tier N and Above Trait Pool</QING_Pool_Rarity_AtLeast_N.label>
+	<!-- EN: 稀有度为 N / R / SR / SSR / UR 的全部特性。 -->
+	<QING_Pool_Rarity_AtLeast_N.description>Every trait of rarity N / R / SR / SSR / UR.</QING_Pool_Rarity_AtLeast_N.description>
+
+	<!-- EN: R 级及以上特性池 -->
+	<QING_Pool_Rarity_AtLeast_R.label>Tier R and Above Trait Pool</QING_Pool_Rarity_AtLeast_R.label>
+	<!-- EN: 稀有度为 R / SR / SSR / UR 的全部特性。 -->
+	<QING_Pool_Rarity_AtLeast_R.description>Every trait of rarity R / SR / SSR / UR.</QING_Pool_Rarity_AtLeast_R.description>
+
+	<!-- EN: SR 级及以上特性池 -->
+	<QING_Pool_Rarity_AtLeast_SR.label>Tier SR and Above Trait Pool</QING_Pool_Rarity_AtLeast_SR.label>
+	<!-- EN: 稀有度为 SR / SSR / UR 的全部特性。任务「高稀有度奖励」的默认保底池。 -->
+	<QING_Pool_Rarity_AtLeast_SR.description>Every trait of rarity SR / SSR / UR. The default fallback pool for high-rarity quest rewards.</QING_Pool_Rarity_AtLeast_SR.description>
+
+	<!-- EN: SSR 级及以上特性池 -->
+	<QING_Pool_Rarity_AtLeast_SSR.label>Tier SSR and Above Trait Pool</QING_Pool_Rarity_AtLeast_SSR.label>
+	<!-- EN: 稀有度为 SSR / UR 的全部特性。 -->
+	<QING_Pool_Rarity_AtLeast_SSR.description>Every trait of rarity SSR / UR.</QING_Pool_Rarity_AtLeast_SSR.description>
+
+	<!-- EN: UR 级及以上特性池 -->
+	<QING_Pool_Rarity_AtLeast_UR.label>Tier UR and Above Trait Pool</QING_Pool_Rarity_AtLeast_UR.label>
+	<!-- EN: 稀有度为 UR 的全部特性（只有一档，等价于 QING_Pool_Rarity_UR）。 -->
+	<QING_Pool_Rarity_AtLeast_UR.description>Every trait of rarity UR (a single tier, equivalent to QING_Pool_Rarity_UR).</QING_Pool_Rarity_AtLeast_UR.description>
+</LanguageData>

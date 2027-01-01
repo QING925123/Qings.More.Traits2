@@ -5,6 +5,8 @@ description: 审计青的更多特性中的特性、羁绊和共享框架是否�
 
 # 特性机制审计
 
+涉及引擎改动时按 [专项验证](../waylith-development/references/validation.md) 组合探针，区分离线证据、历史实验和本次游戏结果。
+
 遵守项目 AGENTS.md，先读项目 rimworld-mod-101。审计和修复分开授权。仅查询时只读既有索引、档案和源码。
 
 1. 读 特性机制审计/README.md 与审计标准，按 Data/TraitIndex.json 中的 defName 核对当前定义。按 [机制分类](references/机制分类规则.md) 选样例。

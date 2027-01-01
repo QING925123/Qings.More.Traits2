@@ -1,0 +1,24 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!-- 1.7 中文来源 MoreTraits/1.7/Defs/ThoughtDefs/QING_Thoughts_SituationalSocial.xml -->
+
+	<!-- EN: 什么？机械师 -->
+	<QING_T_QX_VsMechanitor.stages.0.label>A Mechanitor?!</QING_T_QX_VsMechanitor.stages.0.label>
+	<!-- EN: 我居然看见一个亵渎神灵的"机械师"。 -->
+	<QING_T_QX_VsMechanitor.stages.0.description>I saw a "mechanitor" with my own eyes. What blasphemy!</QING_T_QX_VsMechanitor.stages.0.description>
+
+	<!-- EN: 这人的嘴可真毒 -->
+	<QING_DS_Opinion.stages.0.label>What a Venomous Tongue</QING_DS_Opinion.stages.0.label>
+	<!-- EN: 这个人说话总是那么尖酸刻薄。 -->
+	<QING_DS_Opinion.stages.0.description>This person always speaks so bitterly.</QING_DS_Opinion.stages.0.description>
+
+	<!-- EN: 我的挚爱 -->
+	<QING_BJ_ObsessionOpinion.stages.0.label>My Beloved</QING_BJ_ObsessionOpinion.stages.0.label>
+	<!-- EN: {0} 是 {1} 的一切... {1} 愿意为 {0} 付出一切... -->
+	<QING_BJ_ObsessionOpinion.stages.0.description>{0} is everything to {1}... {1} would give anything for {0}...</QING_BJ_ObsessionOpinion.stages.0.description>
+
+	<!-- EN: 阳光般的存在 -->
+	<QING_YQ_VitalityOpinion.stages.0.label>A Sunlit Presence</QING_YQ_VitalityOpinion.stages.0.label>
+	<!-- EN: TA 就像小太阳一样温暖，让人忍不住想靠近。 -->
+	<QING_YQ_VitalityOpinion.stages.0.description>They're like a little sun. I can't help wanting to be near them.</QING_YQ_VitalityOpinion.stages.0.description>
+</LanguageData>

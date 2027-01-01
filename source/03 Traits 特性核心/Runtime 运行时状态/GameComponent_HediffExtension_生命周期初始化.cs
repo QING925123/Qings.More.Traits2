@@ -21,6 +21,8 @@ namespace QING_Traits
 
             // 清空所有缓存（统一生命周期管理）
             CacheRegistry.ClearAllCaches();
+            // 结束加载后回到主线程，释放上个存档的特效网格。不会预建下一批资源。
+            LongEventHandler.ExecuteWhenFinished(AbilityFxRenderer.Release);
 
             // 清空攻击效果组件的静态运行时状态
             // 原因：thingIDNumber 在新存档中会重用，旧存档残留的命中计数/冷却会串味
@@ -39,6 +41,9 @@ namespace QING_Traits
         public override void LoadedGame()
         {
             base.LoadedGame();
+            UniqueCopyMigration.Run();
+            // 在特性重扫前绑定存档中的个人记录，避免刷新称号时新建空进度。
+            GameComponent_QuestTracker.GetTracker()?.InitializeAdventurers();
             InitializePlayingState();
             ValidateAllConditionalHediffs();
             RemoveUnclaimedRangeEffects();

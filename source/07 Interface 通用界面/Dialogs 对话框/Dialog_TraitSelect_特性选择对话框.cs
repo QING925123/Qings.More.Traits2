@@ -120,6 +120,8 @@ namespace QING_Traits
                     Trait trait = traits[i];
                     Rect rowRect = new(0f, curY, viewRect.width, 40f);
                     bool isSelected = (selectedTrait == trait);
+                    if (Mouse.IsOver(rowRect))
+                        TraitMechanismHover.Selection(rowRect, trait.def, trait.CurrentData, trait.TipString(targetPawn));
 
                     if (!isSelected && i % 2 == 1)
                     {
@@ -180,7 +182,7 @@ namespace QING_Traits
                 Widgets.DrawLineHorizontal(innerRect.x, titleRect.yMax, innerRect.width);
                 GUI.color = Color.white;
 
-                string desc = selectedTrait.TipString(targetPawn);
+                string desc = selectedTrait.TipString(targetPawn) + TraitMechanismExtension.Preview(selectedTrait.def, selectedTrait.CurrentData);
                 Rect scrollOutRect = new(innerRect.x, titleRect.yMax + 10f, innerRect.width, innerRect.height - 50f);
                 float contentHeight = Text.CalcHeight(desc, scrollOutRect.width - 16f);
 

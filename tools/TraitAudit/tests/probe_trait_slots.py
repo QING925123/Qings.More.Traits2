@@ -50,7 +50,17 @@ namespace RimWorld {
         public void RemoveTrait(Trait trait, bool unsuppressConflicts=false) => allTraits.Remove(trait);
     }
 }
+static class CycleDefs {
+    public static readonly TraitDef QING_CYJC=new("QING_CYJC");
+    public static readonly object QING_WholePerson=new();
+}
+class Health {
+    public Health hediffSet => this;
+    public bool whole;
+    public bool HasHediff(object def) => whole && def==CycleDefs.QING_WholePerson;
+}
 class Pawn {
+    public Health health=new();
     public int thingIDNumber => 1;
     public Pawn story => this;
     public TraitDef def=new("Human");
@@ -157,6 +167,11 @@ class Test {
         var veto=new Trait(new("veto"));
         var disabled=new Trait(new("off"));
         disabled.def.data.value=0;
+        p.health.whole=true;
+        var cycle=new Trait(CycleDefs.QING_CYJC);
+        set.GainTrait(cycle);
+        Check(!set.allTraits.Contains(cycle) && events.Count==0,"whole person veto");
+        p.health.whole=false;
         set.GainTrait(veto);
         set.GainTrait(disabled);
         set.RemoveTrait(a);

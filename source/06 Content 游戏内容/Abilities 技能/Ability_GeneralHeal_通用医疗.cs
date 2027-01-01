@@ -234,16 +234,28 @@ namespace QING_Traits
             if (caster == null || caster.Dead)
                 return;
 
-            // 1. 获取并治疗目标范围内的受伤角色
-            List<Pawn> treatedPawns = TreatWoundsInRadius(caster, target);
+            // 舍己救人在包扎前核准整笔费用。其他医疗能力不要求资源组件。
+            CompAbilityEffect_ResourceCost cost = null;
+            Dictionary<Need, float> costs = null;
             if (parent.def.defName == "QING_Ability_SelfSacrifice")
+            {
+                cost = parent.CompOfType<CompAbilityEffect_ResourceCost>();
+                if (cost == null || !cost.TryPrepare(out costs))
+                {
+                    parent.ResetCooldown();
+                    return;
+                }
+            }
+
+            List<Pawn> treatedPawns = TreatWoundsInRadius(caster, target);
+            if (cost != null)
             {
                 if (treatedPawns.Count == 0)
                 {
                     parent.ResetCooldown();
                     return;
                 }
-                parent.CompOfType<CompAbilityEffect_ResourceCost>()?.ChargeOnce();
+                cost.ChargeOnce(costs);
             }
 
             // 2. 显示总体效果消息

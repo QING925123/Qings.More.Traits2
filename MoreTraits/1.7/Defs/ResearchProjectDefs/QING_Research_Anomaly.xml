@@ -13,7 +13,7 @@
   <ResearchProjectDef MayRequire="Ludeon.RimWorld.Anomaly">
     <defName>QING_HumanSacrifice</defName>
     <label>人牲献祭</label>
-    <description>以活人之血肉为祭品，换取物质世界的回馈。这是一门被遗忘的黑暗艺术，只有最疯狂或最绝望的殖民者才会尝试。\n\n献祭一个人的灵魂，将其市场价值转化为等量的白银——这是虚空对凡人最直接的诱惑。\n\n警告：此仪式将导致被献祭者死亡。</description>
+    <description>以活人之血肉为祭品，换取物质世界的回馈。这是一门被遗忘的黑暗艺术，只有最疯狂或最绝望的殖民者才会尝试。\n\n献祭一个人的灵魂，根据其市场价值和仪式质量换取白银——这是虚空对凡人最直接的诱惑。\n\n警告：此仪式将导致被献祭者死亡。</description>
     <!-- 放入异象科技标签页 -->
     <tab>Anomaly</tab>
     <!-- 前置科技：需要先研究虚空扰动（心灵仪式举办点） -->

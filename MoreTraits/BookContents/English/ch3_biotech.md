@@ -62,7 +62,7 @@ The following traits are exclusive to the Biotech DLC and are available only whe
 
 ### Poor (B)
 
-- **Animal Fear** \
+- **Fear of Animals** \
   An almost instinctive fear of wildlife; on encountering animals the colonist may panic and attack them.\
   **Notable effects**: a chance to trigger a panic state, disabling all animal-related work.
 - **Plague Vessel**\
@@ -73,7 +73,7 @@ The following traits are exclusive to the Biotech DLC and are available only whe
 
 ### Normal (N)
 
-- **Fruitful Line** \
+- **A Family Tree in Bloom** \
   A powerful fertility runs in the bloodline, and offspring grow strong like bamboo shoots after rain.\
   **Notable effects**: fertility greatly increased, starts carrying 40 baby food.
 - **Withered Bloom** \
@@ -93,7 +93,7 @@ The following traits are exclusive to the Biotech DLC and are available only whe
 - **Split Control Core** \
   The mech control unit has split into multiple sub-processors, able to drive more mechs at once.\
   **Notable effects**: lowers mech bandwidth but increases the number of control groups; carries the "Mechanitor Network" bond status.
-- **Hive Consciousness** \
+- **Machine Hive Mind** \
   The brain can process several mech data streams in parallel, and the mechs it drives display an eerie coordination.\
   **Notable effects**: raises mech bandwidth and drops control cost to near zero; carries the "Mechanitor Network" bond status.
 - **Flesh Servant** \
@@ -130,7 +130,7 @@ The following traits are exclusive to the Biotech DLC and are available only whe
 - **Fortress Protocol** \
   Can activate a hive-like composite shield on mechs, withstanding heavy fire including orbital strikes.\
   **Notable effects**: increases mech ranged shield range and energy, but mech work speed drops greatly; carries the "Mechanitor Network" bond status.
-- **Bloody Absolution** \
+- **Crimson Absolution** \
   Once a sanguophage tyrant feared across the rimworlds, stripped of bloodthirsty power by forced gene recombination.\
   **Notable effects**: no longer requires deathrest after becoming a sanguophage; movement speed and raw-food nutrition efficiency increased, but flammability and damage taken increased.
 
@@ -138,19 +138,19 @@ The following traits are exclusive to the Biotech DLC and are available only whe
 
 ### Anomalous (UR)
 
-- **Entropic Etching** \
+- **All-Consuming Corrosion** \
   Has internalised a self-replicating reactive catalytic enzyme, so its attacks inflict a lasting "Acid Erosion" effect.\
   **Notable effects**: each attack has a chance to apply the "Acid Erosion" status, dealing continuous damage and corroding armour; but both melee and ranged weapon damage are reduced.
-- **Machine Communion** \
+- **Flesh and Steel as One** \
   Voluntarily underwent systematic replacement surgery, replacing organic limbs considered a "source of malfunction" with precision mechanical devices.\
   **Notable effects**: mech bandwidth, mech work speed, repair speed and gestation speed all greatly increased, but the holder's own global work speed is reduced; carries the "Mechanitor Network" bond status.
 - **Gene Sovereign** \
   The gene structure is like unformed clay, shaped at will by intent, yet the holder cannot strengthen themselves through ordinary study.\
   **Notable effects**: global learning factor and skill decay rate reduced to zero; unlocks the "Gene Strip" ability; carries several gene-related statuses. Gains genes through various quest paths and keeps strengthening itself.
-- **Progenitor's Heir**\
+- **The Progenitor's Last Heir**\
   The last branch of the progenitor bloodline, carrying all the hope of an endangered race.\
   **Notable effects**: melee attacks drain life (a flat value plus a damage percentage, capped at 25 per hit); if the holder is a sanguophage, each attack grants extra hemogen; also grants Melee and Medicine skill bonuses.
-- **Myriad Machines, One Hub**\
+- **Many Machines, One Heart**\
   A deeply machine-integrated individual who drives more mechs to work in concert through self-sacrifice.\
   **Notable effects**: the mechs you control need no energy to run and have double hit points; the trait holder uses energy in place of hunger.
 

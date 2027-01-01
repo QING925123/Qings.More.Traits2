@@ -161,6 +161,12 @@ namespace QING_Traits
 
         #endregion
 
+        protected override void DrawAt(Vector3 drawLoc, bool flip = false)
+        {
+            base.DrawAt(drawLoc, flip);
+            BioChamberRenderer.Draw(this, drawLoc, battery: true);
+        }
+
         #region IThingHolderWithDrawnPawn 接口实现
 
         public override float HeldPawnDrawPos_Y => DrawPos.y - 0.08108108f;

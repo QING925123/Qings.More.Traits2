@@ -55,12 +55,13 @@ namespace QING_Traits
                     if (browserModFilter != "All" && modName != browserModFilter)
                         continue;
 
-                    string displayName = degreeData.LabelCap;
+                    string displayName = degreeData.LabelCap.ToString().StripTags();
 
                     if (hasSearch)
                     {
                         if (!displayName.ToLower().Contains(searchLower) &&
-                            (degreeData.description == null || !degreeData.description.ToLower().Contains(searchLower)))
+                            (degreeData.description == null || !degreeData.description.ToLower().Contains(searchLower)) &&
+                            !TraitMechanismExtension.SearchText(def, degreeData).ToLower().Contains(searchLower))
                             continue;
                     }
 

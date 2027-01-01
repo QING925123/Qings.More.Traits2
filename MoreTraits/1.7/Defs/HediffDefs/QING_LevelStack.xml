@@ -106,7 +106,7 @@
 	<HediffDef>
 		<defName>QING_Hediff_Stardust</defName>
 		<label>星尘</label>
-		<description>逸散的星尘在体内缓缓聚拢，每积累 5 点凝聚为 1 层，层层强化宿主；第三层时额外获得一层“致命规避”，第五层时额外获得约10是的伤害免疫；星尘也会随时间自行消散。</description>
+		<description>逸散的星尘在体内缓缓聚拢，每积累 5 点凝聚为 1 层，层层强化宿主；第三层时额外获得一层“致命规避”，第五层时额外获得约10秒的伤害免疫；星尘也会随时间自行消散。</description>
 		<hediffClass>QING_Traits.Hediff_QING_Level</hediffClass>
 		<defaultLabelColor>(0.3, 1.0, 0.7)</defaultLabelColor>
 		<!-- 翠绿 -->

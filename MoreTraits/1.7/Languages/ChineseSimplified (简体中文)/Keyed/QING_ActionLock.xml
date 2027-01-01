@@ -1,0 +1,11 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!--===================================================================
+	      QING_Traits 行为锁系统 - 中文翻译
+	      Action Lock System - Chinese Simplified
+	      =================================================================-->
+
+	<!-- === 征召按钮禁用原因（同时用于按钮tooltip与消息栏） === -->
+	<!-- {0} = 角色短名；原版会在前面自动加上"无法执行："前缀 -->
+	<QING_ActionLock_EatingDraftDisabled>{0}正在进食，无法被征召。</QING_ActionLock_EatingDraftDisabled>
+</LanguageData>

@@ -550,7 +550,7 @@
 			</li>
 			<li>
 				<label>饥饿幻觉</label>
-				<description>感觉快要...飞起来了了...我的胃现在是个黑洞...</description>
+				<description>感觉快要...飞起来了...我的胃现在是个黑洞...</description>
 				<baseMoodEffect>-10</baseMoodEffect>
 			</li>
 			<li>
@@ -1080,8 +1080,6 @@
 			<!-- 重力过敏 -->
 			<li MayRequire="Ludeon.RimWorld.Odyssey">QING_FXJZ</li>
 			<!-- 繁星居者 -->
-			<li MayRequire="Ludeon.RimWorld.Odyssey">QING_LHY</li>
-			<!-- 领航员 -->
 			<li MayRequire="Ludeon.RimWorld.Odyssey">QING_LHY</li>
 			<!-- 领航员 -->
 		</requiredTraits>

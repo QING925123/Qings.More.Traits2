@@ -26,17 +26,20 @@ internal sealed partial class AbilityFxGeometry
 
     internal void Rally(Vector2 center, float radius, float p, float alpha, bool recall)
     {
-        if (!Fits(204)) return;
         if (recall)
         {
+            int outer = Segments(18, 48);
+            int inner = Segments(16, 57);
+            if (!Fits(6 * (outer + inner))) return;
             for (int i = 0; i < 6; i++)
             {
-                Band(center, radius, i * 60 + p * 100, 48, .064f, Fade(Sky, alpha), 18);
-                Band(center, radius - .22f, i * 60 - p * 100, 57 * p, .041f, Fade(Ice, alpha), 16);
+                DrawBand(center, radius, i * 60 + p * 100, 48, .064f, Fade(Sky, alpha), outer);
+                DrawBand(center, radius - .22f, i * 60 - p * 100, 57 * p, .041f, Fade(Ice, alpha), inner);
             }
         }
         else
         {
+            if (!Fits(Segments(64, 360) + Segments(80, 360) + Segments(28, 360) + 2)) return;
             Band(center, radius, 0, 360, .045f, Fade(Mint, .38f * alpha), 64);
             Band(center, radius, 90 - 360 * p, 360 * p, .053f, Fade(Mint, alpha), 80);
             Plus(center + new Vector2(0, .93f), .21f, Fade(Ice, alpha));
@@ -46,7 +49,7 @@ internal sealed partial class AbilityFxGeometry
 
     internal void Beacon(Vector2 caster, float p, float alpha)
     {
-        if (!Fits(96)) return;
+        if (!Fits(Segments(40, 360) + Segments(56, 360))) return;
         Band(caster, 1.03f, 0, 360, .055f, Fade(Amber, alpha), 40);
         Band(caster, 1.32f, 90 - 360 * p, 360 * p, .08f, Fade(Amber, alpha), 56);
     }
@@ -55,18 +58,23 @@ internal sealed partial class AbilityFxGeometry
     {
         if (recall)
         {
-            if (!Fits(56)) return;
-            Band(point, .83f + .8f * (1 - progress), 0, 360, .05f, Fade(Ice, alpha), 32);
-            for (int k = 0; k < 3; k++)
-                Band(point, 1.14f, 120 * k + 400 * progress, 53, .08f, Fade(Sky, alpha), 8);
+            // 每个目标保留完整标记，极远景仅去掉旋转装饰弧。
+            int ring = Detail(32, 22, 11, 8);
+            int arc = Detail(8, 6, 3, 0);
+            if (!Fits(ring + 3 * arc)) return;
+            DrawBand(point, .83f + .8f * (1 - progress), 0, 360, .05f, Fade(Ice, alpha), ring);
+            for (int k = 0; arc > 0 && k < 3; k++)
+                DrawBand(point, 1.14f, 120 * k + 400 * progress, 53, .08f, Fade(Sky, alpha), arc);
         }
         else
         {
-            if (!Fits(14)) return;
+            int sparks = Detail(7, 6, 4, 2);
+            if (!Fits(sparks * 2)) return;
             Vector2 delta = point - source;
             Vector2 bend = new(-delta.y, delta.x);
-            for (int j = 0; j < 7; j++)
+            for (int i = 0; i < sparks; i++)
             {
+                int j = i * 6 / (sparks - 1);
                 float t = (progress * 7 + j * .017f) % 1;
                 Spark(source + delta * t + bend * (t * (1 - t) * .52f),
                     .043f + j * .009f, Fade(Mint, .14f * j * alpha));

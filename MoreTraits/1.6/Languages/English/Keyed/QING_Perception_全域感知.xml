@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <QING_Perception_Name>Starblink</QING_Perception_Name>
+  <QING_Perception_On>Enable</QING_Perception_On>
+  <QING_Perception_Off>Disable</QING_Perception_Off>
+  <QING_Perception_Ready>Full</QING_Perception_Ready>
+  <QING_Perception_Cooling>Recovering</QING_Perception_Cooling>
+  <QING_Perception_Locked>Cooldown</QING_Perception_Locked>
+  <QING_Perception_Low>Low reserve</QING_Perception_Low>
+  <QING_Perception_Disabled>Unavailable</QING_Perception_Disabled>
+  <QING_Perception_Description> - Each 1% consciousness grants 1 reserve point. Regeneration starts 3 seconds after deactivation at 5% of maximum per second.\n【Ability】\n - “Starblink”: Click the reserve bar to toggle. Move 50% faster for 3 points per second. Dodging a regular bullet costs another 15 points and dodging a melee strike costs 25. Even a partial reserve allows one last dodge. Depletion forces shutdown, with 6 hours of cooldown and weakness.</QING_Perception_Description>
+  <QING_Perception_Tip>Click to toggle. Switching off preserves the remaining reserve without a cooldown.\n\n+50% movement speed for 3 points per second. Each regular bullet dodged costs 15 more points and each normal melee strike costs 25. Explosions and burns bypass this defense.\n\nAny remaining reserve allows one final dodge. Depletion causes a 6-hour cooldown and 6 hours of weakness. Regain 5% per second starting 3 seconds after shutdown.</QING_Perception_Tip>
+</LanguageData>

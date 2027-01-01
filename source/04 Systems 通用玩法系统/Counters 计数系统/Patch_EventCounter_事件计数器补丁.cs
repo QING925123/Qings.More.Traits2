@@ -168,9 +168,11 @@ namespace QING_Traits.PatchSystem.Event
     internal static class Patch_EventCounter_TryInteractWith
     {
         [HarmonyPostfix]
-        public static void Postfix(Pawn_InteractionsTracker __instance, bool __result)
+        public static void Postfix(Pawn_InteractionsTracker __instance, Pawn ___pawn, Pawn recipient,
+            InteractionDef intDef, bool __result)
         {
             EventCounterPatches.TryInteractWith_Postfix(__instance, __result);
+            if (__result && intDef == InteractionDefOf.Chitchat) BestFriend.Boast(___pawn, recipient);
         }
     }
 

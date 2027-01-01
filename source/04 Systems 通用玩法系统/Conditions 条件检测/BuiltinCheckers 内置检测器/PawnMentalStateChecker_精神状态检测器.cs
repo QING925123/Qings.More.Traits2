@@ -1,5 +1,5 @@
 using System.Collections.Generic;
-using System.Linq;
+using System;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -253,22 +253,19 @@ namespace QING_Traits.ConditionCheckers
 
             int currentTick = Find.TickManager.TicksGame;
 
-            // 精神崩溃会留下特定的思想记忆
-            var thoughtCache = new List<Thought>();
-            context.Pawn.needs.mood.thoughts.GetAllMoodThoughts(thoughtCache);
-
-            foreach (Thought thought in thoughtCache)
+            // 仍读取全部情绪思想，单独读记忆会漏掉情境思想。借出期间摘下列表，允许重入。
+            var thoughts = freeThoughts ?? new List<Thought>();
+            freeThoughts = null;
+            try
             {
-                if (thought == null)
-                    continue;
-
-                // 检查是否是精神崩溃相关的思想
-                if (IsMentalBreakThought(thought.def))
-                {
-                    // 计算思想持续时间（简化处理：假设思想存在即表示近期发生）
-                    // 更精确的方式需要访问思想的时间戳，但这需要反射或Harmony
-                    return true;
-                }
+                context.Pawn.needs.mood.thoughts.GetAllMoodThoughts(thoughts);
+                foreach (var thought in thoughts)
+                    if (thought != null && IsMentalBreakThought(thought.def)) return true;
+            }
+            finally
+            {
+                thoughts.Clear();
+                if (thoughts.Capacity <= 1024) freeThoughts = thoughts;
             }
 
             // 备用方案：检查是否有精神崩溃的历史记录
@@ -284,6 +281,8 @@ namespace QING_Traits.ConditionCheckers
         #endregion
 
         #region 辅助方法
+
+        [ThreadStatic] private static List<Thought> freeThoughts;
 
         /// <summary>
         /// 获取目标精神状态Def
@@ -317,17 +316,13 @@ namespace QING_Traits.ConditionCheckers
                 return false;
 
             // 明确标记为攻击性的状态
-            string[] explicitlyAggressive =
-            [
-                "Berserk",
-                "Hunter",
-                "MurderousRage",
-                "Manhunter",
-                "Tantrum",
-                "TargetedTantrum"
-            ];
-
-            return explicitlyAggressive.Contains(def.defName);
+            return def.defName is
+                "Berserk" or
+                "Hunter" or
+                "MurderousRage" or
+                "Manhunter" or
+                "Tantrum" or
+                "TargetedTantrum";
         }
 
         /// <summary>
@@ -394,25 +389,20 @@ namespace QING_Traits.ConditionCheckers
                 return false;
 
             // 常见的精神崩溃相关思想
-            string[] mentalBreakThoughts =
-            [
-                "MentalBreakBerserk",           // 暴走崩溃
-                "MentalBreakPanicFlee",         // 恐慌崩溃
-                "MentalBreakGiveUpExit",        // 放弃崩溃
-                "MentalBreakTantrum",           // 发脾气崩溃
-                "MentalBreakTargetedTantrum",   // 针对性发脾气崩溃
-                "MentalBreakCatatonic",         // 僵硬崩溃
-                "MentalBreakMurderousRage",     // 杀人狂怒崩溃
-                "MentalBreakWanderingPsychoticObsession",  // 游荡性精神病强迫症
-                "MentalBreakBingingDrugExtreme",// 极端药物滥用崩溃
-                "MentalBreakSadness",           // 悲伤崩溃
-                "MentalBreakStaggerCrazy",      // 蹒跚疯狂
-                "MentalBreakWanderConfused",    // 困惑游荡崩溃
-                "MentalBreakFireStartingSpree", // 纵火狂欢崩溃
-                "MentalBreakMurderousRage"     // 重复项保险
-            ];
-
-            return mentalBreakThoughts.Contains(def.defName);
+            return def.defName is
+                "MentalBreakBerserk" or
+                "MentalBreakPanicFlee" or
+                "MentalBreakGiveUpExit" or
+                "MentalBreakTantrum" or
+                "MentalBreakTargetedTantrum" or
+                "MentalBreakCatatonic" or
+                "MentalBreakMurderousRage" or
+                "MentalBreakWanderingPsychoticObsession" or
+                "MentalBreakBingingDrugExtreme" or
+                "MentalBreakSadness" or
+                "MentalBreakStaggerCrazy" or
+                "MentalBreakWanderConfused" or
+                "MentalBreakFireStartingSpree";
         }
 
         /// <summary>

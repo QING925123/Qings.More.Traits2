@@ -1,0 +1,19 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!-- 1.7 中文来源 MoreTraits/1.7/Defs/HediffDefs/QING_PerfectCycle_完美循环.xml -->
+
+	<!-- EN: 完美循环 -->
+	<QING_PerfectCycle.label>Perfect cycle</QING_PerfectCycle.label>
+	<!-- EN: 七组循环单元代替身体维持日常运转。每次重构永久拆解一组，保留的强化将在七次选择全部完成后生效。 -->
+	<QING_PerfectCycle.description>Seven modules sustain the body. Each reconstruction consumes one permanently. All enhancements activate together after seven choices.</QING_PerfectCycle.description>
+
+	<!-- EN: 完整的人 -->
+	<QING_WholePerson.label>A whole person</QING_WholePerson.label>
+	<!-- EN: 最后一组循环单元已经停机。七次重构留下的微型机械融入了血肉，成为这具身体的一部分。 -->
+	<QING_WholePerson.description>The last module has shut down. The machines left by seven reconstructions have become part of this body.</QING_WholePerson.description>
+
+	<!-- EN: 重构保护 -->
+	<QING_CycleProtection.label>Reconstruction shield</QING_CycleProtection.label>
+	<!-- EN: 重构后的五秒内，承受伤害倍率为零。 -->
+	<QING_CycleProtection.description>For five seconds after reconstruction, the incoming damage multiplier is zero.</QING_CycleProtection.description>
+</LanguageData>

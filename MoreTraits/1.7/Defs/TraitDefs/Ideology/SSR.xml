@@ -8,7 +8,7 @@
 		<degreeDatas>
 			<li>
 				<label>先知</label>
-				<description>{PAWN_nameDef}的布道比任何人都动听。听众流泪，邻居悔改，异教徒低头。在每个人眼中就是先知在世。\n\n&lt;color=#00FF00&gt; - 「仪轨」自身获得随机灵感。\n【状态】\n - 同地图其他角色更容易丧失信仰坚定度。&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}的布道比任何人都动听。听众流泪，邻居悔改，异教徒低头。在每个人眼中就是先知在世。</description>
 				<statOffsets>
 					<ConversionPower MayRequire="Ludeon.RimWorld.Ideology">0.3</ConversionPower>
 					<!--教化效果系数-->
@@ -51,6 +51,15 @@
 					</li>
 				</hediffApplications>
 			</li>
+			<li Class="QING_Traits.TraitMechanismExtension">
+				<keywords>
+					<li>
+						<label>仪轨</label>
+						<page>ch3_ideology</page>
+						<heading>「仪轨」</heading>
+					</li>
+				</keywords>
+			</li>
 		</modExtensions>
 		<requiredWorkTags>
 			<li>Social</li>
@@ -67,7 +76,7 @@
 		<degreeDatas>
 			<li>
 				<label>异类摈斥</label>
-				<description>{PAWN_nameDef}对异文化者有一种不加掩饰的排斥，这种仇恨，是一种从骨子里透出来的拒绝。对{PAWN_pronoun}而言“非我族类，其心必异”就是至理名言，当然这种思想也帮助{PAWN_pronoun}在某种程度上在边缘世界活得更久一些。\n\n&lt;color=#00FF00&gt; - 「命中」并造成伤害时，若双方均有信仰且信仰不同，对目标施加约27秒的“绝罚”：疼痛翻倍，意识−10个百分点，承伤系数+35%。&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}对异文化者有一种不加掩饰的排斥，这种仇恨，是一种从骨子里透出来的拒绝。对{PAWN_pronoun}而言“非我族类，其心必异”就是至理名言，当然这种思想也帮助{PAWN_pronoun}在某种程度上在边缘世界活得更久一些。</description>
 				<statOffsets>
 					<PsychicSensitivity>-0.1</PsychicSensitivity>
 					<!--心灵敏感度系数-->
@@ -95,6 +104,15 @@
 						<cooldownTicks>0</cooldownTicks>
 					</li>
 				</hediffEffects>
+			</li>
+			<li Class="QING_Traits.TraitMechanismExtension">
+				<keywords>
+					<li>
+						<label>命中</label>
+						<page>ch3_common</page>
+						<heading>「命中」</heading>
+					</li>
+				</keywords>
 			</li>
 		</modExtensions>
 		<requiredWorkTags>

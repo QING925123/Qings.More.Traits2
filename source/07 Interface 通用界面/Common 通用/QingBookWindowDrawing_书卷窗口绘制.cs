@@ -31,6 +31,10 @@ namespace QING_Traits
         /// </summary>
         public GUIStyle EmptyStyle => Widgets.EmptyStyle;
 
+        // During a turn the window must not paint the fully open spread underneath.
+        internal System.Func<Rect, bool> DrawBinding;
+        private bool turning;
+
         /// <summary>
         /// 窗口背景：皮革封面（外环 26px）+ 纸面（内区）+ 烫金描边 + 四角角标 + 书脊铆钉。
         /// </summary>
@@ -41,6 +45,18 @@ namespace QING_Traits
                 return;
             }
 
+            turning = DrawBinding?.Invoke(rect) == true;
+            if (turning) return;
+            if (BookArt.Spread != null)
+            {
+                var saved = GUI.color;
+                GUI.color = QingBookTheme.Night ? new Color(.22f,.22f,.24f) : Color.white;
+                GUI.DrawTexture(rect, BookArt.Spread);
+                GUI.color = saved;
+                if (rect.width < 892f)
+                    Widgets.DrawBoxSolid(rect.ContractedBy(28f), QingBookTheme.PaperBg);
+                return;
+            }
             DrawLeatherCover(rect);
             DrawPaper(rect);
         }
@@ -203,7 +219,9 @@ namespace QING_Traits
         /// </summary>
         public bool DoClostButtonSmall(Rect rect)
         {
-            Rect btn = new(rect.xMax - 22f, rect.y + 4f, 18f, 18f);
+            if (turning) return false;
+            Rect btn = new(rect.xMax - 32f, rect.y + 4f, 26f, 26f);
+            Widgets.DrawBoxSolid(btn, QingBookTheme.LeatherDark);
             return Widgets.ButtonImage(btn, TexButton.CloseXSmall);
         }
 

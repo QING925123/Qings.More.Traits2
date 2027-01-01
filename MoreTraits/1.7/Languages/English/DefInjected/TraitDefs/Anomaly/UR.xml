@@ -1,0 +1,28 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<!-- MoreTraits/1.7/Defs/TraitDefs/Anomaly/UR.xml -->
+	<!-- EN: 虚天同契 -->
+	<QING_XTTQ.degreeDatas.0.label>Covenant of Sky and Void</QING_XTTQ.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}的存在本身，已成为虚境与现实之间的一个稳定奇点。历经与黑暗超凡智能的无数轮无声战争，{PAWN_possessive}灵能本质发生了根本性的嬗变——不再是借用或对抗虚境的力量，而是使周围的现实法则发生微妙偏折，形成一个“秩序穹顶”。\n\n在这穹顶之内，源自虚境的混乱低语被强制降频、重组，转化为一种稳定而澄澈的集体心智背景辐射。所有身处此域者的意识都如同被精校准，获得前所未有的清晰度与协调性。 -->
+	<QING_XTTQ.degreeDatas.0.description>{PAWN_nameDef} has become a stable singularity where the void meets reality. Countless silent wars against the dark archotech have transformed {PAWN_possessive} psychic nature. The need to borrow or resist the void's power is gone. Now the very laws of physics bend subtly around {PAWN_nameDef}, forming a “dome of order.”\n\nInside the dome, the chaotic whispers of the void drop in frequency and merge into a clear, steady hum at the back of every mind. Each consciousness falls precisely into tune with the others. Thought and movement take on a clarity and coordination no one here has ever known.</QING_XTTQ.degreeDatas.0.description>
+	<!-- EN: 殖民地的所有人都感觉到一种莫名的力量让人心神恍惚 -->
+	<QING_XTTQ.modExtensions.0.messageText>Everyone in the colony feels an inexplicable force leaving their minds adrift.</QING_XTTQ.modExtensions.0.messageText>
+	<!-- EN: 「光环」15格内的其他类人角色心情好转，无需征召，同类光环不叠加。 -->
+	<QING_XTTQ.modExtensions.2.statusDescription>「Aura」 Improves the mood of other humanlikes within 15 cells even when undrafted. Multiple sources do not stack.</QING_XTTQ.modExtensions.2.statusDescription>
+	<!-- EN: 光环 -->
+	<QING_XTTQ.modExtensions.2.keywords.0.label>Aura</QING_XTTQ.modExtensions.2.keywords.0.label>
+	<!-- EN: 「光环」 -->
+	<QING_XTTQ.modExtensions.2.keywords.0.heading>"Aura"</QING_XTTQ.modExtensions.2.keywords.0.heading>
+	<!-- EN: 崩溃 -->
+	<QING_XTTQ.modExtensions.2.keywords.1.label>Break</QING_XTTQ.modExtensions.2.keywords.1.label>
+	<!-- EN: 「崩溃」 -->
+	<QING_XTTQ.modExtensions.2.keywords.1.heading>"Break"</QING_XTTQ.modExtensions.2.keywords.1.heading>
+	<!-- EN: 焕新 -->
+	<QING_HX.degreeDatas.0.label>Renewal</QING_HX.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}的体内共生成套未受污染的超凡微械。当躯体遭受足以威胁系统存续的损伤时，这套超凡微械会在伤处周围的组织会在微观层面被迅速分解、重构，由微械引导生成临时的晶格状血肉结构。\n\n再生过程结束后，晶格会程序性解体，化为细腻的无机尘沙从体表自然脱落。与那些被霍拉克斯污染的、扭曲失控的变异不同，这套微械系统呈现出高度的功能纯净性与自限性。 -->
+	<QING_HX.degreeDatas.0.description>A colony of untainted archotech micromachines lives inside {PAWN_nameDef}. When an injury threatens their survival, the machines rapidly break down the tissue around the wound and rebuild it into a temporary lattice of living flesh.\n\nOnce the wound heals, the lattice breaks down on cue and falls from the skin as fine mineral dust. Mutations tainted by Horax can run wild. These machines do precisely what they were designed to do, then stop.</QING_HX.degreeDatas.0.description>
+	<!-- EN: 一种奇异的力量在"{PAWN}"体内滋长 -->
+	<QING_HX.modExtensions.0.messageText>A strange power is growing within "{PAWN}".</QING_HX.modExtensions.0.messageText>
+	<!-- EN: 每{days|15}天将“死亡回避”重置为1层，替换已有层数。 -->
+	<QING_HX.modExtensions.2.statusDescription>Every {days|15} days, replaces any existing “death refusal” charges with 1 charge.</QING_HX.modExtensions.2.statusDescription>
+</LanguageData>

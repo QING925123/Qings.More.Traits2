@@ -1,9 +1,7 @@
 #nullable enable
 using System;
 using System.Collections.Generic;
-using System.IO;
 using System.Linq;
-using System.Xml.Linq;
 using QING_Traits.TraitPool;
 using RimWorld;
 using UnityEngine;
@@ -16,7 +14,7 @@ public partial class Window_GlossaryBook
     private string? tagFilter;
     private bool byName;
     private List<Hit>? detailLines;
-    private Dictionary<string, string>? dlcRequirements;
+    private string? lastTip, paperTip;
 
     private void DrawBrowserTools(Rect rect)
     {
@@ -46,32 +44,6 @@ public partial class Window_GlossaryBook
 
     private void OpenTrait(TraitDef def, TraitDegreeData data) => Visit("ch2_byrarity", new(def, data));
 
-    // MayRequire is consumed by the XML loader. Only report explicit requirements on our own definitions.
-    private static Dictionary<string, string> ReadRequirements()
-    {
-        Dictionary<string, string> result = [];
-        string root = Path.Combine(LoadedModManager.GetMod<Qing_Mod>().Content.RootDir, "1.7", "Defs", "TraitDefs");
-        if (!Directory.Exists(root)) return result;
-        foreach (string file in Directory.EnumerateFiles(root, "*.xml", SearchOption.AllDirectories))
-        {
-            try
-            {
-                foreach (var node in XDocument.Load(file).Elements("Defs").Elements("TraitDef"))
-                {
-                    if (node.Attribute("MayRequire")?.Value is not string package ||
-                        node.Element("defName")?.Value is not string name) continue;
-                    if (package.StartsWith("Ludeon.RimWorld.", StringComparison.OrdinalIgnoreCase))
-                        result[name] = package["Ludeon.RimWorld.".Length..];
-                }
-            }
-            catch (Exception e) when (e is IOException or System.Xml.XmlException or UnauthorizedAccessException)
-            {
-                LogUtil.ErrorOnce(e);
-            }
-        }
-        return result;
-    }
-
     private List<Hit> Related(Selection item)
     {
         var def = item.Def;
@@ -85,7 +57,7 @@ public partial class Window_GlossaryBook
                 if (other == def && data == item.Data) continue;
                 if (first) rows.Add(new(title));
                 first = false;
-                rows.Add(new(data.LabelCap, Trait: new(other, data)));
+                rows.Add(new(data.LabelCap.ToString().StripTags(), Trait: new(other, data)));
             }
         }
         Group(Manual("Degrees"), [def]);
@@ -97,17 +69,107 @@ public partial class Window_GlossaryBook
             {
                 if (bond.bondTraits?.Contains(def.defName) != true && bond.singleTraitDefName != def.defName) continue;
                 string title = Manual("bonds") + "  ·  " + hediff.LabelCap.ToString();
+                if (bond.stages is { Count: > 0 })
+                    title += "   " + string.Join("  /  ", bond.stages.Select(level => level.minTraitCount));
                 rows.Add(new(title, "bonds"));
                 foreach (var name in bond.bondTraits ?? [])
                 {
                     var member = DefDatabase<TraitDef>.GetNamedSilentFail(name);
                     if (member == null || member == def) continue;
                     foreach (var degree in member.degreeDatas)
-                        rows.Add(new(degree.LabelCap, Trait: new(member, degree)));
+                        rows.Add(new(degree.LabelCap.ToString().StripTags(), Trait: new(member, degree)));
                 }
             }
         }
         return rows;
+    }
+
+    // Offset units vary by stat. Only dimensionless factors share a scale.
+    private static float StatHeight(TraitDegreeData data) =>
+        32f * ((data.statFactors?.Count ?? 0) + (data.statOffsets?.Count ?? 0));
+
+    private void DrawStats(TraitDegreeData data, float y, float width)
+    {
+        float amplitude = 1f;
+        foreach (var factor in data.statFactors ?? [])
+            amplitude = Math.Max(amplitude,Math.Abs(factor.value - 1));
+        float progress = Phase(Math.Max(opened,changed),.30);
+        void Row(StatModifier mod, bool multiplier)
+        {
+            float nameWidth = width * .48f;
+            var row = new Rect(8,y,width,30);
+            Widgets.DrawBoxSolid(row,QingBookTheme.RowStripe);
+            string label = mod.stat.LabelCap.ToString();
+            Caption(new Rect(14,y,nameWidth-8,30),label,QingBookTheme.TextBody);
+            string value = multiplier ? mod.ToStringAsFactor : mod.ValueToStringAsOffset;
+            TooltipHandler.TipRegion(row,label + "   " + value);
+            float lane = Math.Max(0,width-nameWidth-92);
+            float delta = mod.value - (multiplier ? 1 : 0);
+            Color ink = delta < 0 ? colors[5] : colors[2];
+            if (multiplier && lane > 12)
+            {
+                float center = 8+nameWidth+lane/2;
+                float length = lane/2 * progress * delta/amplitude;
+                Widgets.DrawBoxSolid(new Rect(center+Math.Min(0,length),y+11,Math.Abs(length),8),ink);
+                Widgets.DrawBoxSolid(new Rect(center,y+6,1,18),QingBookTheme.TextMuted);
+            }
+            else Widgets.DrawBoxSolid(new Rect(8,y,3,30),ink);
+            Caption(new Rect(8+width-92,y,92,30),value,QingBookTheme.TextHeading,true);
+            y += 32;
+        }
+        foreach (var mod in data.statFactors ?? []) Row(mod,true);
+        foreach (var mod in data.statOffsets ?? []) Row(mod,false);
+    }
+
+    // All values are definition thresholds. No pawn or simulated progress is attached to a book.
+    private float DrawMechanics(Selection item, float width, float y, bool draw)
+    {
+        float start = y;
+        var sheet = TraitMechanismExtension.For(item.Def, item.Data);
+        if (sheet == null) return 0;
+        foreach (var link in sheet.Links)
+        {
+            if (link.page.NullOrEmpty() || BookContentDef.GetPage(link.page) == null) continue;
+            if (draw && PaperButton(new Rect(8,y,width,30),link.label + "   >"))
+            {
+                NavigateTo(link.page);
+                EnsurePageCached(link.page);
+                jumpLine = FindHeading(mdCache[link.page],link.heading);
+            }
+            y += 34;
+        }
+        foreach (var meter in sheet.Meters)
+        {
+            int count = meter.Config.maxCount;
+            if (count <= 0) continue;
+            if (draw)
+            {
+                Caption(new Rect(8,y,width,25),meter.Label + "   × " + count,QingBookTheme.TextHeading);
+                int slots = count <= 24 ? count : 1;
+                float step = width/slots;
+                for (int i=0;i<slots;i++)
+                    Widgets.DrawBoxSolid(new Rect(8+i*step,y+26,step-2,5),QingBookTheme.GildingDim);
+            }
+            y += 39;
+        }
+        var effects = item.Def.GetModExtension<CompProperties_TraitAttackEffect>()?.hediffEffects;
+        if (effects == null) return y-start;
+        for (int i=0;i<effects.Count;i++)
+        {
+            var e = effects[i];
+            if (e == null || e.chance < 0 || e.chance >= 1 || !float.IsFinite(e.chance)) continue;
+            if (draw)
+            {
+                string label = e.hediffDefName.NullOrEmpty() ? "" :
+                    DefDatabase<HediffDef>.GetNamedSilentFail(e.hediffDefName)?.label ?? "";
+                var row = new Rect(8,y,width,24);
+                Caption(row,Manual("AttackChance")+" "+(i+1)+"   "+e.chance.ToString("0.##%")+"   "+label,QingBookTheme.TextBody);
+                Widgets.DrawBoxSolid(new Rect(8,y+25,width,6),QingBookTheme.RowStripe);
+                Widgets.DrawBoxSolid(new Rect(8,y+25,width*e.chance*Phase(Math.Max(opened,changed),.3),6),colors[2]);
+            }
+            y += 39;
+        }
+        return y-start;
     }
 
     private void DrawDetails(Rect rect)
@@ -119,27 +181,53 @@ public partial class Window_GlossaryBook
         var anchor = Text.Anchor;
         Text.Anchor = TextAnchor.UpperLeft;
         Text.Font = FontLevels[fontSizeLevel];
-        dlcRequirements ??= ReadRequirements();
         detailLines ??= Related(item);
         var rows = detailLines;
         string tip = GetTraitFullTooltip(def, data, def.modContentPack?.Name ?? "");
-        string tags = TraitPoolUtility.GetTagLine(def);
-        if (dlcRequirements.TryGetValue(def.defName, out var dlc)) tags += "   DLC · " + dlc;
+        if (!QingBookTheme.Night)
+        {
+            if (lastTip != tip)
+            {
+                lastTip = tip;
+                paperTip = System.Text.RegularExpressions.Regex.Replace(tip, @"</?color(?:=[^>]*)?>", "",
+                    System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+            }
+            tip = paperTip!;
+        }
+        string tags = TraitPoolUtility.GetTagLine(def)?.StripTags() ?? "";
+        // 完整提示通常已有描述尾标。玩家关闭尾标时，手册仍在分类行提供来源。
+        if (TraitCompatTagInjector.TagFor(def) is { } tag && !tip.Contains(tag, StringComparison.Ordinal))
+            tags = string.IsNullOrEmpty(tags) ? tag : tags + "   " + tag;
         float width = rect.width - QingTheme.ScrollbarW - 16;
         float tagH = string.IsNullOrEmpty(tags) ? 0 : Text.CalcHeight(tags, width) + 8;
         float tipH = Text.CalcHeight(tip, width) + 16;
-        Widgets.BeginScrollView(rect, ref contentScroll, new Rect(0, 0, width, 60 + tagH + tipH + rows.Count * 36));
+        Widgets.BeginScrollView(rect, ref contentScroll, new Rect(0, 0, width, 76 + DrawMechanics(item,width,0,false) + StatHeight(data) + tagH + tipH + rows.Count * 36));
         var rarity = GetRarityInfo(TraitRaritySystem.TraitColorLoader.GetTraitRarityType(def, data.degree));
         Text.Font = GameFont.Medium;
-        Caption(new Rect(8, 0, width, 46), $"{rarity.tag}   {data.LabelCap}", rarity.color);
+        Widgets.DrawBoxSolid(new Rect(8,0,width,46), QingBookTheme.RowStripe);
+        HoverChoice(new Rect(8, 0, width, 46), item);
+        Caption(new Rect(8, 0, width, 46), $"{rarity.tag}   {data.LabelCap.ToString().StripTags()}",
+            NameInk(TraitRaritySystem.TraitColorLoader.GetTraitRarityType(def, data.degree)));
         Text.Font = FontLevels[fontSizeLevel];
+        GUI.color = QingBookTheme.TextBody;
         if (tagH > 0) Widgets.Label(new Rect(8, 48, width, tagH), tags);
-        Widgets.Label(new Rect(8, 48 + tagH, width, tipH), tip);
+        GUI.color = Color.white;
         Text.Font = GameFont.Small;
-        float y = 48 + tagH + tipH;
+        float y = 48 + tagH;
+        y += DrawMechanics(item,width,y,true);
+        DrawStats(data,y,width);
+        y += StatHeight(data) + 4;
+        Text.Font = FontLevels[fontSizeLevel];
+        Widgets.DrawBoxSolid(new Rect(6,y,width+4,tipH), QingBookTheme.RowStripe);
+        GUI.color = QingBookTheme.TextBody;
+        Widgets.Label(new Rect(8,y+6,width,tipH),tip);
+        GUI.color = Color.white;
+        Text.Font = GameFont.Small;
+        y += tipH + 6;
         foreach (var link in rows)
         {
             var row = new Rect(8, y, width, 34);
+            if (link.Trait is { } choice) HoverChoice(row, choice);
             if (link.Trait == null && link.Page == null) Caption(row, link.Title, QingBookTheme.Gilding);
             else if (PaperButton(row, link.Title)) Visit(link.Page ?? "ch2_byrarity", link.Trait);
             y += 36;

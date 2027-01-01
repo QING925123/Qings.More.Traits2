@@ -1,8 +1,0 @@
-﻿<?xml version="1.0" encoding="UTF-8"?>
-<LanguageData>
-	<Ability_Divine_Guidance.description>Permanently mark yourself or a non-hostile pawn within 2 cells. On death, the marked pawn explodes in a 4.5-cell radius for 50 base damage. Allies can be caught in the blast.\n\nCast time: 4 seconds. Cooldown: 12 in-game hours.</Ability_Divine_Guidance.description>
-	<Ability_Electromagnetic_pulse_signal.description>Halve the movement speed and sharp, blunt and heat armor of a mechanoid 10 to 40 cells away for 30 seconds.\n\nCast time: 5 seconds. Cooldown: 1 day.</Ability_Electromagnetic_pulse_signal.description>
-	<Ability_FatalLock.description>Lock onto a target 40 to 60 cells away. It takes 50% more damage for 200 seconds.\n\nCast time: 5 seconds. Cooldown: 5 days.</Ability_FatalLock.description>
-	<QING_Ability_DecayingBirthe.description>Instantly ripens immature plants within 2.5 cells of the chosen spot. Each cast costs 80% of maximum food, regardless of plant count. Range: 15 cells. No food is spent if there are no valid targets.\n\nCast time: 3 seconds. Cooldown: 10 days.</QING_Ability_DecayingBirthe.description>
-	<QING_Ability_MassRecall.description>Select an area within 60 cells. Other player-faction pawns within 4.5 cells of its center teleport to your side. Leave room for them to land.\n\nCast time: 6 seconds. Cooldown: 30 days.</QING_Ability_MassRecall.description>
-</LanguageData>

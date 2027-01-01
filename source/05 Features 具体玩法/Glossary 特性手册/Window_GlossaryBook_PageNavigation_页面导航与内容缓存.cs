@@ -60,118 +60,6 @@ namespace QING_Traits
             Text.Anchor = prevAnchor;
         }
 
-        /// <summary>
-        /// 底部导航带。
-        ///
-        /// 旧实现把 GUI.color 直接染在 Widgets.ButtonText 上，连按钮的底图和悬停态一起被染成
-        /// 脏金褐色；箭头用的是 "◀" "▶" 字符，在 RimWorld 字体里缺字时会出现方框。
-        /// 现在：① 不染色相，只在「不可用」时降 α；② 去掉箭头字符；③ 整条带压成书脚色。
-        /// </summary>
-        private void DrawNavBar(Rect rect)
-        {
-            Widgets.DrawBoxSolid(rect, QingBookTheme.RibBg);
-            Widgets.DrawBoxSolid(new Rect(rect.x, rect.y, rect.width, 1f), QingBookTheme.SeparatorIn);
-
-            Color prevColor = GUI.color;
-            GameFont prevFont = Text.Font;
-            TextAnchor prevAnchor = Text.Anchor;
-
-            float btnHeight = 26f;
-            float btnY = rect.y + (rect.height - btnHeight) / 2f;
-            var prev = BookContentDef.GetPrevPage(currentPageId);
-            var next = BookContentDef.GetNextPage(currentPageId);
-            float centerX = rect.x + rect.width / 2f;
-
-            if ((history.Count > 0 || query.Length > 0 || selected != null) &&
-                Widgets.ButtonText(new Rect(rect.x + 6f, btnY, 84f, btnHeight), Manual("Back")))
-                GoBack();
-
-            // ── 上一页 / 首页 / 下一页 ──
-            Rect prevRect = new(centerX - 178f, btnY, 120f, btnHeight);
-            string prevLabel = Localize("QING_GlossaryBook_Prev");
-            if (prev != null)
-            {
-                if (Widgets.ButtonText(prevRect, prevLabel))
-                    NavigateTo(prev.id);
-            }
-            else
-            {
-                GUI.color = new Color(1f, 1f, 1f, 0.35f);
-                Widgets.ButtonText(prevRect, prevLabel);
-                GUI.color = Color.white;
-            }
-
-            Rect homeRect = new(centerX - 48f, btnY, 96f, btnHeight);
-            if (Widgets.ButtonText(homeRect, Localize("QING_GlossaryBook_Home")))
-                NavigateTo("home");
-
-            Rect nextRect = new(centerX + 58f, btnY, 120f, btnHeight);
-            string nextLabel = Localize("QING_GlossaryBook_Next");
-            if (next != null)
-            {
-                if (Widgets.ButtonText(nextRect, nextLabel))
-                    NavigateTo(next.id);
-            }
-            else
-            {
-                GUI.color = new Color(1f, 1f, 1f, 0.35f);
-                Widgets.ButtonText(nextRect, nextLabel);
-                GUI.color = Color.white;
-            }
-
-            // ── 字体档位 ──
-            float fontSizeY = rect.y + (rect.height - 24f) / 2f;
-
-            Rect fontDownRect = new(rect.xMax - 96f, fontSizeY, 28f, 24f);
-            if (fontSizeLevel > 0)
-            {
-                if (Widgets.ButtonText(fontDownRect, "A-"))
-                    fontSizeLevel = Mathf.Max(0, fontSizeLevel - 1);
-            }
-            else
-            {
-                GUI.color = new Color(1f, 1f, 1f, 0.3f);
-                Widgets.ButtonText(fontDownRect, "A-");
-                GUI.color = Color.white;
-            }
-
-            GUI.color = QingBookTheme.TextDim;
-            Text.Font = GameFont.Tiny;
-            Text.Anchor = TextAnchor.MiddleCenter;
-            Rect fontLabelRect = new(rect.xMax - 64f, fontSizeY, 34f, 24f);
-            string fontLabel = fontSizeLevel == 0
-                ? Localize("QING_Glossary_Font_Small")
-                : (fontSizeLevel == 1 ? Localize("QING_Glossary_Font_Medium") : Localize("QING_Glossary_Font_Large"));
-            GUI.color = QingBookTheme.TextDim;
-            Widgets.Label(fontLabelRect, fontLabel);
-
-            Rect fontUpRect = new(rect.xMax - 28f, fontSizeY, 28f, 24f);
-            GUI.color = Color.white;
-            if (fontSizeLevel < FontLevels.Length - 1)
-            {
-                if (Widgets.ButtonText(fontUpRect, "A+"))
-                    fontSizeLevel = Mathf.Min(FontLevels.Length - 1, fontSizeLevel + 1);
-            }
-            else
-            {
-                GUI.color = new Color(1f, 1f, 1f, 0.3f);
-                Widgets.ButtonText(fontUpRect, "A+");
-                GUI.color = Color.white;
-            }
-
-            GUI.color = prevColor;
-            Text.Font = prevFont;
-            Text.Anchor = prevAnchor;
-        }
-
-        // ==================== 导航 & 缓存 ====================
-
-        /// <summary>
-        /// Markdown 正文里的内链回调。
-        ///
-        /// 两条路：URL 是本书内的页面 id 就走内部导航，否则交给系统浏览器。
-        /// 实例方法而非 lambda —— 见 <see cref="markdownLinkHandler"/> 的注释。
-        /// </summary>
         private void HandleMarkdownLink(string url)
         {
             if (url.NullOrEmpty())
@@ -246,17 +134,17 @@ namespace QING_Traits
                 customVerticalScrollbar = new GUIStyle(GUI.skin.verticalScrollbar);
                 customVerticalScrollbarThumb = new GUIStyle(GUI.skin.verticalScrollbarThumb);
 
-                Texture2D thumbTex = SolidColorTexture(QingBookTheme.GildingDim);
+                Texture2D thumbTex = SolidColorTexture(new Color(.69f,.50f,.22f,.8f));
                 customVerticalScrollbarThumb.normal.background = thumbTex;
                 customVerticalScrollbarThumb.hover.background = thumbTex;
                 customVerticalScrollbarThumb.active.background = thumbTex;
-                customVerticalScrollbarThumb.fixedWidth = QingTheme.ScrollbarW;
+                customVerticalScrollbarThumb.fixedWidth = 9f;
 
-                Texture2D trackTex = SolidColorTexture(QingBookTheme.PaperBgDeep);
+                Texture2D trackTex = SolidColorTexture(new Color(.2f,.19f,.17f,.35f));
                 customVerticalScrollbar.normal.background = trackTex;
                 customVerticalScrollbar.hover.background = trackTex;
                 customVerticalScrollbar.active.background = trackTex;
-                customVerticalScrollbar.fixedWidth = QingTheme.ScrollbarW;
+                customVerticalScrollbar.fixedWidth = 9f;
             }
 
             // 关键在于**先把当前值存下来**：PopCustomScrollbarStyle 要把它们原样放回去。

@@ -210,13 +210,13 @@ internal sealed partial class AbilityFxLifecycle
                 int index = (head - i) & 15;
                 g.DashLine(Plane(positions[index]), Plane(positions[(index + 1) & 15]), 1 - (i + now - Last) / 16f);
             }
-            if (skipGhost) return;
+            if (skipGhost || g.Quality.Ghosts == 0) return;
             try
             {
                 // 使用游戏的原生剪影和三档固定透明度，不重复执行角色绘制树，不保存角色贴图。
                 Graphic? graphic = Pawn.Drawer?.renderer?.SilhouetteGraphic;
                 if (graphic == null) return;
-                for (int i = 3; i >= 1; i--)
+                for (int i = g.Quality.Ghosts; i >= 1; i--)
                 {
                     int offset = i * 4 - (now - Last);
                     if (offset <= 0 || offset >= count) continue;
@@ -225,8 +225,7 @@ internal sealed partial class AbilityFxLifecycle
                     var pos = positions[index];
                     if ((pos - Pawn.DrawPos).sqrMagnitude < .035f) continue;
                     if (graphic.MatAt(rot).mainTexture is not Texture2D texture) continue;
-                    var mat = MaterialPool.MatFrom(texture, ShaderDatabase.Transparent,
-                        new Color(.31f, .84f, 1f, (4 - i) * .15f));
+                    var mat = AbilityFxMaterials.Ghost(texture, i);
                     pos.y = AltitudeLayer.MoteOverhead.AltitudeFor();
                     Graphics.DrawMesh(graphic.MeshAt(rot), pos, Quaternion.identity, mat, 0);
                 }

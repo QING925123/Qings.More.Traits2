@@ -169,6 +169,8 @@ namespace QING_Traits
                 this.storedForcedPassions ??= [];
                 if (traitWasAddedByThisSlot && Wearer is { } pawn && IsRecordedWearer(pawn))
                     appliedTrait = FindMappedTrait(pawn);
+                if (TraitCopyPolicy.IsUnique(traitDef))
+                    UniqueCopyMigration.Schedule(ClearUniqueCopy);
             }
         }
 
@@ -370,12 +372,14 @@ namespace QING_Traits
 
                 // 过滤可复制的特性
                 var validTraits = targetPawn.story.traits.allTraits
-                    .Where(trait => !TraitAvailability.IsInternal(trait.def) && !this.IsGeneTrait(targetPawn, trait))
+                    .Where(trait => TraitCopyPolicy.CanCopy(trait.def) && !this.IsGeneTrait(targetPawn, trait))
                     .ToList();
 
                 if (validTraits.Count == 0)
                 {
-                    Messages.Message("QING_TraitItem_NoValidTraits".Translate(), MessageTypeDefOf.RejectInput);
+                    if (targetPawn.story.traits.allTraits.Any(t => TraitCopyPolicy.IsUnique(t.def)))
+                        TraitCopyPolicy.Reject();
+                    else Messages.Message("QING_TraitItem_NoValidTraits".Translate(), MessageTypeDefOf.RejectInput);
                     return;
                 }
 
@@ -398,6 +402,12 @@ namespace QING_Traits
         private void ExecuteCopyTrait(Pawn user, Pawn target, Trait trait)
         {
             if (trait == null) return;
+
+            if (!TraitCopyPolicy.CanCopy(trait.def))
+            {
+                TraitCopyPolicy.Reject();
+                return;
+            }
 
             // 记录数据
             this.traitDef = trait.def;
@@ -447,6 +457,7 @@ namespace QING_Traits
         {
             Pawn pawn = wearer ?? Wearer;
             if (IsEmpty || pawn?.story?.traits?.allTraits == null || Scribe.mode != LoadSaveMode.Inactive) return;
+            if (!TraitCopyPolicy.CanCopy(traitDef)) return;
             if (traitWasAddedByThisSlot && IsRecordedWearer(pawn)) return;
 
             ClearApplication();
@@ -458,6 +469,23 @@ namespace QING_Traits
             traitWasAddedByThisSlot = true;
             var template = new TraitSkillChanges { levels = storedSkillGains ?? [], passions = storedForcedPassions ?? [] };
             appliedChanges = template.Apply(pawn);
+        }
+
+        // 旧档迁移不能走普通腰带的同名移除逻辑，只有明确记录为本插槽发放的实例才能撤回。
+        private void ClearUniqueCopy()
+        {
+            if (!TraitCopyPolicy.IsUnique(traitDef)) return;
+            var pawn = Wearer;
+            bool owned = pawn != null && traitWasAddedByThisSlot && IsRecordedWearer(pawn);
+            var granted = owned ? FindMappedTrait(pawn) : null;
+            var changes = owned ? appliedChanges : null;
+            ClearApplication();
+            traitDef = null;
+            traitDegree = 0;
+            storedSkillGains = null;
+            storedForcedPassions = null;
+            changes?.Undo(pawn);
+            if (granted != null) pawn.story.traits.RemoveTrait(granted);
         }
 
         private bool IsRecordedWearer(Pawn pawn) =>

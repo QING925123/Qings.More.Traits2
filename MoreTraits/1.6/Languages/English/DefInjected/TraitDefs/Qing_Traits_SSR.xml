@@ -1,0 +1,154 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!-- 1.7 中文来源 MoreTraits/1.7/Defs/TraitDefs/Qing_Traits_SSR.xml -->
+
+	<!-- EN: 异构体 -->
+	<QING_YGT.degreeDatas.0.label>Shifting Form</QING_YGT.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}的躯体是流动的物质悖论——上一秒{PAWN_possessive}皮肤可能呈现金属光泽，下一刻就化作半透明凝胶。在极地冰川中{PAWN_pronoun}能安然沉睡，穿越熔岩裂缝时{PAWN_possessive}形体却会蒸腾出彩虹色的相变蒸汽。这具违反热力学定律的身体，仿佛是用不同宇宙的物理规则拼凑而成的活体标本。\n\n‹color=#00FF00› - 具有极端环境抗性，如果你启用了奥德赛DLC同时具备真空环境抗性‹/color› -->
+	<QING_YGT.degreeDatas.0.description>{PAWN_nameDef}'s body is a paradox in constant flux. One moment {PAWN_possessive} skin gleams like metal, the next it turns to translucent gel. {PAWN_pronoun} sleeps soundly in polar ice and trails iridescent vapour as {PAWN_possessive} body changes phase over a fissure full of lava. The laws of thermodynamics have no hold on {PAWN_objective}. It's as if someone pieced {PAWN_nameDef} together using the laws of physics from several different universes.\n\n&lt;color=#00FF00&gt; - Resists extreme environments. With Odyssey enabled, also resists vacuum.&lt;/color&gt;</QING_YGT.degreeDatas.0.description>
+
+	<!-- EN: 追风逐电 -->
+	<QING_ZFZD.degreeDatas.0.label>Chasing Wind and Lightning</QING_ZFZD.degreeDatas.0.label>
+
+	<!-- EN: 隐入凡尘 -->
+	<QING_YRFC.degreeDatas.0.label>Hidden in Plain Sight</QING_YRFC.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}拥有一种近乎本能的低调与融入环境的能力。{PAWN_pronoun}的举止模式、衣着选择甚至呼吸节奏都下意识地遵循着不引人注目的原则，使得{PAWN_pronoun}在人群中常被无意间忽略。只有少数敏锐的观察者能在{PAWN_possessive}偶尔流露的眼神或简洁的言语中，察觉到一种与边缘世界粗粝氛围格格不入的、沉淀已久的深邃认知。\n\n‹color=#00FF00› - 极大降低人物价值（价值影响需要打开角色详细信息面板或设置界面的价值影响页面获知）‹/color› -->
+	<QING_YRFC.degreeDatas.0.description>{PAWN_nameDef} blends in by instinct. Everything from {PAWN_possessive} choice of clothes to the rhythm of {PAWN_possessive} breathing helps {PAWN_objective} slip unnoticed through a crowd. Only a keen observer would pick up on the odd glance or the few well-chosen words that hint at a lifetime of quiet insight, strangely out of place on the rough frontier of the rim.\n\n&lt;color=#00FF00&gt; - Greatly reduces pawn value（value effects are visible in the character details panel or the value impact page in settings）&lt;/color&gt;</QING_YRFC.degreeDatas.0.description>
+
+	<!-- EN: 悬壶济世 -->
+	<QING_XHJS.degreeDatas.0.label>Healer of the People</QING_XHJS.degreeDatas.0.label>
+	<!-- EN: 一位在边缘世界享有盛誉的著名医师"{PAWN}"来到了你的殖民地。 -->
+	<QING_XHJS.modExtensions.1.messageText>A physician renowned across the Rim, "{PAWN}", has arrived at your colony.</QING_XHJS.modExtensions.1.messageText>
+
+	<!-- EN: 铸山煮海 -->
+	<QING_ZSZH.degreeDatas.0.label>Smelt Mountains, Boil Seas</QING_ZSZH.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}掌握着远古采矿技术的秘密，{PAWN_possessive}钻头能在普通矿工喝杯咖啡的时间里挖穿一整座山脊。殖民地账本上{PAWN_possessive}采矿记录总是让其他工人既眼红又怀疑——这效率简直像在用机械族的分子瓦解器。\n\n‹color=#00FF00›【技能】\n - “采矿命令”：提高周围角色的采矿速度，效果随施放者移动，持续24游戏小时（文化DLC）。‹/color› -->
+	<QING_ZSZH.degreeDatas.0.description>{PAWN_nameDef} knows the secrets of ancient mining techniques. {PAWN_possessive} drill can bore through an entire ridge in the time it takes an ordinary miner to finish a cup of coffee. The figures in the colony ledger fill the other miners with equal parts envy and suspicion. At that rate, {PAWN_pronoun} might as well be using a mechanoid molecular disassembler.\n\n&lt;color=#00FF00&gt;【Ability】\n - “Mining command”：Boost mining speed nearby for 24 in-game hours. The effect follows the caster（Ideology）.&lt;/color&gt;</QING_ZSZH.degreeDatas.0.description>
+
+	<!-- EN: 擐甲执锐 -->
+	<QING_HJZR.degreeDatas.0.label>Armour On, Blade Drawn</QING_HJZR.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}曾在钢铁角斗场中磨砺技艺，{PAWN_pronoun}能穿着动力装甲做出杂耍演员般灵巧的战术动作。从部落石斧到等离子剑，任何近战武器在{PAWN_pronoun}手中都能化作死亡的舞蹈。\n\n‹color=#00FF00› - 「免疫」失血状态（伤口仍会流血）。‹/color› -->
+	<QING_HJZR.degreeDatas.0.description>{PAWN_nameDef} honed {PAWN_possessive} skills in the steel arenas. Even in power armour, {PAWN_pronoun} moves with the grace of an acrobat. Give {PAWN_objective} anything from a tribal stone axe to a plasmasword and the fight becomes a dance of death.\n\n&lt;color=#00FF00&gt; - 「Immunity」 to the blood loss condition. Wounds still bleed.&lt;/color&gt;</QING_HJZR.degreeDatas.0.description>
+
+	<!-- EN: 没石饮羽 -->
+	<QING_MSYY.degreeDatas.0.label>Stonepiercer</QING_MSYY.degreeDatas.0.label>
+
+	<!-- EN: 行思坐想 -->
+	<QING_XSZX.degreeDatas.0.label>Restless Mind</QING_XSZX.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}时常长久地静坐，意识沉浸于旁人无法感知的深层思维活动中。但这并非没有代价，当这种持续的精神负荷最终导致认知过载崩溃时，{PAWN_pronoun}的潜意识中有时会浮现出超越常规逻辑的解决方案或设计蓝图，其精妙程度甚至能让专业工程师感到惊讶。\n\n‹color=#00FF00› - 「崩溃」悲伤徘徊\n - 「崩溃」后有75%概率获得创造灵感‹/color› -->
+	<QING_XSZX.degreeDatas.0.description>{PAWN_nameDef} can sit perfectly still for hours, lost in thoughts too deep for anyone else to follow. Eventually, the strain can tip {PAWN_objective} into a mental break. Sometimes, in the midst of the confusion, {PAWN_possessive} subconscious produces a solution that defies conventional logic or a blueprint so elegant it would astonish a seasoned engineer.\n\n&lt;color=#00FF00&gt; - 「Mental break」 Sad Wander\n - 75% chance to gain “Inspired creativity” after a 「Mental break」&lt;/color&gt;</QING_XSZX.degreeDatas.0.description>
+	<!-- EN: {PAWN_nameIndef}在巨大迷茫中获得了一个灵感！ -->
+	<QING_XSZX.degreeDatas.0.mentalBreakInspirationGainReasonText>In a moment of utter confusion, {PAWN_nameIndef} had a flash of inspiration!</QING_XSZX.degreeDatas.0.mentalBreakInspirationGainReasonText>
+
+	<!-- EN: 万无一失 -->
+	<QING_WWYS.degreeDatas.0.label>Sure Shot</QING_WWYS.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}的射击遵循一套自我构建的精密计算体系。{PAWN_pronoun}会在开火前系统性考量风速、湿度、重力系数乃至天体运行带来的细微影响，将射击参数校准至理论上的绝对精确。\n\n‹color=#00FF00›【状态】\n - 「任务」每「击杀」3个非动物目标，获得“精确射击”，提高射击精度。‹/color› -->
+	<QING_WWYS.degreeDatas.0.description>{PAWN_nameDef} has devised {PAWN_possessive} own exacting method of calculating a shot. Before firing, {PAWN_pronoun} accounts for wind speed, humidity, local gravity and even the faint pull of distant celestial bodies. On paper, every shot is perfect.\n\n&lt;color=#00FF00&gt;【Status】\n - 「Task」「Kill」 Every 3 non-animal kills, gain “Precision Shot”, increasing shooting accuracy.&lt;/color&gt;</QING_WWYS.degreeDatas.0.description>
+
+	<!-- EN: 荷负日月 -->
+	<QING_HFRY.degreeDatas.0.label>Bearer of Sun and Moon</QING_HFRY.degreeDatas.0.label>
+	<!-- EN: 从远处听到了某种脚步的阵阵轰鸣... -->
+	<QING_HFRY.modExtensions.0.messageText>Heavy footfalls rumble in the distance...</QING_HFRY.modExtensions.0.messageText>
+
+	<!-- EN: 合成代谢工艺 -->
+	<QING_HCDXGY.degreeDatas.0.label>Metabolic Alchemy</QING_HCDXGY.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}通过技术流程能将任何有机质转化为制作食物所需的营养基材。对{PAWN_nameDef}而言没有什么是不能“回收”的，因此纯粹的、浪费能量的物理暴力是毫无效率的行为。所以{PAWN_pronoun}更偏爱用{PAWN_possessive}那能将朽木化作营养膏的独特厨艺，来赢得餐桌上的“和平”。\n\n‹color=#00FF00›【状态】\n - 心情≥90时，屠宰出肉效率变为原来的3倍。‹/color› -->
+	<QING_HCDXGY.degreeDatas.0.description>{PAWN_nameDef} can turn any organic matter into a base for food. As far as {PAWN_pronoun} is concerned, everything can be “recycled”. Violence just wastes energy. {PAWN_nameDef} prefers to keep the “peace” at the dinner table with a culinary talent that can turn even rotten wood into nutrient paste.\n\n&lt;color=#00FF00&gt;【Status】\n - At 90 mood or above, butchery meat efficiency is multiplied by 3.&lt;/color&gt;</QING_HCDXGY.degreeDatas.0.description>
+
+	<!-- EN: 谐振心智 -->
+	<QING_XZXZ.degreeDatas.0.label>Resonant Mind</QING_XZXZ.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}的意识结构已通过深度神经重构与计算网络完成整合，实现同步化运行。情绪模块被判定为影响认知效率的冗余系统，已在重构过程中被移除或永久静默。{PAWN_possessive}思维过程如今呈现为纯粹、连续的逻辑流，决策完全基于数据与概率分析，不再受任何情感波动或主观偏好影响。这使得{PAWN_pronoun}在需要绝对理性的任务中表现出卓越稳定性，但也永久失去了体验喜怒哀乐的能力。\n\n‹color=#00FF00› - 禁用心情‹/color› -->
+	<QING_XZXZ.degreeDatas.0.description>Extensive neural reconstruction has brought {PAWN_nameDef}'s mind into sync with a computer network. During the procedure, the system identified {PAWN_possessive} emotional responses as a drain on processing power and either removed them or silenced them for good. {PAWN_possessive} thoughts now flow in an unbroken stream of logic. Every decision rests on data and probability alone. {PAWN_pronoun} is exceptionally reliable when a task demands pure reason, but will never again feel joy, anger or grief.\n\n&lt;color=#00FF00&gt; - Mood disabled&lt;/color&gt;</QING_XZXZ.degreeDatas.0.description>
+
+	<!-- EN: 生命之籽 -->
+	<QING_SMZZ.degreeDatas.0.label>Seed of Life</QING_SMZZ.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}似乎本身就是这片土地的一部分。在{PAWN_pronoun}的照料下，植物的生长节奏会变得更加稳健，根系会扎得更深，果实也更为饱满。{PAWN_pronoun}能读懂叶片的卷曲所传递的缺水信号，能感知土壤中养分流动的细微变化。当{PAWN_pronoun}将种子埋入土地时，那动作不像是在播种，更像是在完成一个自然早已安排好的步骤。\n\n‹color=#00FF00›【状态】\n - 「羁绊」自然之灵\n【技能】\n - “农耕命令”：提高周围角色的农耕能力，效果随施放者移动，持续24游戏小时（文化DLC）。‹/color› -->
+	<QING_SMZZ.degreeDatas.0.description>{PAWN_nameDef} seems to be part of the land itself. Under {PAWN_possessive} care, plants grow steadily, roots reach deeper and fruit swells on the branch. A curling leaf tells {PAWN_objective} when a plant is thirsty. {PAWN_pronoun} can sense the slightest shift in the flow of nutrients through the soil. When {PAWN_nameDef} presses a seed into the earth, it feels as though nature had planned that very gesture all along.\n\n&lt;color=#00FF00&gt;【Status】\n - 「Bond」 Nature Spirit\n【Ability】\n - “Farming command”：Boost farming abilities nearby for 24 in-game hours. The effect follows the caster（Ideology）.&lt;/color&gt;</QING_SMZZ.degreeDatas.0.description>
+
+	<!-- EN: 笼禽牧兽 -->
+	<QING_LQMS.degreeDatas.0.label>Keeper of Birds and Beasts</QING_LQMS.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}曾在遵循自然古法的部落中成长，自幼便学习观察并理解生物的行为模式与本能信号。多年的经验让{PAWN_pronoun}能通过微妙的肢体语言、特定的声音频率以及气味信息，与动物建立清晰的沟通。{PAWN_pronoun}在经年的原野生活中能够通过准确理解并回应它们的需求与情绪，赢得它们的配合甚至保护。\n\n‹color=#00FF00›【状态】\n - 「羁绊」自然之灵\n【技能】\n - “安抚动物”：平息一只发狂动物的怒火（文化DLC）。‹/color› -->
+	<QING_LQMS.degreeDatas.0.description>{PAWN_nameDef} grew up in a tribe that lived by the old ways, learning from childhood to read the instinctive signals animals give. A slight change of posture, a call at just the right pitch, even a scent can carry a clear message. Years on the open range have taught {PAWN_objective} how to read an animal's mood and give it what it needs. In return, the animals offer their help and sometimes even their protection.\n\n&lt;color=#00FF00&gt;【Status】\n - 「Bond」 Nature Spirit\n【Ability】\n - “Animal calm”：Calm a maddened animal（Ideology）.&lt;/color&gt;</QING_LQMS.degreeDatas.0.description>
+
+	<!-- EN: 生体工厂 -->
+	<QING_STGC.degreeDatas.0.label>Living Factory</QING_STGC.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}被一些激进的科学家改造成了适合圈养的牲畜，这个行走的肉库每时每刻都在进行光合作用般的蛋白质合成，{PAWN_possessive}每个细胞都是精心设计的营养储存单元。终结{PAWN_possessive}生命的那一刻，便是开启一座生物工厂之时。\n\n‹color=#00FF00›【状态】\n - 「共鸣」殖民地内有“生体技师”“数字幽灵”或“技术融合”（文化）任一特性持有者。\n - 「共鸣奖励」作为殖民者时，每天随机产出100份人肉或50份人皮。‹/color› -->
+	<QING_STGC.degreeDatas.0.description>A group of radical scientists turned {PAWN_nameDef} into livestock fit for a pen. This walking meat locker makes protein around the clock in a process much like photosynthesis. Every cell in {PAWN_possessive} body is a carefully engineered store of nutrients. End {PAWN_possessive} life and a whole biological factory opens for business.\n\n&lt;color=#00FF00&gt;【Status】\n - 「Resonance」 Requires any colonist with “Bioencoding Technician”, “Digital Ghost” or “Technological Fusion”（Ideology）.\n - 「Resonance reward」 While a colonist, randomly produces 100 human meat or 50 human leather each day.&lt;/color&gt;</QING_STGC.degreeDatas.0.description>
+
+	<!-- EN: 弥达斯之心 -->
+	<QING_MDSZX.degreeDatas.0.label>Heart of Midas</QING_MDSZX.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}对黄金有种近乎宗教般的崇拜。当殖民地金库充盈时，{PAWN_pronoun}会不自觉地散发出某种感染力，使周围同伴都陷入奇妙的愉悦状态。生物扫描显示，研究日志记载："这种效应类似蜂群的信息素传导，但作用对象是智人属生物的情绪中枢。"\n\n‹color=#00FF00› - 根据黄金数量给予所有人心情惩罚和奖励（黄金需要以物品形式存在不能是建筑或者其他途径）‹/color› -->
+	<QING_MDSZX.degreeDatas.0.description>{PAWN_nameDef} worships gold with almost religious fervour. When the colony's vaults are full, {PAWN_pronoun} gives off something that fills everyone nearby with a peculiar delight. A research log records the results of a bioscan. “The effect resembles pheromone signalling in a hive, but acts on the emotional centres of Homo sapiens.”\n\n&lt;color=#00FF00&gt; - Everyone gains or loses mood based on the amount of gold in item form. Gold used in buildings or held in other forms does not count.&lt;/color&gt;</QING_MDSZX.degreeDatas.0.description>
+
+	<!-- EN: 密文猎手 -->
+	<QING_MWLS.degreeDatas.0.label>Cipher Hunter</QING_MWLS.degreeDatas.0.label>
+	<!-- EN: 在一次边缘世界的遗迹探索中，{PAWN_nameDef}于废弃的加密信标内发现了一纸非标准制式的“清剿令”。该文件由一种动态密文系统编写，会定期自我更新部分字段。起初只当作废纸的{PAWN_nameDef}，却在偶然间破译出第一条坐标信息，并循迹成功解决了一小股劫掠者。从此，这份密文便成了其唯一的“任务板”——它从不说明缘由，只提供时间、地点与目标代号，而完成这些谜语般的指令，总能带来意想不到的报酬或情报。没人知道发布者是谁，只知道密文中的任务，似乎总在引导{PAWN_nameDef}介入某些正在暗中涌动的事件。\n\n‹color=#00FF00›【状态】\n - 每10天译解一次密文，尝试生成随机任务。‹/color› -->
+	<QING_MWLS.degreeDatas.0.description>While exploring a ruin on the rim, {PAWN_nameDef} found an oddly formatted “extermination order” inside an abandoned encrypted beacon. Parts of the coded document rewrite themselves at regular intervals. {PAWN_nameDef} dismissed it as scrap paper until {PAWN_pronoun} stumbled on the first set of coordinates, followed them and wiped out a small band of raiders. Ever since, that scrap of paper has been {PAWN_possessive} only “quest board”. It gives a time, a place and a target's code name. Never a reason. Each riddle solved brings a surprise reward or a useful piece of intelligence. Nobody knows who issues the orders, but they keep leading {PAWN_nameDef} into the middle of things someone is trying very hard to keep quiet.\n\n&lt;color=#00FF00&gt;【Status】\n - Deciphers a message every 10 days to try to generate a random quest.&lt;/color&gt;</QING_MWLS.degreeDatas.0.description>
+	<!-- EN: 一名持有“密文”的寻踪者"{PAWN}"经过你的殖民地 -->
+	<QING_MWLS.modExtensions.0.messageText>A tracker named "{PAWN}" has passed through your colony carrying a coded message.</QING_MWLS.modExtensions.0.messageText>
+
+	<!-- EN: 电荷立场 -->
+	<QING_DHLC.degreeDatas.0.label>Charge Field</QING_DHLC.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}使用电荷技术改造了边缘世界的护盾系统。每挡下一发子弹，充能指示灯就会立刻亮起。电荷系统还能缓慢恢复精神力。但这种护盾一旦被击穿，电荷系统需要长时间重置，期间护盾完全失效。\n\n‹color=#00FF00›【状态】\n - 「护盾」离子电荷护盾受击后立即开始充能。单次伤害超出剩余容量时，护盾破裂，超出部分仍会穿透。破盾后需长时间冷却才能重新充能。\n - 可缓慢恢复精神力（皇权）。‹/color› -->
+	<QING_DHLC.degreeDatas.0.description>{PAWN_nameDef} has redesigned the standard rimworld shield around an electric charge system. The instant it stops a bullet, the charging light comes on. It even replenishes psyfocus a little at a time. Punch through the shield, though, and the whole system needs a long reset. Until then, it offers no protection at all.\n\n&lt;color=#00FF00&gt;【Status】\n - 「Shield」 The Ion Charge Shield starts recharging immediately after a hit. A hit exceeding its remaining capacity breaks it and lets excess damage through. Recharge resumes after a long cooldown.\n - Slowly replenishes psyfocus for pawns who use it（Royalty）.&lt;/color&gt;</QING_DHLC.degreeDatas.0.description>
+
+	<!-- EN: 病娇 -->
+	<QING_BJ.degreeDatas.0.label>Yandere</QING_BJ.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}的美貌下藏着令人窒息的执念。一旦{PAWN_pronoun}选定了一个目标，整个世界都会为{PAWN_possessive}爱让路。\n\n‹color=#00FF00›【状态】\n - 执念目标越近心情越好，越远越差。目标受伤时获得战斗加成。\n - 执念目标死亡时「崩溃」发狂行凶。\n【技能】\n - “病娇执念”：选定另一名尚未被执念锁定的角色。目标存活期间无法更换，目标死亡后刷新技能。‹/color› -->
+	<QING_BJ.degreeDatas.0.description>Beneath {PAWN_nameDef}'s beauty lies a suffocating fixation. Once {PAWN_pronoun} picks a target, the whole world must make way for {PAWN_possessive} love.\n\n&lt;color=#00FF00&gt;【Status】\n - Mood improves near the target and worsens farther away. Gain combat bonuses when the target is wounded.\n - 「Mental break」 The target's death triggers a murderous rage.\n【Ability】\n - “Yandere Obsession”：Choose another pawn who is not already the target of an obsession. Cannot switch while the target lives. The ability resets on their death.&lt;/color&gt;</QING_BJ.degreeDatas.0.description>
+
+	<!-- EN: 永动机 -->
+	<QING_YDJ.degreeDatas.0.label>Perpetual Motion</QING_YDJ.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}仿佛是一台不知疲倦的机器，疯狂地工作着。\n\n‹color=#00FF00›【状态】\n - 执行玩家强制指定的工作时，工作速度降至原来的10%。‹/color› -->
+	<QING_YDJ.degreeDatas.0.description>{PAWN_nameDef} works like a machine, keeping up a frantic pace without ever tiring.\n\n&lt;color=#00FF00&gt;【Status】\n - Work speed drops to 10% of normal during player-forced jobs.&lt;/color&gt;</QING_YDJ.degreeDatas.0.description>
+
+	<!-- EN: 相位装甲 -->
+	<QING_XWZJ.degreeDatas.0.label>Phase Armour</QING_XWZJ.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}被来自闪耀世界的研究员抓走后，皮下被植入了一层试验性的“相位偏析装甲”。这是一套能将攻击的动能瞬间弥散至平行相位空间的纳米场发生器。当攻击对{PAWN_pronoun}造成损害，这套系统会将伤口组织的受损部分“偏析”出主物质位面，并对相位空间中的“可能躯壳”进行补全。\n\n‹color=#00FF00›【状态】\n - 「受击」单次受到至少15点伤害时开始自我修复。基础持续2秒，每点伤害额外延长1秒，冷却30秒。‹/color› -->
+	<QING_XWZJ.degreeDatas.0.description>Researchers from a glitterworld abducted {PAWN_nameDef} and implanted experimental “phase segregation armour” beneath {PAWN_possessive} skin. It is a nanofield generator that disperses the kinetic energy of an attack instantly into parallel phase space. When an attack injures {PAWN_objective}, the system “segregates” the damaged portion of tissue out of the prime material plane and completes a “possible body” in phase space.\n\n&lt;color=#00FF00&gt;【Status】\n - 「Hit taken」 Taking at least 15 damage in one hit starts self-repair for 2 seconds plus 1 second per point of damage. Cooldown: 30 seconds.&lt;/color&gt;</QING_XWZJ.degreeDatas.0.description>
+
+	<!-- EN: 灾星 -->
+	<QING_ZX.degreeDatas.0.label>Star of Ill Omen</QING_ZX.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}出生在一个被诅咒的星域，一艘满载逃亡者的飞船在途经一颗暗紫色恒星时坠毁，{PAWN_nameDef}迫降在了边缘世界。劫掠者的侦察队总能摸到殖民地外围，哪怕{PAWN_nameDef}才刚搬来，连自己的床铺都还没认熟。但命运似乎也对{PAWN_pronoun}感到亏欠——赋予其远超常人的体魄与战斗本能，仿佛在为那些终将到来的灾祸提前支付补偿。\n\n‹color=#00FF00›【状态】\n - 每8天尝试招引一次袭击，提前1天预警。‹/color› -->
+	<QING_ZX.degreeDatas.0.description>{PAWN_nameDef} was born in a cursed starfield. A ship loaded with refugees crashed while passing a dark purple star, and {PAWN_nameDef} came down hard on the Rim. Raider scouts have a knack for finding the colony before {PAWN_nameDef} has even figured out which bed to sleep in. But fate seems to owe {PAWN_nameDef} something too, granting extraordinary strength and combat instincts as an advance payment for the disasters to come.\n\n&lt;color=#00FF00&gt;【Status】\n - Attempts to draw a raid every 8 days, with 1 day of warning.&lt;/color&gt;</QING_ZX.degreeDatas.0.description>
+
+	<!-- EN: 空心人偶 -->
+	<QING_KXRO.degreeDatas.0.label>Hollow Doll</QING_KXRO.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}如瓷娃娃般精致，但胸腔里没有心跳。任何试图触动{PAWN_pronoun}情绪的努力，都会失效。这是{PAWN_pronoun}在经历无数次精神攻击后，自行构建的心理防御机制。\n\n‹color=#00FF00›【状态】\n - 「免疫」精神崩溃\n - 心情≤1时隐身。‹/color› -->
+	<QING_KXRO.degreeDatas.0.description>{PAWN_nameDef} is as delicate as a porcelain doll, and just as still where {PAWN_possessive} heart should beat. Nothing can stir {PAWN_possessive} emotions. After countless psychic attacks, {PAWN_pronoun} built this defence all on {PAWN_possessive} own.\n\n&lt;color=#00FF00&gt;【Status】\n - 「Immunity」 to mental breaks.\n - Turns invisible at 1 mood or below.&lt;/color&gt;</QING_KXRO.degreeDatas.0.description>
+
+	<!-- EN: 缴械大师 -->
+	<QING_JXDS.degreeDatas.0.label>Master Disarmer</QING_JXDS.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}是远近闻名的近战格斗大师。{PAWN_pronoun}的眼睛能瞬间捕捉到敌人护甲的每一处接缝、每一个脆弱的连接点——然后精准攻击。敌人在{PAWN_pronoun}面前撑不了多久就会发现自己花大价钱弄来的护甲变成了无用之物。\n\n‹color=#00FF00› - 近战攻击「命中」敌人有15%概率击落敌人的武器或随机护甲。（必须为人类，且装备不能为锁定状态）‹/color› -->
+	<QING_JXDS.degreeDatas.0.description>{PAWN_nameDef} is a renowned master of close combat. A glance tells {PAWN_objective} where every seam and weak joint in an enemy's armour lies. One precise strike later, the enemy discovers just how little protection all that money bought.\n\n&lt;color=#00FF00&gt; - 「Hit」 Melee hits against enemies have a 15% chance to knock away their weapon or a random piece of armour.（Must be human, and the equipment must not be locked）&lt;/color&gt;</QING_JXDS.degreeDatas.0.description>
+
+	<!-- EN: 血之眷属 -->
+	<QING_XZJS.degreeDatas.0.label>Blood Kin</QING_XZJS.degreeDatas.0.label>
+	<!-- EN: 不知从什么时候起，{PAWN_possessive}皮肤开始变得苍白，嘴唇却愈发鲜红，像是刚刚饮过什么。黑夜让{PAWN_pronoun}感到前所未有的清醒，而正午的阳光则开始像针一样扎在皮肤上。直到某天在自己身上发现了两个微不可见的并排圆孔。\n\n‹color=#00FF00›【状态】\n - 「光明」-15%意识\n - 「黑暗」+10%意识\n - 近战攻击「命中」敌人每次固定回复5点生命值。‹/color› -->
+	<QING_XZJS.degreeDatas.0.description>{PAWN_possessive} skin had been growing paler for some time, {PAWN_possessive} lips an ever deeper red, as if {PAWN_pronoun} had just taken a drink of something. Night brought a strange new clarity. At noon, sunlight pricked {PAWN_possessive} skin like needles. Then one day {PAWN_pronoun} noticed two tiny puncture marks, barely visible, side by side.\n\n&lt;color=#00FF00&gt;【Status】\n - 「Light」 -15% consciousness\n - 「Darkness」 +10% consciousness\n - 「Hit」 Melee hits on enemies restore a flat 5 HP each time.&lt;/color&gt;</QING_XZJS.degreeDatas.0.description>
+
+	<!-- EN: 重击手 -->
+	<QING_ZJS.degreeDatas.0.label>Heavy Hitter</QING_ZJS.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}下手极重。偶尔一拳正中下巴，对方就得先愣上一会儿，才想得起自己刚才站在哪儿。\n\n‹color=#00FF00› - 近战攻击「命中」敌人有15%概率击退1格并眩晕1秒。‹/color› -->
+	<QING_ZJS.degreeDatas.0.description>{PAWN_nameDef} hits hard. Every so often, a punch to the jaw leaves an opponent blinking, trying to remember where they were standing a moment ago.\n\n&lt;color=#00FF00&gt; - 「Hit」 Melee hits on enemies have a 15% chance to knock them back 1 cell and stun them for 1 second.&lt;/color&gt;</QING_ZJS.degreeDatas.0.description>
+
+	<!-- EN: 符文之躯 -->
+	<QING_FWZQ.degreeDatas.0.label>Rune-Etched Skin</QING_FWZQ.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}的皮肤上烙满了某种早已失传的防御符文。这些让人痛苦的刻痕如活物般缓慢呼吸，每隔一段时间便重新充盈黯淡的辉光。当致命的利刃或弹丸触身的刹那，符文会骤然绽出一道龟裂似的光纹，将那足以毙命的创伤生生截停——随后如烧尽的符纸般剥落，等待下一次苏醒。\n\n‹color=#00FF00›【状态】\n - 「最大限伤」单次伤害上限为7点，超过上限才消耗次数，最多6次。未耗尽时每2游戏小时恢复1次，耗尽后冷却5天。‹/color› -->
+	<QING_FWZQ.degreeDatas.0.description>{PAWN_nameDef}'s skin is branded with protective runes from a long-lost tradition. The painful marks seem to breathe, their faint glow slowly returning with each breath. The instant a killing blade or bullet touches {PAWN_objective}, a web of light flashes across {PAWN_possessive} skin like cracks in glass. The runes stop the blow from cutting any deeper, then flake away like burnt paper, waiting to wake again.\n\n&lt;color=#00FF00&gt;【Status】\n - 「Damage cap」 Caps damage at 7 per hit for up to 6 charges. Only hits above the cap consume a charge. Restores 1 every 2 in-game hours while charges remain. Depletion starts a 5-day cooldown.&lt;/color&gt;</QING_FWZQ.degreeDatas.0.description>
+
+	<!-- EN: 冥河渡者 -->
+	<QING_MHDZ.degreeDatas.0.label>Ferryman of the Styx</QING_MHDZ.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}能够沟通现世与往世，行走于生死两界之间。{PAWN_pronoun}能够同每一具倒下的躯体建立某种联系，这些联系会在灵魂身上取走一些力量。作为交换，这些亡者在渡过冥河之时会容易一些。\n\n‹color=#00FF00›【状态】\n - 30格内的尸体越多，意识越高。3具尸体提供1%意识加成，收益随数量增加而递减。‹/color› -->
+	<QING_MHDZ.degreeDatas.0.description>{PAWN_nameDef} walks between the worlds of the living and the dead and can speak to both. With each fallen body, {PAWN_pronoun} forms a bond that draws a little strength from the departing soul. In return, the dead find their passage across the Styx a little easier.\n\n&lt;color=#00FF00&gt;【Status】\n - Corpses within 30 cells increase consciousness. 3 corpses grant +1%, with diminishing returns as the count rises.&lt;/color&gt;</QING_MHDZ.degreeDatas.0.description>
+
+	<!-- EN: 悬浮 -->
+	<QING_XF.degreeDatas.0.label>Hovering</QING_XF.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}的脚掌离地半寸，泥沼、雪原、碎石都没能让{PAWN_pronoun}的脚步慢下来。乍看之下{PAWN_pronoun}只是在走路，但踏过的地方连脚印都浅了几分。\n\n‹color=#00FF00›【状态】\n - 无视所有可通行地形的移动消耗（无法穿墙或跨越深水）。‹/color› -->
+	<QING_XF.degreeDatas.0.description>{PAWN_nameDef}'s feet hover half an inch above the ground. Marshes, snowfields and loose gravel can't slow {PAWN_objective} down. At a glance {PAWN_pronoun} seems to be walking like anyone else, but look closely and you'll see how faint {PAWN_possessive} footprints are.\n\n&lt;color=#00FF00&gt;【Status】\n - Ignores the movement cost of all passable terrain（cannot pass through walls or deep water）.&lt;/color&gt;</QING_XF.degreeDatas.0.description>
+
+	<!-- EN: 授业之师 -->
+	<QING_SYZS.degreeDatas.0.label>Master Mentor</QING_SYZS.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}曾经是作坊里最沉默的那个人。如今{PAWN_pronoun}不再亲手打造器物，只是端着茶看别人干活——偶尔伸手，把歪掉的凿子掰正，或者把火候差了三分的锻件按回炉里。有人说{PAWN_pronoun}严厉，也有人说{PAWN_pronoun}只是舍不得那门手艺跟着自己一起退休。\n\n‹color=#00FF00›【技能】\n - “工匠试炼”：让自己或一名友方角色踏上“工匠之路”，制作30件物品后进入下一阶段。‹/color› -->
+	<QING_SYZS.degreeDatas.0.description>{PAWN_nameDef} used to be the quietest person in the workshop. These days {PAWN_pronoun} sits with a cup of tea, watching everyone else work. Every so often a hand reaches out to straighten a crooked chisel or slip a piece of metal back into the forge for a little more heat. Some call {PAWN_objective} strict. Others say {PAWN_pronoun} just can't bear to see the craft retire along with {PAWN_objective}.\n\n&lt;color=#00FF00&gt;【Ability】\n - “Craft Trial”：Set yourself or an ally on the “Artisan's Path”. Craft 30 items to advance to the next stage.&lt;/color&gt;</QING_SYZS.degreeDatas.0.description>
+</LanguageData>

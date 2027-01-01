@@ -6,7 +6,7 @@
 		<degreeDatas>
 			<li>
 				<label>先驱</label>
-				<description>{PAWN_nameDef}站在旧信仰的边界上，回头望去，尽是盈盈火光。先驱的宿命就是走在所有人的最前面，永远看不到身后那些亦步亦趋追随者的脸。\n\n&lt;color=#00FF00&gt; - 「仪轨」参与仪式后，直接补满本次文化改革所需的发展点数（仅演进模式生效）。\n - 远程攻击每「命中」同一敌人8次，召来一道落雷，仅对该目标造成25点爆炸伤害。&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}站在旧信仰的边界上，回头望去，尽是盈盈火光。先驱的宿命就是走在所有人的最前面，永远看不到身后那些亦步亦趋追随者的脸。</description>
 				<statOffsets>
 					<WorkSpeedGlobal>-0.1</WorkSpeedGlobal>
 					<!--全局工作速度系数-->
@@ -61,6 +61,20 @@
 					</li>
 				</hediffEffects>
 			</li>
+			<li Class="QING_Traits.TraitMechanismExtension">
+				<keywords>
+					<li>
+						<label>仪轨</label>
+						<page>ch3_ideology</page>
+						<heading>「仪轨」</heading>
+					</li>
+					<li>
+						<label>命中</label>
+						<page>ch3_common</page>
+						<heading>「命中」</heading>
+					</li>
+				</keywords>
+			</li>
 		</modExtensions>
 
 	</TraitDef>
@@ -70,7 +84,7 @@
 		<degreeDatas>
 			<li>
 				<label>驻灵者</label>
-				<description>从记事起，{PAWN_nameDef}身后就跟着一个别人看不见的小家伙。它喜欢在仪式上绕着人群打转，仪式开始后，它会悄悄爬到每位参与者脚边，把断裂的弓弦接上，把凹陷的肩甲顶平，忙得像个赶集的小工匠。\n\n&lt;color=#00FF00&gt; - 「仪轨」参与者获得2天“器灵祝福”，每天修复武器和服装15%的耐久。\n【状态】\n - 「共鸣」自身拥有“器灵祝福”时获得“魂灵附身”，提高近战闪避和疼痛休克阈值。\n - 「共鸣奖励」「最大限伤」单次伤害上限为1点，超过上限才消耗次数，共10次。耗尽后失去祝福和附身效果，并陷入“魂灵消散”，暂时降低意识、移速、工作速度和近战伤害，受到的伤害和疼痛增加。&lt;/color&gt;</description>
+				<description>从记事起，{PAWN_nameDef}身后就跟着一个别人看不见的小家伙。它喜欢在仪式上绕着人群打转，仪式开始后，它会悄悄爬到每位参与者脚边，把断裂的弓弦接上，把凹陷的肩甲顶平，忙得像个赶集的小工匠。</description>
 				<statFactors>
 					<PsychicSensitivity>1.15</PsychicSensitivity>
 					<!--心灵敏感度系数-->
@@ -107,7 +121,30 @@
 					</li>
 				</hediffApplications>
 			</li>
-
+			<li Class="QING_Traits.TraitMechanismExtension">
+				<keywords>
+					<li>
+						<label>仪轨</label>
+						<page>ch3_ideology</page>
+						<heading>「仪轨」</heading>
+					</li>
+					<li>
+						<label>共鸣</label>
+						<page>ch3_common</page>
+						<heading>「共鸣」</heading>
+					</li>
+					<li>
+						<label>共鸣奖励</label>
+						<page>ch3_common</page>
+						<heading>「共鸣奖励」</heading>
+					</li>
+					<li>
+						<label>最大限伤</label>
+						<page>ch3_common</page>
+						<heading>「最大限伤」</heading>
+					</li>
+				</keywords>
+			</li>
 		</modExtensions>
 
 	</TraitDef>

@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+    <InteractionDef Abstract="False">
+        <defName>QING_WEZY_Talk</defName>
+        <label>说说心里话</label>
+        <symbol>Things/Mote/SpeechSymbols/Chitchat</symbol>
+        <logRulesInitiator>
+            <rulesStrings>
+                <li>r_logentry-&gt;[INITIATOR_nameDef]对[RECIPIENT_nameDef]讲了一个从来没敢告诉别人的秘密。[RECIPIENT_nameDef]安静地听完了。</li>
+            </rulesStrings>
+        </logRulesInitiator>
+    </InteractionDef>
+    <InteractionDef Abstract="False">
+        <defName>QING_WEZY_Brush</defName>
+        <label>梳理毛发</label>
+        <symbol>Things/Mote/SpeechSymbols/Chitchat</symbol>
+        <logRulesInitiator>
+            <rulesStrings>
+                <li>r_logentry-&gt;[INITIATOR_nameDef]给[RECIPIENT_nameDef]梳好了毛，自己倒沾了一身。</li>
+            </rulesStrings>
+        </logRulesInitiator>
+    </InteractionDef>
+    <InteractionDef Abstract="False">
+        <defName>QING_WEZY_Preen</defName>
+        <label>整理羽毛</label>
+        <symbol>Things/Mote/SpeechSymbols/Chitchat</symbol>
+        <logRulesInitiator>
+            <rulesStrings>
+                <li>r_logentry-&gt;[INITIATOR_nameDef]轻轻理顺了[RECIPIENT_nameDef]翅膀上的羽毛。</li>
+            </rulesStrings>
+        </logRulesInitiator>
+    </InteractionDef>
+    <InteractionDef Abstract="False">
+        <defName>QING_WEZY_Scales</defName>
+        <label>擦拭鳞片</label>
+        <symbol>Things/Mote/SpeechSymbols/Chitchat</symbol>
+        <logRulesInitiator>
+            <rulesStrings>
+                <li>r_logentry-&gt;[INITIATOR_nameDef]用软布擦去了[RECIPIENT_nameDef]鳞片上的泥。</li>
+            </rulesStrings>
+        </logRulesInitiator>
+    </InteractionDef>
+    <InteractionDef Abstract="False">
+        <defName>QING_WEZY_Care</defName>
+        <label>悉心照料</label>
+        <symbol>Things/Mote/SpeechSymbols/Chitchat</symbol>
+        <logRulesInitiator>
+            <rulesStrings>
+                <li>r_logentry-&gt;[INITIATOR_nameDef]替[RECIPIENT_nameDef]仔细清理了身上的污垢。</li>
+            </rulesStrings>
+        </logRulesInitiator>
+    </InteractionDef>
+    <InteractionDef Abstract="False">
+        <defName>QING_WEZY_Visit</defName>
+        <label>看望挚友</label>
+        <symbol>Things/Mote/SpeechSymbols/Chitchat</symbol>
+        <logRulesInitiator>
+            <rulesStrings>
+                <li>r_logentry-&gt;[INITIATOR_nameDef]在墓旁坐了一会儿，把最近发生的事从头讲了一遍。</li>
+            </rulesStrings>
+        </logRulesInitiator>
+    </InteractionDef>
+    <InteractionDef Abstract="False">
+        <defName>QING_WEZY_Night</defName>
+        <label>睡前道晚安</label>
+        <symbol>Things/Mote/SpeechSymbols/Chitchat</symbol>
+        <logRulesInitiator>
+            <rulesStrings>
+                <li>r_logentry-&gt;[INITIATOR_nameDef]轻声向[RECIPIENT_nameDef]道了晚安。</li>
+            </rulesStrings>
+        </logRulesInitiator>
+    </InteractionDef>
+    <InteractionDef Abstract="False">
+        <defName>QING_WEZY_Silence</defName>
+        <label>无人回应</label>
+        <symbol>Things/Mote/SpeechSymbols/Chitchat</symbol>
+        <logRulesInitiator>
+            <rulesStrings>
+                <li>r_logentry-&gt;[INITIATOR_nameDef]睡前习惯性地说了一声晚安。房间里没有回应。</li>
+            </rulesStrings>
+        </logRulesInitiator>
+    </InteractionDef>
+    <InteractionDef Abstract="False">
+        <defName>QING_WEZY_Calling</defName>
+        <label>习惯性呼唤</label>
+        <symbol>Things/Mote/SpeechSymbols/Chitchat</symbol>
+        <logRulesInitiator>
+            <rulesStrings>
+                <li>r_logentry-&gt;[INITIATOR_nameDef]吹了一声熟悉的口哨，等了很久才继续手头的事。</li>
+            </rulesStrings>
+        </logRulesInitiator>
+    </InteractionDef>
+    <InteractionDef Abstract="False">
+        <defName>QING_WEZY_Boast</defName>
+        <label>炫耀挚友</label>
+        <symbol>Things/Mote/SpeechSymbols/Chitchat</symbol>
+        <logRulesInitiator>
+            <rulesStrings>
+                <li>r_logentry-&gt;[INITIATOR_nameDef]向[RECIPIENT_nameDef]细数挚友的聪明事迹，讲到一半又想起了三件。</li>
+            </rulesStrings>
+        </logRulesInitiator>
+    </InteractionDef>
+    <InteractionDef Abstract="False">
+        <defName>QING_WEZY_Box</defName>
+        <label>聪明的主子</label>
+        <symbol>Things/Mote/SpeechSymbols/Chitchat</symbol>
+        <logRulesInitiator>
+            <rulesStrings>
+                <li>r_logentry-&gt;[INITIATOR_nameDef]向[RECIPIENT_nameDef]保证自家猫能打开任何门。纸箱倒是经常出得去进不来。</li>
+            </rulesStrings>
+        </logRulesInitiator>
+    </InteractionDef>
+    <InteractionDef Abstract="False">
+        <defName>QING_WEZY_Translate</defName>
+        <label>请教猫语</label>
+        <symbol>Things/Mote/SpeechSymbols/Chitchat</symbol>
+        <logRulesInitiator>
+            <rulesStrings>
+                <li>r_logentry-&gt;[INITIATOR_nameDef]请[RECIPIENT_nameDef]帮忙问问自家猫晚饭想吃什么。[RECIPIENT_nameDef]建议[INITIATOR_nameDef]去读一读生物学。</li>
+            </rulesStrings>
+        </logRulesInitiator>
+    </InteractionDef>
+    <InteractionDef Abstract="False">
+        <defName>QING_WEZY_Pillow</defName>
+        <label>让出枕头</label>
+        <symbol>Things/Mote/SpeechSymbols/Chitchat</symbol>
+        <logRulesInitiator>
+            <rulesStrings>
+                <li>r_logentry-&gt;[INITIATOR_nameDef]把枕头让给了[RECIPIENT_nameDef]，然后小声道了晚安。</li>
+            </rulesStrings>
+        </logRulesInitiator>
+    </InteractionDef>
+    <InteractionDef Abstract="False">
+        <defName>QING_WEZY_CatTalk</defName>
+        <label>喵言喵语</label>
+        <symbol>Things/Mote/SpeechSymbols/Chitchat</symbol>
+        <logRulesInitiator>
+            <rulesStrings>
+                <li>r_logentry-&gt;[INITIATOR_nameDef]向[RECIPIENT_nameDef]倾诉了半天烦恼。[RECIPIENT_nameDef]回了一声喵，[INITIATOR_nameDef]若有所思。</li>
+            </rulesStrings>
+        </logRulesInitiator>
+    </InteractionDef>
+    <InteractionDef Abstract="False">
+        <defName>QING_WEZY_Kiss</defName>
+        <label>亲亲主子</label>
+        <symbol>Things/Mote/SpeechSymbols/Chitchat</symbol>
+        <logRulesInitiator>
+            <rulesStrings>
+                <li>r_logentry-&gt;[INITIATOR_nameDef]给[RECIPIENT_nameDef]梳洗完，试图亲上一口，遭到了无情的拒绝。</li>
+            </rulesStrings>
+        </logRulesInitiator>
+    </InteractionDef>
+    <InteractionDef Abstract="False">
+        <defName>QING_WEZY_BirdTalk</defName>
+        <label>说说心里话</label>
+        <symbol>Things/Mote/SpeechSymbols/Chitchat</symbol>
+        <logRulesInitiator>
+            <rulesStrings>
+                <li>r_logentry-&gt;[INITIATOR_nameDef]把满腹牢骚讲给了[RECIPIENT_nameDef]听。说到气头上时，[RECIPIENT_nameDef]抖了抖羽毛。</li>
+            </rulesStrings>
+        </logRulesInitiator>
+    </InteractionDef>
+    <InteractionDef Abstract="False">
+        <defName>QING_WEZY_ScalesTalk</defName>
+        <label>说说心里话</label>
+        <symbol>Things/Mote/SpeechSymbols/Chitchat</symbol>
+        <logRulesInitiator>
+            <rulesStrings>
+                <li>r_logentry-&gt;[INITIATOR_nameDef]向[RECIPIENT_nameDef]征求意见。阳光下的鳞片闪了一下，[INITIATOR_nameDef]就当它同意了。</li>
+            </rulesStrings>
+        </logRulesInitiator>
+    </InteractionDef>
+</Defs>

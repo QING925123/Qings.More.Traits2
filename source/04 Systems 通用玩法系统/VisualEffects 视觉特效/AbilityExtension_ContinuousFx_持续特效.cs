@@ -49,6 +49,13 @@ namespace QING_Traits
         // 例：<visual>Ticks</visual><divisions>12</divisions><spin>90</spin>。
         // 释放图形未设 tailTicks 时默认显示 12 tick，不额外补发粒子。endTint 省略时沿用 tint。
         public QingFxVisual visual;
+        /// <summary>可选短动作。前摇跟随 at 至 until，释放跟随 tailTicks，默认不占用角色动画通道。</summary>
+        public AnimationDef animation;
+
+        // 新模板只在高级特效开启时登记。旧的范围、连线和目标提示始终走原路径。
+        internal bool TrackGraphic => visual != QingFxVisual.None &&
+            (visual < QingFxVisual.Flash || AbilityFxQuality.Current.Advanced);
+        internal bool TrackAnimation => animation != null && AbilityFxQuality.Current.Animations;
         public float width = 0.045f;
         public int divisions = 12;
         public Color tint = Color.white;
@@ -62,6 +69,7 @@ namespace QING_Traits
 
         internal void Emit(Pawn pawn, LocalTargetInfo target, int beat, float progress, float size)
         {
+            if (fleck == null && alternate == null) return;
             Map map = pawn.Map;
             Thing anchor = caster || !target.IsValid ? pawn : target.Thing;
             if (anchor != null && (!anchor.Spawned || anchor.Map != map)) return;
@@ -248,7 +256,7 @@ namespace QING_Traits
                 foreach (QingCastCue cue in finish)
                 {
                     cue.Play(pawn, target, 0, 1f);
-                    if (cue.tailTicks > 0 || cue.visual != QingFxVisual.None) visuals?.EnsureAbilityEffects().Tail(context, cue);
+                    if (cue.tailTicks > 0 || cue.TrackGraphic || cue.TrackAnimation) visuals?.EnsureAbilityEffects().Tail(context, cue);
                 }
             }
             if (finishSoundDef != null)

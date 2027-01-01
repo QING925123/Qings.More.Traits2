@@ -190,7 +190,7 @@ namespace QING_Traits
             ApplyTraitToPawn(targetPawn, trait);
 
             // 销毁道具
-            parent.Destroy(DestroyMode.Vanish);
+            JobDriver_TraitInteract.ConsumeOne(parent);
         }
 
         /// <summary>

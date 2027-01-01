@@ -1,0 +1,22 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<!-- MoreTraits/1.7/Defs/TraitDefs/Ideology/SSR.xml -->
+	<!-- EN: 先知 -->
+	<QING_XZ.degreeDatas.0.label>Prophet</QING_XZ.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}的布道比任何人都动听。听众流泪，邻居悔改，异教徒低头。在每个人眼中就是先知在世。 -->
+	<QING_XZ.degreeDatas.0.description>No one preaches like {PAWN_nameDef}. Listeners weep, neighbors repent, heretics bow their heads. To them, {PAWN_pronoun} is a living prophet.</QING_XZ.degreeDatas.0.description>
+	<!-- EN: {PAWN_nameDef}在仪式中获得了神秘的启示激发了一个灵感—— -->
+	<QING_XZ.modExtensions.0.ritualEffects.0.messageText>A mysterious revelation during the ritual has inspired {PAWN_nameDef}…</QING_XZ.modExtensions.0.ritualEffects.0.messageText>
+	<!-- EN: 仪轨 -->
+	<QING_XZ.modExtensions.2.keywords.0.label>Ritual</QING_XZ.modExtensions.2.keywords.0.label>
+	<!-- EN: 「仪轨」 -->
+	<QING_XZ.modExtensions.2.keywords.0.heading>"Ritual"</QING_XZ.modExtensions.2.keywords.0.heading>
+	<!-- EN: 异类摈斥 -->
+	<QING_YLBC.degreeDatas.0.label>Scourge of Heretics</QING_YLBC.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}对异文化者有一种不加掩饰的排斥，这种仇恨，是一种从骨子里透出来的拒绝。对{PAWN_pronoun}而言“非我族类，其心必异”就是至理名言，当然这种思想也帮助{PAWN_pronoun}在某种程度上在边缘世界活得更久一些。 -->
+	<QING_YLBC.degreeDatas.0.description>{PAWN_nameDef} openly despises other cultures. As far as {PAWN_pronoun} is concerned, “Anyone who isn't one of us is bound to be against us.” Maybe that suspicion is why {PAWN_pronoun} has lasted this long on the rim.</QING_YLBC.degreeDatas.0.description>
+	<!-- EN: 命中 -->
+	<QING_YLBC.modExtensions.1.keywords.0.label>Hits</QING_YLBC.modExtensions.1.keywords.0.label>
+	<!-- EN: 「命中」 -->
+	<QING_YLBC.modExtensions.1.keywords.0.heading>"Hits"</QING_YLBC.modExtensions.1.keywords.0.heading>
+</LanguageData>

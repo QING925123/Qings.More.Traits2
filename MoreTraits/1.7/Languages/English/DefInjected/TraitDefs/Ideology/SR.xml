@@ -1,0 +1,34 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<!-- MoreTraits/1.7/Defs/TraitDefs/Ideology/SR.xml -->
+	<!-- EN: 技术融合 -->
+	<QING_JSRH.degreeDatas.0.label>Technological Fusion</QING_JSRH.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}是基因工程与纳米微械技术结合的产物。{PAWN_possessive}体内遍布的可编程纳米单元能有效稳定神经电信号与生理功能，保护仿生体免受电磁脉冲干扰。在培育舱里，{PAWN_pronoun}的身体发育得格外快。就连塑形舱的计时器，也总比旁边那台先归零。 -->
+	<QING_JSRH.degreeDatas.0.description>{PAWN_nameDef} is a product of genetic engineering and nanotechnology. Programmable nanomachines throughout {PAWN_possessive} body keep nerve impulses steady and bodily functions running smoothly, shielding bionics from electromagnetic pulses. {PAWN_pronoun} grows unusually fast in a growth vat. Even the timer on {PAWN_possessive} biosculpter pod always seems to hit zero before the one next to it.</QING_JSRH.degreeDatas.0.description>
+	<!-- EN: 「免疫」EMP造成的眩晕和仿生体失效。 -->
+	<QING_JSRH.modExtensions.0.description>「Immunity」 EMP stuns and EMP-induced bionic shutdown.</QING_JSRH.modExtensions.0.description>
+	<!-- EN: 免疫 -->
+	<QING_JSRH.modExtensions.0.keywords.0.label>Immunity</QING_JSRH.modExtensions.0.keywords.0.label>
+	<!-- EN: 「免疫」 -->
+	<QING_JSRH.modExtensions.0.keywords.0.heading>"Immunity"</QING_JSRH.modExtensions.0.keywords.0.heading>
+	<!-- EN: 典狱长 -->
+	<QING_DYZ.degreeDatas.0.label>Prison Warden</QING_DYZ.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}曾在闪耀世界的最高安全级别监狱服役，{PAWN_pronoun}设计的监禁方案连机械族渗透者都无法破解。当{PAWN_pronoun}在牢房外踱步时，连最凶残的海盗都会安静得像休眠的机械体。 -->
+	<QING_DYZ.degreeDatas.0.description>{PAWN_nameDef} once served in a maximum-security prison on a glitterworld, where the confinement systems {PAWN_pronoun} designed could not be cracked even by mechanoid infiltrators. When {PAWN_pronoun} paces outside the cell, even the most savage pirate falls quiet as a dormant mechanoid.</QING_DYZ.degreeDatas.0.description>
+	<!-- EN: 对一名死忠囚犯施以酷刑，移除其死忠状态。 -->
+	<QING_DYZ.modExtensions.1.skillDescription>Tortures an unwaveringly loyal prisoner to break their loyalty.</QING_DYZ.modExtensions.1.skillDescription>
+	<!-- EN: 裹甲衔枚 -->
+	<QING_GJXM.degreeDatas.0.label>Silent March</QING_GJXM.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}如同夜行的山猫般悄无声息，{PAWN_pronoun}能在月光被云层遮蔽的瞬间完成致命一击。当哨兵还在睡梦中辗转时，{PAWN_pronoun}的匕首已精准抵住目标的咽喉——这种战斗方式让{PAWN_nameDef}成为最令人胆寒的夜袭专家。 -->
+	<QING_GJXM.degreeDatas.0.description>{PAWN_nameDef} moves as quietly as a lynx at night. A cloud passing over the moon gives {PAWN_pronoun} all the time needed to strike. Before the sleeping sentry can roll over, {PAWN_possessive} knife is already at the target's throat. Few names inspire more dread on the night watch.</QING_GJXM.degreeDatas.0.description>
+	<!-- EN: 黑暗 -->
+	<QING_GJXM.modExtensions.1.keywords.0.label>Darkness</QING_GJXM.modExtensions.1.keywords.0.label>
+	<!-- EN: 「黑暗」 -->
+	<QING_GJXM.modExtensions.1.keywords.0.heading>"Darkness"</QING_GJXM.modExtensions.1.keywords.0.heading>
+	<!-- EN: 钢铁意志 -->
+	<QING_GTYZ.degreeDatas.0.label>Will of Steel</QING_GTYZ.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}历经无数次的生死考验，{PAWN_possessive}意志如同淬火后的精钢般坚不可摧。无论面对何种困难{PAWN_pronoun}始终如磐石般屹立不倒——这种坚定信念渐渐会成为支撑所有人活下去的精神支柱。 -->
+	<QING_GTYZ.degreeDatas.0.description>Countless brushes with death have tempered {PAWN_nameDef}'s will like steel. Whatever comes, {PAWN_pronoun} stands firm. In time, everyone else comes to draw on that resolve to keep going.</QING_GTYZ.degreeDatas.0.description>
+	<!-- EN: 对信仰类动摇效果免疫，实际效果接近死忠\n「联动：异象DLC」：对金色魔方无动于衷 -->
+	<QING_GTYZ.modExtensions.1.description>Immune to effects that undermine faith. This works much like unwavering loyalty.\n「Anomaly DLC synergy」 Unaffected by the golden cube.</QING_GTYZ.modExtensions.1.description>
+</LanguageData>

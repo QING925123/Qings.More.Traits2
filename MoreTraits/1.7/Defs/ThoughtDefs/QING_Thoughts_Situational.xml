@@ -231,17 +231,17 @@
 			</li>
 			<li>
 				<label>情绪共鸣(愉悦)</label>
-				<description>因情绪辐振者——{0}的情绪处于良好状态（50%＜心情＜80%），{1}感到殖民地氛围愉悦轻松。</description>
+				<description>因情绪辐振者——{0}的情绪处于良好状态（50%＜心情≤80%），{1}感到殖民地氛围愉悦轻松。</description>
 				<baseMoodEffect>5</baseMoodEffect>
 			</li>
 			<li>
 				<label>情绪共鸣(沉闷)</label>
-				<description>因情绪辐振者——{0}的情绪处于低落状态（20%＜心情＜50%），{1}感到殖民地氛围沉闷而平和。</description>
+				<description>因情绪辐振者——{0}的情绪处于低落状态（20%＜心情≤50%），{1}感到殖民地氛围沉闷而平和。</description>
 				<baseMoodEffect>-5</baseMoodEffect>
 			</li>
 			<li>
 				<label>情绪共鸣(压抑)</label>
-				<description>因情绪辐振者——{0}的情绪处于失望状态（心情＜20%），{1}感到殖民地氛围略显压抑。</description>
+				<description>因情绪辐振者——{0}的情绪处于失望状态（心情≤20%），{1}感到殖民地氛围略显压抑。</description>
 				<baseMoodEffect>-10</baseMoodEffect>
 			</li>
 			<li>
@@ -350,7 +350,7 @@
 			</li>
 			<li>
 				<label>中等数量机械体</label>
-				<description>天哪！物我们的殖民地已经到了无可救药的地步！</description>
+				<description>天哪！我们的殖民地已经到了无可救药的地步！</description>
 				<baseMoodEffect>-10</baseMoodEffect>
 			</li>
 			<li>
@@ -381,7 +381,7 @@
 			<!-- 阶段1: 白银 3000-10000，心情0 -->
 			<li>
 				<label>财富适中</label>
-				<description>殖民地的白银储备还算过得去，至少不用担心明天吃什么。（3000＜白银 ＜10000）</description>
+				<description>殖民地的白银储备还算过得去，至少不用担心明天吃什么。（3000≤白银≤10000）</description>
 				<baseMoodEffect>0</baseMoodEffect>
 			</li>
 			<!-- 阶段2: 白银 > 10000，心情+5 -->
@@ -408,21 +408,21 @@
 			<!-- 阶段0：贴身距离（≤5格），病娇的“幸福时刻” -->
 			<li>
 				<label>你是我的</label>
-				<description>（“{0}”距离“{1}”小于5格）
+				<description>（“{0}”距离“{1}”不超过5格）
 				{1} 能闻到 {0} 的气息...就在触手可及的地方呢... {0} 哪里也不许去哦，永远永远都要在一起...如果 {0} 敢逃的话， {1} 会把 {0} 锁起来的哦？开玩笑的...大概吧~</description>
 				<baseMoodEffect>35</baseMoodEffect>
 			</li>
 			<!-- 阶段1：感知距离（6-15格），病娇的“暗中注视” -->
 			<li>
 				<label>在看着你哦</label>
-				<description>（“{0}”距离“{1}”大于6小于15格）
+				<description>（“{0}”距离“{1}”大于5格且不超过15格）
 				{1} 的视线从未离开过 {0} 呢...即使隔着一段距离， {0} 的一举一动都逃不过 {1} 的眼睛...真可爱，真可爱啊...啊， {0} 刚才是不是看了别人一眼？不可以哦， {1} 会伤心的...</description>
 				<baseMoodEffect>15</baseMoodEffect>
 			</li>
 			<!-- 阶段2：不安距离（16-30格），病娇的“怀疑萌芽” -->
 			<li>
 				<label>是不是想逃？</label>
-				<description>（“{0}”距离“{1}”大于16小于30格）
+				<description>（“{0}”距离“{1}”大于15格且不超过30格）
 				{0} 为什么走那么远...是在躲着 {1} 吗？还是说...有其他人吸引了 {0} 的注意？不可以哦，绝对不可以... {1} 会把那个人处理掉的，所以 {0} 回来好不好？ {1} 会很乖的...</description>
 				<baseMoodEffect>-5</baseMoodEffect>
 			</li>
@@ -621,7 +621,7 @@
 		<stages>
 			<li>
 				<label>洁净地貌</label>
-				<description>这片土地没有被污染，这让我感到这无比痛苦。</description>
+				<description>这片土地没有被污染，这让我感到无比痛苦。</description>
 				<baseMoodEffect>-12</baseMoodEffect>
 			</li>
 			<li>

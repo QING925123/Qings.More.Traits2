@@ -61,7 +61,7 @@
 	<HediffDef>
 		<defName>QING_Hediff_PainStripped</defName>
 		<label>苦痛剥离</label>
-		<description>痛苦被转移后，的意识变得异常清晰</description>
+		<description>痛苦被转移后，意识变得异常清晰</description>
 		<hediffClass>HediffWithComps</hediffClass>
 		<isBad>false</isBad>
 		<tendable>false</tendable>
@@ -113,6 +113,18 @@
 	</HediffDef>
 	<HediffDef>
 		<defName>Global_Perception</defName>
+		<initialSeverity>1</initialSeverity>
+		<maxSeverity>2</maxSeverity>
+		<comps>
+			<li Class="QING_Traits.HediffCompProperties_Perception">
+				<drainPerSecond>3</drainPerSecond>
+				<rangedCost>15</rangedCost>
+				<meleeCost>25</meleeCost>
+				<recoveryDelay>180</recoveryDelay>
+				<recoveryPercent>5</recoveryPercent>
+				<cooldownTicks>15000</cooldownTicks>
+			</li>
+		</comps>
 		<label>全域感知</label>
 		<description>感官神经呈现出一种罕见的超敏化状态。</description>
 		<hediffClass>HediffWithComps</hediffClass>
@@ -129,6 +141,18 @@
 						<offset>1</offset>
 					</li>
 				</capMods>
+			</li>
+			<li>
+				<minSeverity>2</minSeverity>
+				<capMods>
+					<li>
+						<capacity>Consciousness</capacity>
+						<offset>1</offset>
+					</li>
+				</capMods>
+				<statFactors>
+					<MoveSpeed>1.5</MoveSpeed>
+				</statFactors>
 			</li>
 		</stages>
 	</HediffDef>
@@ -513,7 +537,7 @@
 	<HediffDef>
 		<defName>QING_Hediff_Processing</defName>
 		<label>工序处理</label>
-		<description>对肉类进行细致的工序处理能够极大的提升事物的利用率</description>
+		<description>对肉类进行细致的工序处理能够极大地提升食物的利用率</description>
 		<hediffClass>HediffWithComps</hediffClass>
 		<isBad>false</isBad>
 		<tendable>false</tendable>
@@ -1135,7 +1159,7 @@
 	<HediffDef>
 		<defName>QING_Hediff_Painless</defName>
 		<label>无痛症</label>
-		<description>一种感觉到不到痛觉的疾病。</description>
+		<description>一种感觉不到痛觉的疾病。</description>
 		<hediffClass>HediffWithComps</hediffClass>
 		<isBad>true</isBad>
 		<tendable>false</tendable>

@@ -62,9 +62,9 @@ internal sealed class AbilityFxTimeline
             QingCastCue cue = cues[i];
             if (percent < cue.at || percent > cue.until) continue;
             // 读档后一次性粒子可能已经播过，仍须恢复处于可见时间窗内的连续图形。
-            if (!slot.Watching && (cue.visual != QingFxVisual.None || (cue.cancelTicks > 0 && elapsed >= slot.Next)))
+            if (!slot.Watching && (cue.TrackGraphic || ((cue.TrackAnimation || cue.cancelTicks > 0) && elapsed >= slot.Next)))
             {
-                context.Map.GetComponent<TraitDraftVisualDrawer>()?.EnsureAbilityEffects().Watch(context, cue, stance, duration);
+                context.Map.GetComponent<TraitDraftVisualDrawer>()?.EnsureAbilityEffects().Watch(context, cue, stance, duration, elapsed >= slot.Next);
                 slot.Watching = true;
             }
             if (elapsed < slot.Next) continue;

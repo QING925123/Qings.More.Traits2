@@ -31,9 +31,9 @@
       4. 已有英文译文（值不含汉字）一律保留，绝不被中文占位覆盖。
 
 .PARAMETER DefsRoot
-    Def XML 根目录。默认 <Mod根>\MoreTraits\1.6\Defs
+    Def XML 根目录。默认 <Mod根>\MoreTraits\1.7\Defs
 .PARAMETER OutDir
-    DefInjected 输出目录。默认 <Mod根>\MoreTraits\Languages\English\DefInjected
+    DefInjected 输出目录。默认 <Mod根>\MoreTraits\1.7\Languages\English\DefInjected
 .PARAMETER ReportPath
     待翻译清单 JSON 的输出路径。留空则不生成。
 .PARAMETER WhatIf
@@ -56,8 +56,11 @@ $ErrorActionPreference = 'Stop'
 
 # ---- 默认路径：本脚本位于 tools/ 下，Mod 根目录即它的上级 ----
 $modRoot = Split-Path -Parent $PSScriptRoot
-if ([string]::IsNullOrWhiteSpace($DefsRoot)) { $DefsRoot = Join-Path $modRoot 'MoreTraits\1.6\Defs' }
-if ([string]::IsNullOrWhiteSpace($OutDir))   { $OutDir   = Join-Path $modRoot 'MoreTraits\Languages\English\DefInjected' }
+if ([string]::IsNullOrWhiteSpace($DefsRoot)) { $DefsRoot = Join-Path $modRoot 'MoreTraits\1.7\Defs' }
+if ([string]::IsNullOrWhiteSpace($OutDir))   { $OutDir   = Join-Path $modRoot 'MoreTraits\1.7\Languages\English\DefInjected' }
+
+# 与翻译审计共用父模板已有组件的偏移规则，避免生成两份 useLabel。
+$inheritance = (Get-Content -LiteralPath (Join-Path $PSScriptRoot 'Translations\TranslationExceptions.json') -Raw -Encoding UTF8 | ConvertFrom-Json).inheritedUseLabel
 
 # 语言文件必须带 UTF-8 BOM（deploy.ps1 的 Set-XmlEncoding 也会强制这一步）
 $utf8WithBom = New-Object System.Text.UTF8Encoding $true
@@ -221,7 +224,7 @@ foreach ($file in $xmlFiles) {
 
         # 记录「类型短名 -> 源文件顶层目录名」，供 Resolve-OutputFolderName 挑选对齐目录名。
         # 顶层目录名 = 相对路径里第一个反斜杠之前的部分（源文件在 Defs 根下时为空）。
-        # 羁绊在 PostLoad 中投影成原版健康状态，沿用共享语言包的路径。
+        # 羁绊在 PostLoad 中投影成原版健康状态，沿用健康状态的注入路径。
         $isBond = $defNode.Name -eq 'QING_Traits.QING_BondDef'
         $exportType = if ($isBond) { 'HediffDef' } else { $defNode.Name }
         $topDir = ''
@@ -244,6 +247,11 @@ foreach ($file in $xmlFiles) {
         }
 
         foreach ($k in $sink) {
+            if ($exportType -eq 'ThingDef' -and $defNode.GetAttribute('ParentName') -eq $inheritance.parent -and
+                $inheritance.defs -contains $defName -and $k.Key -match '\.comps\.(\d+)\.useLabel$') {
+                $position = [int]$Matches[1] + [int]$inheritance.offset
+                $k.Key = $defName + '.comps.' + $position + '.useLabel'
+            }
             if ($isBond) {
                 # 档名在 stages，消息和进度说明仍由第一个组件提供。
                 $k.Key = $k.Key -replace '\.levels\.(\d+)\.(messageKey|descriptionKey|message|description)$', '.comps.0.stages.$1.$2'
@@ -278,8 +286,9 @@ if (Test-Path -LiteralPath $OutDir) {
             $d = New-Object System.Xml.XmlDocument
             $d.Load($f.FullName)
             $list = New-Object System.Collections.Generic.List[object]
+            $package = $f.FullName.Substring($OutDirPath.Length + 1).Split('\')[0].ToLowerInvariant()
             foreach ($n in (Get-ElementChildren $d.DocumentElement)) {
-                $existing[$n.Name] = $n.InnerText
+                $existing[($package + ':' + $n.Name)] = $n.InnerText
                 $list.Add([pscustomobject]@{ Key = $n.Name; Value = $n.InnerText })
             }
             $existingByFile[$f.FullName.Substring($OutDirPath.Length + 1).ToLowerInvariant()] = $list
@@ -313,12 +322,14 @@ $newKeysByFolder = @{}
 
 # 本次推导出的全部新键：用于判断旧文件里的某个键是否已被别的新文件接手
 $newKeySet = New-Object 'System.Collections.Generic.HashSet[string]'
-foreach ($r in $records) { [void]$newKeySet.Add($r.Key) }
+
 
 foreach ($g in ($records | Group-Object -Property DefType | Sort-Object Name)) {
 
     $defType = $g.Name
     $folder  = Resolve-OutputFolderName -DefType $defType
+    $prefix = $folder.ToLowerInvariant() + ':'
+    foreach ($r in $g.Group) { [void]$newKeySet.Add($prefix + $r.Key) }
 
     foreach ($sg in ($g.Group | Group-Object -Property Source | Sort-Object Name)) {
 
@@ -364,9 +375,9 @@ foreach ($g in ($records | Group-Object -Property DefType | Sort-Object Name)) {
 
         foreach ($it in $items) {
             $value = $it.Value
-            if ($existing.ContainsKey($it.Key) -and -not (Test-HasHan $existing[$it.Key])) {
+            if ($existing.ContainsKey($prefix + $it.Key) -and -not (Test-HasHan $existing[($prefix + $it.Key)])) {
                 # 已有英文译文，原样保留
-                $value = $existing[$it.Key]
+                $value = $existing[($prefix + $it.Key)]
                 $keyKept++
             }
             else {
@@ -402,7 +413,7 @@ foreach ($g in ($records | Group-Object -Property DefType | Sort-Object Name)) {
             foreach ($o in $orphanSrc) {
                 if ($newKeysOfFile.Contains($o.Key)) { continue }
                 # 已被别的新文件接手 -> 不能再写一遍，否则就是重复键
-                if ($newKeySet.Contains($o.Key)) { continue }
+                if ($newKeySet.Contains($prefix + $o.Key)) { continue }
                 $orphans.Add($o)
             }
         }

@@ -1,0 +1,29 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<QING_Adventurer_Journal>Adventure Journal</QING_Adventurer_Journal>
+	<QING_Adventurer_Open>View this adventurer's rank, the bonuses for the next rank and recent quests.</QING_Adventurer_Open>
+	<QING_Adventurer_Promotion>{0} earned the rank of {1}</QING_Adventurer_Promotion>
+	<QING_Adventurer_Ranks>Ranks</QING_Adventurer_Ranks>
+	<QING_Adventurer_History>Quest log</QING_Adventurer_History>
+	<QING_Adventurer_Next>{0} more successful quests to reach {1}</QING_Adventurer_Next>
+	<QING_Adventurer_Max>All ranks earned. The journey continues.</QING_Adventurer_Max>
+	<QING_Adventurer_Current>Current</QING_Adventurer_Current>
+	<QING_Adventurer_Preview>Next</QING_Adventurer_Preview>
+	<QING_Adventurer_Earned>Earned</QING_Adventurer_Earned>
+	<QING_Adventurer_Stats>Rank bonuses</QING_Adventurer_Stats>
+	<QING_Adventurer_Compare>Change from current rank</QING_Adventurer_Compare>
+	<QING_Adventurer_None>No rank bonuses yet.</QING_Adventurer_None>
+	<QING_Adventurer_Skills>Rank abilities</QING_Adventurer_Skills>
+	<QING_Adventurer_Only>This rank only</QING_Adventurer_Only>
+	<QING_Adventurer_Lost>Removed</QING_Adventurer_Lost>
+	<QING_Adventurer_Hunger>Hunger rate</QING_Adventurer_Hunger>
+	<QING_Adventurer_Totals>Completed {0}     Failed {1}     Success rate {2}     Ranks {3}/{4}</QING_Adventurer_Totals>
+	<QING_Adventurer_Legacy>Includes {0} quests completed in an older save. Failures and success rate count only quests since the update.</QING_Adventurer_Legacy>
+	<QING_Adventurer_Recent>Last {0} colony quest results</QING_Adventurer_Recent>
+	<QING_Adventurer_Empty>No quests recorded yet.</QING_Adventurer_Empty>
+	<QING_Adventurer_Win>Success</QING_Adventurer_Win>
+	<QING_Adventurer_Fail>Failure</QING_Adventurer_Fail>
+	<QING_Adventurer_Unknown>Unnamed quest</QING_Adventurer_Unknown>
+	<QING_Adventurer_Rank>Rank {0}</QING_Adventurer_Rank>
+	<QING_Adventurer_Rules>Completing quests advances your rank. Failed quests cost no progress. Losing this trait clears the journal.</QING_Adventurer_Rules>
+</LanguageData>

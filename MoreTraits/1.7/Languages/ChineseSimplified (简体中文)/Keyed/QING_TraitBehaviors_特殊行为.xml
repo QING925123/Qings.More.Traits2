@@ -1,0 +1,286 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <QING_Behavior_Title>特殊机制</QING_Behavior_Title>
+  <QING_Behavior_Fight>作为互动接收者时，社交斗殴概率 × {0}</QING_Behavior_Fight>
+  <QING_Behavior_Days>{0}天</QING_Behavior_Days>
+  <QING_Behavior_Hours>{0}游戏小时</QING_Behavior_Hours>
+  <QING_Behavior_Seconds>{0}秒</QING_Behavior_Seconds>
+  <QING_Behavior_Remain>剩余 {0}</QING_Behavior_Remain>
+  <QING_Behavior_Charges>剩余次数 {0}</QING_Behavior_Charges>
+  <QING_Behavior_Energy>当前护盾能量 {0}</QING_Behavior_Energy>
+  <QING_Behavior_Cool>冷却 {0}</QING_Behavior_Cool>
+  <QING_Behavior_Theft>偷窃白银</QING_Behavior_Theft>
+  <QING_Behavior_Steal>每天有{0}概率尝试偷走殖民地白银的{1}，数量向上取整。</QING_Behavior_Steal>
+  <QING_Behavior_Majority>转向殖民地的主流文化。</QING_Behavior_Majority>
+  <QING_Behavior_Ideo>创建并转向一个随机的新文化。</QING_Behavior_Ideo>
+  <QING_Behavior_Combat>战斗恐慌</QING_Behavior_Combat>
+  <QING_Behavior_CombatCheck>每 {2} 刻（约 {3}）检查一次。玩家阵营角色在场、未倒地且不处于精神状态时，若有距离不足 {0} 格且视线可达的有效攻击目标，有 {1} 概率尝试进入战斗恐慌。</QING_Behavior_CombatCheck>
+  <QING_Behavior_Pet>与挚友相处</QING_Behavior_Pet>
+  <QING_Behavior_Favorite>偏爱的对象</QING_Behavior_Favorite>
+  <QING_Behavior_Loss>丧失与重逢</QING_Behavior_Loss>
+  <QING_Behavior_Care>别扭的关心</QING_Behavior_Care>
+  <QING_Behavior_Leisure>倾诉与照料的判定</QING_Behavior_Leisure>
+  <QING_Behavior_LeisureLimit>倾诉和照料每天各限一次。仅在能娱乐且挚友可接近、清醒、不需治疗等条件下尝试。</QING_Behavior_LeisureLimit>
+  <QING_Behavior_Talk>每次符合条件时，心情低于{0}有{1}概率倾诉，否则为{2}。</QING_Behavior_Talk>
+  <QING_Behavior_Groom>若未选中倾诉且娱乐低于{0}，有{1}概率尝试照料。</QING_Behavior_Groom>
+  <QING_Behavior_Visit>探望与送餐的条件</QING_Behavior_Visit>
+  <QING_Behavior_VisitRule>优先探望近期脱险、卧床未愈或心情低于{0}的对象。否则，若对方饱食度低于{1}且有合适食物，可能送餐。双方须在同一地图且可接近。</QING_Behavior_VisitRule>
+  <QING_Behavior_Equipment>装备与卸下</QING_Behavior_Equipment>
+  <QING_Behavior_Obsession>执念目标与失去目标</QING_Behavior_Obsession>
+  <QING_Behavior_Romance>恋爱与亲密</QING_Behavior_Romance>
+  <QING_Behavior_RomanceOdds>求爱权重 ×{0}，分手权重 ×{1}，亲密冷却 ÷{2}。</QING_Behavior_RomanceOdds>
+  <QING_Behavior_Landing>跳跃落地</QING_Behavior_Landing>
+  <QING_Behavior_Quake>对{0}格内除自身外的角色造成无视护甲的钝击伤害，不分敌我。基础伤害为{1}乘以目标当前健康比例。未倒地的目标眩晕{2}。</QING_Behavior_Quake>
+  <QING_Behavior_Conversation>主动交流</QING_Behavior_Conversation>
+  <QING_Behavior_Deep>每天尝试与自己好感最低的同阵营合格对象深谈。深谈成功且好感低于{0}、关系尚不亲近时，再尝试建立交情。</QING_Behavior_Deep>
+  <QING_Behavior_Taunt>嘲讽</QING_Behavior_Taunt>
+  <QING_Behavior_TauntWeight>只选相识者。自己对对方的好感低于{0}时，互动权重为{1}，否则为{2}。</QING_Behavior_TauntWeight>
+  <QING_Behavior_Birth>分娩</QING_Behavior_Birth>
+  <QING_Behavior_Social>社交活动</QING_Behavior_Social>
+  <QING_Behavior_Off>不触发</QING_Behavior_Off>
+  <QING_Behavior_MoodPoint>心情 {0} → {1}</QING_Behavior_MoodPoint>
+  <QING_Behavior_Spontaneous>随机行为 · {0}</QING_Behavior_Spontaneous>
+  <QING_Behavior_Average>平均尝试间隔，仍需满足状态条件</QING_Behavior_Average>
+  <QING_Behavior_Animal>{0}格内有野生动物</QING_Behavior_Animal>
+  <QING_Behavior_Fire>视线内约{0}格有火焰</QING_Behavior_Fire>
+  <QING_Behavior_Entity>{0}格内有异象实体</QING_Behavior_Entity>
+  <QING_Behavior_Attempt>平均每{0}尝试一次，须满足状态条件。</QING_Behavior_Attempt>
+  <QING_Behavior_Exclude>常规精神崩溃排除项</QING_Behavior_Exclude>
+  <QING_Behavior_Inspire>心情引起的精神崩溃结束后</QING_Behavior_Inspire>
+  <QING_Behavior_InspireTry>有{0}概率尝试获得一种灵感：{1}</QING_Behavior_InspireTry>
+  <QING_Behavior_Lock>征召限制</QING_Behavior_Lock>
+  <QING_Behavior_Eating>进食期间无法征召。</QING_Behavior_Eating>
+  <QING_Behavior_Human>人肉</QING_Behavior_Human>
+  <QING_Behavior_Eat>进食</QING_Behavior_Eat>
+  <QING_Behavior_Direct>直接食用</QING_Behavior_Direct>
+  <QING_Behavior_Ingredient>用作食材</QING_Behavior_Ingredient>
+  <QING_Behavior_Extra>额外心情：{0}</QING_Behavior_Extra>
+  <QING_Behavior_Skip>排除心情：{0}</QING_Behavior_Skip>
+  <QING_Behavior_Goal>{1} × {0} · 奖励</QING_Behavior_Goal>
+  <QING_Behavior_Once>达成后移除计数器</QING_Behavior_Once>
+  <QING_Behavior_Loop>达成后重新累计</QING_Behavior_Loop>
+  <QING_Behavior_Hit>受击</QING_Behavior_Hit>
+  <QING_Behavior_Min>伤害 ≥ {0}</QING_Behavior_Min>
+  <QING_Behavior_Max>伤害 ≤ {0}</QING_Behavior_Max>
+  <QING_Behavior_Times>最多{0}次</QING_Behavior_Times>
+  <QING_Behavior_Death>死亡触发</QING_Behavior_Death>
+  <QING_Behavior_Consume>移除来源特性</QING_Behavior_Consume>
+  <QING_Behavior_Deferred>以下移除效果仅在尸变成功后执行</QING_Behavior_Deferred>
+  <QING_Behavior_Choose>以下为抽中概率，仍需满足生效条件</QING_Behavior_Choose>
+  <QING_Behavior_Colonist>仅殖民者</QING_Behavior_Colonist>
+  <QING_Behavior_Player>仅玩家派系</QING_Behavior_Player>
+  <QING_Behavior_Warning>提前{0}预警</QING_Behavior_Warning>
+  <QING_Behavior_Daily>每日</QING_Behavior_Daily>
+  <QING_Behavior_Cycle>每{0}尝试一次</QING_Behavior_Cycle>
+  <QING_Behavior_Options>随机抽取一项（{0}种）</QING_Behavior_Options>
+  <QING_Behavior_Ritual>仪式结算</QING_Behavior_Ritual>
+  <QING_Behavior_OrgOnly>仅组织者</QING_Behavior_OrgOnly>
+  <QING_Behavior_Quality>最低质量 {0}</QING_Behavior_Quality>
+  <QING_Behavior_Sacrifice>作为祭牲</QING_Behavior_Sacrifice>
+  <QING_Behavior_Down>爵位降低</QING_Behavior_Down>
+  <QING_Behavior_Up>爵位提升</QING_Behavior_Up>
+  <QING_Behavior_Drop>缴械</QING_Behavior_Drop>
+  <QING_Behavior_RandomDrop>从主武器和未锁定的穿戴物中随机卸下一件，包括普通衣物</QING_Behavior_RandomDrop>
+  <QING_Behavior_Ignite>点燃</QING_Behavior_Ignite>
+  <QING_Behavior_Push>击退{0}格</QING_Behavior_Push>
+  <QING_Behavior_Leech>吸血</QING_Behavior_Leech>
+  <QING_Behavior_Portion>伤害的{0}</QING_Behavior_Portion>
+  <QING_Behavior_Cap>每次上限 {0}</QING_Behavior_Cap>
+  <QING_Behavior_Melee>近战</QING_Behavior_Melee>
+  <QING_Behavior_Ranged>远程</QING_Behavior_Ranged>
+  <QING_Behavior_Different>不同文化</QING_Behavior_Different>
+  <QING_Behavior_Part>随机部位</QING_Behavior_Part>
+  <QING_Behavior_CheckImmune>检查免疫</QING_Behavior_CheckImmune>
+  <QING_Behavior_Threshold>命中{0}次造成{1}伤害</QING_Behavior_Threshold>
+  <QING_Behavior_Separate>各项独立判定</QING_Behavior_Separate>
+  <QING_Behavior_Shared>各项共用一次概率判定</QING_Behavior_Shared>
+  <QING_Behavior_Attack>命中并造成伤害</QING_Behavior_Attack>
+  <QING_Behavior_Self>自身</QING_Behavior_Self>
+  <QING_Behavior_Attacker>攻击者</QING_Behavior_Attacker>
+  <QING_Behavior_Organizer>组织者</QING_Behavior_Organizer>
+  <QING_Behavior_Participants>全体参与者</QING_Behavior_Participants>
+  <QING_Behavior_Severity>强度 {0}</QING_Behavior_Severity>
+  <QING_Behavior_PerDmg>每点伤害额外 {0}</QING_Behavior_PerDmg>
+  <QING_Behavior_Replace>替换原状态</QING_Behavior_Replace>
+  <QING_Behavior_Remove>移除{0}</QING_Behavior_Remove>
+  <QING_Behavior_Heal>治疗 {0}</QING_Behavior_Heal>
+  <QING_Behavior_Tend>包扎伤口</QING_Behavior_Tend>
+  <QING_Behavior_Explosion>半径{0}格爆炸，基础伤害 {1}</QING_Behavior_Explosion>
+  <QING_Behavior_Genes>随机基因 × {0}</QING_Behavior_Genes>
+  <QING_Behavior_NoAppearance>（不含外貌）</QING_Behavior_NoAppearance>
+  <QING_Behavior_Traits>随机特性 × {0}</QING_Behavior_Traits>
+  <QING_Behavior_Change>转为{0}</QING_Behavior_Change>
+  <QING_Behavior_Incident>尝试触发{0}</QING_Behavior_Incident>
+  <QING_Behavior_Honor>荣誉 {0}</QING_Behavior_Honor>
+  <QING_Behavior_XP>技能经验 +{0}</QING_Behavior_XP>
+  <QING_Behavior_Level>技能等级 +{0}</QING_Behavior_Level>
+  <QING_Behavior_Divide>分裂数量 {0}</QING_Behavior_Divide>
+  <QING_Behavior_Rise>复活延迟 {0}</QING_Behavior_Rise>
+  <QING_Behavior_Shambler>尸变延迟 {0}</QING_Behavior_Shambler>
+  <QING_Behavior_Research>异象研究 +{0}</QING_Behavior_Research>
+  <QING_Behavior_Advanced>（高级）</QING_Behavior_Advanced>
+  <QING_Behavior_Basic>（基础）</QING_Behavior_Basic>
+  <QING_Behavior_Dev>演进模式下最多获得{0}点发展点，不超过本次改革所需</QING_Behavior_Dev>
+  <QING_Behavior_Will>派系好感变化 {0}</QING_Behavior_Will>
+  <QING_Behavior_Grow>半径{0}格内催熟植物</QING_Behavior_Grow>
+  <QING_Behavior_Refresh>刷新技能冷却</QING_Behavior_Refresh>
+  <QING_Behavior_Focus>恢复精神力</QING_Behavior_Focus>
+  <QING_Behavior_Weapon>提升武器品质</QING_Behavior_Weapon>
+  <QING_Behavior_Quest>尝试生成随机任务</QING_Behavior_Quest>
+  <QING_Behavior_Convert>转向仪式所属文化</QING_Behavior_Convert>
+  <QING_Behavior_Inspiration>尝试获得随机灵感</QING_Behavior_Inspiration>
+  <QING_Behavior_Allies>友方</QING_Behavior_Allies>
+  <QING_Behavior_Enemies>敌方</QING_Behavior_Enemies>
+  <QING_Behavior_Organic>仅有机生物</QING_Behavior_Organic>
+  <QING_Behavior_Visitors>访客到来</QING_Behavior_Visitors>
+  <QING_Behavior_Raid>敌方袭击</QING_Behavior_Raid>
+  <QING_Behavior_Flare>太阳耀斑</QING_Behavior_Flare>
+  <QING_Behavior_Join>流浪者加入</QING_Behavior_Join>
+  <QING_Behavior_Radius>半径{0}格</QING_Behavior_Radius>
+  <QING_Behavior_Space>身处太空</QING_Behavior_Space>
+  <QING_Behavior_Mental>处于精神状态</QING_Behavior_Mental>
+  <QING_Behavior_Scars>按有旧伤的不同部位计数</QING_Behavior_Scars>
+  <QING_Behavior_Permanent>逐道计算永久性伤疤</QING_Behavior_Permanent>
+  <QING_Behavior_Naked>未穿戴衣物</QING_Behavior_Naked>
+  <QING_Behavior_Drafted>征召中</QING_Behavior_Drafted>
+  <QING_Behavior_Dark>黑暗环境</QING_Behavior_Dark>
+  <QING_Behavior_Rain>降雨</QING_Behavior_Rain>
+  <QING_Behavior_Mood>心情 ≥ {0}</QING_Behavior_Mood>
+  <QING_Behavior_Season>按季节切换</QING_Behavior_Season>
+  <QING_Behavior_Hour>当地时间 {0}时至{1}时</QING_Behavior_Hour>
+  <QING_Behavior_CountMental>按处于精神状态的同伴人数分档</QING_Behavior_CountMental>
+  <QING_Behavior_Job>执行玩家强制指定的工作</QING_Behavior_Job>
+  <QING_Behavior_Nearby>{0}格内有机械体</QING_Behavior_Nearby>
+  <QING_Behavior_Sick>生病或受伤时</QING_Behavior_Sick>
+  <QING_Behavior_Kill>击杀后</QING_Behavior_Kill>
+  <QING_Behavior_Duration>设置持续时间 {0}</QING_Behavior_Duration>
+  <QING_Behavior_Low>心情 ≤ {0}</QING_Behavior_Low>
+  <QING_Behavior_Colony>殖民地特性：{0}</QING_Behavior_Colony>
+  <QING_Behavior_Map>同一地图</QING_Behavior_Map>
+  <QING_Behavior_Everyone>不限阵营</QING_Behavior_Everyone>
+  <QING_Behavior_Slaves>仅奴隶</QING_Behavior_Slaves>
+  <QING_Behavior_OwnMech>自身控制的机械体</QING_Behavior_OwnMech>
+  <QING_Behavior_Mechs>机械体</QING_Behavior_Mechs>
+  <QING_Behavior_Child>儿童</QING_Behavior_Child>
+  <QING_Behavior_Include>含自身</QING_Behavior_Include>
+  <QING_Behavior_Other>不含自身</QING_Behavior_Other>
+  <QING_Behavior_Condition>生效条件</QING_Behavior_Condition>
+  <QING_Behavior_Dynamic>状态切换</QING_Behavior_Dynamic>
+  <QING_Behavior_Invert>不满足：{0}</QING_Behavior_Invert>
+  <QING_Behavior_Stages>共{0}档</QING_Behavior_Stages>
+  <QING_Behavior_Corpses>尸体</QING_Behavior_Corpses>
+  <QING_Behavior_Range>范围计数</QING_Behavior_Range>
+  <QING_Behavior_Limit>单次伤害限制</QING_Behavior_Limit>
+  <QING_Behavior_Floor>自身单次承伤下限 {0}</QING_Behavior_Floor>
+  <QING_Behavior_Ceiling>上限 {0}</QING_Behavior_Ceiling>
+  <QING_Behavior_Restricted>仅限指定伤害类型</QING_Behavior_Restricted>
+  <QING_Behavior_Recover>恢复间隔 {0}</QING_Behavior_Recover>
+  <QING_Behavior_Reset>每{0}重置次数</QING_Behavior_Reset>
+  <QING_Behavior_Exhaust>耗尽后冷却 {0}</QING_Behavior_Exhaust>
+  <QING_Behavior_Shield>护盾充能</QING_Behavior_Shield>
+  <QING_Behavior_ShieldStats>基础容量 {0} · 每秒恢复 {1}</QING_Behavior_ShieldStats>
+  <QING_Behavior_ShieldWait>充能延迟 {0} · 破盾冷却 {1}</QING_Behavior_ShieldWait>
+  <QING_Behavior_Psy>精神力恢复</QING_Behavior_Psy>
+  <QING_Behavior_Below>精神力低于{0}时</QING_Behavior_Below>
+  <QING_Behavior_Rate>每{0}恢复{1}</QING_Behavior_Rate>
+  <QING_Behavior_Repair>自动修理</QING_Behavior_Repair>
+  <QING_Behavior_Weapons>武器</QING_Behavior_Weapons>
+  <QING_Behavior_Clothes>服装</QING_Behavior_Clothes>
+  <QING_Behavior_Healing>自愈</QING_Behavior_Healing>
+  <QING_Behavior_Regrow>部位再生检查间隔 {0}</QING_Behavior_Regrow>
+  <QING_Behavior_Hover>悬浮</QING_Behavior_Hover>
+  <QING_Behavior_Move>可通行地形的移动消耗 {0}</QING_Behavior_Move>
+  <QING_Behavior_Water>水面行动</QING_Behavior_Water>
+  <QING_Behavior_Shallow>限浅水</QING_Behavior_Shallow>
+  <QING_Behavior_Dry>免受湿身影响</QING_Behavior_Dry>
+  <QING_Behavior_Habit>习惯积累</QING_Behavior_Habit>
+  <QING_Behavior_Grace>中断宽限 {0}</QING_Behavior_Grace>
+  <QING_Mech_MoodBehavior>社交行为</QING_Mech_MoodBehavior>
+  <QING_Mech_MoodFood>进食心情</QING_Mech_MoodFood>
+  <QING_Behavior_DeathRise>死亡触发 · 复生或尸变</QING_Behavior_DeathRise>
+  <QING_Behavior_DeathWhen>持有者死亡时触发。来源特性须生效，且能确定死亡地图和位置。</QING_Behavior_DeathWhen>
+  <QING_Behavior_Active>当前生效</QING_Behavior_Active>
+  <QING_Behavior_Inactive>当前未生效</QING_Behavior_Inactive>
+  <QING_Behavior_UsesLeft>剩余 {0} 次</QING_Behavior_UsesLeft>
+  <QING_Behavior_ImmuneList>免疫 · {0} 项健康状态</QING_Behavior_ImmuneList>
+  <QING_Behavior_While>拥有「{0}」状态时</QING_Behavior_While>
+  <QING_Behavior_StageNumber>第 {0} 阶段</QING_Behavior_StageNumber>
+  <QING_Behavior_MentalShield>精神状态免疫</QING_Behavior_MentalShield>
+  <QING_Behavior_AllStates>全部精神状态</QING_Behavior_AllStates>
+  <QING_Behavior_Ignition>起火概率 {0}</QING_Behavior_Ignition>
+  <QING_Behavior_WeatherChange>天气转为{0}</QING_Behavior_WeatherChange>
+  <QING_Behavior_NextEffect>下一阶段 · {0}</QING_Behavior_NextEffect>
+  <QING_Behavior_Transform>转化延迟 {0}</QING_Behavior_Transform>
+  <QING_Behavior_Humanlike>类人目标</QING_Behavior_Humanlike>
+  <QING_Behavior_Animals>动物</QING_Behavior_Animals>
+  <QING_Behavior_Aura>光环</QING_Behavior_Aura>
+  <QING_Behavior_Allowed>仅限 {0}</QING_Behavior_Allowed>
+  <QING_Behavior_Blocked>排除 {0}</QING_Behavior_Blocked>
+  <QING_Behavior_Absorption>每点能量吸收 {0} 点伤害</QING_Behavior_Absorption>
+  <QING_Behavior_BreakEffect>破盾时触发\n{0}</QING_Behavior_BreakEffect>
+  <QING_Behavior_DisableNeed>无需满足{0}需求</QING_Behavior_DisableNeed>
+  <QING_Behavior_Attached>关联健康状态</QING_Behavior_Attached>
+  <QING_Behavior_Either> 或 </QING_Behavior_Either>
+  <QING_Behavior_Resonance>共鸣</QING_Behavior_Resonance>
+  <QING_Behavior_ResonanceEffect>共鸣效果</QING_Behavior_ResonanceEffect>
+  <QING_Behavior_HitEffect>受击效果</QING_Behavior_HitEffect>
+  <QING_Behavior_AfterDamage>按单次结算后的实际伤害判定。持有者须在场且存活。</QING_Behavior_AfterDamage>
+  <QING_Behavior_AnyHit>无额外伤害门槛</QING_Behavior_AnyHit>
+  <QING_Behavior_DefaultStage>未触发</QING_Behavior_DefaultStage>
+  <QING_Behavior_TriggeredStage>触发时</QING_Behavior_TriggeredStage>
+  <QING_Behavior_Window>判定有效期 {0}</QING_Behavior_Window>
+  <QING_Behavior_Needs>需求恢复</QING_Behavior_Needs>
+  <QING_Behavior_OneWound>每{0}尝试治疗一处伤口，基础治疗量 {1}</QING_Behavior_OneWound>
+  <QING_Behavior_AllWounds>每{0}尝试治疗各处伤口，基础治疗量 {1}</QING_Behavior_AllWounds>
+  <QING_Behavior_TendAt>同时包扎可处理的伤口，质量 {0}</QING_Behavior_TendAt>
+  <QING_Behavior_TendHit>受伤后尝试包扎，质量 {0}</QING_Behavior_TendHit>
+  <QING_Behavior_AboveCap>仅超出上限时消耗次数</QING_Behavior_AboveCap>
+  <QING_Behavior_Unlimited>不限次数</QING_Behavior_Unlimited>
+  <QING_Behavior_Overflow>破盾时超出剩余容量的伤害仍会穿透</QING_Behavior_Overflow>
+  <QING_Behavior_Reflect>每拦截 1 点伤害，向攻击者施加 {0}，强度 {1}</QING_Behavior_Reflect>
+  <QING_Behavior_OnLimit>触发时自身获得 {0} × {1}</QING_Behavior_OnLimit>
+  <QING_Behavior_RemoveOnEnd>耗尽时移除 {0}</QING_Behavior_RemoveOnEnd>
+  <QING_Behavior_OnEnd>耗尽效果\n{0}</QING_Behavior_OnEnd>
+  <QING_Behavior_Regeneration>再生强度 {0}，可修复伤口和缺失部位</QING_Behavior_Regeneration>
+  <QING_Behavior_SameTarget>对同一目标累计</QING_Behavior_SameTarget>
+  <QING_Behavior_Strike>落雷</QING_Behavior_Strike>
+  <QING_Behavior_Single>仅目标</QING_Behavior_Single>
+  <QING_Behavior_Stun>眩晕 {0}</QING_Behavior_Stun>
+  <QING_Behavior_Hemogen>血原质基因活跃时获得 {0} 点血原质</QING_Behavior_Hemogen>
+  <QING_Behavior_MoodDelta>基础心情 {0}</QING_Behavior_MoodDelta>
+  <QING_Behavior_AllSkills>全部技能</QING_Behavior_AllSkills>
+  <QING_Behavior_DestroyCorpse>摧毁尸体</QING_Behavior_DestroyCorpse>
+  <QING_Behavior_Factionless>无阵营</QING_Behavior_Factionless>
+  <QING_Behavior_Manhunter>尝试进入猎杀人类状态</QING_Behavior_Manhunter>
+  <QING_Behavior_Upgrade>武器品质提升 {0} 级，上限为{1}</QING_Behavior_Upgrade>
+  <QING_Behavior_CountCap>最多计入 {0}</QING_Behavior_CountCap>
+  <QING_Behavior_CountFrom>数量 ≥ {0}</QING_Behavior_CountFrom>
+  <QING_Behavior_CheckEvery>每 {0} 检查一次</QING_Behavior_CheckEvery>
+  <QING_Behavior_LevelStep>每次检查最多上升 {0} 层或下降 {1} 层</QING_Behavior_LevelStep>
+  <QING_Behavior_Fade>每次检查强度最多下降 {0}</QING_Behavior_Fade>
+  <QING_Behavior_Load>装备和背包负重</QING_Behavior_Load>
+  <QING_Behavior_Kilograms>负重 ≥ {0} 千克</QING_Behavior_Kilograms>
+  <QING_Behavior_Penetration>近战主攻击护甲穿透 +{0}</QING_Behavior_Penetration>
+  <QING_Behavior_Masters>同地图奴隶主人数</QING_Behavior_Masters>
+  <QING_Behavior_Indoors>累计室内时间，离开超过 {0} 后重置</QING_Behavior_Indoors>
+  <QING_Behavior_FromTime>累计 ≥ {0}</QING_Behavior_FromTime>
+  <QING_Behavior_Decay>点数消散</QING_Behavior_Decay>
+  <QING_Behavior_LoseOne>每{0}减少 1 点</QING_Behavior_LoseOne>
+  <QING_Behavior_ResetGain>增加时重新计时</QING_Behavior_ResetGain>
+  <QING_Behavior_Reach>{0}达到 {1} 点</QING_Behavior_Reach>
+  <QING_Behavior_OncePerStatus>本次状态消失前仅触发一次</QING_Behavior_OncePerStatus>
+  <QING_Behavior_BlankTraits>空白特性</QING_Behavior_BlankTraits>
+  <QING_Behavior_Accumulate>再次施加时强度叠加，持续时间不刷新</QING_Behavior_Accumulate>
+  <QING_Behavior_RefreshDuration>再次施加时刷新持续时间</QING_Behavior_RefreshDuration>
+  <QING_Behavior_Grudge>恩怨与战斗</QING_Behavior_Grudge>
+  <QING_Behavior_SocialScale>正面社交记忆的好感变化 ×{0}，负面 ×{1}。“被辜负”除外。</QING_Behavior_SocialScale>
+  <QING_Behavior_GrudgeEffect>对好感 ≤ {0} 的仇人，造成的伤害 ×{1}，为其治疗的基础质量 ×{2}。悬停特性可查看最恨和最感激的人。</QING_Behavior_GrudgeEffect>
+  <QING_Behavior_Radiate>情绪辐振</QING_Behavior_Radiate>
+  <QING_Behavior_RadiateScope>同地图在场的自由殖民者向玩家阵营角色传递情绪。持有者互不影响，多人只取最差一档。</QING_Behavior_RadiateScope>
+  <QING_Behavior_RadiateStages>处于精神状态时优先，心情 {7}。其余按来源心情分档。\n高于 {0} 时 {3}\n高于 {1} 至 {0} 时 {4}\n高于 {2} 至 {1} 时 {5}\n不高于 {2} 时 {6}</QING_Behavior_RadiateStages>
+  <QING_Behavior_AgeTalk>闲聊与年龄</QING_Behavior_AgeTalk>
+  <QING_Behavior_LifeGap>闲聊时比较双方从成年到预期寿命的进度。进度相同时心情 +{0}，差距越大越低，最低 −{0}。持续 {1}，再次触发刷新。</QING_Behavior_LifeGap>
+  <QING_Behavior_RiseCost>触发时即消耗特性。尸体被毁等原因可能导致复活失败，失败也不返还。</QING_Behavior_RiseCost>
+  <QING_Behavior_StunRule>近战造成实际伤害时，每次攻击只判定一次击晕。</QING_Behavior_StunRule>
+  <QING_Behavior_SelfMental>尝试使自身进入「{0}」</QING_Behavior_SelfMental>
+</LanguageData>

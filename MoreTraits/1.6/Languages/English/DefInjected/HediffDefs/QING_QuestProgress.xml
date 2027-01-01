@@ -1,0 +1,15 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!-- 1.7 中文来源 MoreTraits/1.7/Defs/HediffDefs/QING_QuestProgress.xml -->
+
+	<!-- EN: 荣耀之路 -->
+	<QING_Hediff_QuestRewardDemo.label>Path of Glory</QING_Hediff_QuestRewardDemo.label>
+	<!-- EN: 演示「组件组合 + 通用奖励」能力的示例状态：任务进度组件提供成长阶段，周期性效果组件每天发放一次治疗奖励。 -->
+	<QING_Hediff_QuestRewardDemo.description>This example combines quest progress with daily healing. Quests determine the current stage, and a periodic effect heals the bearer once a day.</QING_Hediff_QuestRewardDemo.description>
+	<!-- EN: ✩称号 - 任务新星✩ -->
+	<QING_Hediff_QuestRewardDemo.comps.0.stages.0.message>✩Title - Quest Rising Star✩</QING_Hediff_QuestRewardDemo.comps.0.stages.0.message>
+	<!-- EN: ✩称号 - 任务大师✩ -->
+	<QING_Hediff_QuestRewardDemo.comps.0.stages.1.message>✩Title - Quest Master✩</QING_Hediff_QuestRewardDemo.comps.0.stages.1.message>
+	<!-- EN: ✩称号 - 传奇佣兵✩ -->
+	<QING_Hediff_QuestRewardDemo.comps.0.stages.2.message>✩Title - Legendary Mercenary✩</QING_Hediff_QuestRewardDemo.comps.0.stages.2.message>
+</LanguageData>

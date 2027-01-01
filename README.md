@@ -15,7 +15,7 @@ RimWorld 特性合集类模组的正式开发工程。底层相对一代完全�
 | 作者 | 青茗 |
 | 支持版本 | RimWorld 1.6、1.7（1.7 为当前开发目标） |
 | 工坊 ID | 3660313939 |
-| 当前内容版本 | 2.7.1（正文见 `MoreTraits/About/About.xml`） |
+| 当前内容版本 | 2.7.3（正文见 `MoreTraits/About/About.xml`） |
 | 必需依赖 | Harmony（`brrainz.harmony`） |
 | DLC | 生物科技（Biotech）是唯一的硬性依赖；皇权、文化、异象、奥德赛均可不加载，只是会失去相应的联动特性与机制 |
 
@@ -66,16 +66,16 @@ powershell -NoProfile -File .\deploy.ps1
 | 从玩法问题定位源码、配置和存档入口 | [源码架构地图](source/ARCHITECTURE.md) |
 | 目录约定、LoadFolders、源码分层 | [AGENTS.md](AGENTS.md) §3、§6 |
 | 新内容该用哪档技术（纯 Def / UnityStubs / Waylith） | [AGENTS.md](AGENTS.md) §2.6 |
-| 引擎能做到什么、渲染天花板在哪 | [AGENTS.md](AGENTS.md) §2.5、[1.7特效华丽化指南.md](1.7特效华丽化指南.md) |
+| 怎样分析性能、选择并行计算与渲染方案 | [AGENTS.md](AGENTS.md) §2.5、[1.7Waylith 新引擎特性指南.md](1.7Waylith%20新引擎特性指南.md) |
 | 编码、命名、BOM、Harmony 规范 | [AGENTS.md](AGENTS.md) §5 |
 | 查 1.7 原版 API 的正确姿势 | [AGENTS.md](AGENTS.md) §7 |
-| 加特性 / 写补丁 / 写 Def 的具体流程 | [特性开发](.dsh/skills/trait-development/SKILL.md)、[机制实现](.dsh/skills/rimworld-implementation/SKILL.md) |
+| 加特性 / 写补丁 / 写 Def 的具体流程 | [新增特性全流程](.dsh/skills/trait-development/references/trait-def.md)、[双栏写法](.dsh/skills/trait-writing/SKILL.md)、[机制实现](.dsh/skills/rimworld-implementation/SKILL.md) |
 | 交付前自检清单 | [构建与交付](.dsh/skills/build-and-review/SKILL.md) |
 
 ## 文档与规则
 
 - [AGENTS.md](AGENTS.md) —— **唯一事实源**：路径、版本号、命令、制作铁律。改完任何东西先同步这里。
-- [1.7特效华丽化指南.md](1.7特效华丽化指南.md) —— 1.7 视觉特效在 Vulkan / Slang 栈上的实际能力与选型。
+- [1.7Waylith 新引擎特性指南.md](1.7Waylith%20新引擎特性指南.md) —— Waylith 性能分析、并行任务、着色器与角色动画的项目用例和验证方法。
 - [.dsh/skills/](.dsh/skills/) —— 项目技能：加特性、写补丁、写 Def、翻译、部署、自检。工作流沿用 RIPER-5（研究 → 创新 → 规划 → 执行 → 审查），未获批准不得动手改代码。
 - [策划案/](策划案/) —— 需求与设计；注意策划案可能过时，主人当场提出的需求优先级最高。
 - [可学习mod/](可学习mod/) —— 第三方模组的完整实现，遇到「别人是怎么做的」这类问题时从这里找。

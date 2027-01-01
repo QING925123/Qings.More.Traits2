@@ -1,0 +1,22 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!-- 1.7 中文来源 MoreTraits/1.7/Defs/JobDefs/QING_BestFriend.xml -->
+
+	<!-- EN: 正在向TargetA倾诉心事。 -->
+	<QING_WEZY_Job_Talk.reportString>Confiding in TargetA.</QING_WEZY_Job_Talk.reportString>
+
+	<!-- EN: 正在为TargetA梳理毛发。 -->
+	<QING_WEZY_Job_Brush.reportString>Brushing TargetA's fur.</QING_WEZY_Job_Brush.reportString>
+
+	<!-- EN: 正在为TargetA整理羽毛。 -->
+	<QING_WEZY_Job_Preen.reportString>Smoothing TargetA's feathers.</QING_WEZY_Job_Preen.reportString>
+
+	<!-- EN: 正在为TargetA擦拭鳞片。 -->
+	<QING_WEZY_Job_Scales.reportString>Cleaning TargetA's scales.</QING_WEZY_Job_Scales.reportString>
+
+	<!-- EN: 正在悉心照料TargetA。 -->
+	<QING_WEZY_Job_Care.reportString>Caring for TargetA.</QING_WEZY_Job_Care.reportString>
+
+	<!-- EN: 正在墓前看望挚友。 -->
+	<QING_WEZY_Job_Visit.reportString>Visiting a dear friend’s grave.</QING_WEZY_Job_Visit.reportString>
+</LanguageData>

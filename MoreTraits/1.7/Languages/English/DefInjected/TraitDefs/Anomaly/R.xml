@@ -1,0 +1,28 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<!-- MoreTraits/1.7/Defs/TraitDefs/Anomaly/R.xml -->
+	<!-- EN: 灵体化 -->
+	<QING_LTH.degreeDatas.0.label>Spirit Form</QING_LTH.degreeDatas.0.label>
+	<!-- EN: 霍拉克斯的低语在{PAWN_nameDef}的存在深处凿开了一道裂隙。从此，{PAWN_pronoun}的躯体开始向某种介于物质与虚化之间的“灵质”状态缓慢漂移——皮肤下偶尔闪过半透明的暗影。这种变化带来了弱于食尸鬼、却违背常理的再生能力：轻伤以肉眼可见的速度弥合，断肢也需数日才能重新凝出模糊的轮廓。 -->
+	<QING_LTH.degreeDatas.0.description>The whispers of Horax opened a rift deep within {PAWN_nameDef}. Ever since, {PAWN_possessive} body has been slowly turning to ectoplasm, somewhere between flesh and phantom. Translucent shadows sometimes flicker beneath the skin. Regeneration is slower than a ghoul's, but still defies nature. Small cuts close before your eyes. It takes days for even the hazy outline of a severed limb to reappear.</QING_LTH.degreeDatas.0.description>
+	<!-- EN: 灵体捕手 -->
+	<QING_LTBS.degreeDatas.0.label>Spirit Catcher</QING_LTBS.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}的双手似乎只对非实体有效，{PAWN_pronoun}能轻松禁锢灵能生物，却连醉汉的衣角都抓不住。 -->
+	<QING_LTBS.degreeDatas.0.description>{PAWN_nameDef}'s hands seem to work only on things without substance. {PAWN_pronoun} can pin down a psychic creature with ease, yet can't even catch the hem of a drunk's coat.</QING_LTBS.degreeDatas.0.description>
+	<!-- EN: 「击杀」异象实体可提升心情。\n阻止金属怪形植入。\n可能陷入猎杀实体的精神状态（平均间隔60天）。 -->
+	<QING_LTBS.modExtensions.0.description>「Kill」 Killing entities improves mood.\nBlocks metalhorror implantation.</QING_LTBS.modExtensions.0.description>
+	<!-- EN: 击杀 -->
+	<QING_LTBS.modExtensions.0.keywords.0.label>Killing</QING_LTBS.modExtensions.0.keywords.0.label>
+	<!-- EN: 「击杀」 -->
+	<QING_LTBS.modExtensions.0.keywords.0.heading>"Killing"</QING_LTBS.modExtensions.0.keywords.0.heading>
+	<!-- EN: 盛装祭品 -->
+	<QING_SZJP.degreeDatas.0.label>Gilded Offering</QING_SZJP.degreeDatas.0.label>
+	<!-- EN: 可怜的{PAWN_nameDef}被推上祭坛的时候，所有人都在笑。因为{PAWN_pronoun}让这场献祭看起来太完美了。完美的祷词、完美的跪姿、完美的时间点。但没有人知道{PAWN_nameDef}在仪式前的辗转反侧，反复在麻木的练习明天该怎么倒下去才好看。好在因缘际会，这场狂热的献祭被外来者的袭击打断了，{PAWN_nameDef}逃了出来。 -->
+	<QING_SZJP.degreeDatas.0.description>Everyone was smiling as they pushed poor {PAWN_nameDef} onto the altar. What a perfect sacrifice {PAWN_pronoun} made. The prayer, the way those knees bent, the timing. Perfect. Nobody knew that {PAWN_nameDef} had spent the night tossing and turning, rehearsing the fall over and over until it looked just right. As luck would have it, raiders interrupted the ceremony and {PAWN_nameDef} got away.</QING_SZJP.degreeDatas.0.description>
+	<!-- EN: {PAWN_nameDef}的盛大献祭让所有参与者心情愉悦。 -->
+	<QING_SZJP.modExtensions.0.sacrificeEffects.0.messageText>{PAWN_nameDef}'s grand sacrifice leaves every participant in good spirits.</QING_SZJP.modExtensions.0.sacrificeEffects.0.messageText>
+	<!-- EN: 祭牲 -->
+	<QING_SZJP.modExtensions.1.keywords.0.label>Sacrifice</QING_SZJP.modExtensions.1.keywords.0.label>
+	<!-- EN: 「祭牲」 -->
+	<QING_SZJP.modExtensions.1.keywords.0.heading>"Sacrifice"</QING_SZJP.modExtensions.1.keywords.0.heading>
+</LanguageData>

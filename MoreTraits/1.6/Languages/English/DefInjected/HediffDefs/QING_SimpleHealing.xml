@@ -1,0 +1,24 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!-- 1.7 中文来源 MoreTraits/1.7/Defs/HediffDefs/QING_SimpleHealing.xml -->
+
+	<!-- EN: 偏析修复 -->
+	<QING_Hediff_SegregationRepair.label>Segregation Repair</QING_Hediff_SegregationRepair.label>
+	<!-- EN: 相位偏析装甲超载运转中。受损组织正被临时置换为平行相位中的完好副本，伤口以违背常理的方式逆向愈合，缺失的肢体在像素化闪烁中重新凝实。此次承受的伤害越高，修复持续时间越长。（不包括疤痕修复） -->
+	<QING_Hediff_SegregationRepair.description>Phase segregation armour is in overdrive. Intact tissue from a parallel phase replaces damaged flesh. Wounds close in reverse and missing limbs flicker back into existence. Heavier hits prolong the repair process. Scars remain.</QING_Hediff_SegregationRepair.description>
+
+	<!-- EN: 器官再生 -->
+	<QING_Hediff_OrganRegeneration.label>Organ Regeneration</QING_Hediff_OrganRegeneration.label>
+	<!-- EN: 植入的修复纳米机械正在肉仆体内缓慢工作，重建缺失或受损的器官。这个过程需要大量时间，每天尝试恢复10%器官耐久。 -->
+	<QING_Hediff_OrganRegeneration.description>Repair nanomachines slowly rebuild the flesh servant's missing or damaged organs. Each day they attempt to restore 10% of an organ's health.</QING_Hediff_OrganRegeneration.description>
+
+	<!-- EN: 猩红血酿 -->
+	<Mysteriouspotion_ScarletBloodBrewing.label>Scarlet Blood Brew</Mysteriouspotion_ScarletBloodBrewing.label>
+	<!-- EN: 饮用后血管微微泛红，心跳加速，大脑一片混沌，伤口凝血速度显著提升。 -->
+	<Mysteriouspotion_ScarletBloodBrewing.description>The drinker's veins turn red, their heart races and their thoughts grow hazy. Blood clots much faster.</Mysteriouspotion_ScarletBloodBrewing.description>
+
+	<!-- EN: 烈焰修复 -->
+	<QING_Hediff_FlameRestoration.label>Flame Restoration</QING_Hediff_FlameRestoration.label>
+	<!-- EN: 受到火焰伤害刺激，身体激发修复功能 -->
+	<QING_Hediff_FlameRestoration.description>Fire damage triggers the body's repair response.</QING_Hediff_FlameRestoration.description>
+</LanguageData>

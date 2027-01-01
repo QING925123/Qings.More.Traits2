@@ -1,5 +1,0 @@
-﻿<?xml version="1.0" encoding="UTF-8"?>
-<LanguageData>
-	<QING_Ability_DigitalAnalysis.description>You or another humanlike pawn gain 100 percentage points of ranged critical hit chance for 200 seconds. Range: 8 cells. Critical hits deal 1.5 times normal damage.\n\nCast time: 1 second. Cooldown: 10 days.</QING_Ability_DigitalAnalysis.description>
-	<QING_Ability_TimeAcceleration.description>Immediately resets ability cooldowns on another humanlike pawn of your faction, except for Time Acceleration. Range: 10 cells. The target must have at least one eligible ability on cooldown.\n\nCast time: 10 seconds. Cooldown: 15 days.</QING_Ability_TimeAcceleration.description>
-</LanguageData>

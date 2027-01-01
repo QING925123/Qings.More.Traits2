@@ -105,6 +105,22 @@ public partial class Qing_Mod
         bool changed = QingUIControls.Toggle(NextBlock(listing, QingTheme.RowH),
             "QING_Settings_AllFx".Translate(), ref Settings.ShowAllFx, "QING_Settings_AllFx_Desc");
         changed |= QingUIControls.Toggle(NextBlock(listing, QingTheme.RowH),
+            "QING_Settings_AdvancedFx".Translate(), ref Settings.AdvancedFx, "QING_Settings_AdvancedFx_Desc");
+        changed |= QingUIControls.Toggle(NextBlock(listing, QingTheme.RowH),
+            "QING_Settings_CustomShaderFx".Translate(), ref Settings.CustomShaderFx, "QING_Settings_CustomShaderFx_Desc");
+        int level = AbilityFxQuality.Normalize(Settings.FxQuality);
+        string qualityKey = level switch
+        {
+            0 => "QING_Settings_FxLow", 2 => "QING_Settings_FxHigh",
+            3 => "QING_Settings_FxUltra", _ => "QING_Settings_FxStandard"
+        };
+        if (Widgets.ButtonText(NextBlock(listing, QingTheme.RowH),
+            "QING_Settings_FxQuality".Translate(qualityKey.Translate().ToString()).ToString()))
+        {
+            Settings.FxQuality = (level + 1) % 4;
+            changed = true;
+        }
+        changed |= QingUIControls.Toggle(NextBlock(listing, QingTheme.RowH),
             "QING_Settings_ActiveFx".Translate(), ref Settings.ShowActiveFx);
         changed |= QingUIControls.Toggle(NextBlock(listing, QingTheme.RowH),
             "QING_Settings_PassiveFx".Translate(), ref Settings.ShowPassiveFx, "QING_Settings_PassiveFx_Desc");
@@ -122,7 +138,14 @@ public partial class Qing_Mod
         DrawSectionHeader(listing, "QING_Settings_ActiveFx".Translate());
         foreach (var def in activeRows)
             changed |= DrawEffectChoice(listing, def.defName, def.label);
-        if (changed) WriteSettings();
+        if (changed)
+        {
+            if (Current.Game != null && Find.Maps != null)
+                foreach (var map in Find.Maps)
+                    map.GetComponent<TraitDraftVisualDrawer>()?.AbilityEffects?.RefreshAnimations();
+            if (!Settings.AdvancedFx || !Settings.ShowAllFx) AbilityFxMaterials.Clear();
+            WriteSettings();
+        }
     }
 
     private static bool DrawEffectChoice(Listing_Standard listing, string id, string label)
@@ -134,15 +157,64 @@ public partial class Qing_Mod
         return true;
     }
 
+    private static void MechanismBindingButton(Rect rect, KeyBindingDef def, string label)
+    {
+        if (def == null || !QingUIControls.Button(rect, label.Translate(TraitMechanismHover.BindingLabel(def)).ToString()))
+            return;
+        var prefs = KeyPrefs.KeyPrefsData;
+        prefs.AddMissingDefaultBindings();
+        List<FloatMenuOption> options = [];
+        foreach (var slot in new[] { KeyPrefs.BindingSlot.A, KeyPrefs.BindingSlot.B })
+        {
+            string code = TraitMechanismHover.CodeLabel(prefs.GetBoundKeyCode(def, slot));
+            options.Add(new FloatMenuOption("QING_Mech_BindSlot".Translate(slot.ToString(), code).ToString(),
+                () => Find.WindowStack.Add(new MechanismBindingDialog(def, slot))));
+        }
+        options.Add(new FloatMenuOption("QING_Mech_ClearBinding".Translate().ToString(),
+            () => SaveMechanismBinding(def, KeyCode.None, KeyCode.None)));
+        options.Add(new FloatMenuOption("QING_Mech_ResetBinding".Translate().ToString(),
+            () => SaveMechanismBinding(def, def.defaultKeyCodeA, def.defaultKeyCodeB)));
+        Find.WindowStack.Add(new FloatMenu(options));
+    }
+
+    private static void SaveMechanismBinding(KeyBindingDef def, KeyCode a, KeyCode b)
+    {
+        var prefs = KeyPrefs.KeyPrefsData;
+        var other = def == TraitMechanismHover.Key ? TraitMechanismHover.PinKey : TraitMechanismHover.Key;
+        if (other != null && prefs.keyPrefs.TryGetValue(other, out var pair) &&
+            ((a != KeyCode.None && (pair.keyBindingA == a || pair.keyBindingB == a)) ||
+             (b != KeyCode.None && (pair.keyBindingA == b || pair.keyBindingB == b))))
+        {
+            Messages.Message("QING_Mech_KeyConflict".Translate(), MessageTypeDefOf.RejectInput, false);
+            return;
+        }
+        prefs.SetBinding(def, KeyPrefs.BindingSlot.A, a);
+        prefs.SetBinding(def, KeyPrefs.BindingSlot.B, b);
+        KeyPrefs.Save();
+    }
+
+    // 使用临时副本接收原版按键输入。取消时不写入，不清除其他操作的绑定。
+    private sealed class MechanismBindingDialog(KeyBindingDef def, KeyPrefs.BindingSlot selected)
+        : Dialog_DefineBinding(KeyPrefs.KeyPrefsData.Clone(), def, selected)
+    {
+        public override void PostClose()
+        {
+            base.PostClose();
+            if (keyPrefsData.GetBoundKeyCode(keyDef, slot) == KeyPrefs.KeyPrefsData.GetBoundKeyCode(keyDef, slot))
+                return;
+            SaveMechanismBinding(keyDef, keyPrefsData.GetBoundKeyCode(keyDef, KeyPrefs.BindingSlot.A),
+                keyPrefsData.GetBoundKeyCode(keyDef, KeyPrefs.BindingSlot.B));
+        }
+    }
+
     private void DrawDisplayOptions(Listing_Standard listing)
     {
         // ========== UI显示设置 ==========
         DrawSectionHeader(listing, "QING_Settings_UI_Title".Translate());
 
         // 使用菜单区域包裹UI显示设置
-        // 高度 = 10 行开关 × (RowH + GapS) + 段尾 GapM + 上下内边距 20
-        // （说明小字已撤除，比原来少 40；阅历排除开关已挪到「通用 → 年龄分段特性设置」）
-        Rect uiSettingsRect = NextBlock(listing, 424f);
+        // 两项快捷键各占一行，窄窗口也能显示第二个绑定。
+        Rect uiSettingsRect = NextBlock(listing, 538f + 3 * (QingTheme.RowH + QingTheme.GapS));
         QingUI.Panel(uiSettingsRect);
         Rect innerUIRect = uiSettingsRect.ContractedBy(15f, 10f);
 
@@ -252,6 +324,12 @@ public partial class Qing_Mod
         }
         uiListing.Gap(QingTheme.GapM);
 
+        if (QingUIControls.Toggle(uiListing.GetRect(QingTheme.RowH),
+            "QING_Settings_BioChamber".Translate(), ref Settings.ShowBioChamberOccupants,
+            "QING_Settings_BioChamber_Desc"))
+            WriteSettings();
+        uiListing.Gap(QingTheme.GapS);
+
         bool showLimitMote = Settings.ShowLimitDamageMote;
         QingUIControls.Toggle(uiListing.GetRect(QingTheme.RowH),
             "QING_Settings_ShowLimitDamageMote".Translate(),
@@ -262,6 +340,22 @@ public partial class Qing_Mod
             WriteSettings();
         }
 
+        uiListing.Gap(QingTheme.GapS);
+        if (QingUIControls.Toggle(uiListing.GetRect(QingTheme.RowH),
+            "QING_Mech_Auto".Translate(), ref Settings.ExpandTraitMechanisms, "QING_Mech_AutoTip"))
+            WriteSettings();
+        uiListing.Gap(QingTheme.GapS);
+        if (QingUIControls.Toggle(uiListing.GetRect(QingTheme.RowH),
+            "QING_Mech_DefaultPin".Translate(), ref Settings.PinTraitMechanismsByDefault, "QING_Mech_DefaultPinTip"))
+            WriteSettings();
+        uiListing.Gap(QingTheme.GapS);
+        MechanismBindingButton(uiListing.GetRect(QingTheme.RowH), TraitMechanismHover.Key, "QING_Mech_Bind");
+        uiListing.Gap(QingTheme.GapS);
+        MechanismBindingButton(uiListing.GetRect(QingTheme.RowH), TraitMechanismHover.PinKey, "QING_Mech_BindPin");
+        uiListing.Gap(QingTheme.GapS);
+        Settings.MechanismDelay = Widgets.HorizontalSlider(uiListing.GetRect(QingTheme.RowH),
+            Settings.MechanismDelay, 0.2f, 1.5f, true,
+            "QING_Mech_Delay".Translate(Settings.MechanismDelay.ToString("0.00")), roundTo: 0.05f);
         uiListing.End();
 
         listing.Gap(30f);

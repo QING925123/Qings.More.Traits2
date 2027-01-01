@@ -1,0 +1,62 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+    <QING_Explorer_Journal>探索手记</QING_Explorer_Journal>
+    <QING_Explorer_Insights>探索心得</QING_Explorer_Insights>
+    <QING_Explorer_Atlas>全部见闻</QING_Explorer_Atlas>
+    <QING_Explorer_Totals>属性汇总</QING_Explorer_Totals>
+    <QING_Explorer_All>全部心得</QING_Explorer_All>
+    <QING_Explorer_Earned>已获得</QING_Explorer_Earned>
+    <QING_Explorer_Pending>未获得</QING_Explorer_Pending>
+    <QING_Explorer_Milestones>远行历程</QING_Explorer_Milestones>
+    <QING_Explorer_Environments>特殊环境</QING_Explorer_Environments>
+    <QING_Explorer_Wonders>独特奇观</QING_Explorer_Wonders>
+    <QING_Explorer_Legacy>过往探索记录</QING_Explorer_Legacy>
+    <QING_Explorer_Summary>非家园地图 {0}    世界地块 {1}    生态群系 {2}    地块特征 {3}</QING_Explorer_Summary>
+    <QING_Explorer_Maps>非家园地图</QING_Explorer_Maps>
+    <QING_Explorer_Tiles>不同世界地块</QING_Explorer_Tiles>
+    <QING_Explorer_Biomes>生态群系</QING_Explorer_Biomes>
+    <QING_Explorer_Mutators>地块特征</QING_Explorer_Mutators>
+    <QING_Explorer_Landmarks>独特地标</QING_Explorer_Landmarks>
+    <QING_Explorer_Space>首次进入太空</QING_Explorer_Space>
+    <QING_Explorer_Open>点击查看探索手记</QING_Explorer_Open>
+    <QING_Explorer_Locate>定位</QING_Explorer_Locate>
+    <QING_Explorer_Empty>暂无符合条件的记录。</QING_Explorer_Empty>
+    <QING_Explorer_Mass>探索足迹 · 远行负重 +{0}</QING_Explorer_Mass>
+    <QING_Explorer_Travel>初次远行</QING_Explorer_Travel>
+    <QING_Explorer_Camp>风餐露宿</QING_Explorer_Camp>
+    <QING_Explorer_Home>四海为家</QING_Explorer_Home>
+    <QING_Explorer_Pack>跋山涉水</QING_Explorer_Pack>
+    <QING_Explorer_Learn>开阔眼界</QING_Explorer_Learn>
+    <QING_Explorer_Climate>冷暖自知</QING_Explorer_Climate>
+    <QING_Explorer_Terrain>熟悉地势</QING_Explorer_Terrain>
+    <QING_Explorer_Cold>极寒生存</QING_Explorer_Cold>
+    <QING_Explorer_Hot>酷暑生存</QING_Explorer_Hot>
+    <QING_Explorer_Jungle>丛林求生</QING_Explorer_Jungle>
+    <QING_Explorer_Under>地下探索</QING_Explorer_Under>
+    <QING_Explorer_Spring>沙海甘泉</QING_Explorer_Spring>
+    <QING_Explorer_Spa>温泉疗养</QING_Explorer_Spa>
+    <QING_Explorer_Poison>毒水辨识</QING_Explorer_Poison>
+    <QING_Explorer_Lava>热浪适应</QING_Explorer_Lava>
+    <QING_Explorer_Ice>浮冰求生</QING_Explorer_Ice>
+    <QING_Explorer_Quarry>岩层辨识</QING_Explorer_Quarry>
+    <QING_Explorer_Rocket>远古见闻</QING_Explorer_Rocket>
+    <QING_Explorer_Cavern>洞穴勘探</QING_Explorer_Cavern>
+    <QING_Explorer_Orbit>踏入星海</QING_Explorer_Orbit>
+    <QING_Explorer_BiomeBook>生态图鉴</QING_Explorer_BiomeBook>
+    <QING_Explorer_TerrainBook>地貌图鉴</QING_Explorer_TerrainBook>
+    <QING_Explorer_Stars>星际探索</QING_Explorer_Stars>
+    <QING_Explorer_Adapt>环境适应</QING_Explorer_Adapt>
+    <QING_Explorer_Work>学习与生产</QING_Explorer_Work>
+    <QING_Explorer_TravelGroup>远行与生存</QING_Explorer_TravelGroup>
+    <QING_Explorer_Capacity>远行负重</QING_Explorer_Capacity>
+    <QING_Explorer_CurrentMax>当前加成 / 探索上限</QING_Explorer_CurrentMax>
+    <QING_Explorer_Ranks>探险称号</QING_Explorer_Ranks>
+    <QING_Explorer_Rookie>初出茅庐</QING_Explorer_Rookie>
+    <QING_Explorer_Veteran>资深旅人</QING_Explorer_Veteran>
+    <QING_Explorer_Wayfarer>世界行者</QING_Explorer_Wayfarer>
+    <QING_Explorer_Legend>传奇探险家</QING_Explorer_Legend>
+    <QING_Explorer_RankSource>称号奖励随心得累积生效。</QING_Explorer_RankSource>
+    <QING_Explorer_Wanderer>世界漫游者：远行负重 +{0}，商队速度 +50%，食物消耗 -25%。</QING_Explorer_Wanderer>
+    <QING_Explorer_WandererSource>团队效果不叠加。动物也节省食物，穿梭机不加速。</QING_Explorer_WandererSource>
+    <QING_Explorer_WandererSpeed>世界漫游者（速度 +50%）：{0} 格/天</QING_Explorer_WandererSpeed>
+</LanguageData>

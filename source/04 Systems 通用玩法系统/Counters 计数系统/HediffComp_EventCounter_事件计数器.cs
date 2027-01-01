@@ -34,6 +34,7 @@ namespace QING_Traits
         /// 剩余计数
         /// </summary>
         private int remainingCount;
+        internal int RemainingForDisplay => remainingCount;
         // 增减通知可能同步触发同一计数器。仅保护本次调用栈，无需写入存档。
         private bool settling;
 

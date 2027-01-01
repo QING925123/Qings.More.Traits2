@@ -1,0 +1,138 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<!-- MoreTraits/1.7/Defs/HediffDefs/QING_DynamicTrigger.xml -->
+	<!-- EN: 自我驱动 -->
+	<QING_Hediff_SelfDriven.label>Self-Driven</QING_Hediff_SelfDriven.label>
+	<!-- EN: 只有在做自己想做的事情时才会认真工作，被强制工作时会产生被动抵抗心理，导致工作效率大幅下降。（通常有一个最低阈值） -->
+	<QING_Hediff_SelfDriven.description>Works best when free to choose a task. Forced work provokes quiet resistance and sharply reduces work speed, usually down to a minimum threshold.</QING_Hediff_SelfDriven.description>
+	<!-- EN: 自主工作中 -->
+	<QING_Hediff_SelfDriven.stages.0.label>Working Independently</QING_Hediff_SelfDriven.stages.0.label>
+	<!-- EN: 被强制工作中! -->
+	<QING_Hediff_SelfDriven.stages.1.label>Working Under Duress!</QING_Hediff_SelfDriven.stages.1.label>
+	<!-- EN: 胆小鬼 -->
+	<QING_Hediff_Coward.label>Coward</QING_Hediff_Coward.label>
+	<!-- EN: 进入战斗状态时会变得胆怯，脚步虚浮。 -->
+	<QING_Hediff_Coward.description>The prospect of combat brings a tremor to the knees.</QING_Hediff_Coward.description>
+	<!-- EN: 轻松脚步 -->
+	<QING_Hediff_Coward.stages.0.label>Easy Stride</QING_Hediff_Coward.stages.0.label>
+	<!-- EN: 腿软 -->
+	<QING_Hediff_Coward.stages.1.label>Weak Knees</QING_Hediff_Coward.stages.1.label>
+	<!-- EN: 月影面纱 -->
+	<QING_Hediff_MoonShadowVeil.label>Veil of Moonshadow</QING_Hediff_MoonShadowVeil.label>
+	<!-- EN: 一层若有若无的银色光晕笼罩着此人，仿佛月光本身在为其铺路。（在夜间时段(23点-5点)精神更加集中，工作效率显著提升。日间精神倦怠） -->
+	<QING_Hediff_MoonShadowVeil.description>A faint silver glow lights the way like a path of moonlight. Focus and work efficiency improve markedly from 23:00 to 05:00. Daylight brings fatigue.</QING_Hediff_MoonShadowVeil.description>
+	<!-- EN: 日光倦怠 -->
+	<QING_Hediff_MoonShadowVeil.stages.0.label>Sunlit Lassitude</QING_Hediff_MoonShadowVeil.stages.0.label>
+	<!-- EN: 月纱祝福 -->
+	<QING_Hediff_MoonShadowVeil.stages.1.label>Moonveil Blessing</QING_Hediff_MoonShadowVeil.stages.1.label>
+	<!-- EN: 曦光之冕 -->
+	<QING_Hediff_CrownOfDawn.label>Crown of Dawn</QING_Hediff_CrownOfDawn.label>
+	<!-- EN: 温暖的阳光仿佛在此人血脉中流动，皮肤泛着淡淡的金色光泽。（在日间时段(6点-22点)精神更加集中，工作效率显著提升。夜间精神倦怠） -->
+	<QING_Hediff_CrownOfDawn.description>A golden sheen warms the skin, as if sunlight flowed through the veins. Focus and work efficiency improve markedly from 06:00 to 22:00. Nightfall brings fatigue.</QING_Hediff_CrownOfDawn.description>
+	<!-- EN: 曦光祝福 -->
+	<QING_Hediff_CrownOfDawn.stages.0.label>Dawn's Blessing</QING_Hediff_CrownOfDawn.stages.0.label>
+	<!-- EN: 精神倦怠 -->
+	<QING_Hediff_CrownOfDawn.stages.1.label>Mental Lassitude</QING_Hediff_CrownOfDawn.stages.1.label>
+	<!-- EN: 魂灵之月窠 -->
+	<QING_Hediff_Cradle_of_Souls.label>Moon-Nest of Souls</QING_Hediff_Cradle_of_Souls.label>
+	<!-- EN: 赐福持续7天。当地时间20:00至次日06:00，研究速度变为原来的2倍，灵能敏感度提高，神经热量产生减少、恢复加快。其余时间意识降至原来的70%，全局工作速度-20%，移动速度-0.3格/秒，灵能敏感度归零。 -->
+	<QING_Hediff_Cradle_of_Souls.description>This blessing lasts 7 days. From 20:00 to 06:00 local time, research speed doubles, psychic sensitivity increases and neural heat builds up more slowly and dissipates faster. At all other times, consciousness falls to 70% of normal, global work speed drops by 20%, movement speed drops by 0.3 cells per second and psychic sensitivity falls to zero.</QING_Hediff_Cradle_of_Souls.description>
+	<!-- EN: 曜日炎炎 -->
+	<QING_Hediff_Cradle_of_Souls.stages.0.label>Blazing Sun</QING_Hediff_Cradle_of_Souls.stages.0.label>
+	<!-- EN: 月华盈盈 -->
+	<QING_Hediff_Cradle_of_Souls.stages.1.label>Full Moonlight</QING_Hediff_Cradle_of_Souls.stages.1.label>
+	<!-- EN: 重力过敏 -->
+	<QING_Hediff_GravityAllergy.label>Gravity Sickness</QING_Hediff_GravityAllergy.label>
+	<!-- EN: 长期生活在轨道栖息地的经验让此人能够完美适应太空环境，在真空环境中工作效率显著提升，但在地表环境会感到不适。 -->
+	<QING_Hediff_GravityAllergy.description>Years in orbital habitats make working in a vacuum much easier. Back on the surface, even standing feels uncomfortable.</QING_Hediff_GravityAllergy.description>
+	<!-- EN: 地表不适 -->
+	<QING_Hediff_GravityAllergy.stages.0.label>Surface Discomfort</QING_Hediff_GravityAllergy.stages.0.label>
+	<!-- EN: 轨道适应 -->
+	<QING_Hediff_GravityAllergy.stages.1.label>Orbital Acclimation</QING_Hediff_GravityAllergy.stages.1.label>
+	<!-- EN: 畏光症 -->
+	<QING_Hediff_Photophobia.label>Photophobia</QING_Hediff_Photophobia.label>
+	<!-- EN: 美妙的黑暗环境能够提升意识，但对光线敏感，任何光源都会削弱环境适应性。 -->
+	<QING_Hediff_Photophobia.description>Darkness heightens consciousness. Any light makes it harder to adapt to the surroundings.</QING_Hediff_Photophobia.description>
+	<!-- EN: 光明不适 -->
+	<QING_Hediff_Photophobia.stages.0.label>Light Discomfort</QING_Hediff_Photophobia.stages.0.label>
+	<!-- EN: 黑暗适应 -->
+	<QING_Hediff_Photophobia.stages.1.label>Dark Acclimation</QING_Hediff_Photophobia.stages.1.label>
+	<!-- EN: 家的温暖 -->
+	<QING_Hediff_WarmthHome.label>Warmth of Home</QING_Hediff_WarmthHome.label>
+	<!-- EN: 对环境非常敏感：在室内连续待上一阵才会真正安心，但闷在屋里太久又会被憋坏。 -->
+	<QING_Hediff_WarmthHome.description>It takes a while indoors to feel safe. Stay inside too long, though, and the walls start closing in.</QING_Hediff_WarmthHome.description>
+	<!-- EN: 室外焦虑 -->
+	<QING_Hediff_WarmthHome.stages.0.label>Outdoor Anxiety</QING_Hediff_WarmthHome.stages.0.label>
+	<!-- EN: 室内安心 -->
+	<QING_Hediff_WarmthHome.stages.1.label>Indoor Comfort</QING_Hediff_WarmthHome.stages.1.label>
+	<!-- EN: 憋闷 -->
+	<QING_Hediff_WarmthHome.stages.2.label>Stuffy</QING_Hediff_WarmthHome.stages.2.label>
+	<!-- EN: 四季旅者 -->
+	<QING_Hediff_TravelerSeasons.label>Wayfarer of the Four Seasons</QING_Hediff_TravelerSeasons.label>
+	<!-- EN: 对季节变化非常敏感，每个季节都有不同的表现。(恒定季节不生效，视为初始季节) -->
+	<QING_Hediff_TravelerSeasons.description>Each season brings a different effect. A permanent season counts as the starting season and causes no seasonal changes.</QING_Hediff_TravelerSeasons.description>
+	<!-- EN: 春萌新芽 -->
+	<QING_Hediff_TravelerSeasons.stages.0.label>Spring's First Bud</QING_Hediff_TravelerSeasons.stages.0.label>
+	<!-- EN: 盛夏活力 -->
+	<QING_Hediff_TravelerSeasons.stages.1.label>Midsummer Vigour</QING_Hediff_TravelerSeasons.stages.1.label>
+	<!-- EN: 秋日沉静 -->
+	<QING_Hediff_TravelerSeasons.stages.2.label>Autumn Stillness</QING_Hediff_TravelerSeasons.stages.2.label>
+	<!-- EN: 凛冬蛰伏 -->
+	<QING_Hediff_TravelerSeasons.stages.3.label>Winter Dormancy</QING_Hediff_TravelerSeasons.stages.3.label>
+	<!-- EN: 沐雨 -->
+	<QING_Hediff_RainyShower.label>Rain-Bathed</QING_Hediff_RainyShower.label>
+	<!-- EN: 雨水顺着此人的皮肤滑落，每一滴都如同微小的祝福。在雨天神色流转着湿润的光泽，动作比平时更加流畅而敏捷。 -->
+	<QING_Hediff_RainyShower.description>Each raindrop on the skin feels like a tiny blessing. In the rain, movements become quicker and more fluid.</QING_Hediff_RainyShower.description>
+	<!-- EN: 干涸 -->
+	<QING_Hediff_RainyShower.stages.0.label>Parched</QING_Hediff_RainyShower.stages.0.label>
+	<!-- EN: 润泽 -->
+	<QING_Hediff_RainyShower.stages.1.label>Moistened</QING_Hediff_RainyShower.stages.1.label>
+	<!-- EN: 任性 -->
+	<QING_Hediff_Willful.label>Willful</QING_Hediff_Willful.label>
+	<!-- EN: 情绪波动极大，心情好时工作效率惊人，但一旦低落就会完全提不起劲。 -->
+	<QING_Hediff_Willful.description>Mood swings from one extreme to the other. Good spirits bring astonishing productivity. Low spirits drain every ounce of motivation.</QING_Hediff_Willful.description>
+	<!-- EN: 心情低落 -->
+	<QING_Hediff_Willful.stages.0.label>In Low Spirits</QING_Hediff_Willful.stages.0.label>
+	<!-- EN: 心情愉悦 -->
+	<QING_Hediff_Willful.stages.1.label>In Good Spirits</QING_Hediff_Willful.stages.1.label>
+	<!-- EN: 逆反 -->
+	<QING_Hediff_Rebellion.label>Rebellious</QING_Hediff_Rebellion.label>
+	<!-- EN: 情绪波动极大，心情差时工作效率惊人，但一旦高昂就会完全提不起劲。 -->
+	<QING_Hediff_Rebellion.description>Mood swings from one extreme to the other. Low spirits bring astonishing productivity. Good spirits drain every ounce of motivation.</QING_Hediff_Rebellion.description>
+	<!-- EN: 心情愉悦 -->
+	<QING_Hediff_Rebellion.stages.0.label>In Good Spirits</QING_Hediff_Rebellion.stages.0.label>
+	<!-- EN: 心情低落 -->
+	<QING_Hediff_Rebellion.stages.1.label>In Low Spirits</QING_Hediff_Rebellion.stages.1.label>
+	<!-- EN: 无拘战魂 -->
+	<QING_Hediff_UnchainedBattle.label>Unchained Battle-Spirit</QING_Hediff_UnchainedBattle.label>
+	<!-- EN: 只有脱下沉重束缚感的衣服才能真正获得自由（包括帽子） -->
+	<QING_Hediff_UnchainedBattle.description>True freedom comes only from shedding heavy, restrictive clothing (hats included).</QING_Hediff_UnchainedBattle.description>
+	<!-- EN: 束手束脚 -->
+	<QING_Hediff_UnchainedBattle.stages.0.label>Shackled</QING_Hediff_UnchainedBattle.stages.0.label>
+	<!-- EN: 无拘无束 -->
+	<QING_Hediff_UnchainedBattle.stages.1.label>Unshackled</QING_Hediff_UnchainedBattle.stages.1.label>
+	<!-- EN: 恐惧机械体 -->
+	<QING_Hediff_Mechanophobia.label>Mechanophobia</QING_Hediff_Mechanophobia.label>
+	<!-- EN: 能够敏锐感知到附近的机械体存在，当感到附近有机械体时会陷入战栗。 -->
+	<QING_Hediff_Mechanophobia.description>Even the faintest sign of a nearby mechanoid brings on a fit of trembling.</QING_Hediff_Mechanophobia.description>
+	<!-- EN: 放松 -->
+	<QING_Hediff_Mechanophobia.stages.0.label>Relaxed</QING_Hediff_Mechanophobia.stages.0.label>
+	<!-- EN: 战栗 -->
+	<QING_Hediff_Mechanophobia.stages.1.label>Trembling</QING_Hediff_Mechanophobia.stages.1.label>
+	<!-- EN: 幸灾乐祸 -->
+	<QING_Hediff_FollowingOtherMisfortune.label>Schadenfreude</QING_Hediff_FollowingOtherMisfortune.label>
+	<!-- EN: 幸灾乐祸的人的情绪与周围人的苦难息息相关。当他人遭遇不幸时，此人会感到莫名的愉悦，工作效率和近战远程伤害也随之提升。但当一切平静时，反而会感到索然无味。 -->
+	<QING_Hediff_FollowingOtherMisfortune.description>Other people's misfortune brings a strange delight, increasing work speed and both melee and ranged damage. When all is quiet, life feels dull.</QING_Hediff_FollowingOtherMisfortune.description>
+	<!-- EN: 索然无味 -->
+	<QING_Hediff_FollowingOtherMisfortune.stages.0.label>Bland</QING_Hediff_FollowingOtherMisfortune.stages.0.label>
+	<!-- EN: 幸灾乐祸Ⅰ -->
+	<QING_Hediff_FollowingOtherMisfortune.stages.1.label>Schadenfreude Ⅰ</QING_Hediff_FollowingOtherMisfortune.stages.1.label>
+	<!-- EN: 幸灾乐祸Ⅱ -->
+	<QING_Hediff_FollowingOtherMisfortune.stages.2.label>Schadenfreude Ⅱ</QING_Hediff_FollowingOtherMisfortune.stages.2.label>
+	<!-- EN: 幸灾乐祸Ⅲ -->
+	<QING_Hediff_FollowingOtherMisfortune.stages.3.label>Schadenfreude Ⅲ</QING_Hediff_FollowingOtherMisfortune.stages.3.label>
+	<!-- EN: 幸灾乐祸Ⅳ -->
+	<QING_Hediff_FollowingOtherMisfortune.stages.4.label>Schadenfreude Ⅳ</QING_Hediff_FollowingOtherMisfortune.stages.4.label>
+	<!-- EN: 幸灾乐祸Ⅴ -->
+	<QING_Hediff_FollowingOtherMisfortune.stages.5.label>Schadenfreude Ⅴ</QING_Hediff_FollowingOtherMisfortune.stages.5.label>
+</LanguageData>

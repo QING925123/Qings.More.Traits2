@@ -24,7 +24,7 @@ def render(index, cases, problems, *, output=None):
     reports = out / "Reports"
     traits = index["traits"]
     owners, by_trait = defaultdict(list), defaultdict(list)
-    overview = ["# 首轮审计进度", "", "每个案例只覆盖列明的判断。E3 两份档案共用一次探针。", "",
+    overview = ["# 首轮审计进度", "", "每个案例只覆盖列明的判断。E3 仅指隔离探针实际覆盖的部分，羁绊两案共用同一探针。", "",
                 "|案例|证据|判定|文件变动|", "|---|---|---|---|"]
     stale = []
     for cid, c in cases.items():

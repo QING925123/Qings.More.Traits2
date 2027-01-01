@@ -13,6 +13,9 @@ internal sealed class GameComponent_TraitHistory : GameComponent
     internal readonly QuestHistoryIndex Quests = new();
     internal static GameComponent_TraitHistory Instance => Current.Game?.GetComponent<GameComponent_TraitHistory>();
 
+    // 只有静态玩法入口订阅，不捕获存档对象。地图为 null 表示初始化完成，仅恢复已有进度。
+    internal static event Action<Pawn, PawnTraitHistory, Map> AwayChanged;
+
     public override void ExposeData()
     {
         Scribe_Collections.Look(ref people, "qingPersonalHistories", LookMode.Value, LookMode.Deep);
@@ -25,10 +28,11 @@ internal sealed class GameComponent_TraitHistory : GameComponent
     private void Seed()
     {
         Quests.Invalidate();
-        // 旧档只能补当前已知的地点与存活关系。重复加载只合并集合，不派发事件。
+        // 旧档只能补当前已知的地点与存活关系。只通知恢复，不派发新的到访事件。
         foreach (var p in PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive_FreeColonists_NoLodgers)
         {
-            if (p.Spawned && FindPerson(p)?.All.Maps.Contains(p.Map.uniqueID) != true) Visit(p, p.Map);
+            if (p.Spawned && FindPerson(p)?.All.Maps.Contains(p.Map.uniqueID) != true) Visit(p, p.Map, true);
+            if (FindPerson(p) is { Away: not null } row) AwayChanged?.Invoke(p, row, null);
             SeedBonds(p);
         }
     }
@@ -51,12 +55,18 @@ internal sealed class GameComponent_TraitHistory : GameComponent
         Quests.ForgetAccepter(id);
     }
 
-    internal void Visit(Pawn p, Map map)
+    internal void Visit(Pawn p, Map map, bool seeding = false)
     {
         if (!Eligible(p) || map == null || map.uniqueID < 0) return;
         var row = Ensure(p);
         row.All.Visit(map);
-        if (!map.IsPlayerHome) (row.Away ??= new Footprints()).Visit(map);
+        if (map.IsPlayerHome) return;
+        var away = row.Away ??= new Footprints();
+        int previous = away.Maps.Count;
+        away.Visit(map);
+        // 读档补录不推测首次达成地点。首次入图后再结算，原有检测器和手记共享同一份足迹。
+        if (!seeding && previous != away.Maps.Count)
+            AwayChanged?.Invoke(p, row, map);
     }
 
     internal void SeedBonds(Pawn p)

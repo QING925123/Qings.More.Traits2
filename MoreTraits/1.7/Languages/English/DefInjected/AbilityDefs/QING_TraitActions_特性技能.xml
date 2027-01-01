@@ -1,9 +1,0 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
-<LanguageData>
-    <QING_SwiftStep.label>Swift Step</QING_SwiftStep.label>
-    <QING_SwiftStep.description>Sprint along a walkable path to an empty cell within 8 tiles, gaining 80% ranged dodge during the dash. Stores 2 charges and recovers one every 30 seconds. Using the last charge slows movement by 30% for 3 seconds.</QING_SwiftStep.description>
-    <QING_FireLane.label>Suppressive Fire</QING_FireLane.label>
-    <QING_FireLane.description>Hold position for 30 seconds, firing at the closest exposed enemy in a 60° cone. Suppressed enemies lose 35% movement speed and 30% shooting accuracy. Limited by weapon range and capped at 25 tiles. Moving cancels the action. Requires a non-explosive direct-fire weapon. Cooldown: 6 in-game hours.</QING_FireLane.description>
-    <QING_FishChorus.label>Chorus of the Shoal</QING_FishChorus.label>
-    <QING_FishChorus.description>Sing for 3 seconds. For 6 in-game hours, colonists fishing within 8 tiles in the same body of water catch 25% more ordinary fish (rounded up), with a 10% chance of an extra local uncommon fish when available. Limited by fish stocks. Toxfish cannot trigger the bonus species. Overlapping areas do not stack. Select the water marker to see the affected area and time remaining.</QING_FishChorus.description>
-</LanguageData>

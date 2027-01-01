@@ -7,10 +7,12 @@ namespace QING_Traits;
 
 public class JobGiver_Tsundere : ThinkNode_JobGiver
 {
+    internal const float ConcernMood = 0.4f;
+    internal const float HungryLevel = 0.4f;
     internal static bool Available(Pawn p) =>
         p != null && p.Spawned && !p.Drafted && !p.InMentalState && p.Awake() && !p.IsBurning() && !p.HostileTo(Faction.OfPlayer);
 
-    internal static bool Hungry(Pawn p) => p.needs.food?.CurLevelPercentage < 0.4f &&
+    internal static bool Hungry(Pawn p) => p.needs.food?.CurLevelPercentage < HungryLevel &&
         !p.Downed && p.inventory != null && p.CurJobDef != JobDefOf.Ingest;
 
     internal static bool NeedsVisit(Pawn other) => other.InBed() && other.health.summaryHealth.SummaryHealthPercent < 1f;
@@ -44,7 +46,7 @@ public class JobGiver_Tsundere : ThinkNode_JobGiver
             other.Position.IsForbidden(pawn) || !pawn.CanReach(other, PathEndMode.Touch, Danger.None))
             return null;
 
-        bool visit = state.Recovered(pawn, other) || NeedsVisit(other) || other.needs.mood.CurLevelPercentage < 0.4f;
+        bool visit = state.Recovered(pawn, other) || NeedsVisit(other) || other.needs.mood.CurLevelPercentage < ConcernMood;
         Thing meal = visit ? null : MealFor(pawn, other);
         if (!visit && meal == null)
             return null;
@@ -108,7 +110,7 @@ public class JobDriver_Tsundere : JobDriver
             action = "Safe";
         else if (JobGiver_Tsundere.NeedsVisit(other))
             action = "Bed";
-        else if (other.needs.mood.CurLevelPercentage < 0.4f)
+        else if (other.needs.mood.CurLevelPercentage < JobGiver_Tsundere.ConcernMood)
             action = "Comfort";
         else
             return;

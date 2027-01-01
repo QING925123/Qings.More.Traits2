@@ -25,6 +25,9 @@ internal enum PerfModule
     RemoveRegistered, RemoveFallback, RemoveNotify,
     MountDynamic, MountEventCounter, RiseResurrect, RiseNotify, RiseEligibility,
     NeedRecalc, NeedLog,
+    FxGeometry, FxSubmit, FxUpload,
+    GridValidate, GridOrder, JobPrepare, JobRun, JobCollect, DistanceSerialScan, NearbyCells, NearbyAny, NearbyGrid,
+    ConditionBatch, ConditionTargets, CooldownPrune, ResultPrune,
     Count
 }
 
@@ -45,7 +48,11 @@ internal enum PerfCounter
     EventSlices, SliceMax, ExpandedSlices, EventDeadline, SyncOnly, EventMerged, GridBuild, GridReuse, JobPoints, LocalMerged,
     NearbyDirect, NearbyLarge, NearbyRadial, ShieldReuse,
     ShieldOffView, ShieldOccluded, ShieldInvisible,
-    LimbFast, LimbFallback, LimbConflict, LimbHarFast, NeedLogLines, NeedLogWrites, Count
+    LimbFast, LimbFallback, LimbConflict, LimbHarFast, NeedLogLines, NeedLogWrites,
+    FxPeakEntries, FxQuads, FxPeakQuads, FxBatches, FxUploads, FxVertices, FxReuse, FxCulled, FxRejected,
+    GridChecked, GridCoarse, DistanceSerial, DistanceParallel, NearbyGridCalls,
+    SchedulerTaskPeak, SchedulerBytePeak, ResultsPruned, CooldownsPruned,
+    Count
 }
 
 /// <summary>
@@ -238,6 +245,11 @@ internal static partial class PerfMonitor
         }
     }
 
+    internal static void RecordPeak(PerfCounter counter, long value)
+    {
+        if (Sampling && value > counters[(int)counter]) counters[(int)counter] = value;
+    }
+
     internal static void Set(PerfCounter counter, long value)
     {
         if (Sampling) counters[(int)counter] = value;
@@ -289,6 +301,10 @@ internal static partial class PerfMonitor
 
             switch ((PerfModule)index)
             {
+                case PerfModule.Scheduler:
+                    // 含子任务在当前线程的分配。已有采样边界，避免在关闭监控时读取 GC 计数。
+                    RecordPeak(PerfCounter.SchedulerBytePeak, bytes);
+                    break;
                 case PerfModule.HediffMount:
                     FinishSegments(mountSegments, level, started, allocated, time, bytes);
                     break;

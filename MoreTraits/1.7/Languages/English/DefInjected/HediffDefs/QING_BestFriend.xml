@@ -1,0 +1,9 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!-- 1.7 中文来源 MoreTraits/1.7/Defs/HediffDefs/QING_BestFriend.xml -->
+
+	<!-- EN: 无二挚友 -->
+	<QING_WEZY_Partner.label>One true friend</QING_WEZY_Partner.label>
+	<!-- EN: 世上有个人把所有秘密都讲给它听。为了那个人，它敢朝任何东西亮出牙齿。 -->
+	<QING_WEZY_Partner.description>Someone trusts this animal with every secret. For that person, it would stand up to anything.</QING_WEZY_Partner.description>
+</LanguageData>

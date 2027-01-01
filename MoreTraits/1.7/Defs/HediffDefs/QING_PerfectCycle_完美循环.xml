@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <HediffDef Abstract="False">
+    <defName>QING_PerfectCycle</defName>
+    <comps>
+      <li Class="QING_Traits.HediffCompProperties_TraitSource"/>
+    </comps>
+    <label>完美循环</label>
+    <description>七组循环单元代替身体维持日常运转。每次重构永久拆解一组，保留的强化将在七次选择全部完成后生效。</description>
+    <hediffClass>QING_Traits.Hediff_PerfectCycle</hediffClass>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <keepOnBodyPartRestoration>true</keepOnBodyPartRestoration>
+    <initialSeverity>1</initialSeverity>
+
+  </HediffDef>
+  <HediffDef Abstract="False">
+    <defName>QING_WholePerson</defName>
+    <label>完整的人</label>
+    <description>最后一组循环单元已经停机。七次重构留下的微型机械融入了血肉，成为这具身体的一部分。</description>
+    <hediffClass>QING_Traits.Hediff_PerfectCycle</hediffClass>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <keepOnBodyPartRestoration>true</keepOnBodyPartRestoration>
+    <initialSeverity>1</initialSeverity>
+
+  </HediffDef>
+  <HediffDef Abstract="False">
+    <defName>QING_CycleProtection</defName>
+    <label>重构保护</label>
+    <description>重构后的五秒内，承受伤害倍率为零。</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <keepOnBodyPartRestoration>true</keepOnBodyPartRestoration>
+    <initialSeverity>1</initialSeverity>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>300</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li><statFactors><IncomingDamageFactor>0</IncomingDamageFactor></statFactors></li>
+    </stages>
+  </HediffDef>
+  <LetterDef Abstract="False">
+    <defName>QING_CycleLetter</defName>
+    <letterClass>QING_Traits.CycleLetter</letterClass>
+    <color>(120, 205, 232)</color>
+    <flashColor>(180, 228, 255)</flashColor>
+    <flashInterval>90</flashInterval>
+    <arriveSound>LetterArrive_Good</arriveSound>
+  </LetterDef>
+</Defs>

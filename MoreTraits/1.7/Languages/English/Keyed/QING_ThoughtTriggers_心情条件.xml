@@ -1,0 +1,144 @@
+﻿<LanguageData>
+  <QING_Trigger_AnimalFear>A wild animal is within 10 cells</QING_Trigger_AnimalFear>
+  <QING_Trigger_EntityFear>An entity is within 10 cells</QING_Trigger_EntityFear>
+  <QING_Trigger_HighTemperatureSensitive>Ambient temperature above 30°C</QING_Trigger_HighTemperatureSensitive>
+  <QING_Trigger_LowTemperatureSensitive>Ambient temperature below −20°C</QING_Trigger_LowTemperatureSensitive>
+  <QING_Trigger_SeaSensitive>Ocean on the current map</QING_Trigger_SeaSensitive>
+  <QING_Trigger_NearbySeaSensitive>Ocean within 5 cells</QING_Trigger_NearbySeaSensitive>
+  <QING_Trigger_SpaceEnvironment>On a space map</QING_Trigger_SpaceEnvironment>
+  <QING_Trigger_TallTales>Old injuries on at least 3 distinct body parts</QING_Trigger_TallTales>
+  <QING_Trigger_BookwormReading>Doing a reading recreation job</QING_Trigger_BookwormReading>
+  <QING_Trigger_MechanitorSensitive>Is a mechanitor</QING_Trigger_MechanitorSensitive>
+  <QING_Trigger_ZJZ_Stuffy>Home status reaches stage 3 or higher</QING_Trigger_ZJZ_Stuffy>
+  <QING_Trigger_SpringSensitive>Local spring</QING_Trigger_SpringSensitive>
+  <QING_Trigger_SummerSensitive>Local summer</QING_Trigger_SummerSensitive>
+  <QING_Trigger_FallSensitive>Local fall</QING_Trigger_FallSensitive>
+  <QING_Trigger_WinterSensitive>Local winter</QING_Trigger_WinterSensitive>
+  <QING_Trigger_Music>A musical instrument is being played within 15 cells, regardless of type</QING_Trigger_Music>
+  <QING_Trigger_Environmentalist>Current tile|Unpolluted|Polluted</QING_Trigger_Environmentalist>
+  <QING_Trigger_MountainSensitive>Mountain terrain|At least 100 mountain cells on the map|Otherwise, mountain within 5 cells</QING_Trigger_MountainSensitive>
+  <QING_Trigger_RainLover>Perceived weather|Rain, snow, storms, fog or gray pall|Other weather</QING_Trigger_RainLover>
+  <QING_Trigger_LoneWolf>Other free colonists within 15 cells|None|At least one</QING_Trigger_LoneWolf>
+  <QING_Trigger_MN_Company>Feline company on the same map|Cat in own faction|No cat, but allied Kiiro present|Bonded cat takes priority</QING_Trigger_MN_Company>
+  <QING_Trigger_QING_QX_NearMechanoids>Mechanoids within 15 cells|1–4|5–9|10 or more</QING_Trigger_QING_QX_NearMechanoids>
+  <QING_Trigger_WZZY_Silver>Silver across player home maps|Below 3,000|3,000–10,000|Above 10,000</QING_Trigger_WZZY_Silver>
+  <QING_Trigger_LooksFirst>Face|None of the injuries below|Scar on eye, ear, nose or jaw|Missing eye, ear or nose takes priority</QING_Trigger_LooksFirst>
+  <QING_Trigger_FollowingOtherMisfortune>Other free colonists in mental states on this map or caravan|None|1|2|3|4|5 or more</QING_Trigger_FollowingOtherMisfortune>
+  <QING_Trigger_BJ_Proximity>Distance to obsession|Same caravan or within 5 cells on same map|Over 5 to 15 cells|Over 15 to 30 cells|Over 30 cells on same map|Separated and not in the same caravan</QING_Trigger_BJ_Proximity>
+  <QING_Trigger_ApparelQualityMood>Average apparel quality (rated items only, Normal if none rated)|Unclothed|Awful|Poor|Normal|Good|Excellent|Masterwork|Legendary</QING_Trigger_ApparelQualityMood>
+  <QING_Trigger_Pain>Pain|0.01% to below 15%|15% to below 40%|40% to below 80%|80% or more</QING_Trigger_Pain>
+  <QING_Trigger_Recluse>Free colonists and prisoners on map|At most 1|2–4|11–15|16 or more</QING_Trigger_Recluse>
+  <QING_Trigger_DeadlifeDust>Deadlife dust at current cell (max 255)|1–51|52–127|128–255</QING_Trigger_DeadlifeDust>
+  <QING_Trigger_RotStink>Rot stink density when exposed|1–127|128–255</QING_Trigger_RotStink>
+  <QING_Trigger_IsDayForNightOwl>Awake from 11:00 until before 18:00 local time</QING_Trigger_IsDayForNightOwl>
+  <QING_Trigger_IsNightForNightOwl>Awake from 23:00 until before 06:00 local time</QING_Trigger_IsNightForNightOwl>
+  <QING_Trigger_IsIndoorsForUndergrounder>Awake under an artificial roof at indoor temperature</QING_Trigger_IsIndoorsForUndergrounder>
+  <QING_Trigger_IsUndergroundForUndergrounder>Awake under a natural roof at indoor temperature</QING_Trigger_IsUndergroundForUndergrounder>
+  <QING_Trigger_IsOutdoorsForUndergrounder>Awake outside or in an area using outdoor temperature</QING_Trigger_IsOutdoorsForUndergrounder>
+  <QING_Trigger_IsCarryingRangedWeapon>Primary weapon is ranged</QING_Trigger_IsCarryingRangedWeapon>
+  <QING_Trigger_IsCarryingIncendiaryWeapon>Primary weapon has an incendiary attack or ability</QING_Trigger_IsCarryingIncendiaryWeapon>
+  <QING_Trigger_InSunlight>Standing in sunlight</QING_Trigger_InSunlight>
+  <QING_Trigger_Aurora>Sighted and unroofed during an aurora without permanent darkness</QING_Trigger_Aurora>
+  <QING_Trigger_ToxicFallout>Unroofed during toxic fallout</QING_Trigger_ToxicFallout>
+  <QING_Trigger_NudistNude>No clothing that counts for nudity covers torso or legs</QING_Trigger_NudistNude>
+  <QING_Trigger_SharedBed>Sharing a bed with a non-partner</QING_Trigger_SharedBed>
+  <QING_Trigger_PsychicEmanatorSoothe>Working psychic emanator within 15 cells</QING_Trigger_PsychicEmanatorSoothe>
+  <QING_Trigger_PyromaniacNearFlames>Nearby visible fires in the same room, scaled by fire count</QING_Trigger_PyromaniacNearFlames>
+  <QING_Trigger_VoidFascination>An entity holder on this map contains a pawn</QING_Trigger_VoidFascination>
+  <QING_Trigger_MasochistWearingCollar>Wearing a collar</QING_Trigger_MasochistWearingCollar>
+  <QING_Trigger_MasochistWearingBodyStrap>Wearing a body strap</QING_Trigger_MasochistWearingBodyStrap>
+  <QING_Trigger_BedroomJealous>Another bedroom exceeds own score by at least 10% of its absolute value</QING_Trigger_BedroomJealous>
+  <QING_Trigger_DrugDesireUnsatisfied>Drug desire deficit|Mild|Moderate|Severe</QING_Trigger_DrugDesireUnsatisfied>
+  <QING_Trigger_DrugDesireSatisfied>Satisfied drug desire|First level|Second level</QING_Trigger_DrugDesireSatisfied>
+  <QING_Trigger_LoveReading>Intellectual passion while reading|Minor|Major</QING_Trigger_LoveReading>
+  <QING_Trigger_SkillBookPassion>Relevant passion while reading a skill book|Minor|Major</QING_Trigger_SkillBookPassion>
+  <QING_Trigger_TravelAnticipation>Time spent forming a caravan|8 to under 16 hours|At least 16 hours</QING_Trigger_TravelAnticipation>
+  <QING_Trigger_ApparelDamaged>Lowest durability of eligible unlocked apparel|20% to below 50%|Below 20%</QING_Trigger_ApparelDamaged>
+  <QING_Trigger_NeedFood>Hunger and malnutrition|Hungry|Ravenously hungry|Starving, before malnutrition stage 2|Starving at malnutrition stage 2|Starving at malnutrition stage 3|Starving at malnutrition stage 4|Starving at malnutrition stage 5</QING_Trigger_NeedFood>
+  <QING_Trigger_HumanLeatherApparel>Human leather apparel|1 piece|2 pieces|3 pieces|4 pieces|5 or more</QING_Trigger_HumanLeatherApparel>
+  <QING_Trigger_HasAddedBodyPart>Augmentation count including implants and xenogene effects</QING_Trigger_HasAddedBodyPart>
+  <QING_Trigger_Greedy>Colonist bedroom impressiveness</QING_Trigger_Greedy>
+  <QING_Trigger_Ascetic>Impressiveness of owned bedroom</QING_Trigger_Ascetic>
+  <QING_Trigger_PrisonBarracksImpressiveness>Prison barracks impressiveness for non-ascetic prisoners</QING_Trigger_PrisonBarracksImpressiveness>
+  <QING_Trigger_HarvestedOrgan_Bloodlust>Bloodlust memory from organ harvesting</QING_Trigger_HarvestedOrgan_Bloodlust>
+  <QING_Trigger_WitnessedDeathBloodlust>Witnessing a death that grants the bloodlust memory</QING_Trigger_WitnessedDeathBloodlust>
+  <QING_Trigger_KilledHumanlikeBloodlust>Killing a humanlike pawn that grants the bloodlust memory</QING_Trigger_KilledHumanlikeBloodlust>
+  <QING_Trigger_AteHumanlikeMeatDirectCannibal>Eating human meat directly</QING_Trigger_AteHumanlikeMeatDirectCannibal>
+  <QING_Trigger_AteHumanlikeMeatAsIngredientCannibal>Eating food containing human meat</QING_Trigger_AteHumanlikeMeatAsIngredientCannibal>
+  <QING_Trigger_PyroUsed>Using an incendiary weapon that grants this memory</QING_Trigger_PyroUsed>
+  <QING_Trigger_QING_T_WarmColony>Successfully initiates a random interaction</QING_Trigger_QING_T_WarmColony>
+  <QING_Trigger_QING_T_YLGQ_ThreatExcitement>A qualifying major, minor or special threat occurs on this map</QING_Trigger_QING_T_YLGQ_ThreatExcitement>
+  <QING_Trigger_QING_Thought_RecentlyInjured>Survives an injury without being downed</QING_Trigger_QING_Thought_RecentlyInjured>
+  <QING_Trigger_QING_WZZY_TradeJoy>Trade window closes while acting as negotiator</QING_Trigger_QING_WZZY_TradeJoy>
+  <QING_Trigger_QING_DS_TauntJoy>After taunting someone</QING_Trigger_QING_DS_TauntJoy>
+  <QING_Trigger_QING_SSZY_AteGood>Eats food classified as vegetarian</QING_Trigger_QING_SSZY_AteGood>
+  <QING_Trigger_QING_SSZY_AteBad>Eats food classified as meat</QING_Trigger_QING_SSZY_AteBad>
+  <QING_Trigger_QING_RSZY_AteBad>Eats food classified as vegetarian</QING_Trigger_QING_RSZY_AteBad>
+  <QING_Trigger_QING_RSZY_AteGood>Eats food classified as meat</QING_Trigger_QING_RSZY_AteGood>
+  <QING_Trigger_QING_T_SDZ_Fed>Reaches two hours of reading today</QING_Trigger_QING_T_SDZ_Fed>
+  <QING_Trigger_QING_T_SDZ_Craving>Reads under half an hour a day for three consecutive days</QING_Trigger_QING_T_SDZ_Craving>
+  <QING_Trigger_QING_Thought_DKQH_HuiXiang>Recovers from a mental break without being downed or entering another mental state</QING_Trigger_QING_Thought_DKQH_HuiXiang>
+  <QING_Trigger_QING_Thought_QuestSuccess>On successful quest resolution for the adventurer</QING_Trigger_QING_Thought_QuestSuccess>
+  <QING_Trigger_QING_Thought_QuestFailure>On failed quest resolution for the adventurer</QING_Trigger_QING_Thought_QuestFailure>
+  <QING_Trigger_QING_StarFall>Returns to the original body after an avatar falls</QING_Trigger_QING_StarFall>
+  <QING_Trigger_QING_StarAwake>Awakens 10 days after starfall</QING_Trigger_QING_StarAwake>
+  <QING_Trigger_QING_LTBS_KilledEntity>Personally kills an entity or mutant</QING_Trigger_QING_LTBS_KilledEntity>
+  <QING_Trigger_QING_WEZY_Loss>Sole bonded animal dies. Reviving it and restoring the bond clears the corresponding grief</QING_Trigger_QING_WEZY_Loss>
+  <QING_Trigger_QING_WEZY_Reunion>A lost companion returns to life and the bond is restored</QING_Trigger_QING_WEZY_Reunion>
+  <QING_Trigger_QING_WEZY_Heard>Finishes confiding in the companion</QING_Trigger_QING_WEZY_Heard>
+  <QING_Trigger_QING_WEZY_Groomed>Finishes grooming the companion</QING_Trigger_QING_WEZY_Groomed>
+  <QING_Trigger_QING_WEZY_AtGrave>After visiting the companion’s grave</QING_Trigger_QING_WEZY_AtGrave>
+  <QING_Trigger_QING_WEZY_Tended>They tended my sole bonded animal</QING_Trigger_QING_WEZY_Tended>
+  <QING_Trigger_QING_WEZY_Rescued>They carried my downed companion into the intended bed</QING_Trigger_QING_WEZY_Rescued>
+  <QING_Trigger_QING_WEZY_Trained>They taught my companion a new skill, excluding tameness</QING_Trigger_QING_WEZY_Trained>
+  <QING_Trigger_QING_WEZY_Accident>They damaged my companion without targeting it</QING_Trigger_QING_WEZY_Accident>
+  <QING_Trigger_QING_WEZY_Attack>They targeted and damaged my companion</QING_Trigger_QING_WEZY_Attack>
+  <QING_Trigger_QING_WEZY_Killed>They killed my sole bonded animal</QING_Trigger_QING_WEZY_Killed>
+  <QING_Trigger_QING_Tsundere_Pleased>Special interaction with favorite, unwitnessed or with friend-level regard from them</QING_Trigger_QING_Tsundere_Pleased>
+  <QING_Trigger_QING_Tsundere_Regret>Special interaction witnessed while their opinion of me is below friend level</QING_Trigger_QING_Tsundere_Regret>
+  <QING_Trigger_QING_Tsundere_Flustered>Care witnessed outside a safety check</QING_Trigger_QING_Tsundere_Flustered>
+  <QING_Trigger_QING_Tsundere_Quiet>Private care outside a safety check</QING_Trigger_QING_Tsundere_Quiet>
+  <QING_Trigger_QING_Tsundere_Relief>Completes a safety check</QING_Trigger_QING_Tsundere_Relief>
+  <QING_Trigger_QING_WEZY_Kindred>Listener also has this trait when I boast</QING_Trigger_QING_WEZY_Kindred>
+  <QING_Trigger_QING_WEZY_Fear>Listener fears animals and lacks this trait</QING_Trigger_QING_WEZY_Fear>
+  <QING_Trigger_QING_WEZY_Taste>Cat lover hearing about my cat, unless an earlier reaction applies</QING_Trigger_QING_WEZY_Taste>
+  <QING_Trigger_QING_WEZY_Expert>Animal trainer listening, unless an earlier reaction applies</QING_Trigger_QING_WEZY_Expert>
+  <QING_Trigger_QING_WEZY_Story>Hears my story without a special reaction</QING_Trigger_QING_WEZY_Story>
+  <QING_Trigger_QING_WEZY_NotCat>Additional Kiiro reaction when a cat lover boasts about their cat</QING_Trigger_QING_WEZY_NotCat>
+  <QING_Trigger_QING_Tsundere_Misread>Witnessed interaction with someone who regards me below friend level</QING_Trigger_QING_Tsundere_Misread>
+  <QING_Trigger_QING_Tsundere_Understood>Interaction in private or with friend-level regard from them</QING_Trigger_QING_Tsundere_Understood>
+  <QING_Trigger_QING_Tsundere_Kind>They received my special care</QING_Trigger_QING_Tsundere_Kind>
+  <QING_Trigger_QING_DS_Taunted>After I taunt them</QING_Trigger_QING_DS_Taunted>
+  <QING_Trigger_QING_Th_Betrayed>A former benefactor attacks me</QING_Trigger_QING_Th_Betrayed>
+  <QING_Trigger_Once>Does not stack or renew while active</QING_Trigger_Once>
+  <QING_Trigger_NeutralRecluse>No effect  5–10 people</QING_Trigger_NeutralRecluse>
+  <QING_Trigger_Betrayed>Does not renew while this memory of that person remains</QING_Trigger_Betrayed>
+  <QING_Trigger_Match>When {0}</QING_Trigger_Match>
+  <QING_Trigger_Miss>Unless {0}</QING_Trigger_Miss>
+  <QING_Trigger_Unknown>Trigger not yet identified</QING_Trigger_Unknown>
+  <QING_Trigger_Unverified>Definition found, grant not verified</QING_Trigger_Unverified>
+  <QING_Trigger_Stage>Stage {0}</QING_Trigger_Stage>
+  <QING_Trigger_Counted>{0} ({1} tiers)</QING_Trigger_Counted>
+  <QING_Trigger_After>After {0} ends. Removed when it becomes active again</QING_Trigger_After>
+  <QING_Trigger_Day>Lasts {0} d</QING_Trigger_Day>
+  <QING_Trigger_Hour>Lasts {0} h</QING_Trigger_Hour>
+  <QING_Trigger_Stack>Up to {0} stacks</QING_Trigger_Stack>
+  <QING_Trigger_Same>Up to {0} per person</QING_Trigger_Same>
+  <QING_Trigger_Refresh>Refreshes on repeat</QING_Trigger_Refresh>
+  <QING_Trigger_NoRoom>No owned bedroom</QING_Trigger_NoRoom>
+  <QING_Trigger_Mental>In mental state “{0}”</QING_Trigger_Mental>
+  <QING_Trigger_Health>Health condition “{0}”</QING_Trigger_Health>
+  <QING_Trigger_Scars>Permanent scars (multiple scars per part count)</QING_Trigger_Scars>
+  <QING_Trigger_ScarN>{0} permanent scars</QING_Trigger_ScarN>
+  <QING_Trigger_ScarMore>At least {0} permanent scars</QING_Trigger_ScarMore>
+  <QING_Trigger_Tier>{0} tiers</QING_Trigger_Tier>
+  <QING_Trigger_Range>{0} to {1}</QING_Trigger_Range>
+  <QING_Trigger_NoEffect>No effect</QING_Trigger_NoEffect>
+  <QING_Trigger_React>Conditional opinions of me</QING_Trigger_React>
+  <QING_Trigger_Give>My conditional opinions of others</QING_Trigger_Give>
+  <QING_Trigger_Below>Below {0}</QING_Trigger_Below>
+  <QING_Trigger_AtLeast>At least {0}</QING_Trigger_AtLeast>
+  <QING_Trigger_Interval>{0} to below {1}</QING_Trigger_Interval>
+  <QING_Trigger_Pending>Sleep memories (grant unverified)</QING_Trigger_Pending>
+  <QING_Trigger_Factor>Base value scales with {0}</QING_Trigger_Factor>
+</LanguageData>

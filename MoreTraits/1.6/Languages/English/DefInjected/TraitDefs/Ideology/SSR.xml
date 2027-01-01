@@ -1,0 +1,14 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!-- 1.7 中文来源 MoreTraits/1.7/Defs/TraitDefs/Ideology/SSR.xml -->
+
+	<!-- EN: 先知 -->
+	<QING_XZ.degreeDatas.0.label>Prophet</QING_XZ.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}的布道比任何人都动听。听众流泪，邻居悔改，异教徒低头。在每个人眼中就是先知在世。\n\n‹color=#00FF00› - 「仪轨」自身获得随机灵感。\n【状态】\n - 同地图其他角色更容易丧失信仰坚定度。‹/color› -->
+	<QING_XZ.degreeDatas.0.description>No one preaches like {PAWN_nameDef}. Listeners weep, neighbors repent, heretics bow their heads. To them, {PAWN_pronoun} is a living prophet.\n\n&lt;color=#00FF00&gt; - 「Ritual」 Grants the bearer a random inspiration.\n【Status】\n - Other pawns on the map lose certainty more easily.&lt;/color&gt;</QING_XZ.degreeDatas.0.description>
+	<!-- EN: {PAWN_nameDef}在仪式中获得了神秘的启示激发了一个灵感—— -->
+	<QING_XZ.modExtensions.0.ritualEffects.0.messageText>A mysterious revelation during the ritual has inspired {PAWN_nameDef}…</QING_XZ.modExtensions.0.ritualEffects.0.messageText>
+
+	<!-- EN: 异类摈斥 -->
+	<QING_YLBC.degreeDatas.0.label>Scourge of Heretics</QING_YLBC.degreeDatas.0.label>
+</LanguageData>

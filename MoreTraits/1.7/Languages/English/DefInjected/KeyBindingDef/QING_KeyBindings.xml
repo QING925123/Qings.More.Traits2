@@ -1,0 +1,11 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<!-- MoreTraits/1.7/Defs/KeyBindings/QING_KeyBindings.xml -->
+	<!-- EN: 打开特性监视控制台 -->
+	<QING_OpenTraitMonitorConsole.label>open trait monitor console</QING_OpenTraitMonitorConsole.label>
+	<!-- EN: 打开数据贸易通讯台 -->
+	<QING_OpenTraitTradeStation.label>open data trade comms console</QING_OpenTraitTradeStation.label>
+	<!-- EN: 展开特性机制 -->
+	<QING_ExpandTraitMechanisms.label>Expand trait mechanics</QING_ExpandTraitMechanisms.label>
+    <QING_PinTraitMechanisms.label>Pin or unpin trait mechanics</QING_PinTraitMechanisms.label>
+</LanguageData>

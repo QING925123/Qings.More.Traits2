@@ -23,7 +23,7 @@ namespace QING_Traits
         // 存储强制热情数据，用于注入时恢复
         public List<SkillDef> storedForcedPassions;
 
-        // 运行时临时数据
+        // 仅在单件结算期间由作业绑定，选择随 Job 存档。
         public Trait selectedTraitToExtract;
         public bool isExtracting;
 
@@ -127,7 +127,6 @@ namespace QING_Traits
             base.PostExposeData();
             Scribe_Defs.Look(ref this.traitDef, "traitDef");
             Scribe_Values.Look(ref this.traitDegree, "traitDegree", 0);
-            Scribe_Values.Look(ref this.isExtracting, "isExtracting", false);
 
             // 序列化技能加成数据
             if (Scribe.mode == LoadSaveMode.Saving)
@@ -193,17 +192,14 @@ namespace QING_Traits
 
             void StartExtractJob(Trait trait, Pawn target)
             {
-                this.selectedTraitToExtract = trait;
-                this.isExtracting = true;
 
                 Job job = JobMaker.MakeJob(DefDatabase<JobDef>.GetNamed("QING_TraitExtract"), this.parent, target);
-                job.count = 1;
+                JobDriver_TraitInteract.SetSelection(job, trait);
                 pawn.jobs.TryTakeOrderedJob(job);
             }
 
             void StartInjectJob(Pawn target)
             {
-                this.isExtracting = false;
                 Job job = JobMaker.MakeJob(DefDatabase<JobDef>.GetNamed("QING_TraitInject"), this.parent, target);
                 job.count = 1;
                 pawn.jobs.TryTakeOrderedJob(job);
@@ -272,7 +268,9 @@ namespace QING_Traits
             return false;
         }
 
-        public override bool AllowStackWith(Thing other) => false;
+        // 普通与超凡提取剂共用此规则。两边都必须为空，避免合并时丢失已记录的数据。
+        public override bool AllowStackWith(Thing other) =>
+            traitDef == null && other.TryGetComp<CompTraitsAccess>() is { traitDef: null } && base.AllowStackWith(other);
     }
 
     public class CompProperties_TargetEffectTraitsAccess : CompProperties
@@ -440,7 +438,7 @@ namespace QING_Traits
                 string label = newTrait.LabelCap;
                 Messages.Message("QING_Message_InjectSuccess".Translate(user.LabelShort, targetPawn.LabelShort, label), MessageTypeDefOf.PositiveEvent);
 
-                this.parent.Destroy();
+                JobDriver_TraitInteract.ConsumeOne(parent);
             }
 
             if (this.Props.moteDef != null)

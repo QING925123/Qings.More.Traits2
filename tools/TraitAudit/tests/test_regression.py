@@ -71,6 +71,15 @@ class RegressionTests(unittest.TestCase):
             row = checks.probe("Bond", self.root)
         self.assertEqual(report.verdict([row], False), ("FAIL", 1))
 
+    def test_trait_save_fault_warning(self):
+        output = "WARN 模拟缺失引用\nPASS 正常存读\n"
+        with patch.object(checks, "process", return_value=(checks.outcome("PASS", ""), output)) as run:
+            row = checks.probe("TraitSave", self.root)
+        self.assertIn("--project", run.call_args.args[0])
+        self.assertIn("模拟缺失引用", row["message"])
+        self.assertIn("正常存读", row["message"])
+        self.assertEqual(report.verdict([row], True), ("WARN", 3))
+
     def test_snapshot_read_only(self):
         p = self.root / "快照.json"
         audit.write(p, '{"traits": {}}')

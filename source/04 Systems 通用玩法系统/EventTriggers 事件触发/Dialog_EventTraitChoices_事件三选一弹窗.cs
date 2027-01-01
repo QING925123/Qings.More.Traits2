@@ -1,3 +1,4 @@
+using static QING_Traits.EventSystem.QingTraitCardDrawing;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -8,26 +9,7 @@ using RimWorld;
 
 namespace QING_Traits.EventSystem
 {
-    /// <summary>
-    /// 事件特性三选一弹窗（Dialog_EventTraitChoices）—— 「奖励信封」外观版
-    ///
-    /// 【定位】
-    /// "特性三选一"事件的选择界面。由 QING_EventTraitLetter.OpenLetter() 弹出。
-    /// 显示：烫金绶带标题（信件标题）+ 米黄信纸（收件人 / 正文 / 提示）+ 候选特性单选列表 + 蜡封按钮。
-    ///
-    /// 【外观实现要点】
-    /// 1. 整窗外观由 QingMailWindowDrawing（Verse.IWindowDrawing 实现）接管 —— 1.7 官方扩展点，
-    ///    零 Harmony 补丁，不影响任何其它窗口。注入方式是构造函数的 base(new QingMailWindowDrawing())。
-    /// 2. Margin 覆写为 QingMailTheme.MailMargin（22px），与窗口背景画的信封纸内缩量**必须一致**，
-    ///    否则内容区会和纸边错位、在压边环上露出缝隙。
-    /// 3. 尺寸按主人要求放大到 540×600（原 460×480）：信封纸需要横向空间摆绶带与燕尾，纵向要给
-    ///    火漆印章留位。
-    ///
-    /// 【行为】
-    ///   - 确认：通过 QING_TraitRewardExecutor（TraitGive）发放所选特性 → 复核是否真的到手
-    ///     → 成功才移除信件并关闭；失败则保留信件并提示（候选可能已被其他途径获得）
-    ///   - 延迟：关闭弹窗，信件保留（候选不丢失，可稍后再开）
-    /// </summary>
+    /// <summary>事件信的命运卡牌选择窗。基本贴图缺失时保留原有信纸与列表。</summary>
     public class Dialog_EventTraitChoices : Window
     {
         // ───────────────────────────────────────────────────────────
@@ -58,19 +40,14 @@ namespace QING_Traits.EventSystem
         /// <summary>滚动条相关</summary>
         private Vector2 scrollPosition;
 
-        /// <summary>弹窗初始尺寸（较原版放大，见类注释）</summary>
-        public override Vector2 InitialSize => new(760f, 640f);
+        public override Vector2 InitialSize => new(Math.Min(948f, UI.screenWidth - 16f), Math.Min(680f, UI.screenHeight - 16f));
 
-        /// <summary>
-        /// 内容区边距必须精确等于信封纸的内缩量，
-        /// 否则 DoWindowContents 拿到的矩形会把内容画到压边环上。
-        /// </summary>
         protected override float Margin => QingMailTheme.MailMargin;
 
         public Dialog_EventTraitChoices(QING_EventTraitLetter letter) : base(new QingMailWindowDrawing())
         {
             this.letter = letter;
-            chosenTrait = letter.choices?.FirstOrDefault();
+            chosenTrait = letter.choices?.FirstOrDefault(t => !IsTraitOwned(t));
 
             // 弹窗强制暂停游戏，保证玩家从容选择
             forcePause = true;
@@ -79,7 +56,7 @@ namespace QING_Traits.EventSystem
             // 确认由 OK 按钮手动处理
             closeOnAccept = false;
             // 取消行为由 allowCancel 决定：允许取消则关闭弹窗保留信；否则不可关闭必须选择
-            closeOnCancel = letter.allowCancel;
+            closeOnCancel = letter.allowCancel || chosenTrait == null;
         }
 
         // ═══════════════════════════════════════════════════════════
@@ -92,6 +69,16 @@ namespace QING_Traits.EventSystem
             {
                 // 防御：数据失效（如信被异常清理），直接关闭
                 Close();
+                return;
+            }
+
+            // 延迟领取后所有候选都已拥有时，只允许退回信箱，不核销奖励。
+            if (chosenTrait != null && IsTraitOwned(chosenTrait))
+                chosenTrait = letter.choices.FirstOrDefault(t => !IsTraitOwned(t));
+            closeOnCancel = letter.allowCancel || chosenTrait == null;
+            if (Ready && inRect.width >= 400f-2*Margin && inRect.height >= 360f-2*Margin)
+            {
+                DrawDestiny(inRect);
                 return;
             }
 
@@ -121,6 +108,125 @@ namespace QING_Traits.EventSystem
 
             // ---- ③ 底部蜡封按钮 ----
             DrawFooter(new Rect(inRect.x, inRect.yMax - FooterHeight + 8f, inRect.width, FooterHeight - 8f));
+        }
+
+        private QingTraitCardDrawing.Card[] cards;
+        private LoadedLanguage cardLanguage;
+        private string letterBody, recipient, eventTitle;
+
+        private void DrawDestiny(Rect area)
+        {
+            if (cards == null || cardLanguage != LanguageDatabase.activeLanguage)
+            {
+                cardLanguage = LanguageDatabase.activeLanguage;
+                cards = letter.choices.Select(t => new QingTraitCardDrawing.Card(t)).ToArray();
+                letterBody = RichColorTagRegex.Replace(letter.Text.Resolve(), NameInkTag);
+                recipient = "QING_Mail_Recipient".Translate(letter.pawn.Named("PAWN")).Resolve().StripTags();
+                eventTitle = letter.Label.ToString().StripTags();
+            }
+
+            using var scope = QingUI.With(Color.white, GameFont.Small, TextAnchor.UpperLeft);
+            float width = area.width;
+            float banner = Math.Min(490f, width * .66f);
+            float header = Math.Max(48f, banner * .166f);
+            Rect ribbon = new(area.center.x-banner/2, area.y-6, banner, header);
+            Paint(ribbon, Ribbon, Color.white);
+            float star = header * .25f;
+            Paint(new Rect(ribbon.x+banner*.215f-star/2,ribbon.y+header*.28f,star,star), Star, Color.white);
+            Paint(new Rect(ribbon.x+banner*.785f-star/2,ribbon.y+header*.28f,star,star), Star, Color.white);
+            Line(new Rect(ribbon.x+banner*.25f,ribbon.y+2,banner*.50f,header*.75f),
+                "QING_Mail_Title".Translate().ToString(), Cream, GameFont.Medium);
+            bool canDelay = closeOnCancel;
+            if (canDelay && CloseIcon != null)
+            {
+                Rect close = new(area.xMax-36,area.y+4,32,32);
+                Paint(close, CloseIcon, Mouse.IsOver(close) ? Color.white : Cream);
+                TooltipHandler.TipRegion(close, "QING_Event_Delay_Desc".Translate());
+                if (Widgets.ButtonInvisible(close)) { CancelSelection(); return; }
+            }
+
+            Rect viewport = new(area.x+14, ribbon.yMax+2, width-28, area.yMax-ribbon.yMax-66);
+            int columns = Math.Min(cards.Length, Math.Clamp((int)(viewport.width / 218f), 1, 3));
+            int rows = (cards.Length + columns - 1) / columns;
+            float contentWidth = viewport.width - QingTheme.ScrollbarW;
+            float portrait = Math.Clamp(contentWidth*.135f, 78f, 118f);
+            float bodyX = portrait + 16f;
+            float bodyWidth = contentWidth - bodyX - 14f;
+            float titleHeight = Text.CalcHeight(eventTitle, bodyWidth) + 3f;
+            float intro = Math.Max(portrait, 32f + titleHeight + Text.CalcHeight(letterBody, bodyWidth));
+            float top = intro + 48f;
+            float cardW = Math.Min(280f, Math.Min((contentWidth-20f)/columns-16f,
+                Math.Max(184f, (viewport.height-top-12f)*.8f)));
+            float cardH = cardW * 1.25f;
+            float total = top + rows*(cardH+16f)-6;
+            bool scroll = total > viewport.height;
+            if (scroll) QingUIScroll.Begin(viewport, ref scrollPosition, new Rect(0,0,contentWidth,total), ScrollIdChoices);
+            else
+            {
+                scrollPosition = Vector2.zero;
+                Widgets.BeginGroup(viewport);
+            }
+            try
+            {
+                float offset = scroll ? 0 : QingTheme.ScrollbarW/2;
+                float mid = offset + contentWidth/2;
+                float py = (intro-portrait)/2;
+                Paint(new Rect(offset+contentWidth-184,0,184,108), Compass, new Color(1,1,1,.32f));
+                if (Event.current.type == EventType.Repaint)
+                    Paint(new Rect(offset+portrait*.13f,py+portrait*.13f,portrait*.74f,portrait*.74f),
+                        PortraitsCache.Get(letter.pawn, new Vector2(108,108), Rot4.South), Color.white);
+                Paint(new Rect(offset,py+portrait*.057f,portrait,portrait*.886f), Portrait, Color.white);
+                float tx = offset + bodyX;
+                Line(new Rect(tx,0,bodyWidth,30),recipient,Ink,GameFont.Medium,TextAnchor.MiddleLeft);
+                DrawInkLabel(new Rect(tx,32,bodyWidth,titleHeight),eventTitle,QingMailTheme.Ribbon);
+                DrawInkLabel(new Rect(tx,32+titleHeight,bodyWidth,intro),letterBody,Ink);
+                float rule = Math.Min(236f,mid-104f);
+                Paint(new Rect(mid-rule-96,intro+15,rule,10),Divider,Color.white);
+                Paint(new Rect(mid+96,intro+15,rule,10),Divider,Color.white);
+                Line(new Rect(mid-94,intro,188,39),"QING_Mail_Choose".Translate().ToString(),Ink,GameFont.Medium);
+
+                for (int i=0; i<cards.Length; i++)
+                {
+                    int row = i/columns;
+                    int count = Math.Min(columns,cards.Length-row*columns);
+                    float cx = mid + (i%columns - (count-1)*.5f)*(cardW+16f);
+                    Rect r = new(cx-cardW/2,top+row*(cardH+16f),cardW,cardH);
+                    if (r.yMax < scrollPosition.y-12 || r.y > scrollPosition.y+viewport.height+12) continue;
+                    var trait = letter.choices[i];
+                    bool owned = IsTraitOwned(trait);
+                    bool hover = Mouse.IsOver(r);
+                    Rect visual = r;
+                    if (hover && !owned) visual.y -= 3f;
+                    Rect nameRect = DrawCard(visual,cards[i],!owned && trait == chosenTrait,hover,owned);
+                    HandleChoice(r, nameRect, trait, owned);
+                }
+            }
+            finally
+            {
+                if (scroll) QingUIScroll.End();
+                else Widgets.EndGroup();
+            }
+
+            float bw = Math.Min(228f,(width-52f)*.47f);
+            float y = area.yMax-54f;
+            Paint(new Rect(area.center.x-12,y+12,24,24), Star, Color.white);
+            if (canDelay && MailButton(new Rect(area.center.x-bw-24,y,bw,46),false,true))
+            {
+                CancelSelection();
+                return;
+            }
+            if (MailButton(new Rect(area.center.x+24,y,bw,46),true,chosenTrait != null && !IsTraitOwned(chosenTrait)))
+                ConfirmSelection();
+        }
+
+        private static bool MailButton(Rect rect, bool primary, bool enabled)
+        {
+            var tint = !enabled ? new Color(.65f,.65f,.65f,.75f) : Mouse.IsOver(rect) ? Color.white : new Color(.94f,.94f,.94f);
+            Paint(rect,primary ? Primary : Secondary,tint);
+            Line(rect.ContractedBy(6f),(primary ? "QING_Mail_Accept" : "QING_Mail_Later").Translate().ToString(),
+                primary ? Cream : Ink,GameFont.Medium);
+            TooltipHandler.TipRegion(rect,(primary ? "QING_Mail_ConfirmDesc" : "QING_Event_Delay_Desc").Translate());
+            return enabled && Widgets.ButtonInvisible(rect);
         }
 
         /// <summary>
@@ -249,15 +355,20 @@ namespace QING_Traits.EventSystem
                     "QING_Mail_AlreadyOwned".Translate(), QingUI.Alpha(QingMailTheme.RowText, 0.55f), GameFont.Tiny, TextAnchor.MiddleRight);
             }
 
+            HandleChoice(row, row, trait, alreadyOwned);
+        }
+
+        private void HandleChoice(Rect row, Rect nameRect, Trait trait, bool alreadyOwned)
+        {
             // 悬停提示 = 原版特性说明（「特性池：xxx」那行由
             // PatchManager_UI.Trait_TipString_Patch 统一补，这里不再重复拼）
-            string traitTip = trait.TipString(letter.pawn);
-            if (alreadyOwned)
+            if (Mouse.IsOver(nameRect))
             {
-                traitTip += "\n\n" + "QING_Mail_AlreadyOwnedTip".Translate();
+                string traitTip = trait.TipString(letter.pawn);
+                if (alreadyOwned)
+                    traitTip += "\n\n" + "QING_Mail_AlreadyOwnedTip".Translate().ToString();
+                TraitMechanismHover.Selection(nameRect, trait.def, trait.CurrentData, traitTip);
             }
-
-            TooltipHandler.TipRegion(row, traitTip);
 
             if (!alreadyOwned && Widgets.ButtonInvisible(row))
             {
@@ -341,7 +452,7 @@ namespace QING_Traits.EventSystem
             const float bw = 132f;
             const float bh = 32f;
 
-            if (letter.allowCancel)
+            if (closeOnCancel)
             {
                 Rect delayRect = new(area.x, area.y, bw, bh);
                 if (QingMailWindowDrawing.DrawWaxButton(delayRect, "QING_Event_Delay".Translate(), false))
@@ -353,7 +464,7 @@ namespace QING_Traits.EventSystem
             }
 
             Rect okRect = new(area.xMax - bw, area.y, bw, bh);
-            if (QingMailWindowDrawing.DrawWaxButton(okRect, "OK".Translate(), true))
+            if (QingMailWindowDrawing.DrawWaxButton(okRect, "OK".Translate(), true) && chosenTrait != null && !IsTraitOwned(chosenTrait))
             {
                 ConfirmSelection();
             }

@@ -1,0 +1,62 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<!-- MoreTraits/1.7/Defs/HediffDefs/QING_QuestProgress.xml -->
+	<!-- EN: 任务达人 -->
+	<QING_Hediff_QuestProgress.label>Quest Virtuoso</QING_Hediff_QuestProgress.label>
+	<!-- EN: 殖民地每成功完成5项任务，冒险者就晋升一阶。打开冒险手记可查看当前收益和下一阶目标。 -->
+	<QING_Hediff_QuestProgress.description>The adventurer gains a rank for every 5 quests the colony completes successfully. Open the Adventure Journal to see current bonuses and the next goal.</QING_Hediff_QuestProgress.description>
+	<!-- EN: 尚无称号 -->
+	<QING_Hediff_QuestProgress.stages.0.label>Unranked</QING_Hediff_QuestProgress.stages.0.label>
+	<!-- EN: 行囊已经收好，手记的第一页还空着。 -->
+	<QING_Hediff_QuestProgress.stages.0.description>The pack is ready. The first page is still blank.</QING_Hediff_QuestProgress.stages.0.description>
+	<!-- EN: 初出茅庐 -->
+	<QING_Hediff_QuestProgress.stages.1.label>Greenhorn</QING_Hediff_QuestProgress.stages.1.label>
+	<!-- EN: 第一次出发前，你检查了三遍背包。回来时，里面多了一个故事。 -->
+	<QING_Hediff_QuestProgress.stages.1.description>You checked your pack three times before setting out. You came back with a story.</QING_Hediff_QuestProgress.stages.1.description>
+	<!-- EN: 经验学徒 -->
+	<QING_Hediff_QuestProgress.stages.2.label>Apprentice</QING_Hediff_QuestProgress.stages.2.label>
+	<!-- EN: 你渐渐摸清了哪些承诺可信，哪些报酬得先拿到手。 -->
+	<QING_Hediff_QuestProgress.stages.2.description>You know whose word to take and when to ask for payment up front.</QING_Hediff_QuestProgress.stages.2.description>
+	<!-- EN: 熟练行者 -->
+	<QING_Hediff_QuestProgress.stages.3.label>Seasoned Wayfarer</QING_Hediff_QuestProgress.stages.3.label>
+	<!-- EN: 只看一眼天色，你就知道今晚该在哪里扎营。 -->
+	<QING_Hediff_QuestProgress.stages.3.description>One look at the sky tells you where to pitch camp tonight.</QING_Hediff_QuestProgress.stages.3.description>
+	<!-- EN: 老练向导 -->
+	<QING_Hediff_QuestProgress.stages.4.label>Veteran Guide</QING_Hediff_QuestProgress.stages.4.label>
+	<!-- EN: 队伍在岔路口停下，所有人都在等你开口。 -->
+	<QING_Hediff_QuestProgress.stages.4.description>At the fork in the trail, everyone turns to you.</QING_Hediff_QuestProgress.stages.4.description>
+	<!-- EN: 声名远扬 -->
+	<QING_Hediff_QuestProgress.stages.5.label>Renowned</QING_Hediff_QuestProgress.stages.5.label>
+	<!-- EN: 有人开始指名道姓地请你帮忙。 -->
+	<QING_Hediff_QuestProgress.stages.5.description>People have started asking for you by name.</QING_Hediff_QuestProgress.stages.5.description>
+	<!-- EN: 四海昭名 -->
+	<QING_Hediff_QuestProgress.stages.6.label>Far and Wide</QING_Hediff_QuestProgress.stages.6.label>
+	<!-- EN: 你走过的道路，已成为他人口中的故事。 -->
+	<QING_Hediff_QuestProgress.stages.6.description>The roads you walked have become stories others tell.</QING_Hediff_QuestProgress.stages.6.description>
+	<!-- EN: 荒野先锋 -->
+	<QING_Hediff_QuestProgress.stages.7.label>Trailblazer</QING_Hediff_QuestProgress.stages.7.label>
+	<!-- EN: 地图上最后一条线在这里断了。你拿出了笔。 -->
+	<QING_Hediff_QuestProgress.stages.7.description>The last trail on the map ends here. You take out a pencil.</QING_Hediff_QuestProgress.stages.7.description>
+	<!-- EN: 千炼之锋 -->
+	<QING_Hediff_QuestProgress.stages.8.label>Tempered Blade</QING_Hediff_QuestProgress.stages.8.label>
+	<!-- EN: 每一道伤疤，都曾是一场差点没能回来的冒险。 -->
+	<QING_Hediff_QuestProgress.stages.8.description>Every scar marks a journey you almost never came back from.</QING_Hediff_QuestProgress.stages.8.description>
+	<!-- EN: 史诗铭刻 -->
+	<QING_Hediff_QuestProgress.stages.9.label>Living Legend</QING_Hediff_QuestProgress.stages.9.label>
+	<!-- EN: 酒馆里的故事越来越离谱。偶尔，你也会坐下来听听。 -->
+	<QING_Hediff_QuestProgress.stages.9.description>The tavern tales get taller every year. Sometimes you sit down to listen.</QING_Hediff_QuestProgress.stages.9.description>
+	<!-- EN: 不朽传奇 -->
+	<QING_Hediff_QuestProgress.stages.10.label>Undying Legend</QING_Hediff_QuestProgress.stages.10.label>
+	<!-- EN: 后来的人沿着你的足迹出发，随身也带着一本空白的手记。 -->
+	<QING_Hediff_QuestProgress.stages.10.description>Others follow in your footsteps, each carrying a blank journal.</QING_Hediff_QuestProgress.stages.10.description>
+	<!-- EN: 荣耀之路 -->
+	<QING_Hediff_QuestRewardDemo.label>Path of Glory</QING_Hediff_QuestRewardDemo.label>
+	<!-- EN: 演示「组件组合 + 通用奖励」能力的示例状态：任务进度组件提供成长阶段，周期性效果组件每天发放一次治疗奖励。 -->
+	<QING_Hediff_QuestRewardDemo.description>This example combines quest progress with daily healing. Quests determine the current stage, and a periodic effect heals the bearer once a day.</QING_Hediff_QuestRewardDemo.description>
+	<!-- EN: ✩称号 - 任务新星✩ -->
+	<QING_Hediff_QuestRewardDemo.comps.0.stages.0.message>✩Title - Quest Rising Star✩</QING_Hediff_QuestRewardDemo.comps.0.stages.0.message>
+	<!-- EN: ✩称号 - 任务大师✩ -->
+	<QING_Hediff_QuestRewardDemo.comps.0.stages.1.message>✩Title - Quest Master✩</QING_Hediff_QuestRewardDemo.comps.0.stages.1.message>
+	<!-- EN: ✩称号 - 传奇佣兵✩ -->
+	<QING_Hediff_QuestRewardDemo.comps.0.stages.2.message>✩Title - Legendary Mercenary✩</QING_Hediff_QuestRewardDemo.comps.0.stages.2.message>
+</LanguageData>

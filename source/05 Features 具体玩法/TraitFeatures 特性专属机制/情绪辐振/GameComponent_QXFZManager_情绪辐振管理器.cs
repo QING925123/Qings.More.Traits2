@@ -69,6 +69,9 @@ namespace QING_Traits
 		/// 360 Tick ≈ 6秒，确保情绪辐振状态及时更新，避免Thought系统长期使用旧数据
 		/// </summary>
 		private const int UpdateInterval = 360;
+        internal const float WarmThreshold = 0.8f;
+        internal const float HappyThreshold = 0.5f;
+        internal const float LowThreshold = 0.2f;
 
 		/// <summary>
 		/// 全局单例访问
@@ -317,13 +320,13 @@ namespace QING_Traits
 
 			// 根据心情值返回对应阶段
 			// Stage 0: 心情 > 80% (温暖)
-			if (moodLevel > 0.8f)
+			if (moodLevel > WarmThreshold)
 				return 0;
 			// Stage 1: 50% < 心情 ≤ 80% (愉悦)
-			else if (moodLevel > 0.5f)
+			else if (moodLevel > HappyThreshold)
 				return 1;
 			// Stage 2: 20% < 心情 ≤ 50% (沉闷)
-			else if (moodLevel > 0.2f)
+			else if (moodLevel > LowThreshold)
 				return 2;
 			// Stage 3: 心情 ≤ 20% (压抑)
 			else

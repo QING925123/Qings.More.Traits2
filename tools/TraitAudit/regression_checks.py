@@ -24,15 +24,20 @@ PROBES = {
     "Messages": "probe_trait_messages.py",
     "Repairs": "probe_trait_repairs.py",
     "Performance": "probe_runtime_performance.py",
+    "AbilityFx": "probe_ability_fx.py",
+    "Waylith": "probe_waylith.cs",
     "Conditions": "probe_condition_rules.py",
     "Results": "probe_result_filters.py",
     "HistorySave": "probe_history_save.cs",
+    "TraitSave": "TraitSave/TraitSave.csproj",
+    "AbilityBinding": "probe_ability_binding.cs",
     "Settings": "probe_settings.py",
     "Slots": "probe_trait_slots.py",
     "Armor": "probe_armor_penetration.py",
     "AttackRandom": "probe_attack_random.py",
     "Fatal": "probe_fatal_avoidance.py",
     "Ideology": "probe_ideology.cs",
+    "SocialPanel": "probe_social_panel.cs",
 }
 
 
@@ -57,8 +62,9 @@ def environment(selected, data):
         required.extend(CS / node.text for node in ElementTree.parse(PROJECT).iter("HintPath"))
     required.extend(TESTS / PROBES[name] for name in selected)
     issues.extend(f"缺少 {p}" for p in required if not p.is_file())
-    if "HistorySave" in selected and not (data.parent / "Assembly-CSharp.dll").is_file():
-        issues.append(f"缺少存档探针的游戏程序集 {data.parent / 'Assembly-CSharp.dll'}")
+    needs_assembly = bool({"HistorySave", "AbilityBinding", "TraitSave", "Waylith", "SocialPanel"}.intersection(selected))
+    if needs_assembly and not (data.parent / "Assembly-CSharp.dll").is_file():
+        issues.append(f"缺少探针所需的游戏程序集 {data.parent / 'Assembly-CSharp.dll'}")
     if "Ideology" in selected:
         for pack in ("Core", "Royalty", "Ideology", "Biotech", "Anomaly", "Odyssey"):
             if not (data / pack / "Defs").is_dir():
@@ -66,7 +72,7 @@ def environment(selected, data):
     with tempfile.TemporaryDirectory() as tmp:
         (Path(tmp) / "check").write_bytes(b"ok")
     return outcome("ERROR" if issues else "PASS", "，".join(issues) or "环境及所选依赖可用",
-                   details=issues, python=sys.version.split()[0], gameData=str(data) if "Ideology" in selected or "HistorySave" in selected else None)
+                   details=issues, python=sys.version.split()[0], gameData=str(data) if "Ideology" in selected or needs_assembly else None)
 
 
 def sources():
@@ -209,10 +215,21 @@ def probe(name, data):
     script = TESTS / PROBES[name]
     if not script.is_file():
         return outcome("ERROR", f"缺少 {script}")
-    cmd = ["dotnet", "run", "--file", script, "--", data] if script.suffix == ".cs" else PYTHON + [script]
+    if script.suffix == ".csproj":
+        cmd = ["dotnet", "run", "--project", script, "-c", "Release", "--", data]
+    elif script.suffix == ".cs":
+        cmd = ["dotnet", "run", "--file", script, "--", data]
+    else:
+        cmd = PYTHON + [script]
+        if name == "AbilityFx":
+            cmd.append(data)
     row, out = process(cmd)
     if row["status"] == "PASS":
         row["message"] = next((s for s in out.splitlines() if s.startswith("PASS")), row["message"])
+        if name == "TraitSave":
+            warnings = [s for s in out.splitlines() if s.startswith("WARN ")]
+            if warnings:
+                row.update(status="WARN", message=" / ".join([row["message"], *warnings]))
     return row
 
 

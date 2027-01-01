@@ -1,0 +1,47 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!--=============================================================== 健康状态组件-羁绊 / Health Status Components - Bonds ==========================================================-->
+	
+	
+	
+ 
+	
+	
+	<!-- 机械师网络状态显示文本 / Mechanist Network Display Text -->
+	<QING.MechanistNetworkResonance.DisplayFull> ({0}%)</QING.MechanistNetworkResonance.DisplayFull>
+	<QING.MechanistNetworkResonance.DisplayStage1> ({0}/{1})</QING.MechanistNetworkResonance.DisplayStage1>
+	<QING.MechanistNetworkResonance.DisplayStage0> ({0}/{1})</QING.MechanistNetworkResonance.DisplayStage0>
+	<QING.MechanistNetwork.EMPImmunity>Mechanitor Network V: EMP immunity</QING.MechanistNetwork.EMPImmunity>
+	<QING.MechanistNetwork.EMPImmunityTooltip>{0}: At network tier 5, all members become immune to the harmful effects of electromagnetic pulses.</QING.MechanistNetwork.EMPImmunityTooltip>
+	<QING.MechanistNetwork.MaxLevel>Network at full strength! EMP immunity active</QING.MechanistNetwork.MaxLevel>
+	
+	
+
+	
+	
+	<!-- 匠师同盟品质提升 / Craftsman Alliance Quality Enhancement -->
+	<QING.CraftsmanAlliance.LegendaryCrafted>Thanks to the techniques shared by the Craftsmen's Alliance, {0} crafted a legendary {1}!</QING.CraftsmanAlliance.LegendaryCrafted>
+
+	<!-- 自然之灵羁绊 / Nature Spirit Bond -->
+	<QING.NatureSpiritResonance.Stage0>Nature Spirit resonance inactive</QING.NatureSpiritResonance.Stage0>
+	<QING.NatureSpiritResonance.Desc.Stage0>Wilderness Whisper (Stage 1)</QING.NatureSpiritResonance.Desc.Stage0>
+	<QING.NatureSpiritResonance.Stage1>Eco-Resonance activated! Three different nature spirits in the colony now resonate with one another!</QING.NatureSpiritResonance.Stage1>
+	<QING.NatureSpiritResonance.Desc.Stage1>Eco-Resonance activated (Stage 2)</QING.NatureSpiritResonance.Desc.Stage1>
+	<QING.NatureSpiritResonance.Stage2>Nature Overlord awakened! Five different nature spirits complete the ecological cycle. Global plant growth speed +20%!</QING.NatureSpiritResonance.Stage2>
+	<QING.NatureSpiritResonance.Desc.Stage2>Nature Overlord awakened (Stage 3)</QING.NatureSpiritResonance.Desc.Stage2>
+
+	<!-- 通用羁绊组件 / Generic Bond Component -->
+	<QING.TraitBond.CurrentProgress>Collection progress: {0}/{1}</QING.TraitBond.CurrentProgress>
+	<QING.TraitBond.NeededForNextStage>{0} more traits needed for the next stage</QING.TraitBond.NeededForNextStage>
+	<QING.TraitBond.TraitList>Trait list:</QING.TraitBond.TraitList>
+
+	<!-- 单特性模式翻译 / Single Trait Mode Translation -->
+	<QING.TraitBond.SingleTrait.CurrentProgress>Current: {0} pawns</QING.TraitBond.SingleTrait.CurrentProgress>
+	<QING.TraitBond.SingleTrait.NeededForNextStage>{0} more pawns needed to upgrade</QING.TraitBond.SingleTrait.NeededForNextStage>
+	<QING.TraitBond.SingleTrait.TraitName>Trait: {0}</QING.TraitBond.SingleTrait.TraitName>
+	<!-- In-brackets quick label (player visible) -->
+	<QING.TraitBond.SingleTrait.BracketLabel>[{0}p {1}%]</QING.TraitBond.SingleTrait.BracketLabel>
+	<QING.TraitBond.MultiTrait.BracketLabel>[{0}/{1} {2}%]</QING.TraitBond.MultiTrait.BracketLabel>
+	
+	<QING_CraftsmanAlliance_LegendaryCrafted>{0} of the Craftsmen's Alliance crafted a legendary {1}!</QING_CraftsmanAlliance_LegendaryCrafted>
+</LanguageData>

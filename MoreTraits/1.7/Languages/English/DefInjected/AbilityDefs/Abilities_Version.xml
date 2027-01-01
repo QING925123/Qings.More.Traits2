@@ -1,9 +1,0 @@
-﻿<?xml version="1.0" encoding="UTF-8"?>
-<LanguageData>
-	<QING_Crawl.label>Knuckle walk</QING_Crawl.label>
-	<QING_Crawl.description>Drop to all fours and move at crawling speed. Click again to walk upright. Switching has no cooldown and does not interrupt the current task.</QING_Crawl.description>
-	<QING_HighPressureDrill.label>Drill at high pressure</QING_HighPressureDrill.label>
-	<QING_HighPressureDrill.description>Mine at 8 times normal speed with zero mining yield. Tiles finished in this mode drop no resources. Switch off at any time. Doing so starts a one-day cooldown.</QING_HighPressureDrill.description>
-	<QING_BreachShockwave.label>Breach shockwave</QING_BreachShockwave.label>
-	<QING_BreachShockwave.description>Destroying a building damages each building sharing an edge with it for 20% of its maximum hit points. Shockwaves do not chain. The building damage bonus stays active when this mode is off. Switch off at any time. Doing so starts a one-day cooldown.</QING_BreachShockwave.description>
-</LanguageData>

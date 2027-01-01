@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>14</LangVersion>
+    <EnableDefaultItems>false</EnableDefaultItems>
+    <AssemblyName>QING_ShieldCheck</AssemblyName>
+    <Refs>../../../参考文档/gamedll_1.7</Refs>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="ShieldCheck.cs" />
+    <Reference Include="QING_Traits" HintPath="../../../source/bin/Release/QING_Traits.dll" Private="false"/>
+    <Reference Include="Assembly-CSharp" HintPath="$(Refs)/Assembly-CSharp.dll" Private="false"/>
+    <Reference Include="UnityStubs" HintPath="$(Refs)/UnityStubs.dll" Private="false"/>
+    <Reference Include="Waylith" HintPath="$(Refs)/Waylith.dll" Private="false"/>
+  </ItemGroup>
+</Project>

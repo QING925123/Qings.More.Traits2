@@ -1,0 +1,16 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!-- 1.7 中文来源 MoreTraits/1.7/Defs/TraitDefs/Odyssey/SSR.xml -->
+
+	<!-- EN: 数字幽灵 -->
+	<QING_SZYL.degreeDatas.0.label>Digital Ghost</QING_SZYL.degreeDatas.0.label>
+	<!-- EN: 在某个不为人知的机械族实验室中，{PAWN_nameDef}曾长期作为神经接口协议的实验对象。这段经历在{PAWN_possessive}大脑中刻下了一套深层的数字模式识别协议。{PAWN_pronoun}的手指触碰控制面板的动作，就像是直接在与设备进行一种无需语言的基础协议交流。其神经信号更与仿生部件能形成独特的‹color=#1E90FF›数字共鸣‹/color›——每植入一件仿生体，都会增强这种共鸣，从而小幅提升所有已植入仿生部件的整体运行效率。\n\n‹color=#00FF00› - 数字共鸣：每件仿生体，全局仿生体效率+2%，最高+40%，对大部分仿生体生效（有部分植入物并不视为仿生体但仍能受到加成）‹/color› -->
+	<QING_SZYL.degreeDatas.0.description>In a secret mechanoid lab, {PAWN_nameDef} spent years as a test subject for neural interfaces. The experiments etched a knack for recognizing digital patterns deep into {PAWN_possessive} brain. When {PAWN_pronoun} touches a control panel, it's as if the machine and its operator share a language too basic for words. Nerve impulses create a unique &lt;color=#1E90FF&gt;digital resonance&lt;/color&gt; with bionic parts. Each new bionic strengthens the resonance and makes the others run a little more efficiently.\n\n&lt;color=#00FF00&gt; - Digital resonance: +2% global bionic efficiency per bionic part, up to +40%. Applies to most bionics. Some implants benefit even though they don't count as bionics.&lt;/color&gt;</QING_SZYL.degreeDatas.0.description>
+	<!-- EN: 殖民地的机械设备似乎收到了某种干扰，这些设备在...“愉悦的歌唱”？ -->
+	<QING_SZYL.modExtensions.0.messageText>Something seems to be interfering with the colony's machinery. Are the machines... singing for joy?</QING_SZYL.modExtensions.0.messageText>
+
+	<!-- EN: 空间技师 -->
+	<QING_KJJS.degreeDatas.0.label>Space Station Engineer</QING_KJJS.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}的家族曾经被泛滥的机械族杀戮殆尽。家族覆灭后，{PAWN_pronoun}没有选择沉沦，而是将余生投入了一场对机械族的复仇战争。经过无数次艰苦卓绝的冒险，{PAWN_pronoun}终于在废弃空间站的数据库中找到了答案：机械族并非自主，它们只是主脑延伸的触须。只要能够摧毁主脑核心，为家族的复仇大业便可以完成。为了复仇大业，{PAWN_nameDef}深入学习了一系列的机械工程知识，从某种角度来说，{PAWN_pronoun}也是边缘世界最好的机械师之一。\n\n‹color=#00FF00›【状态】\n - 「逐星」对机械体造成伤害+50%‹/color› -->
+	<QING_KJJS.degreeDatas.0.description>A swarm of mechanoids wiped out {PAWN_nameDef}'s family. Grief gave way to a lifelong quest for revenge. After countless grueling expeditions, {PAWN_pronoun} found the answer in the database of a derelict space station. Every mech was an extension of a single mind. Destroy the cerebrex core and the family would be avenged. In pursuit of that goal, {PAWN_nameDef} studied mechanical engineering so thoroughly that by some measures {PAWN_pronoun} now ranks among the finest mechanitors on the rim.\n\n&lt;color=#00FF00&gt;【Status】\n - 「Star-Chaser」 +50% damage to mechanoids&lt;/color&gt;</QING_KJJS.degreeDatas.0.description>
+</LanguageData>

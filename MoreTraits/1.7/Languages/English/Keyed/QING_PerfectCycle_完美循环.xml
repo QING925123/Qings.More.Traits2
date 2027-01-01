@@ -1,0 +1,29 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <QING_Cycle_Title>Reconstruction log for {0} ({1}/7)</QING_Cycle_Title>
+  <QING_Cycle_Body>{0} has been resurrected at full health. Reconstruction permanently destroyed the module responsible for {1}. Modules remaining: {2}.\n\nChoose one enhancement. Once you have chosen all seven, they will take permanent effect with “A whole person”.</QING_Cycle_Body>
+  <QING_Cycle_Last>The last cycle unit falls silent. As the micromachines melt into flesh and blood, a single message lingers in the mind.\n\n“Life support protocol terminated. Enjoy the rest of your life.”\n\nOnce you have chosen all seven enhancements, Transcendent will evolve into Blank Trait • Anomalous.</QING_Cycle_Last>
+  <QING_Cycle_Cooldown>Reconstruction available in {0}</QING_Cycle_Cooldown>
+  <QING_Cycle_Pending>Recorded enhancements ({0}/7, inactive)</QING_Cycle_Pending>
+  <QING_Cycle_MeleeDamageFactor>Melee damage</QING_Cycle_MeleeDamageFactor>
+  <QING_Cycle_QING_RangedWeaponDamageFactor>Ranged weapon damage</QING_Cycle_QING_RangedWeaponDamageFactor>
+  <QING_Cycle_MeleeHitChance>Melee hit chance</QING_Cycle_MeleeHitChance>
+  <QING_Cycle_MeleeDodgeChance>Melee dodge chance</QING_Cycle_MeleeDodgeChance>
+  <QING_Cycle_ShootingAccuracyPawn>Shooting accuracy</QING_Cycle_ShootingAccuracyPawn>
+  <QING_Cycle_AimingDelayFactor>Aiming time</QING_Cycle_AimingDelayFactor>
+  <QING_Cycle_IncomingDamageFactor>Incoming damage</QING_Cycle_IncomingDamageFactor>
+  <QING_Cycle_InjuryHealingFactor>Injury healing speed</QING_Cycle_InjuryHealingFactor>
+  <QING_Cycle_PainShockThreshold>Pain shock threshold</QING_Cycle_PainShockThreshold>
+  <QING_Cycle_ImmunityGainSpeed>Immunity gain speed</QING_Cycle_ImmunityGainSpeed>
+  <QING_Cycle_Hunger>Hunger rate</QING_Cycle_Hunger>
+  <QING_Cycle_RestFallRateFactor>Rest fall rate</QING_Cycle_RestFallRateFactor>
+  <QING_Cycle_MentalBreakThreshold>Mental break threshold</QING_Cycle_MentalBreakThreshold>
+  <QING_Cycle_Armor>Sharp and blunt armor</QING_Cycle_Armor>
+  <QING_Cycle_WorkSpeedGlobal>Global work speed</QING_Cycle_WorkSpeedGlobal>
+  <QING_Cycle_GlobalLearningFactor>Global learning factor</QING_Cycle_GlobalLearningFactor>
+  <QING_Cycle_MoveSpeed>Move speed</QING_Cycle_MoveSpeed>
+  <QING_Cycle_Manipulation>Manipulation</QING_Cycle_Manipulation>
+  <QING_Cycle_Consciousness>Consciousness</QING_Cycle_Consciousness>
+  <QING_Cycle_QING_SkillForgetRateFactor>Skill decay rate</QING_Cycle_QING_SkillForgetRateFactor>
+  <QING_Cycle_CarryingCapacity>Carrying capacity</QING_Cycle_CarryingCapacity>
+</LanguageData>

@@ -5,7 +5,7 @@
 		<degreeDatas>
 			<li>
 				<label>洞察</label>
-				<description>能够捕捉最细微的异常——墙面上几乎不可见的划痕、人群中转瞬即逝的表情变化、机械运转时的异响。这种敏锐的观察力让{PAWN_pronoun}总能在其他人意识到问题前就发现端倪。\n\n&lt;color=#00FF00&gt; - 能够看出“金属怪形”（异象dlc）&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}能够捕捉最细微的异常——墙面上几乎不可见的划痕、人群中转瞬即逝的表情变化、机械运转时的异响。这种敏锐的观察力让{PAWN_pronoun}总能在其他人意识到问题前就发现端倪。</description>
 				<statFactors>
 					<ReadingSpeed>1.1</ReadingSpeed>
 					<!--阅读速度系数-->
@@ -23,6 +23,9 @@
 					</li>
 				</hediffApplications>
 			</li>
+			<li Class="QING_Traits.TraitMechanismExtension">
+				<description>能够看出“金属怪形”（异象DLC）</description>
+			</li>
 		</modExtensions>
 	</TraitDef>
 	
@@ -31,7 +34,7 @@
 		<degreeDatas>
 			<li>
 				<label>凡人</label>
-				<description>{PAWN_nameDef}没有什么特别之处。{PAWN_pronoun}不是英雄，不是疯子，会害怕，会不安。只是一个普通人恰巧生活在一个充满不可名状之物的世界里。{PAWN_nameDef}见过太多怪事了。尸鬼？见过。异教仪式？经历过。不可名状的低语？听多了也就习惯了。在边缘世界，活得够久的人都会变成这样——什么都吓不倒他们了。</description>
+				<description>{PAWN_nameDef}没有什么特别之处。{PAWN_pronoun}不是英雄，不是疯子，会害怕，会不安。只是一个普通人恰巧生活在一个充满不可名状之物的世界里。{PAWN_nameDef}见过太多怪事了。食尸鬼？见过。异教仪式？经历过。不可名状的低语？听多了也就习惯了。在边缘世界，活得够久的人都会变成这样——什么都吓不倒他们了。</description>
 				<statOffsets>
 				   <QING_EntityDamageFactor>0.1</QING_EntityDamageFactor>
 					<!-- 实体伤害乘数 -->
@@ -48,7 +51,7 @@
 		<degreeDatas>
 			<li>
 				<label>罪孽祭品</label>
-				<description>{PAWN_nameDef}糟糕的人际关系让{PAWN_nameDef}和很多人都有嫌隙，这一切都导致最终{PAWN_nameDef}被推上了狂热的仪式祭典。当然这之前{PAWN_pronoun}做过很多错事，这让{PAWN_pronoun}身边所有人都异常怨恨{PAWN_nameDef}，以致于最终在边缘世界被通缉。\n\n&lt;color=#00FF00&gt; - 「祭牲」与可改善关系的阵营友好度+3（永久敌对阵营除外）。&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}得罪了不少人，最后竟被推上了狂热信徒的祭坛。当然，{PAWN_pronoun}以前也确实做过许多错事，惹得身边的人个个咬牙切齿。到头来，连边缘世界都贴满了通缉{PAWN_nameDef}的告示。</description>
 				<statOffsets>
 					<PsychicRitualQualityOffset MayRequire="Ludeon.RimWorld.Anomaly">0.1</PsychicRitualQualityOffset>
 					<!-- 心灵仪式效果 -->
@@ -76,6 +79,16 @@
 					</li>
 				</sacrificeEffects>
 			</li>
+			<li Class="QING_Traits.TraitMechanismExtension">
+				<description>「祭牲」与可改善关系的阵营友好度+{goodwill|3}（永久敌对阵营除外）。</description>
+				<keywords>
+					<li>
+						<label>祭牲</label>
+						<page>ch3_anomaly</page>
+						<heading>「祭牲」</heading>
+					</li>
+				</keywords>
+			</li>
 		</modExtensions>
 	</TraitDef>
 
@@ -84,7 +97,7 @@
 		<degreeDatas>
 			<li>
 				<label>血肉裂变</label>
-				<description>{PAWN_nameDef}的躯体早就不是单纯的血肉了，而是一只塞满了未成形幼体的容器。皮肤底下有另一群东西在呼吸，它们安安静静地等着宿主倒下的那一刻——那时候它们就会破体而出，去找属于自己的血肉。\n\n&lt;color=#00FF00&gt;【状态】\n - 「死亡」躯体炸裂，爬出1~2只血肉兽。&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}的躯体早就不是单纯的血肉了，而是一只塞满了未成形幼体的容器。皮肤底下有另一群东西在呼吸，它们安安静静地等着宿主倒下的那一刻——那时候它们就会破体而出，去找属于自己的血肉。</description>
 				<statOffsets>
 					<MoveSpeed>0.15</MoveSpeed>
 					<!-- 移动速度(格/秒) -->
@@ -105,6 +118,15 @@
 					</li>
 				</hediffApplications>
 			</li>
+			<li Class="QING_Traits.TraitMechanismExtension">
+				<keywords>
+					<li>
+						<label>死亡</label>
+						<page>ch3_common</page>
+						<heading>「死亡」</heading>
+					</li>
+				</keywords>
+			</li>
 		</modExtensions>
 	</TraitDef>
 
@@ -114,7 +136,7 @@
 		<degreeDatas>
 			<li>
 				<label>尸变之躯</label>
-				<description>{PAWN_nameDef}的死亡只是一次短暂的停顿。心跳停了之后，某种比意志更古老的东西会重新接管这具躯壳，把它从地上扶起来——那时候它谁也不认识了，只知道咬。\n\n&lt;color=#00FF00&gt;【状态】\n - 「死亡」约5秒后，尸体会化为蹒跚者。\n - 触发后移除此状态和特性。&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}的死亡只是一次短暂的停顿。心跳停了之后，某种比意志更古老的东西会重新接管这具躯壳，把它从地上扶起来——那时候它谁也不认识了，只知道咬。</description>
 				<statOffsets>
 					<MoveSpeed>0.15</MoveSpeed>
 					<!-- 移动速度(格/秒) -->
@@ -133,6 +155,15 @@
 						<hediffDef>QING_Hediff_CorpseRiseShambler</hediffDef>
 					</li>
 				</hediffApplications>
+			</li>
+			<li Class="QING_Traits.TraitMechanismExtension">
+				<keywords>
+					<li>
+						<label>死亡</label>
+						<page>ch3_common</page>
+						<heading>「死亡」</heading>
+					</li>
+				</keywords>
 			</li>
 		</modExtensions>
 	</TraitDef>

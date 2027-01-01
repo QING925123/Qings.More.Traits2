@@ -1,5 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
+	<!-- 「唯一」：阻止复制剂和神经接口插槽复制，也阻止共鸣场广播。
+	     不限制持有者人数、提取、植入或自然生成。已有 modExtensions 时只追加 li。
+		<modExtensions>
+			<li Class="QING_Traits.TraitUniqueExtension"/>
+		</modExtensions>
+	-->
 	<!-- 身体条件示例，仅作说明。以下配置要求恰好缺失一只眼。
 		<conditionCheckers>
 			<li>PawnBodyPart_MissingBodyPart</li>

@@ -259,36 +259,17 @@ namespace QING_Traits.ConditionCheckers
                 var roster = map.mapPawns.AllPawnsSpawned;
                 if (roster.Count > 0 && cells > roster.Count * 2)
                 {
-                    var buffer = nearbyBuffer ?? new List<Pawn>();
-                    nearbyBuffer = null;
-                    try
-                    {
-                        var edge = GenRadial.RadialPattern[cells - 1];
-                        int limit = edge.x * edge.x + edge.z * edge.z;
-                        bool direct = roster.Count <= 1024;
-                        if (direct ? CollectNearby(roster, center, limit, buffer)
-                                   : RadiusGrid.Collect(map, roster, center, (float)Math.Ceiling(DetectionRadius), buffer, true))
-                        {
-                            foreach (var target in buffer)
-                            {
-                                if (target == null || !target.Spawned || target.Map != map) continue;
-                                if (!direct && !WithinLimit(target.Position, center, limit)) continue;
-                                PerfMonitor.Candidate();
-                                if (!Eligible(source, target)) continue;
-                                if (CheckMode != NearbyLivingThingCheckMode.CountTargets)
-                                {
-                                    if (MatchesMode(context, target)) return true;
-                                    continue;
-                                }
-                                if (++count > MaxCount && MaxCount > 0) return false;
-                            }
-                            return CheckMode == NearbyLivingThingCheckMode.CountTargets && FinishCount(context, count);
-                        }
-                        PerfMonitor.Add(PerfCounter.NearbyLarge);
-                    }
-                    finally { buffer.Clear(); nearbyBuffer = buffer; }
+                    var edge = GenRadial.RadialPattern[cells - 1];
+                    int limit = edge.x * edge.x + edge.z * edge.z;
+                    // 无详情的存在性查询只需一个确定命中。计数必须等多格检查完成后才写入上下文。
+                    bool? result = CheckMode == NearbyLivingThingCheckMode.CountTargets
+                        ? CountNearby(context, source, map, roster, center, limit)
+                        : AnyNearby(context, source, map, roster, center, limit);
+                    if (result.HasValue) return result.Value;
+                    PerfMonitor.Add(PerfCounter.NearbyLarge);
                 }
             }
+            using var radial = PerfMonitor.Measure(PerfModule.NearbyCells);
             PerfMonitor.Add(PerfCounter.NearbyRadial);
             HashSet<Pawn> large = null;
 
@@ -315,11 +296,56 @@ namespace QING_Traits.ConditionCheckers
             return CheckMode == NearbyLivingThingCheckMode.CountTargets && FinishCount(context, count);
         }
 
+        // null 表示遇到多格角色，需要按占用格检测。先前命中的单格角色本身已足以证明存在。
+        private bool? AnyNearby(ConditionCheckContext context, Pawn source, Map map,
+            IReadOnlyList<Pawn> roster, IntVec3 center, int limit)
+        {
+            using var sample = PerfMonitor.Measure(PerfModule.NearbyAny);
+            PerfMonitor.Add(PerfCounter.NearbyDirect);
+            for (int i = 0; i < roster.Count; i++)
+            {
+                Pawn target = roster[i];
+                if (target == null) continue;
+                var size = target.def.size;
+                if (size.x > 1 || size.z > 1) return null;
+                if (!WithinLimit(target.Position, center, limit) || !target.Spawned || target.Map != map) continue;
+                PerfMonitor.Candidate();
+                if (Eligible(source, target) && MatchesMode(context, target)) return true;
+            }
+            return false;
+        }
+
+        private bool? CountNearby(ConditionCheckContext context, Pawn source, Map map,
+            IReadOnlyList<Pawn> roster, IntVec3 center, int limit)
+        {
+            // 冷网格没有复用收益，直接扫描还可省去排序和第二次精确距离检查。
+            bool direct = roster.Count <= 1024 || !RadiusGrid.IsWarm(map, roster.Count);
+            using var sample = PerfMonitor.Measure(direct ? PerfModule.NearbyScan : PerfModule.NearbyGrid);
+            PerfMonitor.Add(direct ? PerfCounter.NearbyDirect : PerfCounter.NearbyGridCalls);
+            var buffer = nearbyBuffer ?? new List<Pawn>();
+            nearbyBuffer = null;
+            try
+            {
+                bool ready = direct ? CollectNearby(roster, center, limit, buffer)
+                    : RadiusGrid.Collect(map, roster, center, (float)Math.Ceiling(DetectionRadius), buffer, true);
+                if (!ready) return null;
+                int count = 0;
+                foreach (var target in buffer)
+                {
+                    if (target == null || !target.Spawned || target.Map != map) continue;
+                    if (!direct && !WithinLimit(target.Position, center, limit)) continue;
+                    PerfMonitor.Candidate();
+                    if (!Eligible(source, target)) continue;
+                    if (++count > MaxCount && MaxCount > 0) return false;
+                }
+                return FinishCount(context, count);
+            }
+            finally { buffer.Clear(); nearbyBuffer = buffer; }
+        }
+
         // 单次查询直接按名单顺序收集，避免建桶和排序。全名单确认无多格角色后才调用条件判定。
         private static bool CollectNearby(IReadOnlyList<Pawn> roster, IntVec3 center, int limit, List<Pawn> buffer)
         {
-            using var sample = PerfMonitor.Measure(PerfModule.NearbyScan);
-            PerfMonitor.Add(PerfCounter.NearbyDirect);
             for (int i = 0; i < roster.Count; i++)
             {
                 var target = roster[i];

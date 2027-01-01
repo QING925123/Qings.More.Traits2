@@ -57,10 +57,13 @@ namespace QING_Traits.EventSystem
                     ? doctor.records.GetAsInt(RecordDefOf.TimesTendedOther) : -1;
             }
 
-            public static void Postfix(Pawn doctor, int __state)
+            public static void Postfix(Pawn doctor, Pawn patient, int __state)
             {
                 if (__state >= 0 && doctor?.records?.GetAsInt(RecordDefOf.TimesTendedOther) > __state)
+                {
+                    BestFriend.Witness(patient, doctor, "Tended");
                     TriggerSingle(QING_EventTriggerNodeType.PatientTended, doctor);
+                }
             }
         }
 
@@ -663,6 +666,7 @@ namespace QING_Traits.EventSystem
                 var animal = owner == ___pawn ? otherPawn : ___pawn;
                 if (owner.Dead || animal.Dead || !animal.RaceProps.Animal || !owner.RaceProps.Humanlike) return;
                 History.GameComponent_TraitHistory.Instance?.Bond(owner, animal);
+                BestFriend.RelationChanged(owner, animal);
                 TriggerSingle(QING_EventTriggerNodeType.BondWithAnimal, owner);
             }
         }

@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using RimWorld;
 using Verse;
 
@@ -29,7 +30,7 @@ namespace QING_Traits
 
     /// <summary>
     /// 植物催熟能力效果组件
-    /// 只处理单个目标，范围遍历由游戏引擎根据Ability_EffectRadius自动完成
+    /// 普通催熟逐株执行，朽壤催生在整次施法结束时统一处理目标和费用。
     /// </summary>
     public class CompAbilityEffect_PlantMature : CompAbilityEffect
     {
@@ -43,10 +44,42 @@ namespace QING_Traits
         {
             base.Apply(target, dest);
 
-            // 只处理单个植物目标（与冶龍的ACP_MaturePlant一致）
+            if (parent.def.defName != "QING_Ability_DecayingBirthe")
+                TryGrow(target);
+        }
+
+        public override void PostApplied(List<LocalTargetInfo> targets, Map map)
+        {
+            base.PostApplied(targets, map);
+            if (parent.def.defName != "QING_Ability_DecayingBirthe")
+                return;
+
+            // 原版在逐目标 Apply 后只传一次完整列表。局部计数避免跨施法残留。
+            var cost = parent.CompOfType<CompAbilityEffect_ResourceCost>();
+            if (cost == null || !cost.TryPrepare(out var costs))
+            {
+                parent.ResetCooldown();
+                return;
+            }
+
+            bool grew = false;
+            foreach (var target in targets)
+            {
+                if (target.Thing is Plant { Spawned: true } plant && plant.Map == map)
+                    grew |= TryGrow(target);
+            }
+            if (grew)
+                cost.ChargeOnce(costs);
+        }
+
+        private bool TryGrow(LocalTargetInfo target)
+        {
             if (target.Thing is Plant plant && plant.Growth < 1f)
             {
+                float before = plant.Growth;
                 ApplyGrowthToPlant(plant);
+                if (plant.Growth <= before)
+                    return false;
 
                 // 刷新地图渲染
                 Map map = plant.Map;
@@ -55,7 +88,7 @@ namespace QING_Traits
                     map.mapDrawer.SectionAt(target.Cell).RegenerateAllLayers();
                 }
 
-                // 显示单条消息（引擎会对每个植物调用一次，所以这里只显示简单提示）
+                // 每株实际生长的植物只提示一次。
                 if (Props.showMessages)
                 {
                     string growthPercent = (Props.growthAmount * 100).ToString("F0");
@@ -65,7 +98,9 @@ namespace QING_Traits
                         MessageTypeDefOf.PositiveEvent
                     );
                 }
+                return true;
             }
+            return false;
         }
 
         /// <summary>

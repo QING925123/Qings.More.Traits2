@@ -160,7 +160,7 @@ The traits below are Royalty-exclusive and available only when the Royalty DLC i
   Born to a declining noble house, determined to rebuild the family fortunes on the rimworlds.  
   **Notable effects**: On "Promotion", receives a gift of 1500 silver and gains improved social effectiveness.
 
-- **Scribal Noble**  
+- **Heir to the Quill**  
   Born to a family of diplomats, carrying precious ancient tomes.  
   **Notable effects**: On "Promotion", receives 5 masterwork books and gains improved research speed.
 
@@ -188,7 +188,7 @@ The traits below are Royalty-exclusive and available only when the Royalty DLC i
   Liquid psychic flow runs through the body, allowing extremely fast psychic recovery, though at a lower threshold.  
   **Notable effects**: Depending on whether the colony has particular traits, gains resonance with either the "dormant metabolism" or the "hyperactive metabolism" status.
 
-- **Decorated Bloodline**  
+- **Heir to Martial Glory**  
   Born to a military aristocracy with generations of distinguished service.  
   **Notable effects**: On "Promotion", receives 2 antigrain warheads, and takes reduced damage while healing faster.
 
@@ -208,11 +208,11 @@ The traits below are Royalty-exclusive and available only when the Royalty DLC i
 
 ### Anomalous (UR)
 
-- **Soul Lodged in the Void**  
+- **Voidbound Soul**  
   A restless soul lodged in a Shroud rift, offering endless psychic power while burning away life.  
-  **Notable effects**: Unlocks the special ability "Soul Lodged in the Void", which links the ability's activation to four overlords and is constrained by four Shroud "overlords", greatly strengthening existing statuses.
+  **Notable effects**: Unlocks the special ability "Voidbound Soul", which links the ability's activation to four overlords and is constrained by four Shroud "overlords", greatly strengthening existing statuses.
 
-- **Born Exceptional**  
+- **Born to Command**  
   A posthumous child of the glitterworlds, a living crystallisation of human excellence.  
   **Notable effects**: Never has social conflicts with anyone, all skills +5, improved charm and piloting ability, and zero chance of social fights.
 

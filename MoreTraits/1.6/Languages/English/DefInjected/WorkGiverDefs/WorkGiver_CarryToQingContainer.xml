@@ -1,0 +1,18 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!-- 1.7 中文来源 MoreTraits/1.7/Defs/WorkGiverDefs/WorkGiver_CarryToQingContainer.xml -->
+
+	<!-- EN: 搬运至生体发电机 -->
+	<QING_CarryToBioGenerator.label>Haul to bio generator</QING_CarryToBioGenerator.label>
+	<!-- EN: 搬运至 -->
+	<QING_CarryToBioGenerator.gerund>hauling to</QING_CarryToBioGenerator.gerund>
+	<!-- EN: 装入发电机 -->
+	<QING_CarryToBioGenerator.verb>load generator</QING_CarryToBioGenerator.verb>
+
+	<!-- EN: 搬运至基础生体电池 -->
+	<QING_CarryToBioBattery.label>Haul to basic bio battery</QING_CarryToBioBattery.label>
+	<!-- EN: 搬运至 -->
+	<QING_CarryToBioBattery.gerund>hauling to</QING_CarryToBioBattery.gerund>
+	<!-- EN: 装入电池 -->
+	<QING_CarryToBioBattery.verb>load battery</QING_CarryToBioBattery.verb>
+</LanguageData>

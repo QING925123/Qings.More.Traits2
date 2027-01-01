@@ -1,0 +1,31 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!-- 1.7 中文来源 MoreTraits/1.7/Defs/TraitDefs/Anomaly/N.xml -->
+
+	<!-- EN: 洞察 -->
+	<QING_DC.degreeDatas.0.label>Insight</QING_DC.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}能够捕捉最细微的异常——墙面上几乎不可见的划痕、人群中转瞬即逝的表情变化、机械运转时的异响。这种敏锐的观察力让{PAWN_pronoun}总能在其他人意识到问题前就发现端倪。\n\n‹color=#00FF00› - 能够看出“金属怪形”（异象DLC）‹/color› -->
+	<QING_DC.degreeDatas.0.description>A hairline scratch on a wall, a face that changes for an instant in a crowd, a false note in the hum of a machine. With an eye and ear for the smallest details, {PAWN_pronoun} spots trouble before anyone else even suspects it.\n\n&lt;color=#00FF00&gt; - Can spot “metalhorrors” (Anomaly DLC).&lt;/color&gt;</QING_DC.degreeDatas.0.description>
+
+	<!-- EN: 凡人 -->
+	<QING_FR.degreeDatas.0.label>Ordinary Person</QING_FR.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}没有什么特别之处。{PAWN_pronoun}不是英雄，不是疯子，会害怕，会不安。只是一个普通人恰巧生活在一个充满不可名状之物的世界里。{PAWN_nameDef}见过太多怪事了。食尸鬼？见过。异教仪式？经历过。不可名状的低语？听多了也就习惯了。在边缘世界，活得够久的人都会变成这样——什么都吓不倒他们了。 -->
+	<QING_FR.degreeDatas.0.description>There's nothing special about {PAWN_nameDef}. Neither a hero nor a lunatic, {PAWN_pronoun} gets scared and anxious like anyone else. Just an ordinary person in a world full of unspeakable things. But {PAWN_nameDef} has seen it all. Ghouls? Seen them. Cult rituals? Lived through one. Whispers from beyond? Hear them often enough and you get used to it. Live long enough on the rim and nothing scares you anymore.</QING_FR.degreeDatas.0.description>
+
+	<!-- EN: 罪孽祭品 -->
+	<QING_ZNJP.degreeDatas.0.label>Sinful Offering</QING_ZNJP.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}得罪了不少人，最后竟被推上了狂热信徒的祭坛。当然，{PAWN_pronoun}以前也确实做过许多错事，惹得身边的人个个咬牙切齿。到头来，连边缘世界都贴满了通缉{PAWN_nameDef}的告示。\n\n‹color=#00FF00› - 「祭牲」与可改善关系的阵营友好度+3（永久敌对阵营除外）。‹/color› -->
+	<QING_ZNJP.degreeDatas.0.description>{PAWN_nameDef} had a gift for making enemies. That was how {PAWN_pronoun} wound up on a cult's sacrificial altar. To be fair, the list of misdeeds was long enough to earn {PAWN_nameDef} the undying hatred of practically everyone around and a place on wanted posters across the rimworld.\n\n&lt;color=#00FF00&gt; - 「Sacrifice」 Gain 3 goodwill with eligible factions, excluding permanent enemies.&lt;/color&gt;</QING_ZNJP.degreeDatas.0.description>
+	<!-- EN: {PAWN_nameDef}的罪孽祭品效果触发！符合条件的阵营好感度+3 -->
+	<QING_ZNJP.modExtensions.0.sacrificeEffects.0.messageText>{PAWN_nameDef}'s sinful offering takes effect! +3 goodwill with eligible factions.</QING_ZNJP.modExtensions.0.sacrificeEffects.0.messageText>
+
+	<!-- EN: 血肉裂变 -->
+	<QING_XRLB.degreeDatas.0.label>Splitting Flesh</QING_XRLB.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}的躯体早就不是单纯的血肉了，而是一只塞满了未成形幼体的容器。皮肤底下有另一群东西在呼吸，它们安安静静地等着宿主倒下的那一刻——那时候它们就会破体而出，去找属于自己的血肉。\n\n‹color=#00FF00›【状态】\n - 「死亡」躯体炸裂，爬出1~2只血肉兽。‹/color› -->
+	<QING_XRLB.degreeDatas.0.description>Long ago, {PAWN_nameDef}'s body became a vessel teeming with half-formed young. Beneath the skin they breathe, quiet and patient, waiting for their host to fall. Then they'll tear their way out in search of flesh of their own.\n\n&lt;color=#00FF00&gt;【Status】\n - 「Death」 The body bursts apart and 1-2 fleshbeasts crawl out.&lt;/color&gt;</QING_XRLB.degreeDatas.0.description>
+
+	<!-- EN: 尸变之躯 -->
+	<QING_SBZQ.degreeDatas.0.label>Walking Corpse</QING_SBZQ.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}的死亡只是一次短暂的停顿。心跳停了之后，某种比意志更古老的东西会重新接管这具躯壳，把它从地上扶起来——那时候它谁也不认识了，只知道咬。\n\n‹color=#00FF00›【状态】\n - 「死亡」约5秒后，若原尸体仍可转化，将化为蹒跚怪。\n - 转化成功后移除此状态和特性。‹/color› -->
+	<QING_SBZQ.degreeDatas.0.description>For {PAWN_nameDef}, death is only a brief pause. Once the heart stops, something older than the will takes hold of the body and hauls it to its feet. By then it recognizes no one. All it knows is how to bite.\n\n&lt;color=#00FF00&gt;【Status】\n - 「Death」 After about 5 seconds, the original corpse rises as a shambler if it can still be transformed.\n - A successful transformation removes both this status and the trait.&lt;/color&gt;</QING_SBZQ.degreeDatas.0.description>
+</LanguageData>

@@ -1,0 +1,24 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!-- 1.7 中文来源 MoreTraits/1.7/Defs/HediffDefs/QING_ShieldHediffs.xml -->
+
+	<!-- EN: 离子电荷护盾 -->
+	<QING_EnergyShield_IonChargeShield.label>Ion Charge Shield</QING_EnergyShield_IonChargeShield.label>
+	<!-- EN: 一种将简短电荷技术重新编译的新型护盾技术，能够在战斗中不断恢复但是一旦破损需要长时间的重新充能，这种电荷技术不仅能够充当护盾，还能够电刺激人体，缓慢恢复精神力 -->
+	<QING_EnergyShield_IonChargeShield.description>This shield regenerates in combat, but takes a long time to recharge once broken. Weak electrical pulses also restore psyfocus over time.</QING_EnergyShield_IonChargeShield.description>
+
+	<!-- EN: 心能合剂 -->
+	<Mysteriouspotion_HeartEnergyPotion.label>Heart Energy Potion</Mysteriouspotion_HeartEnergyPotion.label>
+	<!-- EN: 饮用后周身发出淡淡紫色华光，能够依靠自身的精力（休息）抵挡来自外界的伤害 -->
+	<Mysteriouspotion_HeartEnergyPotion.description>A soft violet glow surrounds the drinker. Blocking incoming damage drains rest.</Mysteriouspotion_HeartEnergyPotion.description>
+
+	<!-- EN: 血灵护盾 -->
+	<QING_Hediff_BloodSoulArmor.label>Blood Soul Shield</QING_Hediff_BloodSoulArmor.label>
+	<!-- EN: 一道由深红色魂质凝聚而成的半透明护盾笼罩着此人。护盾表面不断浮现扭曲的灵能符文，每一次格挡攻击，符文便会短暂地发出幽蓝色的哀嚎——那是被束缚的魂体在替此人承受痛苦。护盾正在缓慢消散，契约的次数也永久减少了一次。 -->
+	<QING_Hediff_BloodSoulArmor.description>A translucent crimson shield wraps around the body. Each hit makes the runes on its surface flare blue, and the souls bound within cry out as they take the pain. The shield is fading. One use of the pact is gone forever.</QING_Hediff_BloodSoulArmor.description>
+
+	<!-- EN: 圣域庇护 -->
+	<QING_EnergyShield_HolySanctuary.label>Holy Sanctuary</QING_EnergyShield_HolySanctuary.label>
+	<!-- EN: 源自古老修道院圣物的护盾发生器。当护盾被击破的瞬间，封印于其中的圣火将倾泻而出——既会扑灭周遭的烈焰，又会以神圣的烟幕遮蔽友军的身影，并释放一道EMP脉冲瘫痪周遭的机械族。但每次破裂都会消耗圣物的能量，需要漫长的充能才能再次唤醒。 -->
+	<QING_EnergyShield_HolySanctuary.description>A relic from an ancient monastery powers this shield. When it breaks, holy fire pours out, extinguishing nearby flames and concealing allies in smoke. An EMP disables nearby mechanoids. The relic takes a long time to recharge.</QING_EnergyShield_HolySanctuary.description>
+</LanguageData>

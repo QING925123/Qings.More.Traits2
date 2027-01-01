@@ -5,7 +5,7 @@
 		<degreeDatas>
 			<li>
 				<label>灵体化</label>
-				<description>霍拉克斯的低语在{PAWN_nameDef}的存在深处凿开了一道裂隙。从此，{PAWN_pronoun}的躯体开始向某种介于物质与虚化之间的“灵质”状态缓慢漂移——皮肤下偶尔闪过半透明的暗影。这种变化带来了弱于食尸鬼、却违背常理的再生能力：轻伤以肉眼可见的速度弥合，断肢也需数日才能重新凝出模糊的轮廓。\n\n&lt;color=#00FF00&gt;【状态】\n - 身体会逐渐再生，愈合伤口，也能长回缺失的身体部位。&lt;/color&gt;</description>
+				<description>霍拉克斯的低语在{PAWN_nameDef}的存在深处凿开了一道裂隙。从此，{PAWN_pronoun}的躯体开始向某种介于物质与虚化之间的“灵质”状态缓慢漂移——皮肤下偶尔闪过半透明的暗影。这种变化带来了弱于食尸鬼、却违背常理的再生能力：轻伤以肉眼可见的速度弥合，断肢也需数日才能重新凝出模糊的轮廓。</description>
 				<statFactors>
 					<MeatAmount>0</MeatAmount>
 					<!--可获肉量系数-->
@@ -37,7 +37,7 @@
 		<degreeDatas>
 			<li>
 				<label>灵体捕手</label>
-				<description>{PAWN_nameDef}的双手似乎只对非实体有效，{PAWN_possessive}能轻松禁锢灵能生物，却连醉汉的衣角都抓不住。\n\n&lt;color=#00FF00&gt; - 「击杀」异象实体可提升心情。\n - 阻止金属怪形植入。\n - 可能陷入猎杀实体的精神状态（平均间隔60天）。&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}的双手似乎只对非实体有效，{PAWN_pronoun}能轻松禁锢灵能生物，却连醉汉的衣角都抓不住。</description>
 				<allowedMeditationFocusTypes>
 					<!--冥想类型-->
 					<li>Morbid</li>
@@ -82,6 +82,18 @@
 			<li>Intellectual</li>
 			<li>Social</li>
 		</requiredWorkTags>
+		<modExtensions>
+			<li Class="QING_Traits.TraitMechanismExtension">
+				<description>「击杀」异象实体可提升心情。\n阻止金属怪形植入。</description>
+				<keywords>
+					<li>
+						<label>击杀</label>
+						<page>ch3_common</page>
+						<heading>「击杀」</heading>
+					</li>
+				</keywords>
+			</li>
+		</modExtensions>
 	</TraitDef>
 
 	<TraitDef MayRequire="Ludeon.RimWorld.Anomaly">
@@ -89,7 +101,7 @@
 		<degreeDatas>
 			<li>
 				<label>盛装祭品</label>
-				<description>可怜的{PAWN_nameDef}被推上祭坛的时候，所有人都在笑。因为{PAWN_pronoun}让这场献祭看起来太完美了。完美的祷词、完美的跪姿、完美的时间点。但没有人知道{PAWN_nameDef}在仪式前的辗转反侧，反复在麻木的练习明天该怎么倒下去才好看。好在因缘际会，这场狂热的献祭被外来者的袭击打断了，{PAWN_nameDef}逃了出来。\n\n&lt;color=#00FF00&gt; - 「祭牲」参与者获得高额（+35）心情加成&lt;/color&gt;</description>
+				<description>可怜的{PAWN_nameDef}被推上祭坛的时候，所有人都在笑。因为{PAWN_pronoun}让这场献祭看起来太完美了。完美的祷词、完美的跪姿、完美的时间点。但没有人知道{PAWN_nameDef}在仪式前的辗转反侧，反复在麻木的练习明天该怎么倒下去才好看。好在因缘际会，这场狂热的献祭被外来者的袭击打断了，{PAWN_nameDef}逃了出来。</description>
 				<statOffsets>
 					<PsychicRitualQualityOffset MayRequire="Ludeon.RimWorld.Anomaly">0.1</PsychicRitualQualityOffset>
 					<!-- 心灵仪式效果 -->
@@ -115,6 +127,15 @@
 						<messageType>Positive</messageType>
 					</li>
 				</sacrificeEffects>
+			</li>
+			<li Class="QING_Traits.TraitMechanismExtension">
+				<keywords>
+					<li>
+						<label>祭牲</label>
+						<page>ch3_anomaly</page>
+						<heading>「祭牲」</heading>
+					</li>
+				</keywords>
 			</li>
 		</modExtensions>
 	</TraitDef>

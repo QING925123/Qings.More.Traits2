@@ -1,0 +1,366 @@
+﻿静态筛查（非实机结论）,defName,中文名,英文名,中文旧段,英文旧段,中文数字提取,英文数字提取
+绿段数值表达待复核,QING_BYWC,变异温床,Mutation Breeding Ground,"【状态】
+ - 周期性获得随机基因","【Status】
+ - While a colonist, gains 1 random gene every 10 days.",,1、10
+绿段数值表达待复核,QING_CSCJ,粗手粗脚,Heavy-Handed,"【状态】
+ - 「羁绊」匠师同盟
+ - 修理失败时额外返还材料（每轮损坏仅回收一次）；","【Status】
+ - 「Bond」 Craftsmen's Alliance
+ - A failed repair recovers an average of 70% of the materials used in that attempt. There's a 70% chance of recovering the part if only 1 was used. Only one recovery attempt per breakdown.",,1、70%、70%
+绿段数值表达待复核,QING_CSYJ,创伤应激,Shell-Shocked, - 战斗中有概率恐慌," - If a valid attack target is less than 15 cells away, there is a 10% chance of combat panic per check.",,10%、15
+绿段数值表达待复核,QING_CYJC,超逸绝尘,Transcendent, - 豁免所有生理需求.（所有生理需求豁免类需要面板刷新后生效，比如保存载入）,"【Status】
+ - “Perfect cycle” removes the need for food, rest, comfort, time outdoors, time indoors, recreation and beauty. Other needs may still apply.
+ - On death, if the body is available, revive at full health with 5 seconds of damage protection. Cooldown: 5 days. Each revival permanently removes a random exemption, up to 7 times. Avatars created by “Where All Forms Return” cannot trigger this effect.
+ - Choose 1 of 3 enhancements per reconstruction. After the 7th reconstruction and the final choice, this trait becomes “Blank Trait • Anomalous”. Gain the permanent condition “A whole person”, which activates all 7 enhancements at once.",,1、3、5、5、7、7、7
+绿段数值表达待复核,QING_DL,独狼,Lone Wolf, - 单独行动周围没有其他角色时获得心情加成," - Mood +15 when no other free colonist is within 15 cells, otherwise −8.",,-8、15、15
+绿段数值表达待复核,QING_DQP,盗窃癖,Kleptomaniac, - 时不时的盗窃殖民地的钱财," - Each day, has a 3% chance to steal 20% of the colony’s silver, rounded up.",,20%、3%
+绿段数值表达待复核,QING_DWKJ,动物恐惧,Fear of Animals, - 遇到野生动物有概率恐慌, - May panic when a wild animal comes within 10 cells.,,10
+绿段数值表达待复核,QING_FHYL,复合医疗,Meticulous Medic,"【技能】
+ - 随身携带血浆为患者止血","【Ability】
+ - “Portable Plasma”：Inject the target with plasma to reduce blood loss by 35 percentage points. Bleeding wounds still need tending.",,35
+绿段数值表达待复核,QING_FXZ,富血者,Blood-Rich,"【状态】
+ - 高血液循环","【Status】
+ - Blood pumping and blood filtration each increase by 20%.",,20%
+绿段数值表达待复核,QING_GJXJ,贯甲蓄击,Armour-Piercing Charge,"【技能】
+ - 凝神静气，攻击时造成眩晕","【Ability】
+ - “Concentrated Calm”：Temporarily adds stun to melee attacks and reduces movement speed by 0.4.",,-0.4
+绿段数值表达待复核,QING_GY,刚毅,Fortitude,"【状态】
+ - 「受击」≥10受到一定伤害获得短时间伤害免疫","【Status】
+ - 「Hit taken」 Taking at least 10 damage in one hit grants damage immunity for 2 seconds. Cooldown: 10 seconds.",10,10、10、2
+绿段数值表达待复核,QING_GYYJ,高压岩掘,High-Pressure Driller, - 高速开采，不会产生采集物！,"【Ability】
+ - “Drill at high pressure”：Mine at 8 times normal speed with zero yield. Cells finished in this mode drop no resources. Switch off at any time to start a 1-day cooldown.",,1、8
+绿段数值表达待复核,QING_GZST,罐装实体,Canned Entity, - 不会被子弹命中, - Ranged dodge chance +100%. Dodging a bullet reduces its damage to zero.,,100%
+绿段数值表达待复核,QING_HCDXGY,合成代谢工艺,Metabolic Alchemy,"【状态】
+ - 心情好时提高屠宰产出（＞90）","【Status】
+ - At 90 mood or above, butchery meat efficiency is multiplied by 3.",90,3、90
+绿段数值表达待复核,QING_HFRY,荷负日月,Bearer of Sun and Moon,"【状态】
+ - 根据负重提升近战伤害和护甲穿透","【Status】
+ - Below 30 kg, move speed −0.1. At 30, 60 and 90 kg, move speed falls by 0.15, 0.3 and 0.45 respectively. Melee damage and armor penetration rise by 15%, 30% and 45% respectively. Pain shock threshold increases by 10%, 30% and 50% respectively.",,-0.1、-0.15、-0.3、-0.45、10%、15%、30、30、30%、30%、45%、50%、60、90
+绿段数值表达待复核,QING_HJXY,魂寄虚渊,Voidbound Soul,"【状态】
+ - 无穷无尽的灵能
+ 【技能】
+ - 通过祈求呼唤某位虚境""超主""的注意
+ - 渴求之器具
+ - 生命之织缕
+ - 世界之喰煞
+ - 魂灵之月窠
+但同时会受到四位“超主”的限制，每一种赐福都是独特的","【Status】
+ - Restores 20% psyfocus every 3 seconds.
+【Ability】
+ - “Spirit Dive”：Receive a random blessing from a Shroud patron along with its restrictions.",,20%、3
+绿段数值表达待复核,QING_HTHC,活体货舱,Living Cargo Bay,"【状态】
+ - 「受击」≥15恢复15生命值，同时削弱自身，冷却10s。","【Status】
+ - 「Hit taken」 Taking at least 15 damage in one hit restores 15 health and tends wounds, followed by 5 seconds of weakness. Cooldown: 10 seconds.",10、15、15,10、15、15、5
+绿段数值表达待复核,QING_HX,焕新,Renewal,"【状态】
+ - 每15天，获得一层死亡回避，不叠加","【Status】
+ - Every 15 days, replaces any existing “death refusal” charges with 1 charge.",15,1、15
+绿段数值表达待复核,QING_HYQH,海洋亲和,Ocean Affinity,"【状态】
+ - 处于/靠近海洋环境给予情绪增益","【Status】
+ - Mood +5 on a map with at least 40 cells of ocean or flowing water in total.
+ - Mood +8 within 5 cells of ocean or flowing water. Both bonuses can apply together.",,40、5、5、8
+绿段数值表达待复核,QING_HZWY,荒祖巫医,Shaman of the Wilds,"【技能】
+ - 激怒自然之灵治愈目标","【Ability】
+ - “Wilderness Prayer”：Tend the target’s wounds and cure 1 to 3 randomly chosen eligible diseases. Triggers an environmental event lasting 5 to 10 days.",,1、10、3、5
+绿段数值表达待复核,QING_JJH,交际花,Social Butterfly,"【状态】
+ - 定期呼唤访客","【Status】
+ - Attempts to attract visitors every 8 days.",,8
+绿段数值表达待复核,QING_JJZ,掘金者,Gold Prospector,"【状态】
+ - 「任务」：采矿时总能发现一些黄金！","【Status】
+ - 「Task」 Each completed mining action grants 1 extra gold.",,1
+绿段数值表达待复核,QING_JSCSZ,寄生虫宿主,Parasite Host,"【状态】
+ - 「死亡」向范围内的角色传播肌肉寄生虫","【Status】
+ - 「Death」 spreads muscle parasites to other organic creatures within 3.5 cells.
+ - 「Mental break」 Corpse obsession.",,3.5
+绿段数值表达待复核,QING_JSXCZ,祭祀幸存者,Ritual Survivor, - 「祭牲」异象基础研究点数+10, - 「Sacrifice」 Gain 15 basic anomaly research points.,10,15
+绿段数值表达待复核,QING_JXKJ,机械恐惧,Mechanophobia,"【状态】
+ - 附近有机械体时属性降低（15格）","【Status】
+ - With a mechanoid within 15 cells: shooting accuracy and melee hit chance −2 each, work speed −30%, move speed +0.5.
+ - Otherwise, work speed +3%.",15,-2、-30%、0.5、15、3%
+绿段数值表达待复核,QING_JYS,镜影师,Mirrorsmith,"【技能】
+ - 自我复制（不复制能力）","【Ability】
+ - “Mirror Image”：Create a double for 5 in-game hours. Abilities are not copied.",,5
+绿段数值表达待复核,QING_JYZZ,基因主宰,Gene Sovereign,"【状态】
+ - 「任务」收集基因源质突变基因（已排除外貌类基因）
+【技能】
+ - 移除基因","【Status】
+ - 「Task」 Every 35 non-animal kills, 3 completed research projects or 50 instances of eating earn 1 random non-cosmetic gene. Each count is tracked separately.
+【Ability】
+ - “Gene Strip”：Permanently removes a selected gene from the user.",,1、3、35、50
+绿段数值表达待复核,QING_KZS,狂战士,Berserker,"【技能】
+ - 进入“狂暴”状态并大幅提高近战伤害以及自身所受到的伤害
+ - 「崩溃」狂暴"," - 「Mental break」 Berserk
+【Ability】
+ - “Battle Spirit Activation”：Gain +50% melee damage. 「Damage floor」 Each incoming hit deals at least 4 damage for the duration, with unlimited uses.",,4、50%
+绿段数值表达待复核,QING_LHSS,硫磺水手,Sulphur Sailor,"【状态】
+ - 「受击」大于等于5，对周围和自身造成一次伤害为10点的爆炸伤害，并激发肾上腺素","【Status】
+ - 「Hit taken」 Taking at least 8 damage triggers an explosion centred on the bearer（1.5-cell radius, 10 damage） and an adrenaline rush. Cooldown: 10 seconds.",10、5,1.5、10、10、8
+绿段数值表达待复核,QING_LNDX,灵能代谢,Psychic Metabolism,"【状态】
+ - 低阈值下快速恢复灵能
+ - 「共鸣」特性“休眠代谢”/“亢进代谢”
+  - 「共鸣奖励」休眠代谢状态/亢进代谢状态","【Status】
+ - Below 15% psyfocus, recover 1% every 2 seconds.
+ - 「Resonance」 Colonists with “Dormant Metabolism” or “Hypermetabolism” each unlock the matching condition.
+ - 「Resonance reward」 Both conditions can apply together.",,1%、15%、2
+绿段数值表达待复核,QING_LP,鳞皮,Scaled Hide,"【状态】
+ - 定期蜕皮","【Status】
+ - While a colonist, sheds skin every 3 days, yielding 10 lizardskin.",,10、3
+绿段数值表达待复核,QING_LSYJ,灵视研究,Scholar of the Unseen,"【技能】
+ - 清除区域迷雾","【Ability】
+ - “Spirit Sight”：Reveals fogged areas in a 7×7 square centered on the chosen cell.",,7、7
+绿段数值表达待复核,QING_LTBS,灵体捕手,Spirit Catcher," - 「击杀」实体获得心情
+ - 阻止金属怪形感染"," - 「Kill」 Killing entities improves mood.
+ - Blocks metalhorror implantation.
+ - May enter the entity slayer mental state, on average once every 60 days.",,60
+绿段数值表达待复核,QING_LY,灵压,Psychic Pressure, - 敌人心情-20，最多叠加三次," - Each hostile bearer of “Psychic Pressure” on the same map inflicts −20 mood, up to 3 bearers. “Mind Fortress” blocks this effect.",-20,-20、3
+绿段数值表达待复核,QING_LYCY,镂月裁云,"Moon-Carver, Cloud-Cutter","【状态】
+ - 自动修复服装","【Status】
+ - Equipped apparel automatically recovers 10% durability each day.",,10%
+绿段数值表达待复核,QING_MSYY,没石饮羽,Stonepiercer, - 远程攻击「命中」敌人削弱其护甲," - 「Hit」 Ranged hits on enemies reduce their blunt, sharp and heat armor by 20% for 10 seconds.",,10、20%
+绿段数值表达待复核,QING_MWLS,密文猎手,Cipher Hunter,"【状态】
+ - 定期译解“密文”获得任务","【Status】
+ - Deciphers a message every 10 days to try to generate a random quest.",,10
+绿段数值表达待复核,QING_NF,逆反,Contrarian,"【状态】
+ - 心情差时提高工作速度（≤50）；心情好时降低工作速度","【Status】
+ - Work speed +15% below 50 mood and −20% at 50 or above.",50,-20%、15%、50、50
+绿段数值表达待复核,QING_NLZ,奴隶主,Slave Driver,"【状态】
+ - 提高奴隶们的工作速度","【Status】
+ - Each Slave Driver on the map increases slaves’ work speed by 20%, up to 5 stacks.",,20%、5
+绿段数值表达待复核,QING_PLHF,烹龙绘凤,Feast of Dragon and Phoenix,"【状态】
+ - 「任务」：烹饪一定次数获得额外食物","【Status】
+ - 「Task」 Gain 1 extra lavish meal for every 12 cooking tasks completed.",,1、12
+绿段数值表达待复核,QING_PXZ,破袭者,Breacher, - 「命中」近战，若敌人已经处于失血状态，则扩大敌人流血, - 「Hit」 Melee hits on enemies increase blood loss by 5 percentage points. Cooldown of 10 seconds per target.,,10、5
+绿段数值表达待复核,QING_QHYS,枪火艺术,Art of Gunfire, - 贴近＜3，近＜12，中＜25，远＞40," - Shooting distances in cells — point-blank <3, short <12, medium <25, long >40.
+【Ability】
+ - “Suppressive Fire”：Hold position and automatically fire at the nearest enemy you can shoot in a 60° cone ahead. Suppressed enemies lose 35% movement speed and 30% shooting accuracy. Limited by weapon range and capped at 25 cells. Moving cancels the action. Requires a non-explosive direct-fire weapon.",12、25、3、40,12、25、25、3、30%、35%、40、60
+绿段数值表达待复核,QING_RHZQ,熔火之拳,Molten Fist,"【状态】
+ - 近战「命中」敌人有概率使攻击者燃烧。","【Status】
+ - 「Hit」 Melee hits on enemies have a 15% chance to attempt to set the target on fire.",,15%
+绿段数值表达待复核,QING_RP,肉仆,Flesh Servant, - 多胎妊娠，分娩胎儿数量+1, - Gives birth to one additional baby after a live birth.,1,
+绿段数值表达待复核,QING_RTJL,认同焦虑,Desperate to Fit In, - 「仪轨」降低所有人的心情, - 「Ritual」 Participants suffer −6 mood for 2 days.,,-6、2
+绿段数值表达待复核,QING_RW,刃舞,Blade Dance,"【状态】
+ - 「任务」：每受到十五次伤害，提供一次伤害规避能力","【Status】
+ - 「Task」 Every 15 damaging hits grant 1 chance to evade damage. Unused charges do not stack.",,1、15
+绿段数值表达待复核,QING_SBZQ,尸变之躯,Walking Corpse,"【状态】
+ - 「死亡」尸体重新站起，化为蹒跚者
+ - 触发后移除本状态与该特性","【Status】
+ - 「Death」 After about 5 seconds, the original corpse rises as a shambler if it can still be transformed.
+ - A successful transformation removes both this status and the trait.",,5
+绿段数值表达待复核,QING_SCBQ,伤春悲秋,A Poet's Melancholy, - 每30mtb天，心情重置为0," - Suffers a lasting mood penalty and gains no hope or optimism from starting a colony.
+ - Some precepts about cannibalism and wearing human leather no longer affect mood.",0、30,
+绿段数值表达待复核,QING_SDZ,嗜读者,Bibliophile, - 阅读时会感到开心，读书获得点数翻倍," - Reading improves mood and grants double points.
+ - Reading for 2 hours in a day grants 「Intellectual Nourishment」
+ - Going 3 consecutive days with almost no reading triggers 「Book Craving」",,2、3
+绿段数值表达待复核,QING_SJ,牲祭,Living Offering," - 【状态】
+ - 「受击」≥20时激发血灵护盾，最多三次
+ - 携带“亡魂脊柱”（自然刷新时携带）
+ - 「祭牲」仪式执行者获得全技能+1"," - Spawns with a “revenant spine” when generated naturally.
+ - 「Sacrifice」 The ritual leader gains +1 level in every skill.
+【Status】
+ - 「Hit taken」 Taking at least 20 damage in one hit activates a temporary 「Shield」 (“Blood Soul Shield”) up to 3 times. It recharges shortly after a hit. Excess damage passes through if it breaks.",1、20,1、20、3
+绿段数值表达待复核,QING_SJLR,赏金猎人,Bounty Hunter,"【状态】
+ - 「任务」：「击杀」奖励50白银","【Status】
+ - 「Task」「Kill」 Earn 50 silver per non-animal kill, regardless of allegiance.",50,1、50
+绿段数值表达待复核,QING_SLZ,饲灵者,Spirit-Feeder,"【状态】
+ - 非人化
+ - 每10天为自己注射思滞血清","【Status】
+ - Inhumanized. Self-administers mind-numb serum every 10 days. The effect lasts 12 in-game hours.",10,10、12
+绿段数值表达待复核,QING_SMQH,山脉亲和,Mountain Affinity,"【状态】
+ - 处于/靠近山脉环境给予情绪增益","【Status】
+ - Mood +5 on a map with at least 100 cells of overhead mountain.
+ - On maps with fewer than 100 such cells, mood +8 within 5 cells of overhead mountain.",,100、100、5、5、8
+绿段数值表达待复核,QING_SMZZ,生命之籽,Seed of Life,"【技能】
+ - 掌握“农业命令”技能（文化DLC）
+【状态】
+ - 「羁绊」自然之灵","【Status】
+ - 「Bond」 Nature Spirit
+【Ability】
+ - “Farming command”：Boost farming abilities nearby for 24 in-game hours. The effect follows the caster（Ideology）.",,24
+绿段数值表达待复核,QING_SS,嗜杀,Killer Instinct,"【状态】
+ - 「任务」击杀敌人恢复生命值。
+ - 获得「杀戮欲」需求，只能靠杀戮维系
+ - 仅近战击杀可以填满它
+ - 杀戮欲低于 30% 时，额外承受 -4 ~ -18 的心情惩罚","【Status】
+ - 「Task」「Kill」 Every 3 non-animal kills restore 10 health.
+ - Gains “kill thirst”. Only kills sustain it, and only melee kills can fill it completely.
+ - Below 30% kill thirst, suffers an additional mood penalty of 4 to 18.",-18、-4、30%,10、18、3、30%、4
+绿段数值表达待复核,QING_STGC,生体工厂,Living Factory," - 「共鸣」特性：“生体技师”/“数字幽灵”/“技术融合”
+  - 「共鸣奖励」定时生产皮革和肉类","【Status】
+ - 「Resonance」 Requires any colonist with “Bioencoding Technician”, “Digital Ghost” or “Technological Fusion”（Ideology）.
+ - 「Resonance reward」 While a colonist, randomly produces 100 human meat or 50 human leather each day.",,100、50
+绿段数值表达待复核,QING_STKJ,实体恐惧,Fear of Entities, - 遇到异象实体有概率恐慌, - May panic when an entity comes within 10 cells.,,10
+绿段数值表达待复核,QING_SWGM,死亡共鸣,Death Resonance," - 「死亡」给予大范围友方一个长时间的情绪增幅
+ - 根据地图上的尸体数量提升心情","【Status】
+ - 「Death」 Other allies within 30 cells gain +50 mood for 10 days.
+ - More corpses on the map improve the bearer’s mood.
+ - 「Mental break」 Corpse obsession.",,10、30、50
+绿段数值表达待复核,QING_SXDN,酸血毒囊,Acid-Blood Venom Sac,"【状态】
+ - 「受击」使攻击者逐渐中毒。","【Status】
+ - 「Hit taken」 Organic attackers gain 5% toxic buildup. Cooldown: 3 seconds.",,3、5%
+绿段数值表达待复核,QING_SYZS,授业之师,Master Mentor,"【技能】
+ - ""工匠试炼""：让一名友方角色（或自己）踏上""工匠之路""","【Ability】
+ - “Craft Trial”：Set yourself or an ally on the “Artisan's Path”. Craft 30 items to advance to the next stage.",,30
+绿段数值表达待复核,QING_TBKR,痛不堪忍,Low Pain Tolerance, - 感受疼痛时更加敏感," - Pain shock sets in more easily.
+ - As pain increases, the mood penalty rises through four stages of -12, -24, -36 and -48.",,-12、-24、-36、-48
+绿段数值表达待复核,QING_TJS,调校师,Weapons Tuner,"【状态】
+ - 自动修复武器","【Status】
+ - The equipped weapon automatically recovers 5% durability each day.",,5%
+绿段数值表达待复核,QING_TTYQ,饕餮引擎,Ravenous Engine,"【状态】
+ - 「共鸣」状态“狼吞虎咽”
+  - 「共鸣奖励」
+不会疲倦和无聊，同时进一步提高身体机能。","【Status】
+ - 「Resonance」 Active while “Wolfing Down”.
+ - 「Resonance reward」 No need for rest, comfort or recreation. Move speed ×1.75 and damage taken halved.",,1.75
+绿段数值表达待复核,QING_TZ,铁鬃,Iron Bristles,"【状态】
+ - 「受击」对攻击者造成豪猪刺反击。","【Status】
+ - 「Hit taken」 Lodges a porcupine quill in a random part of the attacker's body. Cooldown: 3 seconds.",,3
+绿段数值表达待复核,QING_WL,无赖,Dirty Fighter, - 近战攻击「命中」时给予状态扬尘," - 「Hit」 Melee hits inflict “Blown Sand”, halving sight for 10 seconds.",,10
+绿段数值表达待复核,QING_WW,无畏,Fearless,"【状态】
+ - 20≤「受击」≤50时激发肾上腺素，快速恢复伤口，无惧伤痛","【Status】
+ - 「Hit taken」 Taking 20 to 50 damage in one hit triggers an adrenaline rush for 5 seconds, rapidly healing wounds and raising the pain shock threshold. Cooldown: 20 seconds.",20、50,20、20、5、50
+绿段数值表达待复核,QING_WWYS,万无一失,Sure Shot,"【状态】
+ - 「任务」：击杀一定敌人给予精确攻击","【Status】
+ - 「Task」「Kill」 Every 3 non-animal kills, gain “Precision Shot”, increasing shooting accuracy.",,3
+绿段数值表达待复核,QING_WXSS,无暇射手,Flawless Shooter,"【状态】
+ - 「任务」击杀一定敌人后，耗竭为“空白特性”。","【Status】
+ - 「Task」「Kill」 After 30 non-animal kills, 「Ascension」 turns this trait into “Blank Trait • Epic”.",,30
+绿段数值表达待复核,QING_WYSZ,瘟疫使者,Plaguebringer, - 远程攻击「命中」使目标大概率（70%）感染瘟疫、疟疾、感染（5%进度累计）," - On a ranged 「Hit」, plague, flu and malaria each have a 70% chance to start at 5% severity or increase by 5 percentage points.",5%、70%,5、5%、70%
+绿段数值表达待复核,QING_XCLS,血淬猎手,Blood-Tempered Hunter,"【状态】
+ - 「任务」：「击杀」75个非动物单位升级手中的武器","【Status】
+ - 「Task」「Kill」 For every 75 non-animal kills, the equipped weapon improves by 1 quality level, up to legendary.",75,1、75
+绿段数值表达待复核,QING_XGYX,先古遗血,Blood of the Ancients,"【状态】
+ - 附近的敌人越多，获得的增益越强。","【Status】
+ - More enemies within 10 cells increase melee damage and reduce damage taken and mental break threshold, up to rank 6.",,10、6
+绿段数值表达待复核,QING_XGYY,先古裔影,Shadow of the Ancients,"【状态】
+ - 「击杀」获得临时强化","【Status】
+ - 「Kill」 Kills grant 5 seconds of increased move speed, melee hit chance and shooting accuracy, with reduced damage taken and mental break threshold.",,5
+绿段数值表达待复核,QING_XGZM,曦光之冕,Crown of Dawn,"【状态】
+ - 曦光祝福：日间6点至凌晨22点拥有旺盛的活力
+ - 夜晚精神倦怠","【Status】
+ - By day, pain shock is less likely, wounds heal faster and damage taken is reduced.
+ - At night（23:00 to 05:00）, shooting accuracy, melee hit chance and move speed decrease.",22、6,23、5
+绿段数值表达待复核,QING_XHJS,悬壶济世,Healer of the People," 【技能】
+ - 大范围治疗
+ - 每象更容易感染疾病"," - Falls ill at random, on average once every 20 days.
+【Ability】
+ - “Self-Sacrifice”：Spend 50% each of maximum food and rest to tend other injured allies within 3 cells at 30% quality.",,20、3、30%、50%
+绿段数值表达待复核,QING_XLCM,心灵超敏,Psychic Hypersensitivity,"【状态】
+ - 自然恢复精神力","【Status】
+ - Passively recovers 0.5% psyfocus about every 33 seconds.",,0.5%、33
+绿段数值表达待复核,QING_XMSH,朽木生花,Deadwood in Bloom,"【技能】
+ - 消耗自身有机物（营养值），令小范围植物瞬间成熟
+ - 「免疫」肺腐病
+【状态】
+ - 「羁绊」自然之灵"," - 「Immunity」 lung rot.
+ - 「Bond」 Nature Spirit
+【Ability】
+ - “Decayed Soil Quickening”：Spend 80% of maximum food to instantly mature plants near the selected location.",,80%
+绿段数值表达待复核,QING_XTPH,心态平和,Even Temper, - 每十Mtb天，心情重置为50," - Insults and fights do not affect mood. Catharsis after a mental break grants no mood bonus.
+ - Ignores some mood effects from prison cells, prisoner executions and funerals.
+ - Others have a higher opinion of this pawn.
+ - Having “Unyielding” as well grants a mood bonus.",50,
+绿段数值表达待复核,QING_XWZJ,相位装甲,Phase Armour,"【状态】
+ - 「受击」≥15修复自身，受到的伤害越高修复时间越长","【Status】
+ - 「Hit taken」 Taking at least 15 damage in one hit starts self-repair for 2 seconds plus 1 second per point of damage. Cooldown: 30 seconds.",15,1、15、2、30
+绿段数值表达待复核,QING_YDJ,永动机,Perpetual Motion,"【状态】
+ - 非自主工作时降低工作速度","【Status】
+ - Work speed drops to 10% of normal during player-forced jobs.",,10%
+绿段数值表达待复核,QING_YLBC,异类摈斥,Scourge of Heretics, - 「命中」与自身文化不同的人（排除动物，机械体和无文化者）施以绝罚，降低疼痛阈值与意识并提高受到的伤害," - 「Hit」 Inflicts “Anathema” on humanlikes of a different ideoligion, doubling pain, reducing consciousness by 10% and increasing damage taken by 35%. Excludes those without an ideoligion.",,-10%、35%
+绿段数值表达待复核,QING_YLGQ,异类共情,Alien Empathy, - 渴望殖民地被毁灭,"【Status】
+ - Threats such as raids on the current map give +8 mood and −30% manipulation and moving for 12 in-game hours. Mood stacks up to 5 times.",,-30%、12、5、8
+绿段数值表达待复核,QING_YQ,元气,Vitality," - 所有见到{PAWN_pronoun}的人获得心情加成
+ - 所有人不由自主的亲近{PAWN_pronoun}（看法提升）"," - 「Aura」 Other free colonists and colony prisoners within 5 cells gain +6 mood.
+ - Others’ opinion of the bearer increases by 8.",,5、6、8
+绿段数值表达待复核,QING_YS,易碎,Fragile,"【状态】
+ - 「最小限伤」3","【Status】
+ - 「Damage floor」 Each hit below 3 damage is raised to 3, with no limit on uses.",3,3、3
+绿段数值表达待复核,QING_YSNS,鹰隼凝视,Falcon's Gaze,"【技能】
+ - 致命锁定，使目标受到+50%伤害
+ - 贴近＜3，近＜12，中＜25，远＞40"," - Point-blank <3 cells, short <12, medium <25, long >40.
+【Ability】
+ - “Fatal Lock”：Lock onto a target 40 to 60 cells away, increasing damage taken by 50%.",12、25、3、40、50%,12、25、3、40、40、50%、60
+绿段数值表达待复核,QING_YSXT,医师学徒,Apprentice Physician,"【状态】
+ -「任务」：通过治疗他人永久提升医学能力","【Status】
+ - 「Task」 Tend patients 300 times to gain “Medical Mastery”, improving tending speed, tend quality and surgery success chance.",,300
+绿段数值表达待复核,QING_YYT,疫源体,Plague Vessel,"【状态】
+ - 周期性获得随机基因","【Status】
+ - 「Task」 Every 5 illnesses grant 1 random non-cosmetic gene.
+ - Falls ill at random every 20 days on average.",,1、20、5
+绿段数值表达待复核,QING_YYXH,永耀星辉,Undying Starlight,"【状态】
+ - 「逐星」：「最大限伤」：3，每次拦截伤害凝出 1 点“星尘”；每 5 点“星尘”凝聚为 1 层并强化自身；星尘每 600 刻（约 10 秒）自行消散 1 点。","【Status】
+ - 「Star-Chaser」「Damage cap」 Caps damage at 3 per hit with unlimited uses. Each capped hit grants 1 “stardust”. Every 5 points grant a boost, up to 5 stacks.
+ - Lose 1 “stardust” every 15 seconds. Gaining stardust resets the timer.",1、1、1、10、3、5、600,1、1、15、3、5、5
+绿段数值表达待复核,QING_ZCZZ,折冲尊俎,Victory Through Diplomacy,"【技能】
+ - 群体召回","【Ability】
+ - “Mass Recall”：Teleports other player-faction pawns within 4.5 cells of the chosen location to the caster. Leave room for them to land.",,4.5
+绿段数值表达待复核,QING_ZJZ,宅居者,Homebody,"【状态】
+ - 室内提供增益，室外提供减益","【Status】
+ - Grants a bonus indoors and a penalty outdoors
+ - After 1.5 continuous hours indoors, gain 「At Ease Indoors」. Leaving for over 30 minutes resets the timer.
+ - Staying indoors for 10 hours straight brings on 「Stuffy」, so step outside now and then",,1.5、10、30
+绿段数值表达待复核,QING_ZLCQ,智力超群,Intellectually Gifted,"【状态】
+ - 「任务」：完成5次研究以加速研究","【Status】
+ - 「Task」 Each free colonist present on the current map gets credit when a research project is completed. Every 5 projects, the bearer's research speed doubles for 12 in-game hours.",5,12、5
+绿段数值表达待复核,QING_ZLGM,重力过敏,Gravity Sickness,"【状态】
+ - 「逐星」获得移动速度和效率加成","【Status】
+ - 「Star-Chaser」 move speed +0.35, work speed +15%.
+ - On the surface: move speed −0.3, work speed −10%.",,-0.3、-10%、0.35、15%
+绿段数值表达待复核,QING_ZLZ,驻灵者,Spirit-Keeper," - 「仪轨」所有参与者获得“器灵”祝福，一定时间内持续恢复武器装备耐久。
+ - 「共鸣」状态：“器灵祝福”
+  - 「共鸣奖励」魂灵附身，「最大限伤」1，次数10，冷却5天，破碎后进入“魂灵虚弱”并移除自身的“器灵祝福”。"," - 「Ritual」 Ritual participants gain “Artifact Spirit Blessing” for 2 days, restoring 15% weapon and apparel durability per day.
+【Status】
+ - 「Resonance」 While the Spirit-Keeper has “Artifact Spirit Blessing”, the trait grants “Soul Possession”, improving melee dodge and raising the pain shock threshold.
+ - 「Resonance reward」「Damage cap」 Caps damage at 1 per hit for 10 uses. Only hits above the cap consume a charge. Using the last charge ends the blessing and possession and causes “Soul Dissipation”, temporarily reducing consciousness, move speed, work speed and melee damage while increasing pain and damage taken.",1、10、5,1、10、15%、2
+绿段数值表达待复核,QING_ZRTH,自然调和,Attuned to Nature, - 「命中」敌人时有概率附加“烧伤”和“冻伤”," - 「Hit」 Hits on enemies roll separately for burns and frostbite, each with a 70% chance.",,70%
+绿段数值表达待复核,QING_ZRZY,自然之友,Friend of Nature,"【状态】
+ - 「任务」采收植物快速增长经验","【Status】
+ - 「Task」 Every 35 harvests grant 800 Plants XP.",,35、800
+绿段数值表达待复核,QING_ZSZH,铸山煮海,"Smelt Mountains, Boil Seas","【技能】
+ - 掌握“采矿命令”技能（文化DLC）","【Ability】
+ - “Mining command”：Boost mining speed nearby for 24 in-game hours. The effect follows the caster（Ideology）.",,24
+绿段数值表达待复核,QING_ZX,灾星,Star of Ill Omen,"【状态】
+ - 定期招引袭击","【Status】
+ - Attempts to draw a raid every 8 days, with 1 day of warning.",,1、8
+英文有绿段，中文无绿段,QING_AYWZ,暗影舞者,Shadow Dancer,,"【Status】
+ - While awake from 23:00 until 06:00, mood +6.",,23、6、6
+英文有绿段，中文无绿段,QING_BXBF,不修边幅,Slovenly,,"【Status】
+ - Mood +2 if the item of apparel with the least durability remaining is below 50% durability, rising to +3 below 20%. Locked apparel and items whose condition does not matter are excluded.",,2、20%、3、50%
+英文有绿段，中文无绿段,QING_CSJ,超视距,Beyond Visual Range,,"【Status】
+ - 「Task」 Kill an enemy with a ranged attack to reload 30% faster for 5 seconds. Killing another enemy with a ranged attack refreshes the duration.",,30%、5
+英文有绿段，中文无绿段,QING_DS,毒舌,Sharp-Tongued,, - Taunting others improves the bearer’s mood but can upset the target. Acquaintances also think less of the bearer.,,
+英文有绿段，中文无绿段,QING_JP,洁癖,Neat Freak,,"【Status】
+ - Exposure to deadlife dust gives −3, −5 or −7 mood as the concentration rises (Anomaly).",,-3、-5、-7
+英文有绿段，中文无绿段,QING_KQS,快枪手,Quick Draw,,"【Status】
+ - Mood +4 while a ranged weapon is equipped as the primary weapon.",,4
+英文有绿段，中文无绿段,QING_LHY,领航员,Navigator,,"【Status】
+ - Mood +3 on a space map.
+ - As a colonist, gains +3 mood after 8 hours spent forming a caravan, rising to +6 after 16 hours.",,16、3、3、6、8
+英文有绿段，中文无绿段,QING_LNRQ,灵能容器,Psychic Reservoir,,"【Status】
+ - Mood +5 within 15 cells of an active psychic emanator.
+ - When the soothing effect ends, “Soothing Afterglow” grants a base +3 mood for 1 day, scaled by psychic sensitivity. Renewed soothing clears the afterglow.",,1、15、3、5
+英文有绿段，中文无绿段,QING_MBSD,目不识丁,Illiterate,,"【Status】
+ - While reading, a minor passion for Intellectual gives −3 mood and a burning passion gives −5. No passion means no penalty.",,-3、-5
+英文有绿段，中文无绿段,QING_MYQX,免疫缺陷,Immunodeficiency,," - Falls ill at random, on average once every 30 days.",,30
+英文有绿段，中文无绿段,QING_NZZ,匿踪者,Shadower,,"【Status】
+ - While awake, mood +5 in unroofed areas or areas that use the outdoor temperature.
+ - Mood −3 in direct sunlight.",,-3、5
+英文有绿段，中文无绿段,QING_PCC,破城槌,Battering Ram,,"【Ability】
+ - “Breach shockwave”：When you destroy a building, each building sharing an edge with it takes damage equal to 20% of its own maximum hit points. This does not chain. Switching off starts a 1-day cooldown. The damage bonus against buildings remains active.",,1、20%
+英文有绿段，中文无绿段,QING_PSLW,破碎灵纹,Shattered Soul-Script,,"【Status】
+ - Mood +5 within 15 cells of an active psychic emanator.
+ - When the soothing effect ends, “Soothing Afterglow” grants a base +3 mood for 1 day, scaled by psychic sensitivity. Renewed soothing clears the afterglow.",,1、15、3、5
+英文有绿段，中文无绿段,QING_QKLS,晴空猎手,Clear-Sky Hunter,,"【Status】
+ - While awake from 11:00 until 18:00, mood +6.
+ - While awake from 23:00 until 06:00, mood −6.",,-6、11、18、23、6、6
+英文有绿段，中文无绿段,QING_QSGM,囚首垢面,Ragged and Grimy,,"【Status】
+ - Mood +2 if the item of apparel with the least durability remaining is below 50% durability, rising to +3 below 20%. Locked apparel and items whose condition does not matter are excluded.",,2、20%、3、50%
+英文有绿段，中文无绿段,QING_STBQ,四体不勤,Work-Shy,," - Falls ill at random, on average once every 5 days.",,5
+英文有绿段，中文无绿段,QING_WSBG,玩世不恭,Jaded Hedonist,,"【Status】
+ - While awake from 23:00 until 06:00, mood +6.",,23、6、6
+英文有绿段，中文无绿段,QING_XJ,迅捷,Swift,,"【Ability】
+ - “Swift Step”：Dash along a passable path to an open cell within 8 cells. Gain +80% ranged dodge during the dash. Stores up to 2 charges and recovers 1 every 30 seconds. Using the last charge slows movement by 30% for 3 seconds.",,1、2、3、30、30%、8、80%
+英文有绿段，中文无绿段,QING_XXYW,膝行曳尾,On All Fours,,"【Ability】
+ - “Crawl”：Switch between walking upright and crawling at will.",,
+英文有绿段，中文无绿段,QING_YLSG,渔猎笙歌,Song of Net and Bow,,"【Ability】
+ - “Chorus of the Shoal”：Sings to the fish for 3 seconds. For 6 in-game hours, colonists fishing within 8 cells in the same body of water catch 25% more ordinary fish (rounded up) and have a 10% chance to catch an extra uncommon local fish. Catches are limited by fish stocks. Toxfish cannot trigger the extra catch. Overlapping areas do not stack.",,10%、25%、3、6、8
+英文有绿段，中文无绿段,QING_YRSY,炎热适应,Heat Adaptation,,"【Status】
+ - Below −20°C or above 30°C, two mood effects apply together (+8 and −6), for a net +2.",,-20、-6、2、30、8

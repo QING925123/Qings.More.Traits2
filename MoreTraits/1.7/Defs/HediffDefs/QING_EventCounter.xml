@@ -444,7 +444,7 @@
 	<HediffDef>
 		<defName>QING_Hediff_Bounty</defName>
 		<label>赏金</label>
-		<description>通过击杀人类敌人获得奖励</description>
+		<description>每击杀一个非动物目标即可获得赏金，不限敌我。</description>
 		<hediffClass>HediffWithComps</hediffClass>
 		<defaultLabelColor>(1.0, 0.84, 0.0)</defaultLabelColor>
 		<isBad>false</isBad>
@@ -728,7 +728,7 @@
 	<HediffDef>
 		<defName>QING_Hediff_CrossRewardBattle</defName>
 		<label>浴血战神测试</label>
-		<description>演示通用奖励系统跨组件能力的示例状态：每承受10次伤害，自动治疗伤口、释放战斗气息，并向周围敌人施加毒素。</description>
+		<description>演示通用奖励系统跨组件能力的示例状态：每自然睡醒10次，自动治疗伤口、释放烟雾，并向周围敌人施加毒素。</description>
 		<hediffClass>HediffWithComps</hediffClass>
 		<defaultLabelColor>(0.9, 0.3, 0.2)</defaultLabelColor>
 		<isBad>false</isBad>

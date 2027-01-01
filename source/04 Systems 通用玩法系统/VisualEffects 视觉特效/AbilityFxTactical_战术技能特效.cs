@@ -9,11 +9,15 @@ internal sealed partial class AbilityFxGeometry
 {
     private const float Rad = MathF.PI / 180f;
 
-    private bool Fits(int quads) => Count + quads * 4 <= Vertices.Length;
-
     private void Stroke(Vector2 a, Vector2 b, float width, Color c) => Line(a, b, width, c, c);
 
     private void Band(Vector2 center, float radius, float angle, float degrees, float width, Color c, int steps)
+    {
+        DrawBand(center, radius, angle, degrees, width, c, Segments(steps, degrees));
+    }
+
+    // 已按距离算过预算的路径直接使用最终段数，避免二次降级。
+    private void DrawBand(Vector2 center, float radius, float angle, float degrees, float width, Color c, int steps)
     {
         Vector2 prev = Polar(angle * Rad);
         for (int i = 1; i <= steps; i++)

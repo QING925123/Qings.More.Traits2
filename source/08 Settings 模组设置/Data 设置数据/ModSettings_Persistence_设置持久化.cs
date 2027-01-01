@@ -26,6 +26,10 @@ namespace QING_Traits
             Scribe_Values.Look(ref ShowDeathFx, "ShowDeathFx", true);
             Scribe_Values.Look(ref ShowActiveFx, "ShowActiveFx", true);
             Scribe_Values.Look(ref ShowAllFx, "ShowAllFx", true);
+            Scribe_Values.Look(ref AdvancedFx, "AdvancedFx", true);
+            Scribe_Values.Look(ref CustomShaderFx, "CustomShaderFx", false);
+            Scribe_Values.Look(ref FxQuality, "FxQuality", 1);
+            FxQuality = AbilityFxQuality.Normalize(FxQuality);
             Scribe_Values.Look(ref EnableSkillAudio, "EnableSkillAudio", true);
             Scribe_Values.Look(ref SkillAudioVolume, "SkillAudioVolume", 100);
             Scribe_Values.Look(ref SkillChargeVolume, "SkillChargeVolume", 80);
@@ -85,10 +89,14 @@ namespace QING_Traits
             Scribe_Values.Look(ref ShowSkillForgetRate, "ShowSkillForgetRate", true);
             Scribe_Values.Look(ref showTraitSortButton, "showTraitSortButton", true);
             Scribe_Values.Look(ref traitSortMode, "traitSortMode", TraitSortMode.None);
+            Scribe_Values.Look(ref ExpandTraitMechanisms, "ExpandTraitMechanisms", false);
+            Scribe_Values.Look(ref PinTraitMechanismsByDefault, "PinTraitMechanismsByDefault", false);
+            Scribe_Values.Look(ref MechanismDelay, "MechanismDelay", 0.45f);
             Scribe_Values.Look(ref ShowTraitCompatTags, "ShowTraitCompatTags", true);
             Scribe_Values.Look(ref ShowTraitPoolTags, "ShowTraitPoolTags", true);
             Scribe_Values.Look(ref ExcludeExperienceTraitsFromGrowth, "ExcludeExperienceTraitsFromGrowth", true);
             Scribe_Values.Look(ref EnableUIAnimations, "EnableUIAnimations", false);
+            Scribe_Values.Look(ref ShowBioChamberOccupants, "ShowBioChamberOccupants", true);
             Scribe_Values.Look(ref NoticeAutoPopupOnStart, "NoticeAutoPopupOnStart", true);
 
             // 染色覆盖设置序列化

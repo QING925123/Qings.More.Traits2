@@ -64,11 +64,10 @@ namespace QING_Traits
         /// <summary>
         /// 渲染一行图片：count 张横向并排；count == 1 时保持旧观感（全宽居中）。
         /// </summary>
-        private static void RenderImageRun(List<MarkdownLine> lines, int start, int count, ref float curY, float width)
+        private static void RenderImageRun(List<MarkdownLine> lines, int start, int count, float curY, float width)
         {
             const float gap = 12f;
             float cellW = GetImageCellWidth(width, count);
-            float maxH = 0f;
 
             for (int k = 0; k < count; k++)
             {
@@ -82,7 +81,6 @@ namespace QING_Traits
                     GUI.color = Color.red;
                     Widgets.Label(new Rect(x, curY, cellW, 20f), $"[Image: {path}]");
                     GUI.color = Color.white;
-                    maxH = Mathf.Max(maxH, 25f);
                     continue;
                 }
 
@@ -92,28 +90,28 @@ namespace QING_Traits
                 float imgX = x + (cellW - imgW) / 2f; // 列内居中
 
                 GUI.DrawTexture(new Rect(imgX, curY, imgW, imgH), tex, ScaleMode.ScaleToFit);
-                maxH = Mathf.Max(maxH, imgH);
             }
-
-            curY += maxH + 10f;
         }
 
-        private static void RenderRichText(string text, ref float curY, float width)
+        private static void DrawBodyText(Rect rect, string text)
+        {
+            var saved = GUI.color;
+            if (Palette == MarkdownPalette.Paper) GUI.color = QingBookTheme.TextBody;
+            Widgets.Label(rect, text);
+            GUI.color = saved;
+        }
+
+        private static void RenderRichText(string text, Block block, float curY, float width)
         {
             // 转换为 Unity 富文本，用 Widgets.Label 渲染（原生支持中文/日文等无空格文字换行）
-            string richText = ConvertToUnityRichText(text);
-            float h = Text.CalcHeight(richText, width);
+            string richText = block.RichText;
+            float h = block.TextHeight;
             Rect r = new(0, curY, width, h);
 
-            Widgets.Label(r, richText);
+            DrawBodyText(r, richText);
 
             // 链接点击检测（在已渲染的文本上叠加不可见按钮）
             DrawRichTextLinks(r, text);
-
-            // 正文行距。原来是 4f，中文长段落在 1.7 的默认字体下挤得像密排；
-            // 6f 让每行之间透出一点纸面 —— 注意必须与 EstimateHeight 的 Text 分支同步，
-            // 否则 ScrollView 的 viewRect 会算矮，页面底部滚不到。
-            curY += h + 6f;
         }
 
         /// <summary>
@@ -200,14 +198,14 @@ namespace QING_Traits
             }
         }
 
-        private static void RenderOrderedList(MarkdownLine line, ref float curY, float width, int level)
+        private static void RenderOrderedList(MarkdownLine line, Block block, float curY, float width, int level)
         {
             float indent = 10f + level * 20f;
             float numberSize = 20f;
             float contentWidth = width - indent - numberSize - 10f;
 
-            string richText = ConvertToUnityRichText(line.Text);
-            float h = Text.CalcHeight(richText, contentWidth);
+            string richText = block.RichText;
+            float h = block.TextHeight;
 
             // 数字
             Rect numberRect = new(indent, curY, numberSize, h);
@@ -219,20 +217,18 @@ namespace QING_Traits
 
             // 文本
             Rect textRect = new(indent + numberSize + 8f, curY, contentWidth, h);
-            Widgets.Label(textRect, richText);
+            DrawBodyText(textRect, richText);
             DrawRichTextLinks(textRect, line.Text);
-
-            curY += Mathf.Max(h, 24f);
         }
 
-        private static void RenderTaskList(string text, ref float curY, float width, int level, bool isCompleted)
+        private static void RenderTaskList(string text, Block block, float curY, float width, int level, bool isCompleted)
         {
             float indent = 10f + level * 20f;
             float checkboxSize = 16f;
             float contentWidth = width - indent - checkboxSize - 10f;
 
-            string richText = ConvertToUnityRichText(text);
-            float h = Text.CalcHeight(richText, contentWidth);
+            string richText = block.RichText;
+            float h = block.TextHeight;
 
             // 复选框
             Rect checkboxRect = new(indent, curY + 2f, checkboxSize, checkboxSize);
@@ -247,19 +243,17 @@ namespace QING_Traits
 
             // 文本
             Rect textRect = new(indent + checkboxSize + 8f, curY, contentWidth, h);
-            Widgets.Label(textRect, richText);
+            DrawBodyText(textRect, richText);
             DrawRichTextLinks(textRect, text);
-
-            curY += Mathf.Max(h, 24f);
         }
 
-        private static void RenderCodeBlock(MarkdownLine line, ref float curY, float width)
+        private static void RenderCodeBlock(MarkdownLine line, Block block, float curY, float width)
         {
             float padding = 10f;
             float contentWidth = width - padding * 2f;
 
             // 计算代码块高度
-            string[] lines = line.Text.Split(["\r\n", "\r", "\n"], StringSplitOptions.None);
+            string[] lines = block.CodeLines;
             float lineHeight = Text.LineHeight;
             float codeHeight = lines.Length * lineHeight + 10f;
 
@@ -294,8 +288,6 @@ namespace QING_Traits
             Text.Font = BodyFont;
             GUI.color = Color.white;
             Text.Anchor = TextAnchor.UpperLeft;
-
-            curY += codeHeight + 15f;
         }
     }
 }

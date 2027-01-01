@@ -1,0 +1,43 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!-- 1.7 中文来源 MoreTraits/1.7/Defs/AbilityDefs/Abilities.xml -->
+
+	<!-- EN: 狼吞虎咽 -->
+	<Ability_Eat_efficiently.label>Wolfing Down</Ability_Eat_efficiently.label>
+
+	<!-- EN: 荒野祈灵 -->
+	<WildernessPrayer.label>Wilderness Prayer</WildernessPrayer.label>
+
+	<!-- EN: 舍己救人 -->
+	<QING_Ability_SelfSacrifice.label>Self-Sacrifice</QING_Ability_SelfSacrifice.label>
+
+	<!-- EN: 召唤商队 -->
+	<QING_Ability_SummonCaravan.label>Summon Caravan</QING_Ability_SummonCaravan.label>
+
+	<!-- EN: 镜影 -->
+	<QING_Ability_SelfClone.label>Mirror Image</QING_Ability_SelfClone.label>
+
+	<!-- EN: 加速 -->
+	<Ability_Accelerate.label>Accelerate</Ability_Accelerate.label>
+
+	<!-- EN: 凝神静气 -->
+	<QING_Ability_ConcentrateCalm.label>Concentrated Calm</QING_Ability_ConcentrateCalm.label>
+
+	<!-- EN: 基因剥离 -->
+	<QING_Ability_GeneStrip.label>Gene Strip</QING_Ability_GeneStrip.label>
+	<!-- EN: 从自身移除一个选定的基因。可以选择移除异种基因或内源基因。这是一个不可逆的操作，移除后基因将永久消失。 -->
+	<QING_Ability_GeneStrip.description>Permanently remove one of your xenogenes or endogenes. This cannot be undone.</QING_Ability_GeneStrip.description>
+
+	<!-- EN: 灵潜 -->
+	<QING_Ability_SpiritDive.label>Spirit Dive</QING_Ability_SpiritDive.label>
+
+	<!-- EN: 战意激发 -->
+	<QING_Ability_BattleSpiritActivation.label>Battle Spirit Activation</QING_Ability_BattleSpiritActivation.label>
+	<!-- EN: 激发自身身体潜能，短暂进入战狂状态，在一定时间内提高自身所有伤害，以及造成的近战伤害。 -->
+	<QING_Ability_BattleSpiritActivation.description>Enter a brief battle frenzy. All attacks deal more damage, with a further bonus to melee damage.</QING_Ability_BattleSpiritActivation.description>
+
+	<!-- EN: 工匠试炼 -->
+	<QING_Ability_CraftTrial.label>Craft Trial</QING_Ability_CraftTrial.label>
+	<!-- EN: 以"工匠试炼"的名义，将一件未完成的器物交到受术者手中。受术者将踏上"工匠之路"——在完成三十件作品之前，这条路的尽头不会向他显露。\n\n‹color=#00FF00›【状态】\n - 对目标施加"工匠之路"状态\n - 完成 30 次制作后晋升为"工匠专家"，再完成 60 次则成为"工匠大师"\n - 可对自己或友方角色释放‹/color› -->
+	<QING_Ability_CraftTrial.description>The trial begins with an unfinished piece in the apprentice's hands. Only after thirty finished pieces will the next step on the Artisan's Path become clear.\n\n&lt;color=#00FF00&gt;【Status】\n - Grants Artisan's Path to the target.\n - Craft 30 items to become a Crafting Expert, then 60 more to become a Master Craftsman.\n - Can target yourself or a friendly pawn.&lt;/color&gt;</QING_Ability_CraftTrial.description>
+</LanguageData>

@@ -1,0 +1,33 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!-- 1.7 中文来源 MoreTraits/1.7/Defs/TraitDefs/Royalty/SR.xml -->
+
+	<!-- EN: 贵族子弟 -->
+	<QING_GZZD.degreeDatas.0.label>Noble Scion</QING_GZZD.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}曾因某种贡献被边缘世界的帝国分支授予低阶贵族头衔。{PAWN_possessive}言谈举止间仍保留着那份疏离的优雅，也使{PAWN_pronoun}在帝国体系中更容易获得认可。\n\n‹color=#00FF00› - 每次获得帝国荣誉时，额外获得2点。‹/color› -->
+	<QING_GZZD.degreeDatas.0.description>The local branch of the Empire once granted {PAWN_nameDef} a minor title for services rendered. A certain aloof elegance still colours {PAWN_possessive} speech and bearing, making it easier for {PAWN_objective} to win recognition at court.\n\n&lt;color=#00FF00&gt; - Gain 2 extra honor each time Imperial honor is awarded.&lt;/color&gt;</QING_GZZD.degreeDatas.0.description>
+
+	<!-- EN: 星宇契约 -->
+	<QING_XYQY.degreeDatas.0.label>Astral Covenant</QING_XYQY.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}的血液中流淌着古老的效忠誓言，中枢神经内植的帝国信标每过一定周期，帝国的星宇厅将通过松果体向在边缘世界的{PAWN_nameDef}发送效度认证，以此奖励那些为帝国尽忠的战士。那些被{PAWN_objective}触碰过的武器总带着金色辉光，仿佛帝皇本人正在星炬彼端注视。\n\n‹color=#00FF00›【状态】\n - 每象获得3点荣誉点数（该点数用于爵位升级）‹/color› -->
+	<QING_XYQY.degreeDatas.0.description>An ancient oath of fealty runs in {PAWN_nameDef}'s blood. At regular intervals, the Empire's Star Chamber sends a signal through {PAWN_possessive} pineal gland to a beacon implanted in {PAWN_possessive} central nervous system. Each signal confirms {PAWN_possessive} loyal service and brings a reward, even out here on the rim. Every weapon {PAWN_pronoun} touches takes on a golden glow, as if the Emperor himself were watching from beyond the Astronomican.\n\n&lt;color=#00FF00&gt;【Status】\n - Gains 3 honour per quadrum（used for title promotion）&lt;/color&gt;</QING_XYQY.degreeDatas.0.description>
+	<!-- EN: 一名帝国的忠诚卫士——"{PAWN}"现身于你卑微的哨站 -->
+	<QING_XYQY.modExtensions.0.messageText>A loyal guardian of the Empire, "{PAWN}", has appeared at your humble outpost.</QING_XYQY.modExtensions.0.messageText>
+
+	<!-- EN: 心灵超敏 -->
+	<QING_XLCM.degreeDatas.0.label>Psychic Hypersensitivity</QING_XLCM.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}的感知像裸露的神经末梢般敏锐。{PAWN_pronoun}能听见殖民者们未说出口的怨念，感知到冷藏库尸体的残存记忆，甚至在暴雨夜声称能触碰到「群星的低语」。\n\n‹color=#00FF00›【状态】\n - 约每33秒自然恢复0.5%精神力。‹/color› -->
+	<QING_XLCM.degreeDatas.0.description>{PAWN_nameDef}'s senses are as keen as exposed nerve endings. {PAWN_pronoun} hears the resentments colonists never speak aloud, senses the lingering memories of corpses in the freezer, and on stormy nights even claims to touch 「the whisper of the stars」.\n\n&lt;color=#00FF00&gt;【Status】\n - Passively recovers 0.5% psyfocus about every 33 seconds.&lt;/color&gt;</QING_XLCM.degreeDatas.0.description>
+
+	<!-- EN: 灵能代谢 -->
+	<QING_LNDX.degreeDatas.0.label>Psychic Metabolism</QING_LNDX.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}来自一个将灵能视作日常养分的梦境世界，{PAWN_possessive}体内流淌的是完全迥异于寻常血液的液态化的灵能流。当{PAWN_pronoun}施展灵能时，周身会浮现出的幻影——但这种独特体质也让{PAWN_nameDef}如同精致的灵能容器，随时可能被过强的灵压撑裂。\n\n‹color=#00FF00›【状态】\n - 精神力低于15%时，每2秒恢复1%精神力。\n - 「共鸣」殖民地内有“休眠代谢”或“亢进代谢”持有者。\n - 「共鸣奖励」分别获得同名状态，两项可同时生效。‹/color› -->
+	<QING_LNDX.degreeDatas.0.description>{PAWN_nameDef} comes from a dream world where psychic energy is daily sustenance. Liquid psychic energy flows through {PAWN_possessive} veins in place of blood. Phantoms gather around {PAWN_objective} whenever {PAWN_pronoun} uses a psycast. For all that power, {PAWN_nameDef} is as fragile as a fine glass vessel. Too much psychic pressure could shatter {PAWN_objective} at any moment.\n\n&lt;color=#00FF00&gt;【Status】\n - Below 15% psyfocus, recover 1% every 2 seconds.\n - 「Resonance」 Colonists with “Dormant Metabolism” or “Hypermetabolism” each unlock the matching condition.\n - 「Resonance reward」 Both conditions can apply together.&lt;/color&gt;</QING_LNDX.degreeDatas.0.description>
+
+	<!-- EN: 军功贵胄 -->
+	<QING_JGGZ.degreeDatas.0.label>Heir to Martial Glory</QING_JGGZ.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}出身于一个帝国中的军事贵族家庭。历代战功赫赫的祖辈的画像都挂在家中谒见厅的侧廊上，他们的名字如晨星般闪亮，但{PAWN_pronoun}本人，还没有任何头衔。为了证明自己{PAWN_nameDef}来到了边缘世界接受考验。\n\n‹color=#00FF00› - 「晋衔」获得2枚“反粒子弹头”‹/color› -->
+	<QING_JGGZ.degreeDatas.0.description>{PAWN_nameDef} was born into a family of Imperial military nobility. Portraits of {PAWN_possessive} illustrious ancestors line the side gallery of the family audience hall, their names shining like morning stars. {PAWN_nameDef} has yet to earn a single title. {PAWN_pronoun} came to the rim to prove worthy of one.\n\n&lt;color=#00FF00&gt; - 「Promotion」 grants 2 “antigrain warheads”&lt;/color&gt;</QING_JGGZ.degreeDatas.0.description>
+	<!-- EN: {PAWN_nameDef}获得了帝国嘉奖——2枚反粒子弹头！ -->
+	<QING_JGGZ.modExtensions.0.titleEffects.0.messageText>The Empire has awarded {PAWN_nameDef} 2 antigrain warheads!</QING_JGGZ.modExtensions.0.titleEffects.0.messageText>
+</LanguageData>

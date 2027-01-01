@@ -42,6 +42,12 @@ namespace QING_Traits
         /// </summary>
         public void DoWindowBackground(Rect rect)
         {
+            if (EventSystem.QingTraitCardDrawing.Ready && rect.width >= 400f && rect.height >= 360f)
+            {
+                EventSystem.QingTraitCardDrawing.Background(rect);
+                return;
+            }
+
             if (rect.width <= 8f || rect.height <= 8f)
             {
                 return;

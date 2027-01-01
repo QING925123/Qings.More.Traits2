@@ -1,0 +1,9 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!-- 1.7 中文来源 MoreTraits/1.7/Defs/HediffDefs/QING_Exploration.xml -->
+
+	<!-- EN: 探索足迹 -->
+	<QING_Hediff_Exploration.label>Exploration</QING_Hediff_Exploration.label>
+	<!-- EN: 在家园以外的地图积累探索心得。点击状态查看探索手记与各项加成的来源。 -->
+	<QING_Hediff_Exploration.description>Gain insights by exploring maps away from home. Click this condition to open the explorer's journal and see the source of each bonus.</QING_Hediff_Exploration.description>
+</LanguageData>

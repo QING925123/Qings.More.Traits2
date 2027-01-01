@@ -14,9 +14,9 @@ namespace QING_Traits
     public static class Trait_SexAddict
     {
         private const string TraitDefName = "QING_XY";
-        private const float RomanceWeightMultiplier = 3f;
-        private const float BreakupWeightMultiplier = 3f;
-        private const float LovinCooldownDivisor = 3f;
+        internal const float RomanceWeightMultiplier = 3f;
+        internal const float BreakupWeightMultiplier = 3f;
+        internal const float LovinCooldownDivisor = 3f;
 
         /// <summary>
         /// 补丁1：性瘾 - 求爱概率 ×3

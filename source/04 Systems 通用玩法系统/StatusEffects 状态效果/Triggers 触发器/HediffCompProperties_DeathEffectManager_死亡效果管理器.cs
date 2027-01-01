@@ -56,6 +56,9 @@ namespace QING_Traits
         /// </summary>
         public bool removeSourceTraitOnTrigger = false;
 
+        /// <summary>单一延迟复苏奖励绑定原尸体，成功后才按上述开关清理来源。</summary>
+        public bool deferCleanupUntilCorpseRise = false;
+
         public HediffCompProperties_DeathEffectManager()
         {
             compClass = typeof(HediffComp_DeathEffectManager);

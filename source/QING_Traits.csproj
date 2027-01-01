@@ -150,6 +150,7 @@
     <!-- QING_ 自研技能释放框架（仿 VPE 架构，继承原版 AbilityDef/Ability） -->
     <Compile Include="06 Content 游戏内容\Abilities 技能\AbilityDef_自定义技能定义.cs" />
     <Compile Include="06 Content 游戏内容\Abilities 技能\Ability_自定义技能基类.cs" />
+    <Compile Include="06 Content 游戏内容\Abilities 技能\Patch_AbilityVerbBinding_技能施法器绑定修复.cs" />
     <Compile Include="05 Features 具体玩法\TraitFeatures 特性专属机制\膝行\Ability_Crawl_膝行.cs" />
     <Compile Include="06 Content 游戏内容\Abilities 技能\Ability_ToggleMode_形态切换.cs" />
     <Compile Include="05 Features 具体玩法\TraitFeatures 特性专属机制\高压岩掘\Patch_高压岩掘_矿物掉落.cs" />
@@ -167,6 +168,11 @@
     <Compile Include="04 Systems 通用玩法系统\VisualEffects 视觉特效\AbilityFxLifecycle_技能特效生命周期.cs" />
     <Compile Include="04 Systems 通用玩法系统\VisualEffects 视觉特效\AbilityFxTimeline_技能特效时间轴.cs" />
     <Compile Include="04 Systems 通用玩法系统\VisualEffects 视觉特效\AbilityFxRenderer_技能特效绘制.cs" />
+    <Compile Include="04 Systems 通用玩法系统\VisualEffects 视觉特效\AbilityFxAnimation_施法动作.cs" />
+    <Compile Include="04 Systems 通用玩法系统\VisualEffects 视觉特效\AbilityFxMaterials_特效材质.cs" />
+    <Compile Include="04 Systems 通用玩法系统\VisualEffects 视觉特效\AbilityFxQuality_特效质量.cs" />
+    <Compile Include="04 Systems 通用玩法系统\VisualEffects 视觉特效\ShaderFx_着色器框架.cs" />
+    <Compile Include="04 Systems 通用玩法系统\VisualEffects 视觉特效\CrystalFx_晶格护盾绘制.cs" />
     <Compile Include="04 Systems 通用玩法系统\VisualEffects 视觉特效\AbilityFxGeometry_技能特效几何.cs" />
     <Compile Include="04 Systems 通用玩法系统\VisualEffects 视觉特效\AbilityFxDeath_死亡特效.cs" />
     <Compile Include="04 Systems 通用玩法系统\VisualEffects 视觉特效\AbilityFxLayers_动画图层.cs" />
@@ -186,6 +192,7 @@
     <!-- ═══════════════════════════════════════════════════════════ -->
     <Compile Include="05 Features 具体玩法\Industrial 工业玩法\BioPower 生体能源\Building_BasicBioBattery_基础生体电池.cs" />
     <Compile Include="05 Features 具体玩法\Industrial 工业玩法\BioPower 生体能源\Building_BioGenerator_生体发电机.cs" />
+    <Compile Include="05 Features 具体玩法\Industrial 工业玩法\BioPower 生体能源\BioChamberRenderer_生体舱渲染器.cs" />
     <Compile Include="06 Content 游戏内容\Buildings 建筑\Building_ResonanceFieldGenerator_共鸣发生器.cs" />
     <Compile Include="05 Features 具体玩法\TraitTrading 特性交易\Building_TraitTradeStation_数据贸易通讯台.cs" />
     <Compile Include="05 Features 具体玩法\TraitMonitor 特性监视\Building_TraitMonitorConsole_特性监视控制台.cs" />
@@ -405,6 +412,7 @@
     <Compile Include="04 Systems 通用玩法系统\EventTriggers 事件触发\EventTraitChoicesHelper_候选生成器.cs" />
     <Compile Include="04 Systems 通用玩法系统\EventTriggers 事件触发\EventTraitLetter_事件信.cs" />
     <Compile Include="04 Systems 通用玩法系统\EventTriggers 事件触发\Dialog_EventTraitChoices_事件三选一弹窗.cs" />
+    <Compile Include="04 Systems 通用玩法系统\EventTriggers 事件触发\QingTraitCardDrawing_特性卡牌绘制.cs" />
     <Compile Include="04 Systems 通用玩法系统\EventTriggers 事件触发\EventTriggerNodeDef_触发节点定义.cs" />
     <Compile Include="04 Systems 通用玩法系统\EventTriggers 事件触发\CraftResultFilter_制作成果筛选.cs" />
     <Compile Include="04 Systems 通用玩法系统\EventTriggers 事件触发\TradeResultFilter_交易成果筛选.cs" />
@@ -470,6 +478,13 @@
     <Compile Include="05 Features 具体玩法\TraitFeatures 特性专属机制\冒险者\AdventurerProgress_冒险成长记录.cs" />
     <Compile Include="05 Features 具体玩法\TraitFeatures 特性专属机制\冒险者\AdventurerStage_冒险称号阶段.cs" />
     <Compile Include="05 Features 具体玩法\TraitFeatures 特性专属机制\冒险者\AdventurerUtility_冒险成长工具.cs" />
+    <Compile Include="05 Features 具体玩法\TraitFeatures 特性专属机制\探险家\ExplorationRules_探索奖励.cs" />
+    <Compile Include="05 Features 具体玩法\TraitFeatures 特性专属机制\探险家\Hediff_Exploration_探索足迹.cs" />
+    <Compile Include="05 Features 具体玩法\TraitFeatures 特性专属机制\探险家\Window_ExplorationJournal_探索手记.cs" />
+    <Compile Include="05 Features 具体玩法\TraitFeatures 特性专属机制\探险家\ExplorationJournalUI_探索手记绘制.cs" />
+    <Compile Include="05 Features 具体玩法\TraitFeatures 特性专属机制\探险家\ExplorationJournalArt_探索手记美术.cs" />
+    <Compile Include="05 Features 具体玩法\TraitFeatures 特性专属机制\探险家\Patch_Exploration_健康栏接入.cs" />
+    <Compile Include="05 Features 具体玩法\TraitFeatures 特性专属机制\探险家\Patch_WorldWanderer_世界漫游者.cs" />
     <Compile Include="05 Features 具体玩法\TraitFeatures 特性专属机制\冒险者\Window_AdventurerJournal_冒险手记.cs" />
     <Compile Include="06 Content 游戏内容\QuestNodes 任务节点\HediffComp_QuestProgress_任务进度.cs" />
     <Compile Include="04 Systems 通用玩法系统\Damage 伤害系统\HediffComp_DamageTrigger_伤害触发器.cs" />
@@ -767,6 +782,9 @@
     <Compile Include="05 Features 具体玩法\TraitFeatures 特性专属机制\Thoughts 特性心情\ThoughtWorker_RainLover_眷雨者.cs" />
     <Compile Include="05 Features 具体玩法\TraitFeatures 特性专属机制\Thoughts 特性心情\ThoughtWorker_GroupConsciousness_群体意识.cs" />
     <Compile Include="05 Features 具体玩法\TraitFeatures 特性专属机制\Thoughts 特性心情\ThoughtWorker_QX_虔信.cs" />
+    <Compile Include="05 Features 具体玩法\TraitFeatures 特性专属机制\Thoughts 特性心情\ThoughtWorker_MN_猫奴.cs" />
+    <Compile Include="05 Features 具体玩法\TraitFeatures 特性专属机制\无二挚友\BestFriend_无二挚友.cs" />
+    <Compile Include="05 Features 具体玩法\TraitFeatures 特性专属机制\无二挚友\BestFriendVisits_挚友互动.cs" />
     <Compile Include="05 Features 具体玩法\TraitFeatures 特性专属机制\Thoughts 特性心情\ThoughtWorker_XuTianTongQi_虚天同契.cs" />
     <Compile Include="05 Features 具体玩法\TraitFeatures 特性专属机制\Thoughts 特性心情\ThoughtWorker_ListeningTo_音乐共鸣.cs" />
     <Compile Include="05 Features 具体玩法\TraitFeatures 特性专属机制\Thoughts 特性心情\ThoughtWorker_SpaceEnvironment_太空环境.cs" />
@@ -807,6 +825,7 @@
 
     <!-- ─────────────── 特性兼容标签（解锁来源） ─────────────── -->
     <Compile Include="03 Traits 特性核心\CompatTag 兼容标签\CompatTagExtension_兼容标签扩展.cs" />
+    <Compile Include="03 Traits 特性核心\CompatTag 兼容标签\TraitUnlockSources_特性解锁来源.cs" />
     <Compile Include="03 Traits 特性核心\CompatTag 兼容标签\TraitCompatTagInjector_兼容标签注入.cs" />
 
     <!-- ═══════════════════════════════════════════════════════════ -->
@@ -834,8 +853,18 @@
     <Compile Include="05 Features 具体玩法\TraitFeatures 特性专属机制\Trait_BuTongQingLi_不通情理.cs" />
     <Compile Include="05 Features 具体玩法\TraitFeatures 特性专属机制\TraitWorker_WuXinZhe_无信者.cs" />
     <Compile Include="05 Features 具体玩法\TraitFeatures 特性专属机制\TraitWorker_JiJinSiXiang_激进思想.cs" />
+    <Compile Include="05 Features 具体玩法\TraitFeatures 特性专属机制\全域感知\PerceptionReserve_感知容量.cs" />
+    <Compile Include="05 Features 具体玩法\TraitFeatures 特性专属机制\全域感知\HediffComp_Perception_全域感知.cs" />
+    <Compile Include="05 Features 具体玩法\TraitFeatures 特性专属机制\全域感知\Patch_Perception_感知规避.cs" />
+    <Compile Include="05 Features 具体玩法\TraitFeatures 特性专属机制\全域感知\Gizmo_Perception_刹那永恒.cs" />
     <Compile Include="05 Features 具体玩法\TraitFeatures 特性专属机制\Trait_老而弥坚.cs" />
     <Compile Include="05 Features 具体玩法\TraitFeatures 特性专属机制\量体裁衣\TraitWorker_LCTY_量体裁衣.cs" />
+    <Compile Include="05 Features 具体玩法\TraitFeatures 特性专属机制\铸魂师\Hediff_SoulResonance_铸魂共鸣.cs" />
+    <Compile Include="05 Features 具体玩法\TraitFeatures 特性专属机制\铸魂师\Patch_SoulforgerEquipment_装备变化.cs" />
+    <Compile Include="05 Features 具体玩法\TraitFeatures 特性专属机制\铸魂师\SoulforgerPersonaPool_人格池.cs" />
+    <Compile Include="05 Features 具体玩法\TraitFeatures 特性专属机制\铸魂师\SoulforgerUtility_铸魂管理.cs" />
+    <Compile Include="05 Features 具体玩法\TraitFeatures 特性专属机制\铸魂师\ThoughtWorker_SoulWhisper_人格心情.cs" />
+    <Compile Include="05 Features 具体玩法\TraitFeatures 特性专属机制\铸魂师\TraitWorker_Soulforger_铸魂师.cs" />
 
     <!-- ═══════════════════════════════════════════════════════════ -->
     <!-- UI 界面 -->
@@ -882,6 +911,7 @@
     <Compile Include="09 Compatibility 模组兼容\ExternalMods 第三方模组\StackLimitFixer_堆叠限制修复.cs" />
     <Compile Include="03 Traits 特性核心\Effects 特性效果\TraitAbilityUtility_特性能力工具.cs" />
     <Compile Include="03 Traits 特性核心\Availability 可用性\TraitAvailability_特性可用性.cs" />
+    <Compile Include="03 Traits 特性核心\Availability 可用性\TraitUniqueExtension_唯一词条.cs" />
     <Compile Include="03 Traits 特性核心\Lifecycle 增减与转移\TraitTransfer_特性转移.cs" />
     <Compile Include="04 Systems 通用玩法系统\VisualEffects 视觉特效\TraitDraftVisualDrawer_特性Draft视觉渲染.cs" />
     <Compile Include="03 Traits 特性核心\Runtime 运行时状态\TraitHediffUtility_特性健康状态工具.cs" />
@@ -923,6 +953,7 @@
     <Compile Include="05 Features 具体玩法\Glossary 特性手册\Window_GlossaryBook_Filtering_来源筛选与排序.cs" />
     <Compile Include="05 Features 具体玩法\Glossary 特性手册\Window_GlossaryBook_Tooltips_特性提示.cs" />
     <Compile Include="05 Features 具体玩法\Glossary 特性手册\GlossaryNavigation_手册导航.cs" />
+    <Compile Include="05 Features 具体玩法\Glossary 特性手册\GlossarySpread_双页阅读.cs" />
     <Compile Include="05 Features 具体玩法\Glossary 特性手册\GlossarySearch_手册搜索.cs" />
     <Compile Include="05 Features 具体玩法\Glossary 特性手册\GlossaryDetails_图鉴详情.cs" />
 
@@ -943,5 +974,34 @@
     <Compile Include="06 Content 游戏内容\Abilities 技能\BoltStrike 落雷\AbilityExtension_BoltStrike_落雷扩展.cs" />
     <Compile Include="06 Content 游戏内容\Abilities 技能\BoltStrike 落雷\GameComponent_QINGBoltStrikeManager_落雷排程器.cs" />
 
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="05 Features 具体玩法\TraitFeatures 特性专属机制\超逸绝尘\CycleLetter_重构记录.cs" />
+    <Compile Include="05 Features 具体玩法\TraitFeatures 特性专属机制\超逸绝尘\CycleRewards_重构强化.cs" />
+    <Compile Include="05 Features 具体玩法\TraitFeatures 特性专属机制\超逸绝尘\Hediff_PerfectCycle_完美循环.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="03 Traits 特性核心\Thoughts 思想规则\Mechanisms 机制说明\TraitThoughtIndex_特性心情索引.cs" />
+    <Compile Include="03 Traits 特性核心\Thoughts 思想规则\Mechanisms 机制说明\TraitThoughtResolver_特性心情解析.cs" />
+    <Compile Include="03 Traits 特性核心\Thoughts 思想规则\Mechanisms 机制说明\TraitThoughtFacts_特性心情数据.cs" />
+    <Compile Include="03 Traits 特性核心\Thoughts 思想规则\Mechanisms 机制说明\TraitThoughtConditions_心情触发条件.cs" />
+    <Compile Include="03 Traits 特性核心\Thoughts 思想规则\Mechanisms 机制说明\TraitThoughtFormatter_特性心情说明.cs" />
+    <Compile Include="07 Interface 通用界面\Mechanisms 特性机制\TraitPanelLayout_特性浮窗布局.cs" />
+    <Compile Include="07 Interface 通用界面\Mechanisms 特性机制\TraitThoughtPanel_心情社交面板.cs" />
+    <Compile Include="03 Traits 特性核心\DefExtensions Def扩展\TraitMechanismExtension_机制面板.cs" />
+    <Compile Include="03 Traits 特性核心\DefExtensions Def扩展\TraitBehaviorConditions_条件与组件.cs" />
+    <Compile Include="03 Traits 特性核心\DefExtensions Def扩展\TraitBehaviorEffects_状态效果.cs" />
+    <Compile Include="03 Traits 特性核心\DefExtensions Def扩展\TraitBehaviorProviders_专属行为.cs" />
+    <Compile Include="03 Traits 特性核心\DefExtensions Def扩展\TraitBehaviorResolver_行为数据.cs" />
+    <Compile Include="03 Traits 特性核心\DefExtensions Def扩展\TraitBehaviorRewards_奖励说明.cs" />
+    <Compile Include="03 Traits 特性核心\DefExtensions Def扩展\TraitBehaviorTriggers_触发行为.cs" />
+    <Compile Include="03 Traits 特性核心\DefExtensions Def扩展\TraitBehaviorVanilla_原版行为.cs" />
+    <Compile Include="03 Traits 特性核心\DefExtensions Def扩展\TraitMechanismFacts_机制字段.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="07 Interface 通用界面\Mechanisms 特性机制\TraitMechanismHover_机制悬停.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="07 Interface 通用界面\Mechanisms 特性机制\Window_TraitMechanism_特性机制浮窗.cs" />
   </ItemGroup>
 </Project>

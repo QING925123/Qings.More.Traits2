@@ -44,10 +44,9 @@ namespace QING_Traits
 
             void StartRemoveJob(Trait trait, Pawn target)
             {
-                this.selectedTrait = trait;
                 // 使用自定义 Job
                 Job job = JobMaker.MakeJob(DefDatabase<JobDef>.GetNamed("QING_TraitRemove"), this.parent, target);
-                job.count = 1;
+                JobDriver_TraitInteract.SetSelection(job, trait);
                 pawn.jobs.TryTakeOrderedJob(job);
 
                 Messages.Message("QING_Message_PrepareRemove".Translate(target.LabelShort, trait.LabelCap), MessageTypeDefOf.NeutralEvent);
@@ -85,8 +84,6 @@ namespace QING_Traits
             }
             return false;
         }
-
-        public override bool AllowStackWith(Thing other) => false;
     }
 
     public class CompTargetEffect_TraitRemoval : CompTargetEffect
@@ -160,7 +157,7 @@ namespace QING_Traits
                     targetPawn.story.traits.RemoveTrait(comp.selectedTrait);
 
                     Messages.Message("QING_Message_RemoveSuccess".Translate(user.LabelShort, targetPawn.LabelShort, label), MessageTypeDefOf.PositiveEvent);
-                    this.parent.Destroy();
+                    JobDriver_TraitInteract.ConsumeOne(parent);
                 }
                 else
                 {

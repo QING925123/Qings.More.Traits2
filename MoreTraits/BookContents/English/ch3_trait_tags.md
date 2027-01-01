@@ -58,7 +58,7 @@ Only two tags have real gameplay consequences:
 
 ### Experience
 
-Traits tagged "Experience" require a stretch of life behind them (Imperial fugitive, Bloody forgiveness, Flesh warp and so on). A child should not plausibly own one, so they are filtered out of the **growth moment** three-choice roll and the candidate count is topped up from the rest.
+Traits tagged "Experience" require a stretch of life behind them (Imperial fugitive, Crimson Absolution, Flesh warp and so on). A child should not plausibly own one, so they are filtered out of the **growth moment** three-choice roll and the candidate count is topped up from the rest.
 
 The switch is Options → Other → **Exclude Experience-tagged traits**. With it on, growth moments at ages 7 / 10 / 13 / 18 will not offer these traits.
 

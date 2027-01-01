@@ -1,0 +1,25 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!-- 1.7 中文来源 MoreTraits/1.7/Defs/QuestScriptDefs/Qing_Quests_ProtectVIP.xml -->
+
+	<!-- EN: 保护‹color=#FFA500›贵宾‹/color› -->
+	<QING_Quest_ProtectVIP.label>Protect the &lt;color=#FFA500&gt;VIP&lt;/color&gt;</QING_Quest_ProtectVIP.label>
+	<!-- EN: 接待一名身怀传说(SSR)级特性、暂不属于你阵营的贵宾，在对方休整期间抵挡其仇家发起的定制敌袭。贵宾到期后有一定概率加入你的殖民地；即便不加入，也会在离开后空投一份丰厚谢礼。 -->
+	<QING_Quest_ProtectVIP.description>Shelter a VIP with a Legendary (SSR) trait. They remain outside your faction while they recover. Defend them against their pursuers' hand-picked raiders. The VIP may join your colony afterwards. If they leave, they will send a generous gift by drop pod.</QING_Quest_ProtectVIP.description>
+	<!-- EN: questName-›保护‹color=#FFA500›贵宾‹/color›：[vip_nameDef] -->
+	<QING_Quest_ProtectVIP.questNameRules.rulesStrings.0>questName-&gt;Protect the &lt;color=#FFA500&gt;VIP&lt;/color&gt;: [vip_nameDef]</QING_Quest_ProtectVIP.questNameRules.rulesStrings.0>
+	<!-- EN: questName-›[vip_nameDef] 的避难请求 -->
+	<QING_Quest_ProtectVIP.questNameRules.rulesStrings.1>questName-&gt;[vip_nameDef]'s plea for shelter</QING_Quest_ProtectVIP.questNameRules.rulesStrings.1>
+	<!-- EN: questName-›为 [vip_nameDef] 站岗 -->
+	<QING_Quest_ProtectVIP.questNameRules.rulesStrings.2>questName-&gt;Standing guard for [vip_nameDef]</QING_Quest_ProtectVIP.questNameRules.rulesStrings.2>
+	<!-- EN: questName-›贵客临门：[vip_nameDef] -->
+	<QING_Quest_ProtectVIP.questNameRules.rulesStrings.3>questName-&gt;A guest of honour: [vip_nameDef]</QING_Quest_ProtectVIP.questNameRules.rulesStrings.3>
+	<!-- EN: questName-›挡下追兵：守护 [vip_nameDef] -->
+	<QING_Quest_ProtectVIP.questNameRules.rulesStrings.4>questName-&gt;Hold the line: defend [vip_nameDef]</QING_Quest_ProtectVIP.questNameRules.rulesStrings.4>
+	<!-- EN: questDescription-›一位名叫 [vip_nameFull] 的贵宾前来 [map_definite] 请求暂住。此人身份不凡，身上至少携带一个传说(SSR)级以上的生物特性，却不属于任何一方阵营——[vip_pronoun] 只想在这里休整一段时间。\n\n麻烦在于：[enemyFaction_name] 的追兵不会善罢甘休，他们会派出专门定制的杀手小队发动袭击。请守住你的殖民地，护住 [vip_nameDef] 直到其恢复。\n\n事后 [vip_pronoun] 有几率感激地加入你的殖民地；就算不愿留下，[vip_pronoun] 也会在离开后空投一份谢礼。\n\n[QING_guardPreview]\n\n追兵将在 [firstWaveDelayTicks_duration] 后抵达。 -->
+	<QING_Quest_ProtectVIP.questDescriptionRules.rulesStrings.0>questDescription-&gt;A traveller named [vip_nameFull] has asked for shelter at [map_definite]. This visitor has no faction and carries at least one Legendary (SSR) or better biological trait. All [vip_pronoun] wants is a place to rest.&#xA;&#xA;[enemyFaction_name] is sending hand-picked squads of assassins. Protect [vip_nameDef] until help is no longer needed.&#xA;&#xA;Once rested, [vip_pronoun] may join your colony. Otherwise, [vip_pronoun] will send a gift by drop pod after leaving.&#xA;&#xA;[QING_guardPreview]&#xA;&#xA;The pursuers will arrive in [firstWaveDelayTicks_duration].</QING_Quest_ProtectVIP.questDescriptionRules.rulesStrings.0>
+	<!-- EN: questDescription-›[vip_nameFull] 敲开了殖民地的大门。据 [vip_pronoun] 自述，自己被 [enemyFaction_name] 一路追杀，只求在我们的围墙内喘息几日——谁能想到，这位落魄的来客竟身怀传说(SSR)级生物特性。作为回报，[vip_pronoun] 愿意在暂住期间尽己所能。\n\n情报提醒：[enemyFaction_name] 的追兵装备特殊、来势汹汹，绝非寻常劫掠。若你能顶住他们的进攻、平安送走 [vip_nameDef]，[vip_pronoun] 或许会就此留下。\n\n[QING_guardPreview]\n\n追兵将在 [firstWaveDelayTicks_duration] 后抵达。 -->
+	<QING_Quest_ProtectVIP.questDescriptionRules.rulesStrings.1>questDescription-&gt;[vip_nameFull] has come knocking at the gates. Hunted by [enemyFaction_name], [vip_pronoun] asks for a few days of shelter. You'd never guess this weary traveller carried a Legendary (SSR) biological trait. In return, [vip_pronoun] will help out during the stay.&#xA;&#xA;The pursuers from [enemyFaction_name] have special equipment and are coming in force. Keep [vip_nameDef] safe through the raids and [vip_pronoun] may decide to stay.&#xA;&#xA;[QING_guardPreview]&#xA;&#xA;The pursuers will arrive in [firstWaveDelayTicks_duration].</QING_Quest_ProtectVIP.questDescriptionRules.rulesStrings.1>
+	<!-- EN: questDescription-›殖民地的访客名单上多了一位不同寻常的名字——[vip_nameFull]。此人身上寄宿着至少一个传说(SSR)级生物特性，却因得罪了 [enemyFaction_name] 而流离失所，希望暂时寄居于此。\n\n风险提示：追兵会为此地带来数波量身定制的袭击。守住防线，[vip_nameDef] 就有可能成为殖民地的一员；即便无缘同行，谢礼也绝不会让你失望。\n\n[QING_guardPreview]\n\n追兵将在 [firstWaveDelayTicks_duration] 后抵达。 -->
+	<QING_Quest_ProtectVIP.questDescriptionRules.rulesStrings.2>questDescription-&gt;An unusual visitor has asked for shelter. [vip_nameFull] has at least one Legendary (SSR) biological trait and lost their home after crossing [enemyFaction_name].&#xA;&#xA;Expect several waves of raiders equipped specifically for the hunt. Hold the line and [vip_nameDef] may join your colony. Even if your guest leaves, the reward will be generous.&#xA;&#xA;[QING_guardPreview]&#xA;&#xA;The pursuers will arrive in [firstWaveDelayTicks_duration].</QING_Quest_ProtectVIP.questDescriptionRules.rulesStrings.2>
+</LanguageData>

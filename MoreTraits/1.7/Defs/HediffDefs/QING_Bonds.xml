@@ -15,7 +15,7 @@
 	<QING_Traits.QING_BondDef>
 		<defName>QING_EmpireFugitiveResonance</defName>
 		<label>帝国流亡者</label>
-		<description>当殖民地中聚集了不同身份的帝国通缉犯时，将会形成了某种命运的共同体。他们之间的羁绊为会带来特殊加成\n\n&lt;color=#00FF00&gt;当殖民地中有任意不同的三名通缉犯/五名通缉犯可提升羁绊等级；重复特性不计入其中，单人仅可计入一个特性（5000刻更新）&lt;/color&gt;</description>
+		<description>当殖民地中聚集了不同身份的帝国通缉犯时，将形成某种命运的共同体。他们之间的羁绊会带来特殊加成\n\n&lt;color=#00FF00&gt;当殖民地中有任意不同的三名通缉犯/五名通缉犯可提升羁绊等级；重复特性不计入其中，单人仅可计入一个特性（5000刻更新）&lt;/color&gt;</description>
 		<defaultLabelColor>(0.7, 0.55, 0.3)</defaultLabelColor>
 		<bondTraits>
 			<li>QING_DGTJF_JS</li>

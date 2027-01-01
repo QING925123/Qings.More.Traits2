@@ -443,7 +443,7 @@
 			<graphicClass>Graphic_Multi</graphicClass>
 			<drawSize>(3.5,3.5)</drawSize>
 		</graphicData>
-		<drawerType>MapMeshOnly</drawerType>
+		<drawerType>MapMeshAndRealTime</drawerType>
 		<!-- 建筑属性设置 -->
 		<castEdgeShadows>true</castEdgeShadows>
 		<altitudeLayer>Building</altitudeLayer>
@@ -514,7 +514,7 @@
 			<drawSize>(2,2)</drawSize><!-- 绘制尺寸 -->
 			<drawOffset>(0,0,0.4)</drawOffset><!-- 绘制偏移量 -->
 		</graphicData>
-		<drawerType>MapMeshOnly</drawerType>
+		<drawerType>MapMeshAndRealTime</drawerType>
 		<!-- 建筑属性设置 -->
 		<castEdgeShadows>true</castEdgeShadows>
 		<altitudeLayer>Building</altitudeLayer>

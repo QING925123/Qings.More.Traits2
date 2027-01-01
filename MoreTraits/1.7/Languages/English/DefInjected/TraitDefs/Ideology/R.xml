@@ -1,0 +1,36 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<!-- MoreTraits/1.7/Defs/TraitDefs/Ideology/R.xml -->
+	<!-- EN: 自然之友 -->
+	<QING_ZRZY.degreeDatas.0.label>Friend of Nature</QING_ZRZY.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}坚信树木和花草都有灵魂，在植物环绕的环境中会感到安心。 -->
+	<QING_ZRZY.degreeDatas.0.description>{PAWN_nameDef} firmly believes that trees, flowers, and grasses all have souls, and feels at ease surrounded by growing things.</QING_ZRZY.degreeDatas.0.description>
+	<!-- EN: 树灵共鸣 -->
+	<QING_SLGM.degreeDatas.0.label>Dryad Resonance</QING_SLGM.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}的灵能与母树的自然灵场完美共振。{PAWN_pronoun}能听到树精的低语，感受根须的脉动。每次修剪都是一次心灵的对话——而树也会用更强大的树精来回应这位“知音”。 -->
+	<QING_SLGM.degreeDatas.0.description>{PAWN_nameDef}'s mind is perfectly attuned to the Gauranlen tree. {PAWN_pronoun} can hear the dryads whisper and feel a pulse in the roots. Each pruning is a private conversation. The tree answers its kindred spirit with stronger dryads.</QING_SLGM.degreeDatas.0.description>
+	<!-- EN: 促进目标区域内的植物生长。 -->
+	<QING_SLGM.modExtensions.1.skillDescription>Boosts plant growth in the target area.</QING_SLGM.modExtensions.1.skillDescription>
+	<!-- EN: 奴隶主 -->
+	<QING_NLZ.degreeDatas.0.label>Slave Driver</QING_NLZ.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}手中的鞭子仿佛长出了眼睛，{PAWN_pronoun}总能找到奴隶身上最疼痛的神经束。那些在{PAWN_pronoun}监管下的苦工，连昏厥都会被精准计算的电击唤醒——这套残酷的管理艺术，让{PAWN_nameDef}的种植园产量永远比别人多。 -->
+	<QING_NLZ.degreeDatas.0.description>{PAWN_nameDef}'s whip seems to have eyes of its own. It always finds the most sensitive nerve. Under {PAWN_possessive} watch, even a slave who faints gets a carefully measured electric shock to jolt them awake. No other plantation can match the yields {PAWN_nameDef} gets.</QING_NLZ.degreeDatas.0.description>
+	<!-- EN: 晴空猎手 -->
+	<QING_QKLS.degreeDatas.0.label>Clear-Sky Hunter</QING_QKLS.degreeDatas.0.label>
+	<!-- EN: 当阳光照射在{PAWN_nameDef}的枪管上时，{PAWN_possessive}射击精度会变得异常可怕——仿佛光线在为子弹导航。但密闭空间里的{PAWN_pronoun}，连五步内的靶子都打不中。 -->
+	<QING_QKLS.degreeDatas.0.description>When sunlight glints off the barrel of {PAWN_nameDef}'s gun, {PAWN_possessive} aim is frighteningly precise, as though the light itself guided each bullet. In tight quarters, {PAWN_pronoun} can't hit a target five paces away.</QING_QKLS.degreeDatas.0.description>
+	<!-- EN: 暗影舞者 -->
+	<QING_AYWZ.degreeDatas.0.label>Shadow Dancer</QING_AYWZ.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}的瞳孔在黑暗中会扩张到不可思议的大小，{PAWN_pronoun}能感知到子弹划破空气的微妙震颤。可当光线亮起时，{PAWN_pronoun}的动作就会变得像被探照灯锁定的猎物般笨拙。 -->
+	<QING_AYWZ.degreeDatas.0.description>In the dark, {PAWN_nameDef}'s pupils grow impossibly wide. {PAWN_pronoun} can feel the faint tremor of a bullet slicing through the air. Turn on the lights and {PAWN_pronoun} stumbles like a startled animal caught in a searchlight.</QING_AYWZ.degreeDatas.0.description>
+	<!-- EN: 使徒 -->
+	<QING_ST.degreeDatas.0.label>Apostle</QING_ST.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}的言语中带着不可思议的说服力，{PAWN_possessive}简单的布道就能让听众热泪盈眶地改变信仰。那些最顽固的无神论者与{PAWN_pronoun}深谈后，都会开始怀疑自己是否真的感受过神迹。 -->
+	<QING_ST.degreeDatas.0.description>{PAWN_nameDef} can bring an audience to tears and win converts with the simplest sermon. After a long talk with {PAWN_nameDef}, even the staunchest atheist starts to wonder if that really was a miracle after all.</QING_ST.degreeDatas.0.description>
+	<!-- EN: {PAWN_nameDef}的布道如此动人，以至于一位路过的旅人决定留下来聆听更多。 -->
+	<QING_ST.modExtensions.0.ritualEffects.0.messageText>{PAWN_nameDef}'s sermon was so moving that a passing traveller decided to stay and hear more.</QING_ST.modExtensions.0.ritualEffects.0.messageText>
+	<!-- EN: 仪轨 -->
+	<QING_ST.modExtensions.1.keywords.0.label>Ritual</QING_ST.modExtensions.1.keywords.0.label>
+	<!-- EN: 「仪轨」 -->
+	<QING_ST.modExtensions.1.keywords.0.heading>"Ritual"</QING_ST.modExtensions.1.keywords.0.heading>
+</LanguageData>

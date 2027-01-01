@@ -1,0 +1,27 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!-- 1.7 中文来源 MoreTraits/1.7/Defs/ThoughtDefs/QING_CatLover.xml -->
+
+	<!-- EN: 有猫真好 -->
+	<QING_MN_Company.stages.0.label>Glad there's a cat around</QING_MN_Company.stages.0.label>
+	<!-- EN: 没摸着。看它打了个哈欠，也挺好。 -->
+	<QING_MN_Company.stages.0.description>I didn’t get to pet it, but I did see it yawn.</QING_MN_Company.stages.0.description>
+	<!-- EN: 好大一只猫！ -->
+	<QING_MN_Company.stages.1.label>What a big kitty!</QING_MN_Company.stages.1.label>
+	<!-- EN: 耳朵动了一下。刚才绝对动了一下。 -->
+	<QING_MN_Company.stages.1.description>Those ears twitched. I saw it.</QING_MN_Company.stages.1.description>
+	<!-- EN: 我家主子天下第一 -->
+	<QING_MN_Company.stages.2.label>My cat's the best</QING_MN_Company.stages.2.label>
+	<!-- EN: 那么多空椅子，它偏偏挑了我的膝盖。 -->
+	<QING_MN_Company.stages.2.description>All those empty chairs, and my cat picked my lap.</QING_MN_Company.stages.2.description>
+
+	<!-- EN: 大猫猫 -->
+	<QING_MN_BigCat.stages.0.label>Big kitty</QING_MN_BigCat.stages.0.label>
+	<!-- EN: 我想知道摸摸耳朵会不会打呼噜。 -->
+	<QING_MN_BigCat.stages.0.description>I wonder if an ear rub would get a purr.</QING_MN_BigCat.stages.0.description>
+
+	<!-- EN: 总想摸我的耳朵 -->
+	<QING_MN_Ears.stages.0.label>Keeps reaching for my ears</QING_MN_Ears.stages.0.label>
+	<!-- EN: 我说了多少遍了，手拿开。 -->
+	<QING_MN_Ears.stages.0.description>How many times do I have to say it? Hands off.</QING_MN_Ears.stages.0.description>
+</LanguageData>

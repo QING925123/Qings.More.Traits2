@@ -1,6 +1,0 @@
-﻿<?xml version="1.0" encoding="UTF-8"?>
-<LanguageData>
-	<QING_Ability_SelfClone.description>Create a double with your skills and equipment for 6 in-game hours. It does not inherit active abilities. Only one double per caster can exist at a time. Copied weapons and apparel vanish when removed or when the double dies or fades.\n\nCast time: 2 seconds. Cooldown: 7 days.</QING_Ability_SelfClone.description>
-	<QING_Ability_SpiritDive.description>Accept a blessing and its price for 7 days. Vessel of Craving, Weave of Life, Devourer of Worlds and Moon-Nest of Souls each have a 25% chance. You cannot dive again while blessed.\n\nCast time: 60 seconds. Cooldown: 20 days.</QING_Ability_SpiritDive.description>
-	<WildernessPrayer.description>Touch a non-hostile pawn in need of treatment, including yourself, animals or downed pawns. Tend wounds at 100% quality and cure 1 to 3 randomly chosen eligible conditions.\n\nAlso triggers an environmental event. Flashstorms last 2 to 6 in-game hours. Blood rain, death pall and unnatural darkness last 6 to 12 in-game hours. Other events last 1 to 3 days. Requires an available event.\n\nCast time: 50 seconds. Cooldown: 10 days.</WildernessPrayer.description>
-</LanguageData>

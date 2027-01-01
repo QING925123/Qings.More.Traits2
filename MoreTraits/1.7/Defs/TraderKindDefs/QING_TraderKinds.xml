@@ -11,9 +11,8 @@
           会全局遍历所有 orbital=true 的 TraderKindDef 并按 CalculatedCommonality
           加权抽取，因此本定义无需注册进任何派系即可自然到访。
 
-       2. 稀有度：commonality=0.1。
-          原版四家轨道贸易商都没有写 commonality，取值均为默认 1，
-          所以本商人大约只占 2.4% 的轨道贸易商事件权重，属于稀有到访。
+       2. 稀有度：commonality=0.15。
+          实际到访概率取决于当次可选轨道贸易商的权重总和。
 
        3. 售卖青的专属物品：逐条 SingleDef 明列，价格档位 Expensive。
           原版 PriceType 档位为 VeryCheap 0.4 / Cheap 0.7 / Normal 1 /
@@ -170,6 +169,7 @@
         <thingDefCountRange>2~4</thingDefCountRange>
         <countRange>1~1</countRange>
         <excludedThingDefs>
+          <li>QING_ArchotechTraitExtractor</li>
           <li>QING_TraitDataPack_SR</li>
           <li>QING_TraitDataPack_SSR</li>
           <li>QING_TraitDataPack_UR</li>

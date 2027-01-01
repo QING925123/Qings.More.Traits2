@@ -1,0 +1,62 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+    <QING_Explorer_Journal>Explorer's journal</QING_Explorer_Journal>
+    <QING_Explorer_Insights>Insights</QING_Explorer_Insights>
+    <QING_Explorer_Atlas>Atlas</QING_Explorer_Atlas>
+    <QING_Explorer_Totals>Total bonuses</QING_Explorer_Totals>
+    <QING_Explorer_All>All</QING_Explorer_All>
+    <QING_Explorer_Earned>Unlocked</QING_Explorer_Earned>
+    <QING_Explorer_Pending>Locked</QING_Explorer_Pending>
+    <QING_Explorer_Milestones>Milestones</QING_Explorer_Milestones>
+    <QING_Explorer_Environments>Environments</QING_Explorer_Environments>
+    <QING_Explorer_Wonders>Unique wonders</QING_Explorer_Wonders>
+    <QING_Explorer_Legacy>Past expeditions</QING_Explorer_Legacy>
+    <QING_Explorer_Summary>Non-home maps {0}    World tiles {1}    Biomes {2}    Tile features {3}</QING_Explorer_Summary>
+    <QING_Explorer_Maps>Non-home maps</QING_Explorer_Maps>
+    <QING_Explorer_Tiles>Distinct world tiles</QING_Explorer_Tiles>
+    <QING_Explorer_Biomes>Biomes</QING_Explorer_Biomes>
+    <QING_Explorer_Mutators>Tile features</QING_Explorer_Mutators>
+    <QING_Explorer_Landmarks>Unique landmarks</QING_Explorer_Landmarks>
+    <QING_Explorer_Space>First trip to space</QING_Explorer_Space>
+    <QING_Explorer_Open>Click to open the explorer's journal</QING_Explorer_Open>
+    <QING_Explorer_Locate>Locate</QING_Explorer_Locate>
+    <QING_Explorer_Empty>No matching entries.</QING_Explorer_Empty>
+    <QING_Explorer_Mass>Exploration · Caravan carrying capacity +{0}</QING_Explorer_Mass>
+    <QING_Explorer_Travel>First steps</QING_Explorer_Travel>
+    <QING_Explorer_Camp>Living off the land</QING_Explorer_Camp>
+    <QING_Explorer_Home>At home anywhere</QING_Explorer_Home>
+    <QING_Explorer_Pack>Over hill and dale</QING_Explorer_Pack>
+    <QING_Explorer_Learn>Broader horizons</QING_Explorer_Learn>
+    <QING_Explorer_Climate>Changing seasons</QING_Explorer_Climate>
+    <QING_Explorer_Terrain>Reading the land</QING_Explorer_Terrain>
+    <QING_Explorer_Cold>Surviving extreme cold</QING_Explorer_Cold>
+    <QING_Explorer_Hot>Surviving extreme heat</QING_Explorer_Hot>
+    <QING_Explorer_Jungle>Jungle survival</QING_Explorer_Jungle>
+    <QING_Explorer_Under>Underground expedition</QING_Explorer_Under>
+    <QING_Explorer_Spring>Desert spring</QING_Explorer_Spring>
+    <QING_Explorer_Spa>Thermal baths</QING_Explorer_Spa>
+    <QING_Explorer_Poison>Recognizing toxic water</QING_Explorer_Poison>
+    <QING_Explorer_Lava>Heat acclimation</QING_Explorer_Lava>
+    <QING_Explorer_Ice>Surviving on drift ice</QING_Explorer_Ice>
+    <QING_Explorer_Quarry>Reading the strata</QING_Explorer_Quarry>
+    <QING_Explorer_Rocket>Ancient knowledge</QING_Explorer_Rocket>
+    <QING_Explorer_Cavern>Spelunking</QING_Explorer_Cavern>
+    <QING_Explorer_Orbit>Into the stars</QING_Explorer_Orbit>
+    <QING_Explorer_BiomeBook>Biome atlas</QING_Explorer_BiomeBook>
+    <QING_Explorer_TerrainBook>Landform atlas</QING_Explorer_TerrainBook>
+    <QING_Explorer_Stars>Space exploration</QING_Explorer_Stars>
+    <QING_Explorer_Adapt>Adaptation</QING_Explorer_Adapt>
+    <QING_Explorer_Work>Learning and work</QING_Explorer_Work>
+    <QING_Explorer_TravelGroup>Travel and survival</QING_Explorer_TravelGroup>
+    <QING_Explorer_Capacity>Caravan carrying capacity</QING_Explorer_Capacity>
+    <QING_Explorer_CurrentMax>Current bonus / exploration cap</QING_Explorer_CurrentMax>
+    <QING_Explorer_Ranks>Explorer ranks</QING_Explorer_Ranks>
+    <QING_Explorer_Rookie>Rookie</QING_Explorer_Rookie>
+    <QING_Explorer_Veteran>Seasoned traveler</QING_Explorer_Veteran>
+    <QING_Explorer_Wayfarer>Worldwalker</QING_Explorer_Wayfarer>
+    <QING_Explorer_Legend>Legendary explorer</QING_Explorer_Legend>
+    <QING_Explorer_RankSource>Rank rewards stack as you earn insights.</QING_Explorer_RankSource>
+    <QING_Explorer_Wanderer>World Wanderer: +{0} capacity, +50% caravan speed, −25% food use.</QING_Explorer_Wanderer>
+    <QING_Explorer_WandererSource>Includes animals. Team bonuses do not stack. Shuttles gain no speed.</QING_Explorer_WandererSource>
+    <QING_Explorer_WandererSpeed>World Wanderer (+50% speed): {0} tiles/day</QING_Explorer_WandererSpeed>
+</LanguageData>

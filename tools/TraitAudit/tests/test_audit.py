@@ -58,8 +58,19 @@ class AuditTests(unittest.TestCase):
                            r.findtext("sourceTraitDegree", "0"), r.findtext("traitDef"), r.findtext("traitDegree", "0"))
                           for r in comp.findall("rewards/li")], [("TraitReplace", "Self", "QING_WXSS", "0", "QING_KB_SR", "0")])
         degree = self.traits["QING_WXSS"]["degrees"][0]
-        self.assertIn("30个非动物目标后，本特性「升变」为“空白特性•史诗”。", degree["description"])
-        self.assertIn("「Task」「Kill」 After 30 non-animal kills, 「Ascension」 turns this trait into “Blank Trait • Epic”.", degree["descriptionEN"])
+        self.assertNotIn("mechanism", degree)
+        self.assertNotIn("mechanismEN", degree)
+        # 和面板一样从计数目标、奖励目标、双语词条模板取值，不再要求重复写一遍任务。
+        target = self.traits[comp.findtext("rewards/li/traitDef")]["degrees"][0]
+        for folder, field, expected in (
+            ("ChineseSimplified (简体中文)", "label", "击杀非动物目标 × 30 · 奖励 转为空白特性•史诗"),
+            ("English", "labelEN", "Non-animal kills × 30 · Reward Change to Blank Trait • Epic"),
+        ):
+            texts = {x.tag:x.text for p in (audit.MOD/"1.7/Languages"/folder/"Keyed").glob("QING_Trait*.xml")
+                     for x in audit.ET.parse(p).getroot()}
+            goal = texts["QING_Behavior_Goal"].format(comp.findtext("maxCount"), texts["QING_Mech_" + comp.findtext("counterType")])
+            reward = texts["QING_Behavior_Change"].format(re.sub("<[^>]+>", "", target[field]))
+            self.assertEqual(goal + " " + reward, expected)
 
     def test_strict_registry_boundaries(self):
         # 在独立目录中故意制造错误，防止“零权重、相似名称、跳过整份 XML”变成隐式豁免。
@@ -121,6 +132,16 @@ class AuditTests(unittest.TestCase):
         self.assertNotEqual(audit.nums("+10%"), audit.nums("consciousness decreases by 10%"))
         self.assertNotEqual(audit.nums("-15%"), audit.nums("consciousness decreases by 25%"))
 
+    def test_opinion_and_food_signs(self):
+        self.assertEqual(audit.nums("好感+15，对方好感−5"),
+                         audit.nums("+15 opinion. Their opinion of this person drops by 5."))
+        self.assertEqual(audit.nums("行进速度+50%，食物消耗-25%"),
+                         audit.nums("Moves 50% faster and members consume 25% less food."))
+        self.assertEqual(audit.nums("Consumes 12.5% less food for 2 days."), ["-12.5%", "2"])
+        self.assertEqual(audit.nums("Opinion rises by 5. Consume 25% more food."), ["25%", "5"])
+        self.assertNotEqual(audit.nums("-25%"), audit.nums("Consume 20% less food."))
+        self.assertEqual(audit.nums("Consume 25% less fuel."), ["25%"])
+
     def test_single_counts(self):
         self.assertEqual(audit.nums("每击杀1个非动物目标，获得50白银"),
                          audit.nums("50 silver per non-animal kill"))
@@ -155,13 +176,24 @@ class AuditTests(unittest.TestCase):
             self.assertIn(".description ", issue[2])
 
     def test_bilingual_effect_markup(self):
-        for code in "WYSZ XZLH XGZM YYMS YLBC MSYY YYXH WXGX".split():
+        for key, trait in self.traits.items():
+            for degree in trait["degrees"]:
+                for field in ("description", "descriptionEN"):
+                    self.assertNotIn("<color=#00ff00>", degree[field].lower(), key)
+        for code, rule in {"XZLH":"CountMental","XGZM":"Hour","YYMS":"Hour",
+                           "YLBC":"Different","MSYY":"Ranged","YYXH":"Reach"}.items():
             degree = self.traits["QING_" + code]["degrees"][0]
-            cn, en = degree["description"], degree["descriptionEN"]
-            for text in (cn, en):
-                self.assertEqual(text.count(r"\n\n<color=#00FF00>"), 1, code)
-                self.assertEqual(text.count("</color>"), 1, code)
-                self.assertTrue(text.endswith("</color>"), code)
+            self.assertNotIn("mechanism", degree, code)
+            self.assertNotIn("mechanismEN", degree, code)
+            values = [audit.ET.parse(p).findtext("QING_Behavior_" + rule)
+                      for p in (audit.MOD/"1.7/Languages").glob("*/Keyed/QING_TraitBehaviors_*.xml")]
+            self.assertEqual(len(values), 2)
+            self.assertTrue(all(values), code)
+            self.assertEqual(*[sorted(re.findall(r"\{[^}]+\}", v)) for v in values])
+        for code in "WYSZ WXGX".split():
+            degree = self.traits["QING_" + code]["degrees"][0]
+            cn, en = degree["mechanism"], degree["mechanismEN"]
+            self.assertTrue(cn and en, code)
             self.assertEqual(sorted(re.findall(r"\{[^}]+\}", cn)), sorted(re.findall(r"\{[^}]+\}", en)), code)
             self.assertEqual(audit.nums(cn), audit.nums(en), code)
 

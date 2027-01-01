@@ -20,7 +20,7 @@ Beyond rituals themselves, some of this mod's traits tie into deeper mechanics s
 
 **Wavering faith**
 
-Some traits affect how quickly the holder's own certainty - or that of those around them - erodes (`CertaintyLossFactor`). For example, "Radical Ideology" speeds up the holder's own loss of certainty, pushing them to switch ideoligions frequently, while "Steel Resolve" is completely immune to certainty loss.
+Some traits affect how quickly the holder's own certainty - or that of those around them - erodes (`CertaintyLossFactor`). For example, "Radical Ideology" speeds up the holder's own loss of certainty, pushing them to switch ideoligions frequently, while "Will of Steel" is completely immune to certainty loss.
 
 **Conversion**
 
@@ -42,7 +42,7 @@ Some of this mod's traits that already existed in a base-game environment unlock
 
 The main ones are:
 
-· The skill groups the Ideology DLC brings are applied to traits such as Feed the Beasts and Seed of Life.
+· The skill groups the Ideology DLC brings are applied to traits such as Keeper of Birds and Beasts and Seed of Life.
 · Traits originally related to social interaction may gain the ability to spread faith under the Ideology DLC
 · Traits originally related to combat may gain conversion-related judgements under the Ideology DLC
 
@@ -60,11 +60,11 @@ The traits below are Ideology-exclusive and available only when the Ideology DLC
 
 ### Poor (B)
 
-- **Sophistry**  
+- **Outlandish Theories**  
   Able to weave crooked reasoning into an ornate web of logic, with words as sharp as a blade.  
   **Notable effects**: Forces the break type to "insulting spree"; raises social effectiveness and trading ability, but lowers negotiation and conversion effectiveness; grants the social skill and reduces the intellectual skill.
 
-- **Belonging Anxiety**  
+- **Desperate to Fit In**  
   Feels watched and exposed no matter where they are, and the anxiety spreads through the colony.  
   **Notable effects**: Lowers every participant's mood during rituals; lowers certainty loss rate and the break threshold, but raises movement speed; grants social and intellectual skills.
 
@@ -128,11 +128,11 @@ The traits below are Ideology-exclusive and available only when the Ideology DLC
   Once served in a maximum-security prison, designing containment schemes even mechanoids could not break.  
   **Notable effects**: Unlocks the "Torture Interrogation" ability, able to break the resolve of die-hard prisoners. Raises arrest success chance, suppression power and anomaly entity suppression speed and grants the social skill, but disables caring work.
 
-- **Silent Infiltration**  
+- **Silent March**  
   As soundless as a lynx on the night hunt, and among the most feared night-raid specialists.  
   **Notable effects**: In darkness, greatly raises melee and shooting ability both indoors and outdoors; grants shooting and melee skills.
 
-- **Steel Resolve**  
+- **Will of Steel**  
   A will as unbreakable as quenched steel, the mental pillar everyone else leans on.  
   **Notable effects**: Break threshold and certainty loss rate reduced to zero; psychic sensitivity reduced to zero; immune to every golden cube related status in the Anomaly DLC (cube interest, catatonia, berserk, withdrawal).
 
@@ -144,7 +144,7 @@ The traits below are Ideology-exclusive and available only when the Ideology DLC
   Such a moving preacher that listeners weep, neighbours repent and heretics bow their heads.  
   **Notable effects**: Raises conversion effectiveness; gains a random inspiration during rituals; applies a "faith" status to everyone on the map (lowering certainty loss rate); grants the social skill.
 
-- **Xenophobic Rejection**  
+- **Scourge of Heretics**  
   Harbours a rejection of other ideoligions down to the bone, firmly believing that "what is not our kind must think differently".  
   **Notable effects**: Attacking followers of another ideoligion applies an "Anathema" status (lowering pain threshold and consciousness while raising damage taken); raises shooting and melee hit chance, lowers psychic sensitivity and break threshold, and grants shooting and melee skills.
 

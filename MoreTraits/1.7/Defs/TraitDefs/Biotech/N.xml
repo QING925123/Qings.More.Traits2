@@ -44,7 +44,7 @@
 		<degreeDatas>
 			<li>
 				<label>环保主义者</label>
-				<description>{PAWN_nameDef}的血管里流淌着对自然的热爱与敬畏。{PAWN_possessive}脚踏洁净大地时，心灵会与自然共鸣而充满活力；但{PAWN_pronoun}无法容忍肮脏的污染——污染地形的毒素不仅侵蚀{PAWN_possessive}的肺，更腐蚀{PAWN_possessive}的灵魂。\n\n&lt;color=#00FF00&gt; - 处于污染地貌降低心情，反之提高心情。&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}的血管里流淌着对自然的热爱与敬畏。{PAWN_pronoun}脚踏洁净大地时，心灵会与自然共鸣而充满活力；但{PAWN_pronoun}无法容忍肮脏的污染——污染地形的毒素不仅侵蚀{PAWN_possessive}肺，更腐蚀{PAWN_possessive}灵魂。</description>
 				<skillGains>
 					<Plants>2</Plants>
 					<Animals>1</Animals>

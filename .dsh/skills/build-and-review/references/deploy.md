@@ -6,9 +6,11 @@
 
 ## 部署脚本的影响
 
+旧共享翻译已拆到各版本。部署前脚本检查两套语言目录和根目录残留的语言 XML。旧版英文作者说明仍保留根目录的 Markdown。首次从旧布局切换，使用完整镜像并核对旧 XML 已移除。直接解压覆盖会留下重复键。
+
 1. **Confirm-GameNotRunning** —— `Get-Process` 匹配 `RimWorld*`，游戏在跑就 exit 1（改了 DLL 还开着游戏会锁文件）。
 2. **dotnet build** —— 实际命令：`dotnet build "$devPath\source\QING_Traits.csproj" -c Release`。
-3. **Set-XmlEncoding** —— 纯字节重建编码：`MoreTraits\Languages` 下的语言文件恰好 1 个 UTF-8 BOM，其余 XML 0 个；会修复重复 BOM（`EF BB BF EF BB BF`）。
+3. **Set-XmlEncoding** —— 纯字节重建编码：`MoreTraits\<版本>\Languages` 下的语言文件恰好 1 个 UTF-8 BOM，其余 XML 0 个；会修复重复 BOM（`EF BB BF EF BB BF`）。
 4. **Copy-ModAssembly** —— `source\bin\Release\QING_Traits.dll` → `MoreTraits\1.7\Assemblies\`。
 5. **Copy-ModFolder** —— `robocopy /MIR /MT:8 /R:3 /W:5 /NDL /NFL /NJH /NP` 把 `MoreTraits\` 镜像到 ModPath。
 6. **Set-KeyedFolderCasing** —— 把 `keyed` 改成 `Keyed`（依据 1.7 原版 `Verse.LoadedLanguage.LoadData()` 的 `GetDirectory("Keyed")` + `directory.Exists` 判断）。

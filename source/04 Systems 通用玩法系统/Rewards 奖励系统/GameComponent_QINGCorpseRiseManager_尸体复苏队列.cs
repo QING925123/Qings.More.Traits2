@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using Verse;
 
@@ -32,6 +33,13 @@ namespace QING_Traits
     /// </summary>
     public class GameComponent_QINGCorpseRiseManager : GameComponent
     {
+        internal enum RequestIdentity
+        {
+            Legacy,
+            Unrestricted,
+            Bound
+        }
+
         /// <summary>
         /// 单条待复苏请求（可存档记录）
         /// </summary>
@@ -46,11 +54,22 @@ namespace QING_Traits
             /// <summary>到期 Tick（绝对时间，非剩余时间）</summary>
             public int riseAtTick;
 
+            internal RequestIdentity identity;
+            internal Corpse originalCorpse;
+            internal Hediff sourceHediff;
+
+            // 旧版内置的延迟蹒跚者奖励仅尸变之躯使用，旧请求缺少尸体引用。
+            internal bool IsLegacyShambler => identity == RequestIdentity.Legacy
+                && parms?.mode == CorpseRiseMode.Shambler;
+
             public void ExposeData()
             {
                 Scribe_References.Look(ref pawn, "pawn");
                 Scribe_Deep.Look(ref parms, "parms");
                 Scribe_Values.Look(ref riseAtTick, "riseAtTick", 0);
+                Scribe_Values.Look(ref identity, "identity", RequestIdentity.Legacy);
+                Scribe_References.Look(ref originalCorpse, "originalCorpse");
+                Scribe_References.Look(ref sourceHediff, "sourceHediff");
             }
         }
 
@@ -84,7 +103,30 @@ namespace QING_Traits
             {
                 pawn = pawn,
                 parms = parms,
+                identity = RequestIdentity.Unrestricted,
                 riseAtTick = GenTicks.TicksGame + (delayTicks > 0 ? delayTicks : 0)
+            });
+        }
+
+        internal static void EnqueueBound(Pawn pawn, TraitRewardConfig reward, Hediff source)
+        {
+            var component = Current.Game?.GetComponent<GameComponent_QINGCorpseRiseManager>();
+            Corpse corpse = pawn.Dead ? pawn.Corpse : null;
+            if (component == null || corpse == null || corpse.Destroyed || corpse.InnerPawn != pawn)
+                return;
+
+            foreach (var request in component.pendingRequests)
+                if (request?.originalCorpse == corpse && request.sourceHediff == source)
+                    return;
+
+            component.pendingRequests.Add(new CorpseRiseRequest
+            {
+                pawn = pawn,
+                parms = CorpseRiseParams.FromConfig(reward),
+                riseAtTick = GenTicks.TicksGame + reward.corpseRiseDelayTicks,
+                identity = RequestIdentity.Bound,
+                originalCorpse = corpse,
+                sourceHediff = source
             });
         }
 
@@ -124,7 +166,13 @@ namespace QING_Traits
                 // 不检查 pawn.Destroyed：被 Kill 的角色仍然可以借尸复苏。
                 Pawn pawn = request?.pawn;
                 Corpse corpse = pawn != null && pawn.Dead ? pawn.Corpse : null;
-                if (corpse == null || corpse.Destroyed || corpse.InnerPawn == null)
+                bool bound = request?.identity == RequestIdentity.Bound;
+                var source = request?.sourceHediff;
+                if (corpse == null || corpse.Destroyed || corpse.InnerPawn != pawn || request.parms == null
+                    || request.IsLegacyShambler
+                    || (bound && (corpse != request.originalCorpse || source == null
+                        || pawn.health.hediffSet?.hediffs.Contains(source) != true
+                        || source.TryGetComp<HediffComp_TraitSource>()?.HasActiveSource() == false)))
                 {
                     ++invalidRun;
                     continue;
@@ -143,13 +191,36 @@ namespace QING_Traits
                 // ③ 到点执行：成功即移除；失败则保留重试，但超过上限就丢弃
                 PerfMonitor.Add(PerfCounter.RiseDue);
                 PerfMonitor.Maximum(PerfCounter.RisePeak, ++attempts);
-                bool handled = QING_TraitRewardExecutor.DoCorpseRiseCore(pawn, request.parms, corpse);
-                if (handled || cutoff - request.riseAtTick > RequestTimeoutTicks)
+                if (cutoff - request.riseAtTick > RequestTimeoutTicks)
                 {
-                    if (!handled) PerfMonitor.Add(PerfCounter.RiseTimeout);
+                    PerfMonitor.Add(PerfCounter.RiseTimeout);
                     pendingRequests.RemoveAt(i);
+                    continue;
                 }
-                else PerfMonitor.Add(PerfCounter.RiseRetry);
+
+                bool handled;
+                var manager = bound ? source.TryGetComp<HediffComp_DeathEffectManager>() : null;
+                var trait = manager?.FindSourceTrait(pawn);
+                try
+                {
+                    handled = QING_TraitRewardExecutor.DoCorpseRiseCore(pawn, request.parms, corpse, bound);
+                }
+                catch (Exception ex) when (bound)
+                {
+                    // 原版回调异常后不可安全重放，避免下一轮对已部分转化的尸体再次执行。
+                    LogUtil.Error($"[CorpseRise] 转化失败，取消请求：{ex}");
+                    pendingRequests.RemoveAt(i);
+                    continue;
+                }
+
+                if (!handled)
+                {
+                    PerfMonitor.Add(PerfCounter.RiseRetry);
+                    continue;
+                }
+
+                pendingRequests.RemoveAt(i);
+                manager?.FinishDeferredRise(pawn, trait);
             }
             if (invalidRun > 0) RemoveInvalid(cursor + 1, invalidRun);
         }
@@ -183,8 +254,10 @@ namespace QING_Traits
                 for (int i = 0; i < pendingRequests.Count; i++)
                 {
                     var request = pendingRequests[i];
-                    if (request?.pawn == null)
+                    if (request?.pawn == null || request.IsLegacyShambler)
                     {
+                        if (request?.IsLegacyShambler == true && Qing_Mod.Settings?.ShowDebugLog == true)
+                            LogUtil.Message("[CorpseRise] 取消旧版蹒跚者请求，存档中没有原尸体标识。");
                         if (i <= originalCursor) --cursor;
                         continue;
                     }

@@ -6,6 +6,7 @@ namespace QING_Traits
     // 主要组件类
     public class HediffComp_TitanStrength : HediffComp
     {
+        internal const float KilogramsPerLevel = 30f;
         /// <summary>读取已生效阶段，避免在攻击与面板查询中反复计算负重。</summary>
         internal static float PenetrationBonus(Pawn pawn)
         {
@@ -45,11 +46,11 @@ namespace QING_Traits
             cachedMassCarried = massCarried;
 
             // 计算等级：每30kg提升一级，最低1级，最高4级
-            if (massCarried < 30f)
+            if (massCarried < 1 * KilogramsPerLevel)
                 return 1; // 等级1：负重<30kg
-            else if (massCarried < 60f)
+            else if (massCarried < 2 * KilogramsPerLevel)
                 return 2; // 等级2：30kg≤负重<60kg
-            else if (massCarried < 90f)
+            else if (massCarried < 3 * KilogramsPerLevel)
                 return 3; // 等级3：60kg≤负重<90kg
             else
                 return 4; // 等级4：负重≥90kg

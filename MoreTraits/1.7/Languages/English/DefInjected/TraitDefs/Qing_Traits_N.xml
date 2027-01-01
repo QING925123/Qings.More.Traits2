@@ -1,0 +1,360 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<!-- MoreTraits/1.7/Defs/TraitDefs/Qing_Traits_N.xml -->
+	<!-- EN: 不苟言笑 -->
+	<QING_BGYX.degreeDatas.0.label>Straight-Faced</QING_BGYX.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}板着脸宣称自己从不发笑时，{PAWN_possessive}嘴角却在可疑地抽搐。当有人讲笑话时，{PAWN_pronoun}总是第一个背过身去——但从{PAWN_pronoun}剧烈抖动的肩膀来看，这位"严肃大师"恐怕憋笑憋得很辛苦。 -->
+	<QING_BGYX.degreeDatas.0.description>{PAWN_nameDef} swears, with a suspicious twitch at the corner of {PAWN_possessive} mouth, that {PAWN_pronoun} never laughs. Whenever someone tells a joke, {PAWN_pronoun} is the first to turn away. Those shaking shoulders tell a different story.</QING_BGYX.degreeDatas.0.description>
+	<!-- EN: 炎热适应 -->
+	<QING_YRSY.degreeDatas.0.label>Heat Adaptation</QING_YRSY.degreeDatas.0.label>
+	<!-- EN: 在灼热沙漠中也能保持行动自如，汗腺调节能力堪比骆驼，连正午的毒辣阳光都只能让{PAWN_possessive}皮肤泛起健康的光泽。这种刻在基因里的耐热性让{PAWN_pronoun}成为高温作业的最佳人选。 -->
+	<QING_YRSY.degreeDatas.0.description>Even in a scorching desert, {PAWN_pronoun} moves with ease. {PAWN_possessive} sweat glands are as efficient as a camel's. Even the midday sun only gives {PAWN_possessive} skin a healthy glow. For work in extreme heat, that inherited tolerance is hard to beat.</QING_YRSY.degreeDatas.0.description>
+	<!-- EN: 寒凉适应 -->
+	<QING_HLSY.degreeDatas.0.label>Cold Adaptation</QING_HLSY.degreeDatas.0.label>
+	<!-- EN: 在冰天雪地中仍能保持灵活行动，皮下脂肪的保暖效率堪比北极熊，连刺骨的寒风都只能让{PAWN_possessive}呼吸凝结成细小的冰晶。这种与生俱来的抗寒体质让{PAWN_pronoun}成为极地勘探的不二人选。 -->
+	<QING_HLSY.degreeDatas.0.description>{PAWN_pronoun} moves easily over ice and snow. A layer of fat under {PAWN_possessive} skin insulates as well as a polar bear's. Even a biting wind does little more than freeze {PAWN_possessive} breath into tiny crystals. A natural choice for a polar expedition.</QING_HLSY.degreeDatas.0.description>
+	<!-- EN: 运维 -->
+	<QING_YW.degreeDatas.0.label>Maintenance Technician</QING_YW.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}作为殖民地最可靠的维护专家，{PAWN_pronoun}总能第一时间发现设备的异常征兆，让最顽固的机械重新恢复运转。在长期与机械设备打交道的过程中，{PAWN_pronoun}不仅能从最细微的振动与声响中预判设备故障，更掌握一种特殊的电磁干预技巧——通过定向高频脉冲，能让敌方机械体的关节运转迟缓，装甲防护也随之减弱。 -->
+	<QING_YW.degreeDatas.0.description>{PAWN_nameDef} is the colony's most reliable maintenance expert. {PAWN_pronoun} can coax even the most stubborn machinery back to life. Years of experience have taught {PAWN_objective} to hear trouble in the faintest rattle and feel it in the slightest tremor. {PAWN_pronoun} has also learned a trick for dealing with enemy mechanoids. A carefully aimed pulse of high-frequency electromagnetic energy makes their joints sluggish and weakens their armour.</QING_YW.degreeDatas.0.description>
+	<!-- EN: 使机械体的移速和三类护甲减半，持续30秒。 -->
+	<QING_YW.modExtensions.1.skillDescription>Halve a mechanoid’s movement speed and all three armor ratings for 30 seconds.</QING_YW.modExtensions.1.skillDescription>
+	<!-- EN: 玩世不恭 -->
+	<QING_WSBG.degreeDatas.0.label>Jaded Hedonist</QING_WSBG.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}出身显赫世家，{PAWN_pronoun}对享乐的追求如同对氧气的需求。当普通殖民者满足于简单消遣时，{PAWN_pronoun}却在策划着更奢靡的夜宴——那些华服美酒下的空虚眼神，透露着与生俱来的倦怠与索求。 -->
+	<QING_WSBG.degreeDatas.0.description>Born into a distinguished family, {PAWN_nameDef} needs pleasure like air. While the other colonists enjoy a simple diversion, {PAWN_pronoun} is already planning a still more extravagant banquet. All the silk and fine wine in the world can't hide that hollow look. Born bored, and always hungry for more.</QING_WSBG.degreeDatas.0.description>
+	<!-- EN: 洁癖 -->
+	<QING_JP.degreeDatas.0.label>Neat Freak</QING_JP.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}对污渍的敏感程度近乎病态的焦虑。这种极端的洁净执念，正在一点点侵蚀{PAWN_possessive}理智。 -->
+	<QING_JP.degreeDatas.0.description>{PAWN_nameDef}'s sensitivity to filth borders on pathological anxiety. This extreme fixation on cleanliness is eating away at {PAWN_possessive} sanity, bit by bit.</QING_JP.degreeDatas.0.description>
+	<!-- EN: 轻断食 -->
+	<QING_QDS.degreeDatas.0.label>Intermittent Fasting</QING_QDS.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}固执地执行着严苛的进食规律，{PAWN_possessive}胃袋的抗议声成了殖民地最熟悉的背景音。尽管饥饿但{PAWN_pronoun}只能眼巴巴的数着米粒——这种极端节食虽然让{PAWN_nameDef}身形消瘦，却也使{PAWN_possessive}眼底始终萦绕着病态的疲惫。 -->
+	<QING_QDS.degreeDatas.0.description>{PAWN_nameDef} sticks to a strict eating schedule. The rumbling of {PAWN_possessive} stomach is practically the colony's soundtrack. Even when ravenous, {PAWN_pronoun} still counts out the rice grain by grain. The fasting has left {PAWN_nameDef} gaunt, with a sickly, tired look around the eyes.</QING_QDS.degreeDatas.0.description>
+	<!-- EN: 更少食物诉求，且对饥饿更敏感 -->
+	<QING_QDS.modExtensions.0.description>Needs less food, but is more sensitive to hunger</QING_QDS.modExtensions.0.description>
+	<!-- EN: 热络 -->
+	<QING_RL.degreeDatas.0.label>Sociable</QING_RL.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}享受与他人交谈互动的时光。{PAWN_pronoun}乐于主动开启对话、分享琐事，也能敏锐地感知对方的情绪并给予回应。即便在沉闷的殖民地日常中，{PAWN_pronoun}的存在也总能带来一些轻松的声音。 -->
+	<QING_RL.degreeDatas.0.description>{PAWN_nameDef} loves a good chat. {PAWN_pronoun} is quick to strike up a conversation, share a bit of news or pick up on a change in someone's mood. Even on the dullest days, you can count on hearing a little laughter wherever {PAWN_nameDef} goes.</QING_RL.degreeDatas.0.description>
+	<!-- EN: 闲下来时会频繁进行社交互动，并放大所有社交影响 -->
+	<QING_RL.modExtensions.0.description>Socializes frequently when idle. All social effects are amplified.</QING_RL.modExtensions.0.description>
+	<!-- EN: 不通情理 -->
+	<QING_BTQL.degreeDatas.0.label>Socially Oblivious</QING_BTQL.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}对社交活动有着本能的排斥，{PAWN_possessive}眼中节日庆典不过是无意义的噪音。{PAWN_pronoun}对各种情绪始终保持着近乎机械的平静——这种与社会绝缘的特质，意外地成为了{PAWN_nameDef}的心理防弹衣。 -->
+	<QING_BTQL.degreeDatas.0.description>{PAWN_nameDef} shies away from company. To {PAWN_nameDef}, a festival is just noise. Whatever emotions sweep through the colony, {PAWN_pronoun} remains almost mechanically calm. As it turns out, keeping everyone at arm's length makes for excellent emotional armor.</QING_BTQL.degreeDatas.0.description>
+	<!-- EN: 对涉及人情世故相关内容不太关心\n不会参加聚会或其他集体社交活动 -->
+	<QING_BTQL.modExtensions.0.description>Cares little about matters of social obligation\nWill not attend parties or other group social activities</QING_BTQL.modExtensions.0.description>
+	<!-- EN: 眼高手低 -->
+	<QING_YGSD.degreeDatas.0.label>Above Menial Work</QING_YGSD.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}对简单劳动嗤之以鼻，{PAWN_pronoun}宁愿发呆也不愿碰清洁工具。但遇到技术性工作时，{PAWN_pronoun}又会突然表现出反常的热情。{PAWN_nameDef}偏爱“阅读”这种高雅的娱乐。读起书来，{PAWN_pronoun}像台扫描仪，一目十行，知识积累得飞快，漏掉的细节也不少。 -->
+	<QING_YGSD.degreeDatas.0.description>{PAWN_nameDef} would sooner stare into space than touch a broom. Give {PAWN_nameDef} a technical problem, though, and watch those eyes light up. For recreation, {PAWN_pronoun} prefers the finer things in life, like reading. Ten lines at a glance, like a scanner. It's amazing how much knowledge {PAWN_pronoun} picks up that way, and how many details slip by.</QING_YGSD.degreeDatas.0.description>
+	<!-- EN: 禁用简单劳动，允许专业工作 -->
+	<QING_YGSD.modExtensions.0.description>Cannot do dumb labor. Skilled labor is allowed.</QING_YGSD.modExtensions.0.description>
+	<!-- EN: 专勤务事 -->
+	<QING_ZQWS.degreeDatas.0.label>Content with Chores</QING_ZQWS.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}满足于基础工作带来的简单成就感，{PAWN_pronoun}能在重复劳动中找到奇特的韵律感。那些让其他人昏昏欲睡的杂务，{PAWN_pronoun}做起来却像在表演某种禅意仪式。但对专业工作尤为头疼。 -->
+	<QING_ZQWS.degreeDatas.0.description>{PAWN_nameDef} finds a quiet satisfaction in simple jobs and a curious rhythm in repetition. In {PAWN_possessive} hands, chores that send other people to sleep become a kind of Zen ritual. Skilled work just brings on a headache.</QING_ZQWS.degreeDatas.0.description>
+	<!-- EN: 禁用专业工作，允许简单工作 -->
+	<QING_ZQWS.modExtensions.0.description>Cannot do skilled labor. Dumb labor is allowed.</QING_ZQWS.modExtensions.0.description>
+	<!-- EN: 不挑食 -->
+	<QING_BTS.degreeDatas.0.label>Unfussy Eater</QING_BTS.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}对食物没有任何偏好，{PAWN_pronoun}能以同样平静的心态享用豪华盛宴或简陋军粮。这种特质让{PAWN_pronoun}在物资匮乏时成为最可靠的生存者，哪怕剩下的只有虫肉，甚至是些不可名状的东西。 -->
+	<QING_BTS.degreeDatas.0.description>{PAWN_nameDef} enjoys a lavish feast and a pack of field rations in much the same spirit. When supplies run short, {PAWN_pronoun} can make do with insect meat or even something nobody can quite identify.</QING_BTS.degreeDatas.0.description>
+	<!-- EN: 不介意没桌子吃饭，也不介意吃生食、粗饲料、尸体、虫肉等。 -->
+	<QING_BTS.modExtensions.0.description>Ignores mood penalties for eating without a table and for foods such as raw food, kibble, corpses and insect meat.</QING_BTS.modExtensions.0.description>
+	<!-- EN: 异类共情 -->
+	<QING_YLGQ.degreeDatas.0.label>Alien Empathy</QING_YLGQ.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}的情感反应完全违背常理，{PAWN_pronoun}会为敌人的阵亡黯然神伤，却对同伴的牺牲无动于衷。当殖民地遭遇外部威胁事件时，{PAWN_nameDef}非但不会感到恐惧，反而会产生一种扭曲的兴奋感。{PAWN_pronoun}会将敌人视为期盼已久的“天兵”——是来“净化”这个令{PAWN_pronoun}厌倦的殖民地、终结这沉闷生活的解脱者。 -->
+	<QING_YLGQ.degreeDatas.0.description>{PAWN_nameDef} grieves for fallen enemies and feels nothing when a comrade dies. At the first sign of a raid, {PAWN_pronoun} feels a perverse thrill. At last, the long-awaited host of heaven has come to “purify” this tedious colony and deliver {PAWN_nameDef} from another day of boredom.</QING_YLGQ.degreeDatas.0.description>
+	<!-- EN: 所在地图发生袭击等威胁事件时，心情+8，操作能力和移动能力各−30%，持续12游戏小时。心情最多叠加5层。 -->
+	<QING_YLGQ.modExtensions.0.statusDescription>Threats such as raids on the current map give +8 mood and −30% manipulation and moving for 12 in-game hours. Mood stacks up to 5 times.</QING_YLGQ.modExtensions.0.statusDescription>
+	<!-- EN: 群居本能 -->
+	<QING_QJBN.degreeDatas.0.label>Herd Instinct</QING_QJBN.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}在集体睡眠中才能获得真正的安宁，{PAWN_pronoun}会下意识地数着室友的呼吸声入睡。那些宽敞的独立卧室反而让{PAWN_pronoun}辗转难眠。 -->
+	<QING_QJBN.degreeDatas.0.description>{PAWN_nameDef} sleeps best in a crowd. Without even thinking about it, {PAWN_pronoun} counts the breaths of the other sleepers until sleep comes. Give {PAWN_nameDef} a spacious private bedroom and it's a night of tossing and turning.</QING_QJBN.degreeDatas.0.description>
+	<!-- EN: 乐于在多人宿舍休息 -->
+	<QING_QJBN.modExtensions.0.description>Enjoys sleeping in barracks.</QING_QJBN.modExtensions.0.description>
+	<!-- EN: 高效进食 -->
+	<QING_GXJS.degreeDatas.0.label>Efficient Eating</QING_GXJS.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}拥有经过优化的咀嚼和吞咽反射，{PAWN_pronoun}能在保持营养吸收的前提下快速完成用餐。 -->
+	<QING_GXJS.degreeDatas.0.description>{PAWN_nameDef}'s finely tuned chewing and swallowing reflexes let {PAWN_objective} finish a meal in record time without missing out on any of its nutrients.</QING_GXJS.degreeDatas.0.description>
+	<!-- EN: 自身进食速度增加1000个百分点，意识降至原来的90%，持续300秒，冷却1天。 -->
+	<QING_GXJS.modExtensions.1.skillDescription>For 300 seconds, eating speed increases by 1000 percentage points and consciousness drops to 90% of normal. Cooldown: 1 day.</QING_GXJS.modExtensions.1.skillDescription>
+	<!-- EN: 强健体魄 -->
+	<QING_QJTP.degreeDatas.0.label>Robust Constitution</QING_QJTP.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}的肌腱和韧带天生强韧，{PAWN_possessive}肢体能承受比常人更重的负荷而不易疲劳。尽管{PAWN_pronoun}算不上真正的力量型选手，但持久性远超同僚。 -->
+	<QING_QJTP.degreeDatas.0.description>With naturally tough tendons and ligaments, {PAWN_nameDef} can carry heavier loads than most without tiring. {PAWN_pronoun} may never win a contest of strength, but when it comes to endurance, nobody else comes close.</QING_QJTP.degreeDatas.0.description>
+	<!-- EN: 免疫 -->
+	<QING_QJTP.modExtensions.1.keywords.0.label>Immunity</QING_QJTP.modExtensions.1.keywords.0.label>
+	<!-- EN: 「免疫」 -->
+	<QING_QJTP.modExtensions.1.keywords.0.heading>"Immunity"</QING_QJTP.modExtensions.1.keywords.0.heading>
+	<!-- EN: 眷雨者 -->
+	<QING_JYZ.degreeDatas.0.label>Rain Lover</QING_JYZ.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}总是第一个察觉雨的气息。当铅灰色的云层开始聚集，{PAWN_pronoun}便会放下手中的工作，静静伫立在窗前。雨滴敲打屋顶的节奏能让{PAWN_pronoun}紧绷的神经逐渐舒展，就像干涸的土地迎接久违的甘霖。 -->
+	<QING_JYZ.degreeDatas.0.description>{PAWN_nameDef} is always the first to smell rain. As the leaden clouds gather, {PAWN_pronoun} puts work aside and stands quietly by the window. The patter of drops on the roof soothes {PAWN_possessive} nerves the way a long-awaited shower softens parched earth.</QING_JYZ.degreeDatas.0.description>
+	<!-- EN: 殉爆 -->
+	<QING_XB.degreeDatas.0.label>Deathburst</QING_XB.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}的体内植入了微型信标，每当心跳停止就会激活体内炸药。那些与{PAWN_pronoun}并肩作战的同伴们都知道：当{PAWN_possessive}身躯倒下时，真正的危险才刚刚开始... -->
+	<QING_XB.degreeDatas.0.description>A tiny implanted beacon triggers the explosives inside {PAWN_nameDef} as soon as the heart stops. Everyone who's fought alongside {PAWN_nameDef} knows that when {PAWN_pronoun} falls, the real danger is just beginning...</QING_XB.degreeDatas.0.description>
+	<!-- EN: "{PAWN}"闻起来有股子火药味... -->
+	<QING_XB.modExtensions.0.messageText>"{PAWN}" smells of gunpowder...</QING_XB.modExtensions.0.messageText>
+	<!-- EN: 死亡 -->
+	<QING_XB.modExtensions.3.keywords.0.label>Death</QING_XB.modExtensions.3.keywords.0.label>
+	<!-- EN: 「死亡」 -->
+	<QING_XB.modExtensions.3.keywords.0.heading>"Death"</QING_XB.modExtensions.3.keywords.0.heading>
+	<!-- EN: 独狼 -->
+	<QING_DL.degreeDatas.0.label>Lone Wolf</QING_DL.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}的灵魂深处蛰伏着荒野的本能，当殖民地的喧嚣远去时，{PAWN_possessive}在独处时心率会自然降至完美阈值，反之则会心绪不宁 -->
+	<QING_DL.degreeDatas.0.description>There's a trace of the wild in {PAWN_nameDef}. Alone, far from the din of the colony, {PAWN_pronoun} can feel {PAWN_possessive} heartbeat settle into a perfect rhythm. In company, the restlessness returns.</QING_DL.degreeDatas.0.description>
+	<!-- EN: 情绪辐振 -->
+	<QING_QXFZ.degreeDatas.0.label>Mood Radiation</QING_QXFZ.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}具有异常强大的情绪感染力，{PAWN_possessive}精神状态如同辐射源般影响着殖民地内的所有人。当{PAWN_pronoun}愉悦时，整个殖民地都沐浴在温暖氛围中；而一旦陷入低落，空气中都弥漫着压抑的分子。 -->
+	<QING_QXFZ.degreeDatas.0.description>{PAWN_nameDef}'s moods are extraordinarily contagious. When {PAWN_pronoun} is happy, a warmth spreads through the entire colony. When {PAWN_possessive} spirits sink, the very air grows heavy.</QING_QXFZ.degreeDatas.0.description>
+	<!-- EN: 专注思维 -->
+	<QING_ZZSW.degreeDatas.0.label>Focused Mind</QING_ZZSW.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}的大脑运作方式异于常人，能够在工作中快速进入深度专注状态。实验室里的同事们注意到{PAWN_possessive}研究进度总比预期更快，且无论进行何种学习，{PAWN_pronoun}的学识都会很快增长。 -->
+	<QING_ZZSW.degreeDatas.0.description>{PAWN_nameDef} can lose all sense of the outside world within moments of starting work. The others in the lab have noticed that {PAWN_possessive} research is always ahead of schedule. Whatever the subject, {PAWN_pronoun} picks it up fast.</QING_ZZSW.degreeDatas.0.description>
+	<!-- EN: 精准弹幕 -->
+	<QING_JZDM.degreeDatas.0.label>Precision Barrage</QING_JZDM.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}的迫击炮弹着点总是诡异地集中，{PAWN_pronoun}能通过某种玄妙的直觉修正风力偏差。那些本该随机散布的炮弹，在{PAWN_pronoun}手中就像被无形引力牵引着落向同一区域。 -->
+	<QING_JZDM.degreeDatas.0.description>{PAWN_nameDef}'s mortar shells land eerily close together. Somehow {PAWN_pronoun} knows just how far the wind will carry a shell. A barrage that should scatter at random falls as though drawn to the same patch of earth by an invisible force.</QING_JZDM.degreeDatas.0.description>
+	<!-- EN: 共生虫巢 -->
+	<QING_GSCC.degreeDatas.0.label>Symbiotic Hive</QING_GSCC.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}的汗液中含有特殊酶类，在皮肤表面结晶形成虫胶。扫描显示{PAWN_nameDef}的淋巴系统与某种类虫生物形成了共生关系。那些在{PAWN_possessive}后颈皮肤下游动的紫色脉络，实际上是为宿主转换虫胶的生物熔炉——代价是偶尔会听见脑海中响起虫群的嗡鸣。 -->
+	<QING_GSCC.degreeDatas.0.description>Enzymes in {PAWN_nameDef}'s sweat crystallize on the skin as insect jelly. Scans reveal an insect-like organism living in symbiosis with {PAWN_possessive} lymphatic system. Those purple veins wriggling at the nape of {PAWN_possessive} neck are tiny furnaces turning sweat into jelly. The price is the occasional hum of the hive inside {PAWN_possessive} head.</QING_GSCC.degreeDatas.0.description>
+	<!-- EN: 深眠者 -->
+	<QING_SMZ.degreeDatas.0.label>Deep Sleeper</QING_SMZ.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}拥有惊人的入睡能力，不管周围有多吵、床板有多硬，{PAWN_pronoun}都能立刻进入深度睡眠。这种天赋让{PAWN_pronoun}始终保持最佳的精神状态。睡着以后，{PAWN_possessive}新陈代谢还会像冬眠时一样慢下来。 -->
+	<QING_SMZ.degreeDatas.0.description>{PAWN_nameDef} can fall fast asleep in seconds, no matter how hard the floor or how loud the room. As {PAWN_pronoun} sleeps, {PAWN_possessive} metabolism slows almost to a state of hibernation. No wonder {PAWN_pronoun} always wakes up refreshed.</QING_SMZ.degreeDatas.0.description>
+	<!-- EN: 不介意睡在地上、露天、合床、睡眠被打扰或睡觉时过冷过热。 -->
+	<QING_SMZ.modExtensions.0.description>Ignores mood penalties for sleeping on the ground, outdoors, in a shared bed, in heat or cold, and for disturbed sleep.</QING_SMZ.modExtensions.0.description>
+	<!-- EN: 富血者 -->
+	<QING_FXZ.degreeDatas.0.label>Blood-Rich</QING_FXZ.degreeDatas.0.label>
+	<!-- EN: 对{PAWN_nameDef}血液携氧能力的基因改造使{PAWN_pronoun}呈现出病态的潮红肤色。{PAWN_possessive}心脏以超出规格的功率泵送血液，每一次搏动都在皮肤下形成可见的动脉波纹。通过基因剪接技术，{PAWN_nameDef}的血细胞获得了适应性抗原能力，能与任何血型完美兼容。{PAWN_pronoun}成为真正意义上的"万能供体"，但这种基因工程使{PAWN_pronoun}的免疫系统异常脆弱。 -->
+	<QING_FXZ.degreeDatas.0.description>A genetic modification that helps {PAWN_nameDef}'s blood carry more oxygen has left {PAWN_possessive} skin a sickly red. Every beat of that overpowered heart sends a visible ripple through the arteries beneath the skin. Gene splicing gave {PAWN_possessive} blood cells adaptive antigens compatible with every blood type. Now {PAWN_nameDef} is a true universal donor, at the cost of a dangerously fragile immune system.</QING_FXZ.degreeDatas.0.description>
+	<!-- EN: 温吞 -->
+	<QING_WT.degreeDatas.0.label>Mild-Mannered</QING_WT.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}天生自带一种不具攻击性的温和气场。{PAWN_pronoun}的言行举止总保持着平缓的节奏与中性的措辞，极少引起他人的反感或戒备。尽管不擅长主动建立亲密关系，但{PAWN_pronoun}偶尔会自然地流露出对他人的认可或关心，这使其在群体中往往被默认为一个无害且容易相处的存在。 -->
+	<QING_WT.degreeDatas.0.description>There's something disarming about {PAWN_nameDef}. With an unhurried manner and a habit of choosing neutral words, {PAWN_pronoun} rarely puts anyone on guard. Close friendships don't come easily, but a quiet word of praise or a thoughtful question now and then leaves most people feeling comfortable around {PAWN_nameDef}.</QING_WT.degreeDatas.0.description>
+	<!-- EN: 他人对温吞角色看法不为负 -->
+	<QING_WT.modExtensions.0.description>Others' opinions of this pawn cannot fall below zero.</QING_WT.modExtensions.0.description>
+	<!-- EN: 粗手粗脚 -->
+	<QING_CSCJ.degreeDatas.0.label>Heavy-Handed</QING_CSCJ.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}拆机器前总要铺一块布，把卸下来的零件挨个摆好。等到装回去，机器未必肯转，布上倒常能找出几件还用得上的零件。 -->
+	<QING_CSCJ.degreeDatas.0.description>Before taking a machine apart, {PAWN_nameDef} spreads out a cloth and lines up the parts on it one by one as they come off. Once everything's back together, the machine may or may not run. There are usually a few perfectly good parts left on the cloth, though.</QING_CSCJ.degreeDatas.0.description>
+	<!-- EN: 修理失败时尝试回收本次消耗的材料，平均回收70%（消耗1件时有70%概率收回）。每轮损坏只有一次回收机会。 -->
+	<QING_CSCJ.modExtensions.0.statusDescription>A failed repair recovers an average of 70% of the materials used in that attempt. There's a 70% chance of recovering the part if only 1 was used. Only one recovery attempt per breakdown.</QING_CSCJ.modExtensions.0.statusDescription>
+	<!-- EN: 观测者 -->
+	<QING_GCZ.degreeDatas.0.label>Observer</QING_GCZ.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}拥有异常出色的空间感知与弹道预判能力。{PAWN_pronoun}能在开火前快速测算目标距离、风速及重力影响，并据此微调射击参数，使远程武器在复杂自然环境中仍能保持比较远的射程。 -->
+	<QING_GCZ.degreeDatas.0.description>{PAWN_nameDef} has a keen eye for distance and an uncanny feel for a projectile's path. Before firing, {PAWN_pronoun} makes tiny adjustments for range, wind and gravity, keeping even distant targets within reach in difficult conditions.</QING_GCZ.degreeDatas.0.description>
+	<!-- EN: 无赖 -->
+	<QING_WL.degreeDatas.0.label>Dirty Fighter</QING_WL.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}在无数场街头混战与地下斗殴中磨砺出的实战技巧。当常规战斗陷入僵局时，{PAWN_pronoun}会精准地从地面掀起一把沙土、碎屑或任何可用之物，直击对手眼睛。 -->
+	<QING_WL.degreeDatas.0.description>{PAWN_nameDef} learned to fight in street brawls and underground matches. When a fair fight reaches a stalemate, {PAWN_pronoun} scoops up a handful of sand, grit or whatever else is lying around and sends it straight into the opponent's eyes.</QING_WL.degreeDatas.0.description>
+	<!-- EN: 命中 -->
+	<QING_WL.modExtensions.1.keywords.0.label>Hits</QING_WL.modExtensions.1.keywords.0.label>
+	<!-- EN: 「命中」 -->
+	<QING_WL.modExtensions.1.keywords.0.heading>"Hits"</QING_WL.modExtensions.1.keywords.0.heading>
+	<!-- EN: 流变思维 -->
+	<QING_LBSW.degreeDatas.0.label>Fluid Mind</QING_LBSW.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}的神经突触具有异常的短期可塑性。{PAWN_pronoun}学习新知识的效率更高，也更容易忘记不常用的知识。 -->
+	<QING_LBSW.degreeDatas.0.description>{PAWN_nameDef}'s synapses are unusually quick to adapt. {PAWN_pronoun} absorbs new knowledge at a remarkable rate and forgets whatever goes unused just as quickly.</QING_LBSW.degreeDatas.0.description>
+	<!-- EN: 医师学徒 -->
+	<QING_YSXT.degreeDatas.0.label>Apprentice Physician</QING_YSXT.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}翻开《边缘世界急救手册》的第一页。虽然动作生疏、手忙脚乱，但每一次包扎都在积累宝贵的经验。 -->
+	<QING_YSXT.degreeDatas.0.description>{PAWN_nameDef} opens “The RimWorld First Aid Manual” to the very first page. The hands are still a little clumsy, but every bandage brings another lesson.</QING_YSXT.degreeDatas.0.description>
+	<!-- EN: 物质主义 -->
+	<QING_WZZY.degreeDatas.0.label>Materialism</QING_WZZY.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}认为花钱本身就是一种快乐。每当买入新物品时都会感到满足。没有什么比拥有昂贵的东西更能让{PAWN_pronoun}开心了。 -->
+	<QING_WZZY.degreeDatas.0.description>For {PAWN_nameDef}, spending money is a pleasure in itself. Every purchase brings a little satisfaction, and nothing beats the thrill of owning something expensive.</QING_WZZY.degreeDatas.0.description>
+	<!-- EN: 享受交易与物质财富充盈时的愉悦 -->
+	<QING_WZZY.modExtensions.0.description>Trading and abundant wealth improve mood.</QING_WZZY.modExtensions.0.description>
+	<!-- EN: 情绪化 -->
+	<QING_QXH.degreeDatas.0.label>Emotional</QING_QXH.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}无法对任何事情保持中立。要么狂喜，要么绝望——{PAWN_possessive}情绪总是在两个极端之间摇摆。 -->
+	<QING_QXH.degreeDatas.0.description>{PAWN_nameDef} has no middle ground. {PAWN_possessive} moods swing from sheer delight to utter despair.</QING_QXH.degreeDatas.0.description>
+	<!-- EN: 所有情绪影响 × {mood|2}。 -->
+	<QING_QXH.modExtensions.1.description>All mood effects × {mood|2}.</QING_QXH.modExtensions.1.description>
+	<!-- EN: 毒舌 -->
+	<QING_DS.degreeDatas.0.label>Sharp-Tongued</QING_DS.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}总是喜欢用尖锐的语言挖苦别人，虽然有时候只是开玩笑，但往往会伤害到他人的感情。 -->
+	<QING_DS.degreeDatas.0.description>{PAWN_nameDef} likes to cut others down with a sharp tongue. Sometimes it is only a joke, but feelings get hurt all the same.</QING_DS.degreeDatas.0.description>
+	<!-- EN: 嘲讽他人会让自己开心，却可能让对方心情变差。 -->
+	<QING_DS.modExtensions.0.description>Taunting others improves the bearer’s mood but can upset the target.</QING_DS.modExtensions.0.description>
+	<!-- EN: 园丁 -->
+	<QING_YD.degreeDatas.0.label>Gardener</QING_YD.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}把每一寸农田都当作花园来打理。除草、施肥、浇水——每一个环节都一丝不苟。{PAWN_possessive}田地里，连杂草都长得比别人家的庄稼精神。 -->
+	<QING_YD.degreeDatas.0.description>{PAWN_nameDef} tends every inch of farmland like a garden. Every bed gets weeded, fertilized and watered with such care that even the weeds in {PAWN_possessive} fields look healthier than everyone else's crops.</QING_YD.degreeDatas.0.description>
+	<!-- EN: 集齐{0}种不同的成员特性，唤醒自然之灵。\n集齐{1}种时达到最高档，每人只计一种。 -->
+	<QING_YD.modExtensions.0.statusDescription>Gather {0} distinct member traits to awaken Nature Spirit, or {1} for its highest tier. Each colonist counts once.</QING_YD.modExtensions.0.statusDescription>
+	<!-- EN: 驯兽师 -->
+	<QING_XSS.degreeDatas.0.label>Beast Tamer</QING_XSS.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}天生就懂得如何与动物打交道。无论是凶猛的熊、狡猾的狐狸，还是忠诚的狗，在{PAWN_nameDef}面前都会变得温顺。动物们似乎能感觉到——这个人，可以信任。 -->
+	<QING_XSS.degreeDatas.0.description>{PAWN_nameDef} has always had a way with animals. A fierce bear, a sly fox, a faithful dog... they all go gentle around {PAWN_nameDef}. Somehow they know they're in good hands.</QING_XSS.degreeDatas.0.description>
+	<!-- EN: 矿工 -->
+	<QING_KG.degreeDatas.0.label>Miner</QING_KG.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef} 对土地有一种特殊的执念。{PAWN_pronoun} 喜欢岩石的味道，喜欢矿镐的回响，喜欢从地下挖出宝藏的那一刻。 -->
+	<QING_KG.degreeDatas.0.description>{PAWN_nameDef} is drawn to the earth. {PAWN_pronoun} loves the smell of stone, the ring of a pick and the moment a buried treasure comes to light.</QING_KG.degreeDatas.0.description>
+	<!-- EN: 建筑师 -->
+	<QING_JZS.degreeDatas.0.label>Architect</QING_JZS.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef} 的手不仅能盖房子，更能让房子变得坚不可摧。{PAWN_pronoun} 知道哪根柱子承重、哪面墙该加厚、哪个角度最抗冲击。 -->
+	<QING_JZS.degreeDatas.0.description>What {PAWN_nameDef} builds, {PAWN_nameDef} builds to last. {PAWN_pronoun} knows which post carries the load, which wall needs another layer and which angle will best withstand a blow.</QING_JZS.degreeDatas.0.description>
+	<!-- EN: 厨师 -->
+	<QING_CS.degreeDatas.0.label>Cook</QING_CS.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef} 的手不仅能切菜，更能把最普通的食材变成美味。 -->
+	<QING_CS.degreeDatas.0.description>Give {PAWN_nameDef} a knife and the plainest ingredients, and something delicious will come out of the kitchen.</QING_CS.degreeDatas.0.description>
+	<!-- EN: 韧肤 -->
+	<QING_RF.degreeDatas.0.label>Tough Skin</QING_RF.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}的皮肤比常人更加坚韧，哪怕是刀割，还是射箭都只能在{PAWN_possessive}身上留下浅痕。 -->
+	<QING_RF.degreeDatas.0.description>{PAWN_nameDef}'s skin is so tough that even a knife or an arrow leaves little more than a scratch.</QING_RF.degreeDatas.0.description>
+	<!-- EN: 灵巧手腕 -->
+	<QING_LQSW.degreeDatas.0.label>Nimble Fingers</QING_LQSW.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef} 的手腕像装了弹簧一样灵活。手术刀在{PAWN_possessive} 指间翻转，螺丝刀精准地落入螺丝槽，连最细小的零件都逃不过{PAWN_possessive} 的掌控。 -->
+	<QING_LQSW.degreeDatas.0.description>{PAWN_nameDef}'s wrists seem to run on springs. A scalpel spins between {PAWN_possessive} fingers, a screwdriver slips neatly into the slot, and even the tiniest parts stay firmly in {PAWN_possessive} grasp.</QING_LQSW.degreeDatas.0.description>
+	<!-- EN: 海洋亲和 -->
+	<QING_HYQH.degreeDatas.0.label>Ocean Affinity</QING_HYQH.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}与大海有着天生的联系。无论是在海边、船上还是水下，{PAWN_pronoun}都能感受到海洋的庇护。海水不会让{PAWN_pronoun}感到不适，反而能治愈身心。 -->
+	<QING_HYQH.degreeDatas.0.description>{PAWN_nameDef} has always felt a kinship with the sea. On shore, aboard a ship or beneath the waves, {PAWN_pronoun} feels the ocean watching over {PAWN_nameDef}. Even a good soaking in salt water soothes body and mind.</QING_HYQH.degreeDatas.0.description>
+	<!-- EN: 所在地图的海水和流动水域合计至少40格时，心情+5。\n5格内有海水或流动水域时，心情+8，可与上一项叠加。 -->
+	<QING_HYQH.modExtensions.0.statusDescription>Mood +5 on a map with at least 40 cells of ocean or flowing water in total.\nMood +8 within 5 cells of ocean or flowing water. Both bonuses can apply together.</QING_HYQH.modExtensions.0.statusDescription>
+	<!-- EN: 山脉亲和 -->
+	<QING_SMQH.degreeDatas.0.label>Mountain Affinity</QING_SMQH.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}在山脉中长大，岩石和洞穴对{PAWN_pronoun}而言如同家一般熟悉。{PAWN_pronoun}能在山中找到食物、避开危险，甚至与岩石产生某种共鸣。 -->
+	<QING_SMQH.degreeDatas.0.description>{PAWN_nameDef} grew up in the mountains. Crags and caves feel like home. Among the peaks, {PAWN_pronoun} knows where to find food, how to steer clear of danger and even how to feel the faint hum of the stone.</QING_SMQH.degreeDatas.0.description>
+	<!-- EN: 轻灵体态 -->
+	<QING_QLTT.degreeDatas.0.label>Light-Footed</QING_QLTT.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}的体态轻盈得不像话。当子弹飞来时，{PAWN_possessive}闪避看起来漫不经心，甚至有些优雅，仿佛子弹是自己主动避开了这具身体。 -->
+	<QING_QLTT.degreeDatas.0.description>{PAWN_nameDef} is impossibly light on {PAWN_possessive} feet. Even under fire, {PAWN_pronoun} sidesteps with such casual grace that the bullets seem to be doing the dodging.</QING_QLTT.degreeDatas.0.description>
+	<!-- EN: 任性 -->
+	<QING_RX.degreeDatas.0.label>Willful</QING_RX.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}的工作节奏完全由心情支配。开心时{PAWN_pronoun}是殖民地最高效的劳力，手上不停嘴里还哼着歌；可一旦心情转阴，{PAWN_possessive}效率便会断崖式下跌。 -->
+	<QING_RX.degreeDatas.0.description>{PAWN_nameDef}'s mood sets the pace at work. On a good day, {PAWN_pronoun} outworks everyone in the colony, hands never still and a tune on {PAWN_possessive} lips. One sour turn and productivity falls off a cliff.</QING_RX.degreeDatas.0.description>
+	<!-- EN: 逆反 -->
+	<QING_NF.degreeDatas.0.label>Contrarian</QING_NF.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}干活全看心情，但方向和正常人完全拧着来。心情越好，{PAWN_pronoun}越觉得手头的事没意思，效率低得能让工头怀疑人生；一旦心情糟透了，{PAWN_pronoun}反而憋着一股劲，把活干得又快又狠，仿佛在跟手里的工具较劲。 -->
+	<QING_NF.degreeDatas.0.description>{PAWN_nameDef} works according to mood, only backwards. The happier {PAWN_pronoun} feels, the more pointless the job seems and the closer the foreman comes to despair. Put {PAWN_nameDef} in a foul mood and suddenly the work flies by, as if {PAWN_pronoun} had a score to settle with the tools.</QING_NF.degreeDatas.0.description>
+	<!-- EN: 素食主义 -->
+	<QING_SSZY.degreeDatas.0.label>Vegetarianism</QING_SSZY.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}喜欢素食，认为素食主义是一种生活方式，旨在避免食用动物及其制品，同时关注健康、伦理和环境保护。 -->
+	<QING_SSZY.degreeDatas.0.description>For {PAWN_nameDef}, vegetarianism is a way of life. {PAWN_pronoun} avoids eating animals and animal products out of concern for health, animal welfare and the environment.</QING_SSZY.degreeDatas.0.description>
+	<!-- EN: 食用素食时给予情绪增益，食用荤食给予情绪减益。 -->
+	<QING_SSZY.modExtensions.0.description>Vegetarian food improves mood. Meat lowers it.</QING_SSZY.modExtensions.0.description>
+	<!-- EN: 肉食主义 -->
+	<QING_RSZY.degreeDatas.0.label>Meat Lover</QING_RSZY.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}喜欢荤食，肉食主义是以偏好食用动物肉类为核心的饮食文化，与素食主义相对。其核心在于将肉类作为主要食物来源，提倡通过合理选择低脂高蛋白肉类控制体重，保持健康。 -->
+	<QING_RSZY.degreeDatas.0.description>For {PAWN_nameDef}, meat belongs at the center of every meal. While vegetarians steer clear of it, {PAWN_pronoun} swears by lean, high-protein cuts as the secret to staying healthy and keeping the weight off.</QING_RSZY.degreeDatas.0.description>
+	<!-- EN: 食用荤食时给予情绪增益，食用素食给予情绪减益。 -->
+	<QING_RSZY.modExtensions.0.description>Meat improves mood. Vegetarian food lowers it.</QING_RSZY.modExtensions.0.description>
+	<!-- EN: 美食鉴赏家 -->
+	<QING_MSJSJ.degreeDatas.0.label>Food Connoisseur</QING_MSJSJ.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}每吃一口东西，都要细细鉴赏。{PAWN_pronoun}的味蕾像被天使亲吻过，一口精心烹调的奢侈食物能让{PAWN_pronoun}高兴得哼出一整天的歌。但如果胆敢给{PAWN_pronoun}端上一碗不新鲜的食物，那副表情活像被人往嘴里塞了一把泥土。 -->
+	<QING_MSJSJ.degreeDatas.0.description>Every meal is a tasting for {PAWN_nameDef}. An angel must have kissed {PAWN_possessive} taste buds. One bite of a well-prepared lavish meal and {PAWN_pronoun} will be humming all day. Serve up anything stale and you'd think someone had just fed {PAWN_nameDef} a handful of dirt.</QING_MSJSJ.degreeDatas.0.description>
+	<!-- EN: 奢侈食物、精致食物、营养膏、生食和食尸带来的心情变化 × {selectedMood|2}。 -->
+	<QING_MSJSJ.modExtensions.1.description>Mood effects × {selectedMood|2} from lavish meals, fine meals, nutrient paste, raw food and eating corpses.</QING_MSJSJ.modExtensions.1.description>
+	<!-- EN: 性瘾 -->
+	<QING_XY.degreeDatas.0.label>Hypersexual</QING_XY.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}的欲望像一口永远填不满的井。{PAWN_pronoun}需要频繁的亲密接触来维持心理平衡，独处太久会让{PAWN_pronoun}变得焦躁、易怒、无法专注。这份躁动让{PAWN_pronoun}精力充沛、魅力十足，但同时也让{PAWN_pronoun}在漫长的独处中备受煎熬。 -->
+	<QING_XY.degreeDatas.0.description>{PAWN_nameDef}'s desire is a well that never fills. Without frequent intimacy, {PAWN_pronoun} grows restless and irritable and finds it hard to concentrate. That same restless energy gives {PAWN_nameDef} a lively charm, but long stretches alone are torment.</QING_XY.degreeDatas.0.description>
+	<!-- EN: 以三倍频率频繁求爱和分手，做爱冷却缩短\n双人床上可与同床的任何人亲密（不限于恋爱关系） -->
+	<QING_XY.modExtensions.0.description>Three times as likely to attempt romance or initiate a breakup. Shorter cooldown between bouts of lovin'.\nMay have lovin' with anyone sharing a double bed, even outside a romantic relationship.</QING_XY.modExtensions.0.description>
+	<!-- EN: 性冷淡 -->
+	<QING_XLD.degreeDatas.0.label>Low Libido</QING_XLD.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}对那档子事提不起半分兴趣。{PAWN_pronoun}完全理解不了其中的意义。在这个欲望横流的环世界里，{PAWN_pronoun}的冷淡反倒成了一种难得的清净。 -->
+	<QING_XLD.degreeDatas.0.description>{PAWN_nameDef} has no interest in that sort of thing. {PAWN_pronoun} simply can't see the point. On a rimworld awash with desire, that indifference brings a rare kind of peace.</QING_XLD.degreeDatas.0.description>
+	<!-- EN: 不会主动求爱，不会主动分手，只与配偶亲密。 -->
+	<QING_XLD.modExtensions.0.description>Will not initiate romance or a breakup, and is intimate only with a spouse.</QING_XLD.modExtensions.0.description>
+	<!-- EN: 主流审美 -->
+	<QING_ZLSM.degreeDatas.0.label>Mainstream Taste</QING_ZLSM.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}坚信人靠衣装马靠鞍。{PAWN_pronoun}对服装品质有着近乎偏执的追求——穿着华丽时神采飞扬，穿着破烂时垂头丧气。在{PAWN_pronoun}看来，衣着不仅是遮羞布，更是身份与品味的象征。 -->
+	<QING_ZLSM.degreeDatas.0.description>{PAWN_nameDef} is convinced that clothes make the person. Almost obsessive about quality, {PAWN_pronoun} practically glows in fine clothes and droops in rags. To {PAWN_nameDef}, an outfit tells the world where you stand and what sort of taste you have.</QING_ZLSM.degreeDatas.0.description>
+	<!-- EN: 非主流审美 -->
+	<QING_FZLSM.degreeDatas.0.label>Countercultural Taste</QING_FZLSM.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}对主流审美嗤之以鼻。{PAWN_pronoun}认为破烂的衣物才有灵魂，奢华的服饰不过是庸俗的枷锁。越破旧、越粗糙的衣服，越能让{PAWN_pronoun}感受到自由与真实。 -->
+	<QING_FZLSM.degreeDatas.0.description>{PAWN_nameDef} has no time for mainstream fashion. {PAWN_pronoun} thinks only rags have a soul and fine clothes are just a vulgar set of shackles. The rougher and more threadbare the fabric, the freer and more genuine {PAWN_pronoun} feels.</QING_FZLSM.degreeDatas.0.description>
+	<!-- EN: 热心肠 -->
+	<QING_RXC.degreeDatas.0.label>Warm-Hearted</QING_RXC.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}心中燃着一团温暖他人的火焰。每天都会主动找殖民地中关系最疏远的同伴谈心，用真诚融化隔阂。被{PAWN_pronoun}关照过的人，心头总会涌上一股暖意。 -->
+	<QING_RXC.degreeDatas.0.description>{PAWN_nameDef} has a gift for putting people at ease. Every day, {PAWN_pronoun} seeks out the one colonist {PAWN_pronoun} gets along with least for a heart-to-heart. It's hard to walk away from that kind of genuine concern without feeling a little warmer.</QING_RXC.degreeDatas.0.description>
+	<!-- EN: 每天自动寻找自己好感度最低的殖民者进行一次“深入交流”，并尝试建立友谊。 -->
+	<QING_RXC.modExtensions.0.description>Once a day, seeks out the colonist this pawn likes least for a “deep talk” and tries to make friends.</QING_RXC.modExtensions.0.description>
+	<!-- EN: 虫蜕 -->
+	<QING_CT.degreeDatas.0.label>Insect Molt</QING_CT.degreeDatas.0.label>
+	<!-- EN: 每天清晨，{PAWN_nameDef}都会在床边留下一副完整的虫壳，干巴巴的，一碰就碎。新的甲壳在夜里已经长好，紧紧贴在身上，循环往复。殖民地的人会把这些旧壳捡去垫狗窝，据说效果不错，除了不保温。 -->
+	<QING_CT.degreeDatas.0.description>Every morning, {PAWN_nameDef} leaves an entire insect shell beside the bed. It's so dry it crumbles at a touch. A new shell has already grown snug against the skin overnight. The other colonists use the old ones to line the dogs' beds. Apparently they work a treat, apart from the lack of insulation.</QING_CT.degreeDatas.0.description>
+	<!-- EN: 最大限伤 -->
+	<QING_CT.modExtensions.1.keywords.0.label>Max damage per hit</QING_CT.modExtensions.1.keywords.0.label>
+	<!-- EN: 「最大限伤」 -->
+	<QING_CT.modExtensions.1.keywords.0.heading>"Max damage per hit"</QING_CT.modExtensions.1.keywords.0.heading>
+	<!-- EN: 免疫 -->
+	<QING_CT.modExtensions.1.keywords.1.label>Immunity</QING_CT.modExtensions.1.keywords.1.label>
+	<!-- EN: 「免疫」 -->
+	<QING_CT.modExtensions.1.keywords.1.heading>"Immunity"</QING_CT.modExtensions.1.keywords.1.heading>
+	<!-- EN: 硫磺水手 -->
+	<QING_LHSS.degreeDatas.0.label>Sulphur Sailor</QING_LHSS.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}在海上做海员期间喝过用爆炸羊羊奶酿的烈酒，那酒至今还在{PAWN_possessive}血管里点灯。血一冒出来就炸成硫磺火，让自己和敌人感受痛苦，当然也有传言{PAWN_nameDef}是和爆炸羊发生了一些特殊关系导致的。 -->
+	<QING_LHSS.degreeDatas.0.description>Back in {PAWN_possessive} seafaring days, {PAWN_nameDef} drank a liquor distilled from boomalope milk. It's still smouldering in {PAWN_possessive} veins. Draw blood and it flares up in a burst of brimstone, scorching {PAWN_nameDef} and the enemy alike. Rumour has it {PAWN_nameDef} got rather more intimate with a boomalope than that.</QING_LHSS.degreeDatas.0.description>
+	<!-- EN: 受击 -->
+	<QING_LHSS.modExtensions.2.keywords.0.label>Being hit</QING_LHSS.modExtensions.2.keywords.0.label>
+	<!-- EN: 「受击」 -->
+	<QING_LHSS.modExtensions.2.keywords.0.heading>"Being hit"</QING_LHSS.modExtensions.2.keywords.0.heading>
+	<!-- EN: 铁胃 -->
+	<QING_TW.degreeDatas.0.label>Iron Stomach</QING_TW.degreeDatas.0.label>
+	<!-- EN: 殖民地的剩菜经常神秘消失，后来大家发现全进了{PAWN_nameDef}的肚子。{PAWN_pronoun}吃变质食物从不出事，连打嗝都带着理直气壮。 -->
+	<QING_TW.degreeDatas.0.description>The colony's leftovers kept disappearing. Then someone figured out where they were going. {PAWN_nameDef} can polish off a plate of spoiled food without so much as a stomach ache. Even {PAWN_possessive} burps sound smug.</QING_TW.degreeDatas.0.description>
+	<!-- EN: 免疫 -->
+	<QING_TW.modExtensions.1.keywords.0.label>Immunity</QING_TW.modExtensions.1.keywords.0.label>
+	<!-- EN: 「免疫」 -->
+	<QING_TW.modExtensions.1.keywords.0.heading>"Immunity"</QING_TW.modExtensions.1.keywords.0.heading>
+	<!-- EN: 异香 -->
+	<QING_YX.degreeDatas.0.label>Strange Fragrance</QING_YX.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}散发着一股若有若无的异香，像某种热带花的余韵。人闻着心安，虫子闻着丧胆，寄生虫干脆连门都不进。 -->
+	<QING_YX.degreeDatas.0.description>{PAWN_nameDef} carries a faint, exotic scent, like the lingering perfume of a tropical flower. People find it soothing. Insects flee in terror. Parasites won't even cross the threshold.</QING_YX.degreeDatas.0.description>
+	<!-- EN: 免疫 -->
+	<QING_YX.modExtensions.1.keywords.0.label>Immunity</QING_YX.modExtensions.1.keywords.0.label>
+	<!-- EN: 「免疫」 -->
+	<QING_YX.modExtensions.1.keywords.0.heading>"Immunity"</QING_YX.modExtensions.1.keywords.0.heading>
+	<!-- EN: 创口抗菌 -->
+	<QING_CKKJ.degreeDatas.0.label>Wound Infection Immunity</QING_CKKJ.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}受伤后从不需要担心伤口发炎。细菌在{PAWN_possessive}伤口里活不过一晚上，细菌钻进去就死，再深的伤口也长得干干净净。但这并不意味着不会感染其他疾病 -->
+	<QING_CKKJ.degreeDatas.0.description>{PAWN_nameDef} never has to worry about a wound going septic. Bacteria don't last a night in {PAWN_possessive} flesh, and even the deepest cuts heal cleanly. Other diseases can still take hold.</QING_CKKJ.degreeDatas.0.description>
+	<!-- EN: 免疫 -->
+	<QING_CKKJ.modExtensions.1.keywords.0.label>Immunity</QING_CKKJ.modExtensions.1.keywords.0.label>
+	<!-- EN: 「免疫」 -->
+	<QING_CKKJ.modExtensions.1.keywords.0.heading>"Immunity"</QING_CKKJ.modExtensions.1.keywords.0.heading>
+	<!-- EN: 麻木 -->
+	<QING_MM.degreeDatas.0.label>Numbness</QING_MM.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}的整个神经系统都被一层厚厚的麻木包裹着，很难感觉到疼痛。 -->
+	<QING_MM.degreeDatas.0.description>{PAWN_nameDef}'s whole nervous system is wrapped in a thick numbness, and pain barely registers.</QING_MM.degreeDatas.0.description>
+	<!-- EN: 坚壁 -->
+	<QING_JB.degreeDatas.0.label>Bulwark</QING_JB.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}熟稔各种护盾发生器的构造。即便是那些旧的护盾发生器在{PAWN_possessive}手中使用时也会比那些新人强得多。 -->
+	<QING_JB.degreeDatas.0.description>{PAWN_nameDef} knows the workings of every kind of shield emitter inside and out. Even the oldest emitters hold out far better in {PAWN_possessive} hands than they ever do for a newcomer.</QING_JB.degreeDatas.0.description>
+	<!-- EN: “护盾能量倍率”仅适用于原版护盾以及本模组添加的特性护盾。 -->
+	<QING_JB.modExtensions.0.description>“Shield energy factor” applies only to vanilla shields and to the trait shields added by this mod.</QING_JB.modExtensions.0.description>
+	<!-- EN: 尸爆鼠群 -->
+	<QING_SBSQ.degreeDatas.0.label>Rats from the Grave</QING_SBSQ.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}的躯壳早就是一间被人偷偷住进去的旅馆。那些东西在肋骨之间安了家，啃着内脏，安静地等着宿主倒下的那一刻。心跳一旦停止，躯体会从内部炸开，十只无阵营的狂暴老鼠从血泊里窜出来，撕咬视野中的一切。 -->
+	<QING_SBSQ.degreeDatas.0.description>{PAWN_nameDef}'s body has had a few uninvited guests for some time now. They've made a home between {PAWN_possessive} ribs, nibbling at the organs and waiting patiently for their host to fall. The instant {PAWN_possessive} heart stops, the body bursts open and ten frenzied rats with no allegiance to anyone scramble out of the pool of blood, snapping at everything in sight.</QING_SBSQ.degreeDatas.0.description>
+	<!-- EN: 死亡 -->
+	<QING_SBSQ.modExtensions.2.keywords.0.label>Death</QING_SBSQ.modExtensions.2.keywords.0.label>
+	<!-- EN: 「死亡」 -->
+	<QING_SBSQ.modExtensions.2.keywords.0.heading>"Death"</QING_SBSQ.modExtensions.2.keywords.0.heading>
+	<!-- EN: 大话精 -->
+	<QING_DHJ.degreeDatas.0.label>Blowhard</QING_DHJ.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}浑身上下都是讲不完的故事，哪怕是身上一道不起眼的疤，也能让{PAWN_pronoun}吹出一段惊心动魄的传说。 -->
+	<QING_DHJ.degreeDatas.0.description>{PAWN_nameDef} has a story for every inch of {PAWN_possessive} body. Give {PAWN_objective} the tiniest scar and {PAWN_pronoun} can spin a hair-raising yarn about it.</QING_DHJ.degreeDatas.0.description>
+	<!-- EN: 容貌至上 -->
+	<QING_RMZS.degreeDatas.0.label>Looks Are Everything</QING_RMZS.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}极其爱惜自己那张精致的脸蛋，每天非得照上好几回镜子才安心。哪怕只是冒了颗小痘痘，也够{PAWN_pronoun}愁上好一阵子。 -->
+	<QING_RMZS.degreeDatas.0.description>{PAWN_nameDef} is fiercely protective of {PAWN_possessive} pretty face. {PAWN_pronoun} needs a reassuring look in the mirror several times a day. A single pimple can ruin the whole morning.</QING_RMZS.degreeDatas.0.description>
+	<!-- EN: 面容是否完好会影响心情。 -->
+	<QING_RMZS.modExtensions.0.description>Mood depends on the condition of the face.</QING_RMZS.modExtensions.0.description>
+	<!-- EN: 猫奴 -->
+	<QING_MN.degreeDatas.0.label>At the Cat's Beck and Call</QING_MN.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}花了整整一个下午给猫做了张床。猫挑中了装木料的纸箱。那天晚上，{PAWN_pronoun}又给纸箱缝了个垫子。 -->
+	<QING_MN.degreeDatas.0.description>{PAWN_nameDef} spent all afternoon building a cat bed. The cat picked the cardboard box the wood came in. That evening, {PAWN_pronoun} sewed a cushion for the box.</QING_MN.degreeDatas.0.description>
+	<!-- EN: 同地图有己方猫咪或其他己方绮罗种时，心情+3。有自己的羁绊猫咪在同地图时改为+6，不叠加。 -->
+	<QING_MN.modExtensions.0.description>A cat or another Kiiro in the same faction on the same map grants +3 mood. This pawn's own bonded cat on the same map grants +6 instead. These effects do not stack.</QING_MN.modExtensions.0.description>
+</LanguageData>

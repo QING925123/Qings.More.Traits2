@@ -1,0 +1,22 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<!-- MoreTraits/1.7/Defs/TraitDefs/Royalty/SSR.xml -->
+	<!-- EN: 虚境行者 -->
+	<QING_XJXZ.degreeDatas.0.label>Void Walker</QING_XJXZ.degreeDatas.0.label>
+	<!-- EN: 通过深层意识投射，{PAWN_nameDef}的感知永久性地与虚境的一部分建立了直接但脆弱的连接。{PAWN_pronoun}能持续感知到环境中灵能场的波动与流向，如同目睹无形的河流。维系这种超常规感知，需要{PAWN_pronoun}提供维系意识锚定所必需的能量，这使其长期处于高消耗的生理负荷状态。 -->
+	<QING_XJXZ.degreeDatas.0.description>By projecting {PAWN_possessive} consciousness deep into the void, {PAWN_nameDef} forged a fragile but permanent link to part of it. {PAWN_pronoun} can sense every ripple and current in the surrounding psychic field as clearly as if {PAWN_pronoun} were watching a river flow. Keeping {PAWN_possessive} mind anchored there takes a constant, exhausting toll on {PAWN_possessive} body.</QING_XJXZ.degreeDatas.0.description>
+	<!-- EN: 立即清除同阵营另一名类人角色的技能冷却，时空加速除外。冷却15天。 -->
+	<QING_XJXZ.modExtensions.1.skillDescription>Immediately resets ability cooldowns on another humanlike pawn of your faction, except for Time Acceleration. Cooldown: 15 days.</QING_XJXZ.modExtensions.1.skillDescription>
+	<!-- EN: 金印紫绶 -->
+	<QING_JYZS.degreeDatas.0.label>Golden Seal and Purple Cord</QING_JYZS.degreeDatas.0.label>
+	<!-- EN: 在闪耀世界彻底沉沦之前，{PAWN_nameDef}曾因超凡的治理与协调能力被正式册封为帝国星区总督。{PAWN_possessive}举止、谈吐乃至决策节奏，都遵循着一套高度程式化的古典官僚与外交礼仪。即便身处最蛮荒的边缘殖民地，{PAWN_pronoun}也本能地维持着那份与周遭环境形成鲜明对比的、近乎刻板的优雅与秩序感。这种特质在应对帝国使节或其他遵循旧世界礼仪的派系时，能发挥出意想不到的沟通优势。 -->
+	<QING_JYZS.degreeDatas.0.description>Before the fall of the glitterworld, the Empire appointed {PAWN_nameDef} sector governor in recognition of {PAWN_possessive} exceptional skill at managing people and resources. {PAWN_possessive} speech, bearing and even the timing of {PAWN_possessive} decisions follow the strict conventions of the old Imperial civil service and diplomatic corps. On the wildest frontier, {PAWN_pronoun} still observes every formality with an almost rigid grace. It can look absurdly out of place, right up until an Imperial envoy or a faction that still honours the old customs comes to negotiate.</QING_JYZS.degreeDatas.0.description>
+	<!-- EN: {PAWN_nameDef}晋衔为{TITLE_label}，帝国的荣耀赐予{PAWN_nameDef}全新的力量！所有技能冷却已重置，精神力完全恢复！ -->
+	<QING_JYZS.modExtensions.1.titleEffects.0.messageText>{PAWN_nameDef} has risen to the rank of {TITLE_label}. The glory of the Empire fills {PAWN_objective} with new power! All ability cooldowns have reset and psyfocus is fully restored!</QING_JYZS.modExtensions.1.titleEffects.0.messageText>
+	<!-- EN: 「晋衔」重置自身能力的冷却时间，补满精神力。\n角色交易价值提高。 -->
+	<QING_JYZS.modExtensions.2.description>「Promotion」 Resets the bearer’s ability cooldowns and fully restores psyfocus.\nIncreases the pawn’s trade value.</QING_JYZS.modExtensions.2.description>
+	<!-- EN: 晋衔 -->
+	<QING_JYZS.modExtensions.2.keywords.0.label>Promotion</QING_JYZS.modExtensions.2.keywords.0.label>
+	<!-- EN: 「晋衔」 -->
+	<QING_JYZS.modExtensions.2.keywords.0.heading>"Promotion"</QING_JYZS.modExtensions.2.keywords.0.heading>
+</LanguageData>

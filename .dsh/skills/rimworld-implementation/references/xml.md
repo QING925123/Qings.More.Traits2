@@ -66,7 +66,7 @@
 
 - 整条 Def 依赖可选内容时核对 `MayRequire` 的实际包 ID。只有一项效果依赖时，隔离该项及关联引用，避免整个特性随之消失。
 - 补丁按目标节点是否存在分支。可参考 `Qing_ThoughtsPatches_Royalty.xml` 的入口探针。`PatchOperationSequence` 只编排操作，`PatchOperationFindMod` 命中也不能保证目标节点存在。不要用无条件成功掩盖拼写错误。
-- 追加前检查父节点、已有子项和其他补丁。重复应用后不应叠加相同扩展。兼容提示由 `QING_CompatTag.xml` 按实际 xpath 注入，核对命中后不要再手挂同一扩展或手写绿字。
+- 追加前检查父节点、已有子项和其他补丁。重复应用后不应叠加相同扩展。兼容提示由 `QING_CompatTag.xml` 按实际 xpath 注入，核对命中后不要再手挂同一扩展或在机制面板重复写兼容提示。
 
 ## 6. 验证
 

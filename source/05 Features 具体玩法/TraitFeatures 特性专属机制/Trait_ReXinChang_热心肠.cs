@@ -35,7 +35,7 @@ namespace QING_Traits
         /// 判定"已结交"的好感度阈值
         /// RimWorld 中好感度范围 -100 ~ 100，80 以上视为深厚友谊
         /// </summary>
-        private const int FriendOpinionThreshold = 80;
+        internal const int FriendOpinionThreshold = 80;
 
         static Trait_ReXinChang()
         {

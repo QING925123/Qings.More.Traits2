@@ -161,7 +161,7 @@ namespace QING_Traits
             }
 
             // 只在名称列显示特性介绍
-            TooltipHandler.TipRegion(nameRect, row.Tooltip);
+            TraitMechanismHover.Selection(nameRect, row.Def, row.Data, row.Tooltip);
 
             // 1.5 标签按钮：点开给这个特性勾选玩家自定义标签
             //     图标用原版铅笔（TexButton.Rename），1.7 仍存在（qing17 核实 0400208E:F）。

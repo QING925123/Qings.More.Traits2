@@ -1,0 +1,9 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!-- 1.7 中文来源 MoreTraits/1.7/Defs/ThoughtDefs/QING_Soulforger.xml -->
+
+	<!-- EN: 兵器的低语 -->
+	<QING_SoulWhisper.stages.0.label>whispering weapon</QING_SoulWhisper.stages.0.label>
+	<!-- EN: 我能听见手中兵器的声音。 -->
+	<QING_SoulWhisper.stages.0.description>I can hear the voice of the weapon in my hand.</QING_SoulWhisper.stages.0.description>
+</LanguageData>

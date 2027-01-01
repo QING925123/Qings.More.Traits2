@@ -1,0 +1,7 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<!-- 地形相关翻译（供地形条件检测器等机制共用） -->
+<LanguageData>
+	<!-- 水域深度检测模式名称（PawnTerrainChecker） -->
+	<QING_Terrain_ShallowWater>浅水地形检测</QING_Terrain_ShallowWater>
+	<QING_Terrain_DeepWater>深水地形检测</QING_Terrain_DeepWater>
+</LanguageData>

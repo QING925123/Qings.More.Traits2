@@ -7,12 +7,12 @@ using Verse;
 namespace QING_Traits
 {
     /// <summary>
-    /// 作者笔记设置页面模块
+    /// 关于模组设置页面模块
     /// </summary>
     public partial class Qing_Mod
     {
         /// <summary>
-        /// 作者笔记缓存
+        /// 关于模组缓存
         /// </summary>
         private List<MarkdownLine> cachedAuthorNote;
         /// <summary>
@@ -21,11 +21,21 @@ namespace QING_Traits
         private string lastLoadedLanguage;
 
         /// <summary>
-        /// 绘制作者笔记设置页面
+        /// 绘制关于模组设置页面
         /// </summary>
         /// <param name="inRect">绘制区域</param>
         private void DoAuthorNoteSettings(Rect inRect)
         {
+            Rect button = new(inRect.x, inRect.y, inRect.width, QingTheme.RowH);
+            if (QingUIControls.Button(button, "QING_Settings_OpenManual".Translate(), primary: true)
+                && Find.WindowStack.WindowOfType<Window_GlossaryBook>() == null)
+            {
+                Find.WindowStack.Add(new Window_GlossaryBook());
+            }
+
+            inRect.yMin = button.yMax + QingTheme.GapS;
+            if (inRect.height <= 0f) return;
+
             if (cachedAuthorNote == null || lastLoadedLanguage != LanguageDatabase.activeLanguage.folderName)
             {
                 LoadAuthorNote();
@@ -38,7 +48,7 @@ namespace QING_Traits
         }
 
         /// <summary>
-        /// 加载作者笔记
+        /// 加载关于模组
         /// </summary>
         private void LoadAuthorNote()
         {
@@ -47,13 +57,12 @@ namespace QING_Traits
                 string langFolder = LanguageDatabase.activeLanguage.folderName;
                 string modRoot = LoadedModManager.GetMod<Qing_Mod>().Content.RootDir;
 
-                // 路径优先级：
-                // 1. Languages/[Lang]/About/AuthorNote.md
-                // 2. About/AuthorNote.md
-                string path = Path.Combine(modRoot, "Languages", langFolder, "About", "AuthorNote.md");
+                // 未翻译的语言回退到新版中文页，根目录的旧说明留给 1.6。
+                string languages = Path.Combine(modRoot, "1.7", "Languages");
+                string path = Path.Combine(languages, langFolder, "About", "AuthorNote.md");
                 if (!File.Exists(path))
                 {
-                    path = Path.Combine(modRoot, "About", "AuthorNote.md");
+                    path = Path.Combine(languages, "ChineseSimplified (简体中文)", "About", "AuthorNote.md");
                 }
 
                 if (File.Exists(path))

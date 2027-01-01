@@ -1,0 +1,20 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<!-- MoreTraits/1.7/Defs/TraitDefs/Biotech/SR.xml -->
+	<!-- EN: 超载核心 -->
+	<QING_CZHX.degreeDatas.0.label>Overclocked Core</QING_CZHX.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}的机械体控制界面上总闪着一排红灯。为了让手头这几台机械体干得更快，{PAWN_pronoun}几乎用光了带宽。有人问过还能不能再接一台，{PAWN_nameDef}指了指屏幕上仅剩的那盏绿灯：“那是电源。” -->
+	<QING_CZHX.degreeDatas.0.description>A row of red lights blinks on {PAWN_nameDef}’s mech control panel. Driving a handful of mechs this hard takes nearly all the available bandwidth. Once, someone asked about connecting one more. {PAWN_nameDef} pointed to the last green light. “That’s the power light.”</QING_CZHX.degreeDatas.0.description>
+	<!-- EN: 使一台机械体超频，结束时对其造成重创。 -->
+	<QING_CZHX.modExtensions.1.skillDescription>Overclocks a mechanoid, dealing severe damage to it when the effect ends.</QING_CZHX.modExtensions.1.skillDescription>
+	<!-- EN: 破袭者 -->
+	<QING_PXZ.degreeDatas.0.label>Breacher</QING_PXZ.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}精通战场破拆战术，{PAWN_possessive}破门锤的每一次撞击都精准落在门轴最脆弱处。当常规部队还在布置炸药时，{PAWN_pronoun}已带着震撼弹突入室内——这种经过无数实战检验的暴力破门技术，让{PAWN_nameDef}成为攻坚行动中的王牌突击手。 -->
+	<QING_PXZ.degreeDatas.0.description>{PAWN_nameDef} knows how to get through a door. Every blow of {PAWN_possessive} battering ram lands squarely on the weakest hinge. While the regulars are still setting charges, {PAWN_pronoun} is already through the door on the heels of a flashbang. After countless assaults, everyone wants {PAWN_nameDef} in the lead.</QING_PXZ.degreeDatas.0.description>
+	<!-- EN: 近战「命中」敌人时，使其失血程度增加5个百分点（对同一目标冷却{hitCooldown|10}秒）。 -->
+	<QING_PXZ.modExtensions.1.description>「Hit」 Melee hits on enemies increase blood loss by 5 percentage points. Cooldown of {hitCooldown|10} seconds per target.</QING_PXZ.modExtensions.1.description>
+	<!-- EN: 命中 -->
+	<QING_PXZ.modExtensions.1.keywords.0.label>Hits</QING_PXZ.modExtensions.1.keywords.0.label>
+	<!-- EN: 「命中」 -->
+	<QING_PXZ.modExtensions.1.keywords.0.heading>"Hits"</QING_PXZ.modExtensions.1.keywords.0.heading>
+</LanguageData>

@@ -53,7 +53,9 @@ namespace QING_Traits
                 if (PerfMonitor.Enabled) PerfMonitor.Add(PerfCounter.ShieldMapSkipped);
                 return;
             }
+            CrystalFx.Begin();
             DrawMap(___map);
+            CrystalFx.End();
         }
 
         private static void DrawMap(Map map)
@@ -249,9 +251,16 @@ namespace QING_Traits
             float energyPercentage;
             using (PerfMonitor.Measure(PerfModule.ShieldEnergy))
                 energyPercentage = shield.RenderEnergyPercentage(props, tick);
+            if (props.useCrystalShader && CrystalFx.TryQueue(shield, drawLoc, tick, energyPercentage, props.shieldGraphicPath))
+                return;
+            RenderOriginal(props.shieldGraphicPath, drawLoc, tick, energyPercentage);
+        }
+
+        internal static void RenderOriginal(string path, Vector3 drawLoc, int tick, float energyPercentage)
+        {
             Material shieldMat;
             using (PerfMonitor.Measure(PerfModule.ShieldMaterial))
-                shieldMat = GetShieldMaterial(props.shieldGraphicPath, energyPercentage);
+                shieldMat = GetShieldMaterial(path, energyPercentage);
             if (shieldMat == null)
             {
                 PerfMonitor.Add(PerfCounter.ShieldGraphic);

@@ -110,6 +110,9 @@ namespace QING_Traits
         public bool ShowDeathFx = true;
         public bool ShowActiveFx = true;
         public bool ShowAllFx = true;
+        public bool AdvancedFx = true;
+        public bool CustomShaderFx; // 默认沿用原有护盾贴图，按需启用 1.7 着色器。
+        public int FxQuality = 1; // 低、标准、高、极致。与特效总开关和单项选择分别保存。
         public bool EnableSkillAudio = true;
         public int SkillAudioVolume = 100;
         public int SkillChargeVolume = 80;
@@ -150,6 +153,9 @@ namespace QING_Traits
         public bool ShowSkillForgetRate = true;                // 是否显示技能遗忘速度 (默认开启)
         public bool showTraitSortButton = true;                // 是否显示角色界面特性排序按钮 (默认开启)
         public TraitSortMode traitSortMode = TraitSortMode.None; // 特性排序模式（不排序/等级由高到低/等级由低到高）
+        public bool ExpandTraitMechanisms;
+        public bool PinTraitMechanismsByDefault;
+        public float MechanismDelay = 0.45f;
         public bool ShowTraitCompatTags = true;                // 是否显示「解锁于：DLC/联动Mod」标签 (默认开启)
 
         /// <summary>
@@ -181,6 +187,7 @@ namespace QING_Traits
         /// 由 视觉特效页「UI 显示设置」里的开关写入，每帧同步到 QingUIAnim.Enabled。
         /// </summary>
         public bool EnableUIAnimations = false;
+        public bool ShowBioChamberOccupants = true;
 
         /// <summary>
         /// 进入游戏后若存在未读公告，是否自动弹出公告板（默认开启）。

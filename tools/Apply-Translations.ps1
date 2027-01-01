@@ -28,7 +28,7 @@
     TSV 文件路径（必填）。相对路径按项目根解析。
 
 .PARAMETER DefInjectedDir
-    DefInjected 根目录。默认 <项目根>\MoreTraits\1.6\Languages\English\DefInjected。
+    DefInjected 根目录。默认 <项目根>\MoreTraits\1.7\Languages\English\DefInjected。
 
 .PARAMETER BackupDir
     备份目录。默认 <项目根>\已归档\04_翻译与语言备份\Languages_翻译重构\回填前备份。
@@ -37,10 +37,10 @@
     只报告将要发生的改动，不写盘、不备份。
 
 .EXAMPLE
-    pwsh -File .\tools\Apply-Translations.ps1 -TranslationFile .\tools\Translations\Qing_Traits_B.tsv
+    powershell -NoProfile -File .\tools\Apply-Translations.ps1 -TranslationFile .\tools\Translations\Qing_Traits_B.tsv
 
 .EXAMPLE
-    pwsh -File .\tools\Apply-Translations.ps1 -TranslationFile .\tools\Translations\Qing_Traits_B.tsv -WhatIf
+    powershell -NoProfile -File .\tools\Apply-Translations.ps1 -TranslationFile .\tools\Translations\Qing_Traits_B.tsv -WhatIf
 #>
 [CmdletBinding()]
 param(
@@ -60,7 +60,7 @@ $ErrorActionPreference = 'Stop'
 # ---- 路径：一律以脚本所在目录推导项目根，不受当前工作目录影响 ----
 $projectRoot = Split-Path -Parent $PSScriptRoot
 if ([string]::IsNullOrWhiteSpace($DefInjectedDir)) {
-    $DefInjectedDir = Join-Path $projectRoot 'MoreTraits\1.6\Languages\English\DefInjected'
+    $DefInjectedDir = Join-Path $projectRoot 'MoreTraits\1.7\Languages\English\DefInjected'
 }
 if ([string]::IsNullOrWhiteSpace($BackupDir)) {
     $BackupDir = Join-Path $projectRoot '已归档\04_翻译与语言备份\Languages_翻译重构\回填前备份'

@@ -5,6 +5,8 @@ description: 维护本项目 C#。选择特性工作器、补丁或共享框架�
 
 # 工程维护
 
+批量计算和热路径按 [性能与并行](../waylith-development/references/performance.md) 核对数值快照、回写顺序、分配与生命周期。界面缓存另查 [排版与输入](../waylith-development/references/interface.md)。
+
 先查当前行为、所有调用者和相似实现，再确定最小可维护方案。比较方案时说明对正常玩法、已有存档和未来扩展的影响。发现多处重复缺陷时提出共同修复方案，区分本次修复与需要另行批准的迁移。
 
 ## 选择落点

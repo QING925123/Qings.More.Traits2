@@ -1,0 +1,20 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<!-- MoreTraits/1.7/Defs/TraitDefs/Odyssey/B.xml -->
+	<!-- EN: 重力过敏 -->
+	<QING_ZLGM.degreeDatas.0.label>Gravity Sickness</QING_ZLGM.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}曾经生活在轨道空间站上。长期的太空生活让{PAWN_pronoun}在地表时总是浑身不对劲。但一旦进入轨道，在微重力的拥抱中，{PAWN_possessive}身体便舒展开来，动作流畅得如同太空本身。 -->
+	<QING_ZLGM.degreeDatas.0.description>{PAWN_nameDef} spent years aboard an orbital station. Now, down on the surface, {PAWN_pronoun} never feels quite right. Back in the gentle pull of microgravity, {PAWN_possessive} body relaxes and every movement flows into the next.</QING_ZLGM.degreeDatas.0.description>
+	<!-- EN: 逐星 -->
+	<QING_ZLGM.modExtensions.1.keywords.0.label>Star-Chaser</QING_ZLGM.modExtensions.1.keywords.0.label>
+	<!-- EN: 「逐星」 -->
+	<QING_ZLGM.modExtensions.1.keywords.0.heading>"Star-Chaser"</QING_ZLGM.modExtensions.1.keywords.0.heading>
+	<!-- EN: 空竿狂 -->
+	<QING_KGK.degreeDatas.0.label>Hooked on Catching Nothing</QING_KGK.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}热衷于钓鱼，但{PAWN_pronoun}并不熟知各种鱼类的习性，无法准确判断最佳的下钩时机和地点。所以即便热情高涨也很难钓上来正经的渔获。 -->
+	<QING_KGK.degreeDatas.0.description>{PAWN_nameDef} loves fishing. Unfortunately, knowing when and where to cast takes some understanding of fish. For all {PAWN_possessive} enthusiasm, {PAWN_pronoun} rarely lands a decent catch.</QING_KGK.degreeDatas.0.description>
+	<!-- EN: 耀斑导体 -->
+	<QING_YBDT.degreeDatas.0.label>Flare Conductor</QING_YBDT.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}的神经系统像一根没接地的天线，专门接收恒星最暴躁的那部分信号。只要{PAWN_pronoun}在殖民地上，太阳就仿佛被激怒了一样，耀斑一场接一场。或许没能直接影响天体运行，只是能够在局部范围内使电离信号更加敏感。 -->
+	<QING_YBDT.degreeDatas.0.description>{PAWN_nameDef}'s nervous system is an ungrounded antenna tuned to the worst of the sun's temper. As long as {PAWN_pronoun} is in the colony, the sun seems furious, throwing off one flare after another. Perhaps the star itself is fine and it's just the local ionosphere that's grown more sensitive.</QING_YBDT.degreeDatas.0.description>
+</LanguageData>

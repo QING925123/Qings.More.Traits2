@@ -1,0 +1,219 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!--=============================================================== 特性/心情/组件 / Traits/Moods/Components ==========================================================-->
+	
+	<!-- 血淬锻造 / Bloodforge -->
+	<QING_Bloodforge_Progress>Bloodforge Progress: {0}/{1}</QING_Bloodforge_Progress>
+	<QING_Bloodforge_NoWeapon>{0} has no primary weapon equipped</QING_Bloodforge_NoWeapon>
+	<QING_Bloodforge_CannotImprove>{0}'s weapon quality cannot be improved</QING_Bloodforge_CannotImprove>
+	<QING_Bloodforge_MaxQuality>{0}'s weapon has already reached maximum quality ({1})</QING_Bloodforge_MaxQuality>
+	<QING_Bloodforge_Success>Bloodforging raised the quality of {0}’s {1} to {2}!</QING_Bloodforge_Success>
+	
+	<!-- 随机特性奖励 / Random trait reward（TraitRandom，死境循环等场景共用） -->
+	<QING_RewardMessage_TraitRandom_Gained>{0} randomly gained a new trait: {1}</QING_RewardMessage_TraitRandom_Gained>
+	<QING_RewardMessage_TraitRandom_GainedWithDegree>{0} randomly gained a new trait: {1} (Level {2})</QING_RewardMessage_TraitRandom_GainedWithDegree>
+	<QING_RewardMessage_TraitRandom_None>No new traits are available to {0}</QING_RewardMessage_TraitRandom_None>
+	
+	<!-- 赏金猎人 / Bounty Hunter -->
+	<QING.BountyHunter.RewardMessage>Bounty Hunter — {0} earned 50 silver for the kill</QING.BountyHunter.RewardMessage>
+	<QING.BountyHunter.ErrorLog>Bounty Hunter trait error: {0}</QING.BountyHunter.ErrorLog>
+	
+	<!-- 晶化护盾 / Crystal Shield -->
+	<QING_CrystalShield.EnergyConsumed>Crystal points spent: {0}</QING_CrystalShield.EnergyConsumed>
+	<QING_CrystalShield.ShieldBrokenHealed>Crystal shield shattered - All wounds healed</QING_CrystalShield.ShieldBrokenHealed>
+	<QING_CrystalShield.TipString>Crystal Shield: {0}/{1}</QING_CrystalShield.TipString>
+	<QING_CrystalShield.RemainingTime>Time remaining: {0} hours</QING_CrystalShield.RemainingTime>
+	<QING_CrystalShield.HealOnZero>When crystal points reach zero, the shield heals all wounds</QING_CrystalShield.HealOnZero>
+	<QING_CrystalShield_Status>Crystal points: {0}/{1}</QING_CrystalShield_Status>
+	
+	<!-- 技术融合 / Technical Fusion -->
+	<QING.TechnicalFusion.EMPImmunity>Technological Fusion: Electromagnetic pulse (EMP) blocked</QING.TechnicalFusion.EMPImmunity>
+	<QING.TechnicalFusion.EMPImmuneTooltip>Technological Fusion: Immune to electromagnetic pulses (EMP)</QING.TechnicalFusion.EMPImmuneTooltip>
+	
+	<!-- 数字幽灵 / Digital Ghost -->
+	<QING_DigitalGhost_EfficiencyTooltipWithLimit>Digital Resonance: +{0}% efficiency (from {1} bionic implants, current efficiency: {0}/40%)</QING_DigitalGhost_EfficiencyTooltipWithLimit>
+	<QING_DigitalGhost_FallbackTooltip>Digital Resonance: +{0}% efficiency (from {1} bionic implants, current efficiency: {0}/40%)</QING_DigitalGhost_FallbackTooltip>
+	
+	<!-- 污骸血脉 / Tainted Bloodline -->
+	<QING.WuHaiXueMai.KillHealMessage>After {0} killed {1}, neural feedback from Waste-Blooded restored 2% food and rest</QING.WuHaiXueMai.KillHealMessage>
+	<QING.WuHaiXueMai.DirectKillHeal>After {0} killed {1}, neural feedback from Waste-Blooded restored 2% food and rest</QING.WuHaiXueMai.DirectKillHeal>
+	<QING.WuHaiXueMai.InspectString>Waste-Blooded: Killing enemies restores {0} food and rest</QING.WuHaiXueMai.InspectString>
+	
+	<!-- 幽影猎手 / Shadow Hunter -->
+	<QING_YYLS.ShadowStateActivated>{0} blends into the darkness, activating Lurking Shadow</QING_YYLS.ShadowStateActivated>
+	<QING_YYLS.ShadowStateDeactivated>{0} steps out of the darkness and Lurking Shadow fades</QING_YYLS.ShadowStateDeactivated>
+	<QING_YYLS.ShadowStateExplanation>Lurking Shadow (deep darkness): Ranged cooldown -30%</QING_YYLS.ShadowStateExplanation>
+	
+	<!-- 奴隶主 / Slave Master -->
+	<QING.SlaveMasterDominance.Display>Level {0}/{1}</QING.SlaveMasterDominance.Display>
+	<QING.SlaveMasterDominance.Tip>Current Level: {0}\n- Slave Masters: {1}\n- Current Bonus: +{2}% Global Work Speed
+    </QING.SlaveMasterDominance.Tip>
+	
+	<!-- 典狱长 / Warden -->
+	<TortureInterrogation.Success>Torture broke {0}’s unwavering loyalty. You can now try to recruit them.</TortureInterrogation.Success>
+	<TortureInterrogation.NotWontRecruit>This prisoner lacks unwavering loyalty. Torture is unnecessary.</TortureInterrogation.NotWontRecruit>
+	<TortureInterrogation.MustBePrisoner>Target must be a prisoner</TortureInterrogation.MustBePrisoner>
+	<TortureInterrogation.NoWontRecruit>Prisoner lacks unwavering loyalty</TortureInterrogation.NoWontRecruit>
+	<TortureInterrogation.ClearWontRecruit>Remove Unwavering Loyalty</TortureInterrogation.ClearWontRecruit>
+	
+	<!-- 极限超频 / Limit Overclock -->
+	<HediffExplodeOnEnd_LogMessage>{0}’s Extreme Overclocking ended, dealing {1} points of {2} damage</HediffExplodeOnEnd_LogMessage>
+	<HediffExplodeOnEnd_DestroyedMessage>{0} was destroyed by an overclocking overload</HediffExplodeOnEnd_DestroyedMessage>
+	<HediffExplodeOnEnd_Tip>This mechanoid will be destroyed when the effect ends</HediffExplodeOnEnd_Tip>
+	<HediffExplodeOnEnd_TipWarning>Time until destruction: {0}</HediffExplodeOnEnd_TipWarning>
+	<HediffExplodeOnEnd_Description>Deals fatal damage when overclocking ends</HediffExplodeOnEnd_Description>
+	<HediffExplodeOnEndWarning>Warning: Overclocking is about to end</HediffExplodeOnEndWarning>
+	
+	<!-- 泰坦之力 / Titan's Strength -->
+	<QING_TitanStrength_Description>Current load: {0} kg. Increased to level {1}/4</QING_TitanStrength_Description>
+	<QING_TitanStrength_Level>Level</QING_TitanStrength_Level>
+	<QING_TitanStrength_Mass>Current load</QING_TitanStrength_Mass>
+	
+	<!-- 巧夺天工 / Peerless Craftsmanship -->
+	<QING_QDTG_LegendaryCrafted>Hands to Rival Heaven: {0} crafted a legendary item!</QING_QDTG_LegendaryCrafted>
+	
+	<!-- 鸿图华构 / Grand Design -->
+	<QING_HTHG_LegendaryConstructed>Architect of Wonders: {0} built a legendary {1}!</QING_HTHG_LegendaryConstructed>
+	
+	<!-- 盗窃癖 / Kleptomaniac -->
+	<QING_DQP_TheftMessage>A bout of kleptomania led {0} to steal {1} silver from the colony</QING_DQP_TheftMessage>
+
+	
+	<!-- 通用生产组件 / General Production Component -->
+	<QING.Production.ProductionMessage>{0} produced {1} x{2}</QING.Production.ProductionMessage>
+	<QING.Production.HonorRewardMessage>{0} earned {1} honor with the Empire</QING.Production.HonorRewardMessage>
+	<QING.Production.Tooltip>Produces {0} x{1} in {3} days (Interval: {2} days)</QING.Production.Tooltip>
+	<QING.Production.TooltipHonor>Gains {0} honor with the Empire in {2} days (interval: {1} days)</QING.Production.TooltipHonor>
+	<QING.Production.ErrorLog>General Production Component Error: {0}</QING.Production.ErrorLog>
+	<QING.Production.TooltipRandomMode>Random Production Mode</QING.Production.TooltipRandomMode>
+	<QING.Production.TooltipRemainingTime>Time remaining: {0} days</QING.Production.TooltipRemainingTime>
+	<QING.Production.TooltipPossibleProducts>Possible products:</QING.Production.TooltipPossibleProducts>
+	<QING.Production.TooltipWeight>Weight: {0}</QING.Production.TooltipWeight>
+	<QING.Production.HonorPointsLabel>Empire Honor</QING.Production.HonorPointsLabel>
+	
+	<!-- 粗手粗脚特性 / All Thumbs Trait -->
+	<QING.CSCJ.RepairFailReturnMaterial>Heavy-Handed: {0} failed the repair and recovered {1} units of material</QING.CSCJ.RepairFailReturnMaterial>
+	<QING.CSCJ.RepairFailReturnMaterialCount>Materials returned: {0}</QING.CSCJ.RepairFailReturnMaterialCount>
+	
+	<!-- 护盾系统翻译 / Shield System Translations -->
+	<QING_Shield_Status>Shield Status</QING_Shield_Status>
+	<QING_Shield_Energy>Shield Energy: {0}/{1}</QING_Shield_Energy>
+	<QING_Shield_RechargeRate>Recharge Rate: {0}/sec</QING_Shield_RechargeRate>
+	<QING_Shield_Details>Shield Details</QING_Shield_Details>
+	<QING_Shield_Individual>Shield {0}:</QING_Shield_Individual>
+	<QING_Shield_AbsorbFactor>Damage Absorption Factor: {0}</QING_Shield_AbsorbFactor>
+	<QING_Shield_RechargeCooldown>Recharge delay after a hit: {0}s</QING_Shield_RechargeCooldown>
+	<QING_Shield_BrokenCooldown>Cooldown after breaking: {0}s</QING_Shield_BrokenCooldown>
+	<QING_Shield_ResourceConsumptionSpeed>{0} consumption: {1}/sec</QING_Shield_ResourceConsumptionSpeed>
+	<QING_Shield_CurrentResourceValue>Current {0}: {1}</QING_Shield_CurrentResourceValue>
+	<QING_Shield_Cooldown>Shield cooling down...</QING_Shield_Cooldown>
+	
+	<!-- 资源类型翻译 / Resource Type Translations -->
+	<QING_ResourceType_Food>Food</QING_ResourceType_Food>
+	<QING_ResourceType_Rest>Rest</QING_ResourceType_Rest>
+	<QING_ResourceType_Comfort>Comfort</QING_ResourceType_Comfort>
+	<QING_ResourceType_Outdoors>Outdoors</QING_ResourceType_Outdoors>
+	<QING_ResourceType_Indoors>Indoors</QING_ResourceType_Indoors>
+	<QING_ResourceType_Joy>Recreation</QING_ResourceType_Joy>
+	<QING_ResourceType_Beauty>Beauty</QING_ResourceType_Beauty>
+	
+	<!-- 洞察 / Insight -->
+	<QING_T_DC_MetalhorrorDetected>{0} suspects {1} has a metalhorror infection</QING_T_DC_MetalhorrorDetected>
+	
+	<!-- 灵体捕手 / Spirit Catcher -->
+	<QING_LTBS_ImmuneMessage>Spirit Catcher protected {0} from metalhorror implantation!</QING_LTBS_ImmuneMessage>
+	
+	<!-- 自动修复 / Auto Repair -->
+	<QING_AutoRepair.Label>Auto Repair</QING_AutoRepair.Label>
+	<QING_AutoRepair.RepairWeapons>Repair Weapons</QING_AutoRepair.RepairWeapons>
+	<QING_AutoRepair.RepairApparel>Repair Apparel</QING_AutoRepair.RepairApparel>
+	<QING_AutoRepair.RepairPerDay>Daily Repair Allowance</QING_AutoRepair.RepairPerDay>
+	<QING_AutoRepair.RepairedToday>Repaired Today</QING_AutoRepair.RepairedToday>
+	<QING_Yes>Yes</QING_Yes>
+	<QING_No>No</QING_No>
+	
+	<!-- 酸蚀伤害类型 / Acid Damage Type -> 已迁移至 DefInjected/DamageDefs/QING_DamageDefs.xml -->
+	
+	<!-- 精神力恢复组件 / Psychic Energy Regen Component -->
+	<QING_PsychicRegen_RegenInterval>Regeneration interval: {0}s</QING_PsychicRegen_RegenInterval>
+	<QING_PsychicRegen_RegenAmount>Regeneration per interval: {0}%</QING_PsychicRegen_RegenAmount>
+	<QING_PsychicRegen_RegenCondition_BelowThreshold>Regenerates when psyfocus is below {0}%</QING_PsychicRegen_RegenCondition_BelowThreshold>
+	<QING_PsychicRegen_RegenCondition_Always>Regeneration: Always active</QING_PsychicRegen_RegenCondition_Always>
+	
+	<!-- 简化医疗组件 / Simplified Healing Component -->
+	<QING_SimpleHealing.HealWoundsTip>Wound healing: reduces wound severity by about {1}% every {0}</QING_SimpleHealing.HealWoundsTip>
+	<QING_SimpleHealing.SequentialHealing>→ Sequential healing (heals one wound at a time)</QING_SimpleHealing.SequentialHealing>
+	<QING_SimpleHealing.TendWoundsTip>Automatic wound tending: {0}% tend quality</QING_SimpleHealing.TendWoundsTip>
+	<QING_SimpleHealing.TendOnDamageTip>Immediate tending on injury: {0}% tend quality</QING_SimpleHealing.TendOnDamageTip>
+	<QING_SimpleHealing.RegrowPartsTip>Body Part Regeneration: Attempts to regrow a missing body part every {0}</QING_SimpleHealing.RegrowPartsTip>
+	<QING_SimpleHealing.MinSeverityThreshold>Treatment Threshold: Only treats wounds with severity above {0}%</QING_SimpleHealing.MinSeverityThreshold>
+	
+	<!-- 复活后特性恢复 / Trait Restoration After Resurrection -->
+	<QING_Message_ResurrectRestored>{0} has been resurrected. {1}'s trait effects have been reactivated.</QING_Message_ResurrectRestored>
+	
+	<!-- 赋予健康状态组件 / Give Hediff Component -->
+	<QING_GiveHediff_Title>Apply Health Condition</QING_GiveHediff_Title>
+	<QING_GiveHediff_Config>{0}: Applied every {1}, {2} remaining</QING_GiveHediff_Config>
+	<QING_GiveHediff_Duration>Duration: {0}</QING_GiveHediff_Duration>
+	<QING_GiveHediff_Duration_Permanent>Duration: Permanent</QING_GiveHediff_Duration_Permanent>
+	<QING_GiveHediff_RandomGroup>Random Selection Group: Triggers every {0}, {1} remaining</QING_GiveHediff_RandomGroup>
+	<QING_GiveHediff_RandomOption>  {0} (Probability: {1}%)</QING_GiveHediff_RandomOption>
+	<!-- 灵感触发相关翻译 / Inspiration Trigger Translations -->
+	<QING_GiveHediff_InspirationConfig>{0}: Triggered every {1}, {2} remaining (Chance: {3}%)</QING_GiveHediff_InspirationConfig>
+	<QING_GiveHediff_RandomInspirationOption>  {0} (Remaining: {1}, Group Probability: {2}%, Trigger Chance: {3}%)</QING_GiveHediff_RandomInspirationOption>
+	
+	<!-- Periodic Effect component translations moved to QING_PeriodicEffect.xml -->
+
+	<!-- 任务进度组件翻译 / Quest Progress Component Translation -->
+	<QING.QuestProgress.CurrentProgress>Current progress: {0}/{1}</QING.QuestProgress.CurrentProgress>
+	<QING.QuestProgress.NeededForNextStage>{0} more quests needed for the next level</QING.QuestProgress.NeededForNextStage>
+
+	<!-- 护盾Gizmo交互翻译 / Shield Gizmo Interaction (Reference: Polarisbloc ShieldBelt_II) -->
+	<QING_Shield_Toggle>Toggle Shield</QING_Shield_Toggle>
+	<QING_Shield_ToggleDesc>Enable or disable the shield system</QING_Shield_ToggleDesc>
+	<QING_Shield_ForceReset>Force Reset Shield</QING_Shield_ForceReset>
+	<QING_Shield_ForceResetDesc>Cooldown remaining: {0}\nTime penalty: {1}\n\nClick to end the cooldown immediately and incur a time penalty</QING_Shield_ForceResetDesc>
+	<QING_Shield_EnabledMsg>{0}'s shield system enabled</QING_Shield_EnabledMsg>
+	<QING_Shield_DisabledMsg>{0}'s shield system disabled</QING_Shield_DisabledMsg>
+	<QING_Shield_ResetMsg>{0} forced a shield reset and incurred a penalty</QING_Shield_ResetMsg>
+
+	<!-- Shield Break Effect Translations (v3.0 new) -->
+	<QING_Shield_BreakEffects>Break Effects</QING_Shield_BreakEffects>
+	<!-- Reward type labels unified in QING_RewardLabels.xml -->
+
+	
+	<!-- 病娇 (BJ) / Yandere -->
+	<!-- Health status label shown on obsession target -->
+	<QING_BJ.ObsessionLabel>Object of {0}’s obsession</QING_BJ.ObsessionLabel>
+	<!-- Message when ability is locked due to existing obsession -->
+	<QING_BJ.ObsessionAbilityLocked>{0} cannot use this ability again while the object of their obsession, {1}, is still alive.</QING_BJ.ObsessionAbilityLocked>
+	<!-- Message when trying to target self -->
+	<QING_BJ.TargetSelf>You cannot choose yourself as the object of your obsession.</QING_BJ.TargetSelf>
+	<!-- Message when target is already obsessed -->
+	<QING_BJ.TargetAlreadyObsessed>{1} is already the object of an obsession.</QING_BJ.TargetAlreadyObsessed>
+	<!-- Message when target is invalid (null/dead/destroyed) -->
+	<QING_BJ.TargetInvalid>Invalid target for an obsession.</QING_BJ.TargetInvalid>
+	<!-- Notification when obsession target dies -->
+	<QING_BJ.ObsessionTargetDied>{1}, the object of {0}’s obsession, has died.</QING_BJ.ObsessionTargetDied>
+	<!-- Notification when duplicate obsessions are cleaned up -->
+	<QING_BJ.ObsessionDuplicatesRemoved>{0} had multiple obsessions. The extras were removed automatically.</QING_BJ.ObsessionDuplicatesRemoved>
+	<!-- Message when obsession is successfully applied -->
+	<QING_BJ.ObsessionApplied>{0} has marked {1} as their obsession.</QING_BJ.ObsessionApplied>
+
+	
+	<!-- Yandere breakdown message -->
+	<QING_BJ.YandereBreakdown>{0} suffered a mental break over {1}’s death!</QING_BJ.YandereBreakdown>
+	
+	<!-- Yandere protective rage message -->
+	<QING_BJ.ProtectiveRage>{0} flew into a rage when {1} was hurt!</QING_BJ.ProtectiveRage>
+
+	<!-- 缴械者打落武器消息 -->
+	<QING_DisarmedByAttacker>{PAWN_labelShort} disarmed {VICTIM_labelShort}, knocking their {WEAPON_labelShort} to the ground!</QING_DisarmedByAttacker>
+
+	<!-- Wuxinzhe - Ideo conversion message -->
+	<QING_WXZ.ConvertToMajority>{PAWN_nameDef}’s faith wavered again. After observing the beliefs of those nearby, {PAWN_pronoun} quietly adopted the colony’s dominant ideoligion.</QING_WXZ.ConvertToMajority>
+
+	<!-- Jijin Sixiang - Created new ideo message -->
+	<QING_JJSX.CreatedNewIdeo>In the depths of the abyss, {PAWN_nameDef}’s mind shattered! From the fragments, {PAWN_pronoun} forged a new ideoligion and embraced it with fervor.</QING_JJSX.CreatedNewIdeo>
+
+</LanguageData>

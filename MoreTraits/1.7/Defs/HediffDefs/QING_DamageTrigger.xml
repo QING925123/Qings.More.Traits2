@@ -136,7 +136,7 @@
 	<HediffDef>
 		<defName>QING_Hediff_PhaseSegregation</defName>
 		<label>相位偏析</label>
-		<description>一套嵌入皮下的纳米相位场发生器正在待机。当单次承受的伤害超过15点，系统将自动激活修复协议。在此基础上，每额外受到1点伤害“偏析修复”持续时间延长1s。</description>
+		<description>一套嵌入皮下的纳米相位场发生器正在待机。单次受到至少15点伤害时，系统自动启动“偏析修复”。基础持续时间为2秒，此次每受到1点伤害额外延长1秒。冷却30秒。</description>
 		<hediffClass>HediffWithComps</hediffClass>
 		<defaultLabelColor>(0.0, 0.6, 1.0)</defaultLabelColor>
 		<isBad>false</isBad>
@@ -163,7 +163,7 @@
 	<HediffDef>
 		<defName>QING_Hediff_SoulArmor</defName>
 		<label>铸魂甲衣</label>
-		<description>全身的灵能符文构成了一道无形的屏障契约。当承受超过20点的单次伤害时，符文将自行撕裂虚空，召唤血灵护盾。契约之力正在衰减——剩余次数刻在此人的骨骼上，每一次触发都伴随着一根肋骨碎裂的声音。</description>
+		<description>全身的灵能符文构成了一道无形的屏障契约。当承受达到或超过20点的单次伤害时，符文将自行撕裂虚空，召唤血灵护盾。契约之力正在衰减——剩余次数刻在此人的骨骼上，每一次触发都伴随着一根肋骨碎裂的声音。</description>
 		<hediffClass>HediffWithComps</hediffClass>
 		<defaultLabelColor>(0.5, 0.5, 1.0)</defaultLabelColor>
 		<isBad>false</isBad>
@@ -322,7 +322,7 @@
 		<HediffDef>
 			<defName>QING_Hediff_VenomGland</defName>
 			<label>毒腺</label>
-			<description>一个蕴含着特殊毒素的腺体，任何攻击你的敌人都将被逐渐被毒素侵蚀。</description>
+			<description>一个蕴含着特殊毒素的腺体，任何攻击你的敌人都将逐渐被毒素侵蚀。</description>
 			<hediffClass>HediffWithComps</hediffClass>
 			<defaultLabelColor>(0.4, 0.8, 0.2)</defaultLabelColor>
 			<isBad>false</isBad>

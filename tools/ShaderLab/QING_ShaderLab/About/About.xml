@@ -1,0 +1,7 @@
+<ModMetaData>
+  <name>QING Shader Lab</name>
+  <author>青茗</author>
+  <packageId>Qing.ShaderLab</packageId>
+  <supportedVersions><li>1.7</li></supportedVersions>
+  <description>Local diagnostic scene only. Requires explicit lab launch arguments.</description>
+</ModMetaData>

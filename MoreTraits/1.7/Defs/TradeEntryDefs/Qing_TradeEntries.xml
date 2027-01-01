@@ -160,7 +160,7 @@
  <!-- ======================== 稀有物品 ======================== -->
   <QING_Traits.QING_TradeEntryDef>
     <defName>QING_Trade_ArchiteCapsule</defName>
-    <label>兑换超凡基因胶囊</label>
+    <label>兑换超凡胶囊</label>
     <thingToReceive>ArchiteCapsule</thingToReceive>
     <receiveCount>1</receiveCount>
 	<traitDataCost>56</traitDataCost>
@@ -170,7 +170,7 @@
   
    <QING_Traits.QING_TradeEntryDef>
     <defName>QING_Trade_PsychicAmplifier</defName>
-    <label>兑换启灵神经</label>
+    <label>兑换启灵装置</label>
     <thingToReceive>PsychicAmplifier</thingToReceive>
     <receiveCount>1</receiveCount>
 	<traitDataCost>200</traitDataCost>

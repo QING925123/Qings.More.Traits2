@@ -2,7 +2,7 @@
 <Defs>
 	<!-- 
 
-	总计：356
+	总计：360
 -->
 	<!--============================================================== UR 级别特性 ==============================================================-->
 	<QING_Traits.TraitRaritySystem.TraitRarityListDef>
@@ -89,6 +89,7 @@
 		<defName>QING_RarityList_SR</defName>
 		<rarity>SR</rarity>
 		<traitDefNames>
+			<li>QING_TXJ</li>
 			<li>QING_JJLS</li>
 			<li>QING_AJ</li>
 			<li>QING_MQRC</li>
@@ -144,6 +145,7 @@
 			<li>QING_ZDZ</li>
 			<li MayRequire="Ludeon.RimWorld.Royalty">QING_LNDX</li>
 			<li MayRequire="Ludeon.RimWorld.Royalty">QING_XLCM</li>
+			<li MayRequire="Ludeon.RimWorld.Royalty">QING_ZHS</li>
 			<li MayRequire="Ludeon.RimWorld.Royalty">QING_XYQY</li>
 			<li MayRequire="Ludeon.RimWorld.Royalty">QING_GZZD</li>
 			<li MayRequire="Ludeon.RimWorld.Royalty">QING_JGGZ</li>
@@ -169,6 +171,7 @@
 		<defName>QING_RarityList_R</defName>
 		<rarity>R</rarity>
 		<traitDefNames>
+			<li>QING_WEZY</li>
 			<li>QING_KXZ</li>
 			<li>QING_HYBM</li>
 			<li>QING_JJYYS</li>
@@ -305,6 +308,7 @@
 			<li>QING_DS</li>
 			<li>QING_YD</li>
 			<li>QING_XSS</li>
+			<li>QING_MN</li>
 			<li>QING_RF</li>
 			<li>QING_KG</li>
 			<li>QING_JZS</li>

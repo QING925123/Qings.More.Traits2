@@ -1,0 +1,23 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- ==================== 层级系统通用文案（公式生成 / 连续曲线模式共用） ==================== -->
+
+  <!-- 公式生成的档位名称：{0} = 档位序号（从 1 开始） -->
+  <QING_LevelStage_Label>{0}层</QING_LevelStage_Label>
+
+  <!-- 连续曲线模式：悬浮提示的标题行 -->
+  <QING_Level_ContinuousHeader>当前效果</QING_Level_ContinuousHeader>
+
+  <!-- 连续曲线模式：每一条属性的当前数值行。{0} = 属性名，{1} = 当前数值 -->
+  <QING_Level_ContinuousLine>{0}：{1}</QING_Level_ContinuousLine>
+
+  <!-- ==================== 层级范例专用文案（QING_LevelStack.xml） ==================== -->
+
+  <!-- 范例三·公式成长：满层触发消息。{0} = 小人名 -->
+  <QING_LevelDemo_FormulaMax>{0} 的战斗感悟登峰造极，公式成长已达满层！</QING_LevelDemo_FormulaMax>
+
+  <!-- 范例四·曲线成长：里程碑触发消息。{0} = 小人名 -->
+  <QING_LevelDemo_CurveMilestone>{0} 的曲线成长突破第 10 层，收益开始放缓。</QING_LevelDemo_CurveMilestone>
+
+</LanguageData>

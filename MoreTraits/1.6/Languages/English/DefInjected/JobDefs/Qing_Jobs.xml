@@ -1,0 +1,19 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!-- 1.7 中文来源 MoreTraits/1.7/Defs/JobDefs/Qing_Jobs.xml -->
+
+	<!-- EN: 正在从 TargetB 提取特性。 -->
+	<QING_TraitExtract.reportString>Extracting a trait from TargetB.</QING_TraitExtract.reportString>
+
+	<!-- EN: 正在向 TargetB 注入特性。 -->
+	<QING_TraitInject.reportString>Injecting a trait into TargetB.</QING_TraitInject.reportString>
+
+	<!-- EN: 正在移除 TargetB 的特性。 -->
+	<QING_TraitRemove.reportString>Removing a trait from TargetB.</QING_TraitRemove.reportString>
+
+	<!-- EN: 正在诱导 TargetB 发生特性突变。 -->
+	<QING_TraitMutate.reportString>Inducing a trait mutation in TargetB.</QING_TraitMutate.reportString>
+
+	<!-- EN: 正在升级 TargetA。 -->
+	<QING_UpgradeIndexGeneBank.reportString>Upgrading TargetA.</QING_UpgradeIndexGeneBank.reportString>
+</LanguageData>

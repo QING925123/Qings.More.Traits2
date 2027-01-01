@@ -23,6 +23,43 @@ public partial class Window_GlossaryBook
     private string? version;
     private string Manual(string key) => Localize("QING_Manual_" + key);
 
+    // 只允许书内唯一标题。先切换页面，再写入目录使用的滚动目标。
+    internal static int MechanismHeading(string? page, string? heading)
+    {
+        if (string.IsNullOrEmpty(page) || string.IsNullOrEmpty(heading)) return -1;
+        BookContentDef.EnsureInitialized();
+        if (BookContentDef.GetPage(page) == null) return -1;
+        var md = BookContentDef.LoadMdContent(page);
+        return string.IsNullOrEmpty(md) ? -1 : FindHeading(MarkdownRenderer.Parse(md), heading);
+    }
+
+    private static int FindHeading(List<MarkdownLine>? lines, string heading)
+    {
+        int found = -1;
+        if (lines != null)
+            for (int i = 0; i < lines.Count; i++)
+                if (lines[i].Type is MarkdownLineType.Header2 or MarkdownLineType.Header3 &&
+                    lines[i].Text.Trim() == heading)
+                {
+                    if (found >= 0) return -1;
+                    found = i;
+                }
+        return found;
+    }
+
+    internal static void OpenMechanism(string page, string heading)
+    {
+        var existing = Find.WindowStack.WindowOfType<Window_GlossaryBook>();
+        var book = existing ?? new Window_GlossaryBook();
+        book.EnsureLocalizationCache();
+        book.EnsurePageCached(page);
+        int index = FindHeading(book.mdCache[page], heading);
+        if (index < 0) return;
+        if (existing == null) Find.WindowStack.Add(book);
+        book.NavigateTo(page);
+        book.jumpLine = index;
+    }
+
     private void NavigateTo(string id) => Visit(id, null);
 
     private void Visit(string id, Selection? trait)
@@ -30,12 +67,15 @@ public partial class Window_GlossaryBook
         if (BookContentDef.GetPage(id) == null) return;
         if (id == currentPageId && selected == trait && query.Length == 0)
         {
+            showIndex = false;
             contentScroll = default;
             Reveal();
             return;
         }
 
-        history.Push(new(currentPageId, contentScroll, browserScroll, selected, query, resultsScroll));
+        history.Push(CurrentLocation());
+        forward.Clear();
+        TurnTo(id, trait);
         query = "";
         currentPageId = id;
         selected = trait;
@@ -46,7 +86,15 @@ public partial class Window_GlossaryBook
     private void GoBack()
     {
         if (query.Length > 0) { query = ""; return; }
-        if (!history.TryPop(out var previous)) return;
+        Travel(history, forward);
+    }
+
+    private Location CurrentLocation() => new(currentPageId, contentScroll, browserScroll, selected, query, resultsScroll);
+    private void Travel(Stack<Location> from, Stack<Location> to)
+    {
+        if (!from.TryPop(out var previous)) return;
+        to.Push(CurrentLocation());
+        TurnTo(previous.Id, previous.Trait);
         currentPageId = previous.Id;
         selected = previous.Trait;
         contentScroll = previous.Scroll;
@@ -90,8 +138,8 @@ public partial class Window_GlossaryBook
 
     private static bool PaperButton(Rect r, string label, bool active = false, bool centered = false)
     {
-        Widgets.DrawBoxSolid(r, active ? QingBookTheme.RowActiveBg :
-            Mouse.IsOver(r) ? QingBookTheme.RowHoverBg : QingBookTheme.PaperBgAlt);
+        Widgets.DrawBoxSolidWithOutline(r, active ? QingBookTheme.RowActiveBg :
+            Mouse.IsOver(r) ? QingBookTheme.RowHoverBg : QingBookTheme.PaperBgAlt, active ? QingBookTheme.Gilding : QingBookTheme.SeparatorIn, 1);
         if (active) Widgets.DrawBoxSolid(new Rect(r.x, r.y, 3f, r.height), QingBookTheme.Gilding);
         Caption(new Rect(r.x + 9f, r.y, r.width - 18f, r.height), label,
             active || centered ? QingBookTheme.TextHeading : QingBookTheme.TextBody, centered);
@@ -103,7 +151,12 @@ public partial class Window_GlossaryBook
     {
         var font = Text.Font;
         Text.Font = GameFont.Small;
-        Widgets.DrawBoxSolidWithOutline(rect, QingBookTheme.PaperBgAlt, QingBookTheme.InkEdge, 1);
+        if (rect.height > 390 && !QingBookTheme.Night && BookArt.Frontier != null && expanded.Count == 0)
+        {
+            float h = Math.Min(rect.width / 3, rect.height * .32f);
+            GUI.DrawTexture(new Rect(rect.x,rect.yMax-h,rect.width,h), BookArt.Frontier, ScaleMode.ScaleToFit);
+            rect.height -= h + 4;
+        }
         var view = rect.ContractedBy(6f);
         if (PaperButton(new Rect(view.x, view.y, view.width, 34f), Manual("Home"), currentPageId == "home"))
             NavigateTo("home");
@@ -165,12 +218,16 @@ public partial class Window_GlossaryBook
     {
         EnsureStatsCached();
         int own = 0;
-        int[] counts = new int[6];
+        int[] counts = distribution;
+        Array.Clear(counts);
+        categories.Clear();
         var pack = LoadedModManager.GetMod<Qing_Mod>().Content;
         foreach (var def in DefDatabase<TraitDef>.AllDefsListForReading)
         {
             if (def.modContentPack != pack || TraitAvailability.IsInternal(def)) continue;
             own += def.degreeDatas.Count;
+            foreach (var key in TraitPool.TraitPoolRegistry.GetTagsFor(def))
+                categories[key] = categories.GetValueOrDefault(key) + 1;
             foreach (var data in def.degreeDatas)
             {
                 var rarity = TraitColorLoader.GetTraitRarityType(def, data.degree);
@@ -178,8 +235,8 @@ public partial class Window_GlossaryBook
                     if (FilterIndexToRarity(i) == rarity) counts[i]++;
             }
         }
-        var breakdown = string.Join("    ", counts.Select((n, i) => $"{GetRarityInfo(FilterIndexToRarity(i)).tag} {n}"));
-        return $"{Manual("Count")}  {cachedTotalDegreeCount}     /     {Manual("Own")}  {own}\n{breakdown}";
+        topTags = categories.OrderByDescending(x => x.Value).Take(5).ToArray();
+        return $"{Manual("Count")}  {cachedTotalDegreeCount}     /     {Manual("Own")}  {own}";
     }
 
     private static readonly string[] shortcuts = ["ch2_byrarity", "ch5_howto", "ch3_glossary", "ch5_qa"];
@@ -195,8 +252,9 @@ public partial class Window_GlossaryBook
         version ??= GetVersion();
         float statsH = Text.CalcHeight(homeStats, width) + 12f;
         float noteH = Text.CalcHeight(Manual("Required"), width) + 10f;
-        float top = home ? 224f : 50f;
-        Widgets.BeginScrollView(view, ref contentScroll, new Rect(0, 0, width, top + statsH + noteH + 200));
+        float top = home ? 192f : 46f;
+        float chartH = 194 + topTags.Length * 28;
+        Widgets.BeginScrollView(view, ref contentScroll, new Rect(0, 0, width, top + chartH + statsH + noteH + 200));
         Text.Font = GameFont.Medium;
         Caption(new Rect(0, 0, width, 40), Manual("Version") + "   " + version, QingBookTheme.TextHeading, true);
         Text.Font = GameFont.Small;
@@ -204,22 +262,28 @@ public partial class Window_GlossaryBook
         {
             float cell = (width - 12) / 2;
             for (int i = 0; i < shortcuts.Length; i++)
-                if (PaperButton(new Rect(i % 2 * (cell + 12), 54 + i / 2 * 66, cell, 58), Manual(shortcuts[i]), centered: true))
+                if (PaperButton(new Rect(i % 2 * (cell + 12), 48 + i / 2 * 52, cell, 46), Manual(shortcuts[i]), centered: true))
                     NavigateTo(shortcuts[i]);
-            if (PaperButton(new Rect(0, 188, width, 30), Manual("start"), centered: true)) NavigateTo("start");
+            if (PaperButton(new Rect(0, 154, width, 30), Manual("start"), centered: true)) NavigateTo("start");
         }
         float y = top;
+        GUI.color = QingBookTheme.TextBody;
         Widgets.Label(new Rect(0, y, width, statsH), homeStats);
+        GUI.color = Color.white;
+        DrawDistribution(width, y + statsH);
+        y += chartH;
         y += statsH;
         Widgets.DrawBoxSolid(new Rect(0, y, width, 1), QingBookTheme.GildingDim);
+        GUI.color = QingBookTheme.TextBody;
         Widgets.Label(new Rect(0, y + 5, width, noteH), Manual("Required"));
+        GUI.color = Color.white;
         y += noteH + 8;
         ReadOnlySpan<bool> active = [ModsConfig.RoyaltyActive, ModsConfig.IdeologyActive, ModsConfig.BiotechActive,
             ModsConfig.AnomalyActive, ModsConfig.OdysseyActive];
         for (int i = 0; i < expansions.Length; i++, y += 35)
         {
             string label = Manual(expansions[i]) + (i == 2 ? "  ·  " + Manual("Core") : "");
-            if (PaperButton(new Rect(0, y, width, 32), label)) NavigateTo(expansions[i]);
+            if (PaperButton(new Rect(0, y, width - 100, 32), label)) NavigateTo(expansions[i]);
             Caption(new Rect(width - 100, y, 100, 32), Manual(active[i] ? "On" : "Off"),
                 active[i] ? QingBookTheme.Gilding : QingBookTheme.TextMuted, true);
         }

@@ -19,8 +19,8 @@ namespace QING_Traits
     [TraitWorkerTick(TickGroup.TickLong)]
     public class TraitWorker_DQP : TraitWorkerBase
     {
-        private const float TheftChancePerDay = 0.03f;
-        private const float TheftPercentage = 0.20f;
+        internal const float TheftChancePerDay = 0.03f;
+        internal const float TheftPercentage = 0.20f;
         private const string TheftMessageKey = "QING_DQP_TheftMessage";
 
         public override void TickLong(Pawn pawn, Trait trait)

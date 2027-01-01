@@ -1,0 +1,9 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!-- 1.7 中文来源 MoreTraits/1.7/Defs/ResearchProjectDefs/QING_Research_Glossary.xml -->
+
+	<!-- EN: 词条研究 -->
+	<QING_EntryResearch.label>Glossary Research</QING_EntryResearch.label>
+	<!-- EN: 由此科技你可以获得一份"青的更多特性说明书"，以便于你了解更全面的模组信息。\n‹color=#00FF00›\n ▲ 获取道具：\n青的更多特性说明书‹/color› -->
+	<QING_EntryResearch.description>Learn how to use the trait catalogue and look up unfamiliar mechanics.\n&lt;color=#00FF00&gt;\n ▲ Item received\nQing's More Traits Manual&lt;/color&gt;</QING_EntryResearch.description>
+</LanguageData>

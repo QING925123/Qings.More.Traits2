@@ -19,6 +19,7 @@ namespace QING_Traits
             internal readonly List<Pawn> Candidates = [];
             internal int Tick = -1;
             internal bool Dirty;
+            internal bool VanillaHostility;
         }
 
         // 事件可能先于下一个游戏刻到达（尤其是暂停时）。仅标脏，不在事件处理期间扫描地图。
@@ -35,7 +36,10 @@ namespace QING_Traits
 
         private static TraitDef reiatsuDef;
 
-        private static List<Pawn> GetCandidates(Map map)
+        private static readonly System.Reflection.MethodInfo hostilityMethod =
+            ((System.Func<Thing, Thing, bool>)GenHostility.HostileTo).Method;
+
+        private static MapIndex GetIndex(Map map)
         {
             using var sample = PerfMonitor.Measure(PerfModule.ReiatsuIndex);
             var index = indices.GetValue(map, static _ => new MapIndex());
@@ -44,7 +48,7 @@ namespace QING_Traits
             if (!index.Dirty && index.Tick >= 0 && tick >= index.Tick && tick - index.Tick < CacheIntervalTicks)
             {
                 PerfMonitor.Add(PerfCounter.ReiatsuHits);
-                return index.Candidates;
+                return index;
             }
 
             var pawns = map.mapPawns.AllPawnsSpawned;
@@ -69,7 +73,10 @@ namespace QING_Traits
             index.Tick = tick;
             if (index.Candidates.Count == 0) emptyMap.Remember(map, tick, MapTraitCache.RosterRevision);
             PerfMonitor.Add(PerfCounter.ReiatsuRebuilds);
-            return index.Candidates;
+            // 随索引刷新检查补丁。其他模组可能实现单向敌对，此时保留原双向检查。
+            index.VanillaHostility = index.Candidates.Count != 0 &&
+                HarmonyLib.Harmony.GetPatchInfo(hostilityMethod) == null;
+            return index;
         }
 
         private static MapTraitCache.EmptyMap emptyMap;
@@ -87,7 +94,8 @@ namespace QING_Traits
 
             int enemyReiatsuCount = 0;
             int allyReiatsuCount = 0;
-            var candidates = GetCandidates(map);
+            var index = GetIndex(map);
+            var candidates = index.Candidates;
             if (candidates.Count == 0)
             {
                 PerfMonitor.Add(PerfCounter.AbsentTrait);
@@ -103,7 +111,10 @@ namespace QING_Traits
 
                 if (other.HostileTo(p))
                     enemyReiatsuCount++;
-                else if (p.HostileTo(other))
+                // 原版对同阵营普通角色的判定已检查双方的精神状态、捕食、越狱和叛乱。
+                // 只在第一次判定为非敌对后省略对称调用，不缓存结果。异变尸保留方向性。
+                else if ((!index.VanillaHostility || p.Faction == null || p.Faction != other.Faction ||
+                          p.IsShambler || other.IsShambler) && p.HostileTo(other))
                     allyReiatsuCount++;
 
                 // 任一方向达到三层，后续候选不可能改变最终阶段。计入本次检查后提前退出。

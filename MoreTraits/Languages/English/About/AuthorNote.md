@@ -116,8 +116,7 @@ If Qing's More Traits has brought a little joy to your colony, you are welcome t
 
 ***
 
-## **Version Info**
+## **Mod Information**
 
 - **Mod name**: Qing's.More.Traits 2
 - **Author**: "QingMing", "trigger"
-- **Version**: 2.7.1

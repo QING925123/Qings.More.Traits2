@@ -1,0 +1,39 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!-- 1.7 中文来源 MoreTraits/1.7/Defs/TraitDefs/Royalty/N.xml -->
+
+	<!-- EN: 帝国通缉犯（弄臣） -->
+	<QING_DGTJF_NC.degreeDatas.0.label>Imperial Fugitive (Jester)</QING_DGTJF_NC.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}原来在帝国中是一名星系领主的弄臣，但在一次晚宴中激怒了领主，于是被关进了囚牢。{PAWN_nameDef}越狱后，领主下令通缉{PAWN_objective}。把{PAWN_nameDef}交给帝国可以换取丰厚的奖赏。若是收留{PAWN_objective}，帝国也不会察觉。\n\n‹color=#00FF00›【状态】\n - 「羁绊」帝国流亡者‹/color› -->
+	<QING_DGTJF_NC.degreeDatas.0.description>{PAWN_nameDef} served as jester to an Imperial system lord until a joke at a banquet landed {PAWN_objective} in a cell. When {PAWN_pronoun} escaped, the lord put a price on {PAWN_possessive} head. Hand {PAWN_nameDef} over to the Empire for a handsome reward, or take {PAWN_objective} in. The Empire will never know.\n\n&lt;color=#00FF00&gt;【Status】\n - 「Bond」 Imperial Exiles&lt;/color&gt;</QING_DGTJF_NC.degreeDatas.0.description>
+
+	<!-- EN: 帝国通缉犯（军医） -->
+	<QING_DGTJF_JY.degreeDatas.0.label>Imperial Fugitive (Medic)</QING_DGTJF_JY.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}原来在帝国中是一名骑士军医，但在一次治疗中出现了严重的医疗事故，在{PAWN_nameDef}仓皇逃出军中后，{PAWN_nameDef}发现自己被通缉了。把{PAWN_nameDef}交给帝国可以换取丰厚的奖赏。若是收留{PAWN_objective}，帝国也不会察觉。\n\n‹color=#00FF00›【状态】\n - 「羁绊」帝国流亡者‹/color› -->
+	<QING_DGTJF_JY.degreeDatas.0.description>{PAWN_nameDef} served the Empire as a knight and field medic. When a treatment went disastrously wrong, {PAWN_pronoun} fled the army in a panic, only to discover that {PAWN_pronoun} was now a wanted fugitive. Hand {PAWN_nameDef} over to the Empire for a handsome reward, or take {PAWN_objective} in. The Empire will never know.\n\n&lt;color=#00FF00&gt;【Status】\n - 「Bond」 Imperial Exiles&lt;/color&gt;</QING_DGTJF_JY.degreeDatas.0.description>
+
+	<!-- EN: 帝国通缉犯（骑士） -->
+	<QING_DGTJF_QS.degreeDatas.0.label>Imperial Fugitive (Knight)</QING_DGTJF_QS.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}原来在帝国中是一名骑士，在战斗中被俘，敌人随后散布流言，声称{PAWN_pronoun}背叛了帝国。回到帝国后，百口莫辩的{PAWN_nameDef}决定出逃。把{PAWN_nameDef}交给帝国可以换取丰厚的奖赏。若是收留{PAWN_objective}，帝国也不会察觉。\n\n‹color=#00FF00›【状态】\n - 「羁绊」帝国流亡者‹/color› -->
+	<QING_DGTJF_QS.degreeDatas.0.description>{PAWN_nameDef} was once a knight of the Empire. After capturing {PAWN_objective} in battle, the enemy spread a rumour that {PAWN_pronoun} had defected. Back home, {PAWN_nameDef} had no way to clear {PAWN_possessive} name and fled. Hand {PAWN_nameDef} over to the Empire for a handsome reward, or take {PAWN_objective} in. The Empire will never know.\n\n&lt;color=#00FF00&gt;【Status】\n - 「Bond」 Imperial Exiles&lt;/color&gt;</QING_DGTJF_QS.degreeDatas.0.description>
+
+	<!-- EN: 帝国通缉犯（匠师） -->
+	<QING_DGTJF_JS.degreeDatas.0.label>Imperial Fugitive (Artisan)</QING_DGTJF_JS.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}原来在帝国中是一名工匠，在不了解武器的情况下，被勒令制造一批武器，不幸的是{PAWN_nameDef}在锻造武器时质量低下致使前线失利。星际皇帝勃然大怒，在帝国搜查队的压力下{PAWN_nameDef}在一个月夜出逃，现在逃到边缘世界的{PAWN_nameDef}渴望获得一份工作。把{PAWN_nameDef}交给帝国可以换取丰厚的奖赏。若是收留{PAWN_objective}，帝国也不会察觉。\n\n‹color=#00FF00›【状态】\n - 「羁绊」帝国流亡者‹/color› -->
+	<QING_DGTJF_JS.degreeDatas.0.description>An Imperial artisan with no experience making weapons, {PAWN_nameDef} was ordered to forge a whole batch of them. The shoddy weapons cost the Empire a battle. The Stellarch was furious. With Imperial investigators closing in, {PAWN_nameDef} slipped away one moonlit night. Now {PAWN_pronoun} would dearly love a job on the rim. Hand {PAWN_nameDef} over to the Empire for a handsome reward, or take {PAWN_objective} in. The Empire will never know.\n\n&lt;color=#00FF00&gt;【Status】\n - 「Bond」 Imperial Exiles&lt;/color&gt;</QING_DGTJF_JS.degreeDatas.0.description>
+
+	<!-- EN: 帝国通缉犯（农民） -->
+	<QING_DGTJF_NM.degreeDatas.0.label>Imperial Fugitive (Farmer)</QING_DGTJF_NM.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}原来在帝国中是一名农民，在一次旱灾后颗粒无收，但帝国仍旧要求征粮，不堪重负的{PAWN_nameDef}决定离开帝国。帝国却以“私运军粮资敌”为由通缉了{PAWN_objective}。把{PAWN_nameDef}交给帝国可以换取丰厚的奖赏。若是收留{PAWN_objective}，帝国也不会察觉。\n\n‹color=#00FF00›【状态】\n - 「羁绊」帝国流亡者‹/color› -->
+	<QING_DGTJF_NM.degreeDatas.0.description>{PAWN_nameDef} farmed Imperial land. A drought cost {PAWN_objective} the entire harvest, but the Empire still demanded its grain levy. {PAWN_nameDef} couldn't pay and walked away. Now {PAWN_pronoun} is wanted for “smuggling military rations to the enemy”. Hand {PAWN_nameDef} over to the Empire for a handsome reward, or take {PAWN_objective} in. The Empire will never know.\n\n&lt;color=#00FF00&gt;【Status】\n - 「Bond」 Imperial Exiles&lt;/color&gt;</QING_DGTJF_NM.degreeDatas.0.description>
+
+	<!-- EN: 音乐共鸣 -->
+	<QING_YYGM.degreeDatas.0.label>Musical Resonance</QING_YYGM.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}的神经对旋律异常敏感，{PAWN_pronoun}听到音乐时脑内会自然分泌愉悦物质。当简陋的吉他声响起，{PAWN_pronoun}的快乐程度堪比其他人服用高级愉悦药。\n\n‹color=#00FF00› - 听音乐会时获得高额心情加成‹/color› -->
+	<QING_YYGM.degreeDatas.0.description>{PAWN_nameDef} is extraordinarily sensitive to melody. A few notes are enough to flood {PAWN_possessive} brain with pleasure. Even a battered old guitar can give {PAWN_objective} the kind of high most people need premium drugs to feel.\n\n&lt;color=#00FF00&gt; - Large mood bonus from attending a concert.&lt;/color&gt;</QING_YYGM.degreeDatas.0.description>
+
+	<!-- EN: 灵能容器 -->
+	<QING_LNRQ.degreeDatas.0.label>Psychic Reservoir</QING_LNRQ.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}的体内仿佛存在着无形的灵能漩涡，虽未展现过任何灵能力量，却总能让周围的灵能者感到莫名安心。那些接触过{PAWN_pronoun}的灵能者都形容，{PAWN_nameDef}就像个未激活的灵能储存器。\n\n‹color=#00FF00›【状态】\n - 处于运转中的心灵放射器15格范围内时，心情+5。\n - 安抚结束后，获得持续1天的“抚慰余韵”，基础心情+3，随心灵敏感度变化。再次受到安抚时余韵消失。‹/color› -->
+	<QING_LNRQ.degreeDatas.0.description>{PAWN_nameDef} seems to carry an invisible psychic vortex inside {PAWN_objective}. {PAWN_pronoun} has never shown any psychic powers, yet psycasters feel strangely at ease in {PAWN_possessive} presence. Those who've met {PAWN_nameDef} describe {PAWN_objective} as a psychic reservoir waiting to be tapped.\n\n&lt;color=#00FF00&gt;【Status】\n - Mood +5 within 15 cells of an active psychic emanator.\n - When the soothing effect ends, “Soothing Afterglow” grants a base +3 mood for 1 day, scaled by psychic sensitivity. Renewed soothing clears the afterglow.&lt;/color&gt;</QING_LNRQ.degreeDatas.0.description>
+</LanguageData>

@@ -31,6 +31,7 @@ namespace QING_Traits.PatchSystem.UI
 
             // 注册颜色相关补丁
             RegisterColorPatches(harmony);
+            TraitMechanismHover.Install(harmony);
 
             // 注册特性TipString补丁
             harmony.Patch(
@@ -55,6 +56,7 @@ namespace QING_Traits.PatchSystem.UI
         {
             // 注意：SpawnSetup补丁的移除已在Message模块处理
 
+            TraitMechanismHover.Remove(harmony);
             // 移除颜色相关补丁
             harmony.Unpatch(
                 AccessTools.Property(typeof(global::RimWorld.Trait), "Label").GetGetMethod(),

@@ -1,0 +1,24 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<!-- MoreTraits/1.7/Defs/TraitDefs/Odyssey/N.xml -->
+	<!-- EN: 渔夫 -->
+	<QING_YF.degreeDatas.0.label>Angler</QING_YF.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}拥有令人羡慕的钓鱼技巧。{PAWN_pronoun}熟知各种鱼类的习性，能准确判断最佳的下钩时机和地点。鱼线在{PAWN_pronoun}手中仿佛有了生命，每次收竿都能带回令人满意的收获。 -->
+	<QING_YF.degreeDatas.0.description>{PAWN_nameDef} is the envy of every angler. {PAWN_pronoun} knows the habits of each species and exactly where and when to cast. The line comes alive in {PAWN_possessive} hands, and there's always something worth bringing home on the hook.</QING_YF.degreeDatas.0.description>
+	<!-- EN: 大副 -->
+	<QING_DF.degreeDatas.0.label>First Mate</QING_DF.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}曾在太空驾驶模拟舱里泡了几千个小时，就为了一次完美的启航。登上你的逆重飞船时，{PAWN_pronoun}心潮澎湃，满以为这回能有一番作为。可惜天公不作美，{PAWN_pronoun}驾驶的飞船遭遇乱流，坠落在了边缘世界。 -->
+	<QING_DF.degreeDatas.0.description>{PAWN_nameDef} once logged thousands of hours in a spaceflight simulator chasing one perfect launch. {PAWN_pronoun} boarded your gravship brimming with hope, certain a great future lay ahead. Then the ship hit turbulence and {PAWN_pronoun} crash-landed on a rimworld.</QING_DF.degreeDatas.0.description>
+	<!-- EN: 逆重体 -->
+	<QING_NZT.degreeDatas.0.label>Gravlite Host</QING_NZT.degreeDatas.0.label>
+	<!-- EN: 暴露在深空中之后，{PAWN_nameDef}的身体发生了不可逆的异变。每隔一段时间，{PAWN_possessive}骨髓里就会析出银灰色的板状沉积物，直到一块成形的逆重板从肩胛骨下方剥离出来。整个过程中，疼痛一刻也不会停。 -->
+	<QING_NZT.degreeDatas.0.description>Exposure to deep space changed {PAWN_nameDef} irreversibly. Every so often, silvery gray deposits crystallize in {PAWN_possessive} bone marrow until a fully formed gravlite panel peels away from beneath a shoulder blade. It hurts the whole time.</QING_NZT.degreeDatas.0.description>
+	<!-- EN: 熔火之拳 -->
+	<QING_RHZQ.degreeDatas.0.label>Molten Fist</QING_RHZQ.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}在熔岩荒原蜗牛身上提取了一种特殊的甲质壳物质，摸起来温热、粗糙、微微发红。{PAWN_pronoun}在使用这些甲质壳碎片攻击时，被击中的人会感觉自己被一拳打在了烧红的石头上——皮肉烧焦的滋滋声，清晰可闻。 -->
+	<QING_RHZQ.degreeDatas.0.description>{PAWN_nameDef} extracted a strange kind of chitin from lava snails. It's rough, warm to the touch and tinged with red. A blow from {PAWN_possessive} fist studded with these shards feels like a punch from a red-hot rock. You can hear the skin sizzle.</QING_RHZQ.degreeDatas.0.description>
+	<!-- EN: 命中 -->
+	<QING_RHZQ.modExtensions.1.keywords.0.label>Hits</QING_RHZQ.modExtensions.1.keywords.0.label>
+	<!-- EN: 「命中」 -->
+	<QING_RHZQ.modExtensions.1.keywords.0.heading>"Hits"</QING_RHZQ.modExtensions.1.keywords.0.heading>
+</LanguageData>

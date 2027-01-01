@@ -300,8 +300,10 @@ namespace QING_Traits
             // 只有当引用计数归零时，才考虑移除
             if (count <= 0)
             {
-                // 安全检查：如果该技能由基因强制提供，则不能移除
-                if (IsProvidedByActiveGenes(pawn, ability) || AdventurerAbilityUtility.Provides(pawn, ability))
+                // 引用计数不随存档保存。读档或编辑器替换特性后，其他来源可能仍在，
+                // 误删再补发会丢掉原实例上的冷却和充能。
+                if ((pawn.story?.traits?.allTraits != null && IsProvidedByActiveTraits(pawn, ability)) ||
+                    IsProvidedByActiveGenes(pawn, ability) || AdventurerAbilityUtility.Provides(pawn, ability))
                 {
                     return;
                 }

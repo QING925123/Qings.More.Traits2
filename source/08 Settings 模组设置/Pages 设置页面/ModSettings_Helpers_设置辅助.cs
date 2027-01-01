@@ -75,7 +75,7 @@ namespace QING_Traits
                 Trait trait = new(def, data.degree, false);
                 
                 // 使用临时pawn作为参数获取TipString
-                string tipString = trait.TipString(temporaryPawn);
+                string tipString = trait.TipString(temporaryPawn) + TraitMechanismExtension.Preview(trait.def, trait.CurrentData);
                 
                 // 检查tipString是否为空或无效
                 if (string.IsNullOrEmpty(tipString) || tipString.Trim().Length < 10)

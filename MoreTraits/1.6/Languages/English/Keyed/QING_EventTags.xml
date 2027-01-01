@@ -1,0 +1,10 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <QING_EventTags_Auto>Auto</QING_EventTags_Auto>
+  <QING_EventTags_Default>Use default for this slot</QING_EventTags_Default>
+  <QING_EventTags_Reset>Reset row</QING_EventTags_Reset>
+  <QING_EventTags_Help>Preferred tag: {0}. Click to choose a tag. Auto selects one based on the inspiration type or combat experience. Empty slots draw from other tags in this row first, then from the original event pool.</QING_EventTags_Help>
+  <QING_EventTags_Other>Other</QING_EventTags_Other>
+  <QING_EventTags_Mech>Mech cluster</QING_EventTags_Mech>
+  <QING_EventTags_Hive>Insect hive</QING_EventTags_Hive>
+</LanguageData>

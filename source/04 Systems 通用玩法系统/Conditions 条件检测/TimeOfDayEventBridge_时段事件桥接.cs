@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using RimWorld;
 using Verse;
 
@@ -36,6 +35,8 @@ namespace QING_Traits.ConditionCheckers
         /// 所有注册的时段检测器列表
         /// </summary>
         private static readonly List<PawnTimeOfDayChecker> registeredCheckers = [];
+        // 注册变更只影响下一次分发。正在遍历的数组由当前调用持有。
+        private static PawnTimeOfDayChecker[] dispatchSnapshot;
 
         /// <summary>
         /// 上次检测的时段状态（缓存）
@@ -93,6 +94,7 @@ namespace QING_Traits.ConditionCheckers
                 return false;
 
             registeredCheckers.Add(checker);
+            dispatchSnapshot = null;
             return true;
         }
 
@@ -106,7 +108,9 @@ namespace QING_Traits.ConditionCheckers
             if (checker == null)
                 return false;
 
-            return registeredCheckers.Remove(checker);
+            if (!registeredCheckers.Remove(checker)) return false;
+            dispatchSnapshot = null;
+            return true;
         }
 
         /// <summary>
@@ -116,6 +120,7 @@ namespace QING_Traits.ConditionCheckers
         public static void ClearAll()
         {
             registeredCheckers.Clear();
+            dispatchSnapshot = null;
             ResetState();
         }
 
@@ -194,40 +199,23 @@ namespace QING_Traits.ConditionCheckers
         {
             totalEventsFired++;
 
-            foreach (var checker in registeredCheckers.ToList())
+            foreach (var checker in dispatchSnapshot ??= registeredCheckers.ToArray())
             {
                 try
                 {
                     if (!checker.IsEnabled)
                         continue;
 
-                    // 对该检测器的目标Pawn执行检测
-                    var targetPawns = checker.GetTargetPawns();
-                    
-                    foreach (var pawn in targetPawns)
+                    ConditionCheckerBase.VisitTargets(checker, (isNowDaytime, wasDaytime, dayPercent), static (active, pawn, time) =>
                     {
-                        if (pawn?.Map == null)
-                            continue;
-
+                        if (pawn?.Map == null) return;
                         var context = new ConditionCheckContext(pawn);
-                        
-                        // 设置额外的上下文信息（供检测器使用）
-                        context.SetExtraData("TimeOfDay_IsNowDaytime", isNowDaytime);
-                        context.SetExtraData("TimeOfDay_PreviousWasDaytime", wasDaytime);
-                        context.SetExtraData("TimeOfDay_DayPercent", dayPercent);
-
-                        // 执行检测
-                        bool result = checker.Check(context);
-
-                        if (result)
-                        {
-                            checker.OnConditionMet(context);
-                        }
-                        else
-                        {
-                            checker.OnConditionNotMet(context);
-                        }
-                    }
+                        context.SetExtraData("TimeOfDay_IsNowDaytime", time.isNowDaytime);
+                        context.SetExtraData("TimeOfDay_PreviousWasDaytime", time.wasDaytime);
+                        context.SetExtraData("TimeOfDay_DayPercent", time.dayPercent);
+                        if (active.Check(context)) active.OnConditionMet(context);
+                        else active.OnConditionNotMet(context);
+                    });
                 }
                 catch (Exception ex)
                 {

@@ -1,0 +1,50 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+    <!-- Event Counter Component General Translations -->
+    <QING_EventCounter_Remaining>Remaining {0}: {1}/{2}</QING_EventCounter_Remaining>
+    <QING_EventCounter_Rewards>Rewards for reaching the target:</QING_EventCounter_Rewards>
+    <!-- 通用奖励行（内容由 QING_RewardLabels.xml 统一提供） -->
+    <QING_EventCounter_RewardLine>  - {0}</QING_EventCounter_RewardLine>
+    <QING_EventCounter_LoopYes>Loop: Yes</QING_EventCounter_LoopYes>
+    <QING_EventCounter_LoopNo>Loop: No</QING_EventCounter_LoopNo>
+
+    <!-- Counter Type Labels -->
+    <QING_EventCounter_Type_Damage>hits taken</QING_EventCounter_Type_Damage>
+    <QING_EventCounter_Type_Kill>kills</QING_EventCounter_Type_Kill>
+    <QING_EventCounter_Type_Eat>meals</QING_EventCounter_Type_Eat>
+    <QING_EventCounter_Type_Sick>illnesses</QING_EventCounter_Type_Sick>
+    <QING_EventCounter_Type_Heal>treatments</QING_EventCounter_Type_Heal>
+    <QING_EventCounter_Type_Build>construction jobs</QING_EventCounter_Type_Build>
+    <QING_EventCounter_Type_Social>social interactions</QING_EventCounter_Type_Social>
+    <QING_EventCounter_Type_Harvest>harvests</QING_EventCounter_Type_Harvest>
+    <QING_EventCounter_Type_Research>research projects</QING_EventCounter_Type_Research>
+    <QING_EventCounter_Type_Sleep>sleep sessions</QING_EventCounter_Type_Sleep>
+    <QING_EventCounter_Type_Trade>trades</QING_EventCounter_Type_Trade>
+    <QING_EventCounter_Type_Craft>crafting jobs</QING_EventCounter_Type_Craft>
+    <QING_EventCounter_Type_Mine>mining jobs</QING_EventCounter_Type_Mine>
+    <QING_EventCounter_Type_Repair>repairs</QING_EventCounter_Type_Repair>
+    <QING_EventCounter_Type_Cook>cooking jobs</QING_EventCounter_Type_Cook>
+    <QING_EventCounter_Type_Butcher>butchering jobs</QING_EventCounter_Type_Butcher>
+
+    <!-- Reward Gained Notifications -->
+    <QING_EventCounter_GainedHediff>{PAWN} reached the target and gained a condition: {HEDIFF}</QING_EventCounter_GainedHediff>
+    <QING_EventCounter_GainedTrait>{PAWN} reached the target and gained a trait: {TRAIT}</QING_EventCounter_GainedTrait>
+    <QING_EventCounter_GainedItem>{PAWN} reached the target and received {ITEM} x{COUNT}</QING_EventCounter_GainedItem>
+    <QING_EventCounter_GainedSkill>{PAWN} reached the target and improved a skill: {SKILL}</QING_EventCounter_GainedSkill>
+    <QING_EventCounter_GainedGene>{PAWN} reached the target and gained a gene: {GENE}</QING_EventCounter_GainedGene>
+    <QING_EventCounter_GainedRandomGene>{PAWN} reached the target and gained a random gene: {GENE}</QING_EventCounter_GainedRandomGene>
+
+    <!-- Reward action notifications -->
+    <QING_EventCounter_RemovedTrait>{PAWN} reached the target and lost a trait: {TRAIT}</QING_EventCounter_RemovedTrait>
+    <QING_EventCounter_TriggeredEvent>{PAWN} reached the target and triggered an incident: {INCIDENT}</QING_EventCounter_TriggeredEvent>
+    <QING_EventCounter_TriggeredWeather>{PAWN} reached the target and changed the weather to {WEATHER}</QING_EventCounter_TriggeredWeather>
+
+    <!-- Weapon Upgrade Base Configuration -->
+    <!-- Note: Weapon upgrade message texts should be configured directly in HediffDef XML, supports {parameter} placeholders -->
+    <QING_WeaponUpgrade_SlotPrimary>Primary</QING_WeaponUpgrade_SlotPrimary>
+    <QING_WeaponUpgrade_SlotSecondary>Secondary</QING_WeaponUpgrade_SlotSecondary>
+    <!-- Reward line contents unified in QING_RewardLabels.xml -->
+
+    <QING_EventCounter_Type_RangedHostileKill>enemies killed at range</QING_EventCounter_Type_RangedHostileKill>
+</LanguageData>

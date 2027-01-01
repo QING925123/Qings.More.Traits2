@@ -1,0 +1,233 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!--========================================================= 道具交互与派系限制 / Item Interaction & Faction Restrictions ==========================================================-->
+	<QING_TraitItem_HumanOnly>Can only be used on humans.</QING_TraitItem_HumanOnly>
+	<QING_TraitItem_ColonistOrPrisonerOnly>This item can only be used on colonists or prisoners.</QING_TraitItem_ColonistOrPrisonerOnly>
+	<QING_TraitItem_NonHostileOnly>Can only be used on non-hostile targets.</QING_TraitItem_NonHostileOnly>
+	<QING_TraitItem_NoValidTraits>Target has no extractable traits (genetic traits cannot be extracted).</QING_TraitItem_NoValidTraits>
+	<QING_TraitItem_PrepareInject>Preparing to inject the {0} trait into {1}</QING_TraitItem_PrepareInject>
+	<QING_TraitItem_NoTraits>Target has no traits.</QING_TraitItem_NoTraits>
+	<QING_TraitItem_InvalidTarget>Invalid target.</QING_TraitItem_InvalidTarget>
+	<QING_TraitItem_AlreadyHasTrait>Target already has this trait.</QING_TraitItem_AlreadyHasTrait>
+	<QING_TraitItem_ConflictTrait>Target already has this trait at a different degree.</QING_TraitItem_ConflictTrait>
+	<QING_TraitItem_ConflictWithTrait>Injection blocked because {0} conflicts with {1}.</QING_TraitItem_ConflictWithTrait>
+	
+	<!-- 特性提取相关消息 / Trait Extraction Messages -->
+	<QING_Message_ExtractSuccess>{0} extracted the {2} trait from {1}.</QING_Message_ExtractSuccess>
+	<QING_Message_ExtractFail_NoTrait>Extraction failed: the target no longer has this trait.</QING_Message_ExtractFail_NoTrait>
+	
+	<!-- 特性注入相关消息 / Trait Injection Messages -->
+	<QING_Message_InjectSuccess>{0} injected the {2} trait into {1}.</QING_Message_InjectSuccess>
+	
+	<!-- 特性移除相关消息 / Trait Removal Messages -->
+	<QING_Message_PrepareRemove>Preparing to remove the {1} trait from {0}.</QING_Message_PrepareRemove>
+	<QING_Message_RemoveSuccess>{0} removed the {2} trait from {1}.</QING_Message_RemoveSuccess>
+	<QING_Message_RemoveFail_NoTrait>Removal failed: Trait no longer exists.</QING_Message_RemoveFail_NoTrait>
+	
+	<!-- 特性突变相关消息 / Trait Mutation Messages -->
+	<QING_Message_PrepareMutate>Preparing to use a trait mutator on {0}.</QING_Message_PrepareMutate>
+	<QING_Message_MutateSuccess>A genetic mutation gave {0} a new trait: {1}</QING_Message_MutateSuccess>
+	<QING_Message_MutateFail_NoSequences>Mutator ineffective: No genetic sequences detected.</QING_Message_MutateFail_NoSequences>
+	<QING_Message_MutateFail_Stable>{0}’s genes are too stable. All selected mutations are already present or conflict with existing traits.</QING_Message_MutateFail_Stable>
+	
+	<!-- 超凡提取器相关消息 / Archotech Extractor Messages -->
+	<QING_Message_ArchoLocking>The archotech extractor has locked onto {0}’s {1} sequence. Analyzing...</QING_Message_ArchoLocking>
+	<QING_Message_ArchoInjecting>The archotech extractor is injecting the {1} sequence into {0}...</QING_Message_ArchoInjecting>
+	
+	<!-- 特性突变剂 / Trait Mutator -->
+	<QING_Inspector_MutateSequences>Contains trait sequences: </QING_Inspector_MutateSequences>
+	<QING_Inspector_MutatePotentialTitle>Traits this mutator may induce:</QING_Inspector_MutatePotentialTitle>
+	<QING_Inspector_MutateTraitLabel>Trait: </QING_Inspector_MutateTraitLabel>
+	
+	<!-- 特性复制剂 / Trait Replicator -->
+	<QING_Inspector_CopiedTraitLabel>Copied trait: </QING_Inspector_CopiedTraitLabel>
+	<QING_Command_CopyTrait>Copy Trait</QING_Command_CopyTrait>
+	<QING_Command_CopyTraitDesc>Select a pawn to copy a trait from. The pawn keeps the original trait.</QING_Command_CopyTraitDesc>
+	<QING_Targeter_CopyTrait>Select a pawn to copy a trait from</QING_Targeter_CopyTrait>
+	<QING_Dialog_CopyTraitHint>Click a pawn to choose a trait to copy</QING_Dialog_CopyTraitHint>
+	<QING_Message_CopySuccess>{0} copied the {2} trait from {1}.</QING_Message_CopySuccess>
+	<QING_Message_CopyFail_NoTrait>Copy failed: the target no longer has this trait.</QING_Message_CopyFail_NoTrait>
+	
+	<!-- 特性磁盘翻译 / Trait Disk Translations -->
+	<QING_TraitDisk_InspectInfo>Built-in trait: {0}</QING_TraitDisk_InspectInfo>
+	<QING_TraitDisk_RarityLabel>Rarity: </QING_TraitDisk_RarityLabel>
+	<QING_TraitDisk_BuiltInTraitTitle>Built-in Trait Information</QING_TraitDisk_BuiltInTraitTitle>
+	<QING_TraitDisk_SkillGains>Skill Gains</QING_TraitDisk_SkillGains>
+	<QING_TraitDisk_ConflictWarning>⚠ Conflicts with the following traits: {0}</QING_TraitDisk_ConflictWarning>
+	<QING_TraitDisk_Error_NoTrait>Error: This disk does not contain valid trait data</QING_TraitDisk_Error_NoTrait>
+	<QING_TraitDisk_AlreadyHasError>{0} already has the {1} trait and cannot acquire it again</QING_TraitDisk_AlreadyHasError>
+	<QING_TraitDisk_ConflictError>{0} conflicts with the target's existing traits: {1}\nRemove the conflicting traits first</QING_TraitDisk_ConflictError>
+	<QING_TraitDisk_SuccessMessage>{0} used a trait disk and gained a new trait: {1}</QING_TraitDisk_SuccessMessage>
+	<QING_TraitDisk_PrepareMessage>Preparing to use a trait disk on {0}</QING_TraitDisk_PrepareMessage>
+	<QING_TraitDisk_MarketValueExplanation>Trait Disk Value: {0} silver</QING_TraitDisk_MarketValueExplanation>
+
+	<!-- 描述占位符替换 / Description Placeholder Substitutions -->
+	<QING_Placeholder_PawnNameDef>this character</QING_Placeholder_PawnNameDef>
+	<QING_Placeholder_PawnPronoun>they</QING_Placeholder_PawnPronoun>
+	<QING_Placeholder_PawnPossessive>their</QING_Placeholder_PawnPossessive>
+	<QING_Placeholder_PawnObjective>them</QING_Placeholder_PawnObjective>
+	<QING_Status_Empty>Empty</QING_Status_Empty>
+
+	<!-- 特性宏扫描站 / Trait Macro Scanner -->
+	<QING_TraitMacroScanner_Inactive>Inactive (another macro scanner is working)</QING_TraitMacroScanner_Inactive>
+	<QING_TraitMacroScanner_TraitBreakdown>Total traits: {0} (colonists: {1} | slaves/prisoners: {2})</QING_TraitMacroScanner_TraitBreakdown>
+	<QING_TraitMacroScanner_DailyOutput>Advanced Data Records produced per day: {0}</QING_TraitMacroScanner_DailyOutput>
+	<QING_TraitMacroScanner_NextOutput>Next output in {0}</QING_TraitMacroScanner_NextOutput>
+	<QING_TraitMacroScanner_Ready>Output ready</QING_TraitMacroScanner_Ready>
+
+	<!-- 特性数据包 / Trait Data Pack -->
+	<QING_TraitDataPack_RarityInfo>Data Pack Rarity: {0}</QING_TraitDataPack_RarityInfo>
+	<QING_TraitDataPack_PrepareMessage>Preparing to use a trait data pack on {0}</QING_TraitDataPack_PrepareMessage>
+	<QING_TraitDataPack_SuccessMessage>{0} used a trait data pack and gained a new trait: {1}</QING_TraitDataPack_SuccessMessage>
+	<QING_TraitDataPack_NoTraitFound>No eligible traits match this data pack's rarity.</QING_TraitDataPack_NoTraitFound>
+
+	<!-- 特性提纯剂 / Trait Purifier -->
+	<QING_TraitPurifier_PrepareMessage>Preparing to use a trait purifier on {0}</QING_TraitPurifier_PrepareMessage>
+	<QING_TraitPurifier_AllTraitsRemoved>All traits have been removed from {0}</QING_TraitPurifier_AllTraitsRemoved>
+	<QING_TraitPurifier_SuccessMessage>{0} used a trait purifier and gained a new trait: {1}</QING_TraitPurifier_SuccessMessage>
+	<QING_TraitPurifier_NoRTraitFound>Purification failed for {0}: no Rare traits available</QING_TraitPurifier_NoRTraitFound>
+	
+	
+	<!-- 通用动作 / General Actions -->
+	<QING_Action_Copy>Copy</QING_Action_Copy>
+	<QING_Action_Extract>Extract</QING_Action_Extract>
+	<QING_Action_Remove>Remove</QING_Action_Remove>
+	
+	<!-- 神经接口插槽 / Neural Interface Slot -->
+	<QING_NeuralInterfaceSlot_Label>Neural Interface Slot</QING_NeuralInterfaceSlot_Label>
+	<QING_NeuralInterfaceSlot_Desc>An advanced belt-mounted neural interface. An empty slot can copy a trait from another pawn and grant it to the wearer. Removing the belt or manually removing the trait starts a cooldown.</QING_NeuralInterfaceSlot_Desc>
+	<QING_Action_CopyTrait>Replicate Trait</QING_Action_CopyTrait>
+	<QING_Action_CopyTrait_Desc>Copy a trait from another pawn into the neural interface slot</QING_Action_CopyTrait_Desc>
+	<QING_Action_RemoveMappedTrait>Remove Mapped Trait</QING_Action_RemoveMappedTrait>
+	<QING_Action_RemoveMappedTrait_Desc>Remove the currently mapped trait and enter cooldown</QING_Action_RemoveMappedTrait_Desc>
+	<QING_Confirm_RemoveMappedTrait_Title>Confirm Trait Removal</QING_Confirm_RemoveMappedTrait_Title>
+	<QING_Confirm_RemoveMappedTrait>Remove the {0} trait? This starts a 15-day cooldown.</QING_Confirm_RemoveMappedTrait>
+	<QING_Message_RemoveMappedTraitSuccess>{0} removed the {1} trait. The neural interface slot is now on cooldown.</QING_Message_RemoveMappedTraitSuccess>
+	<QING_Message_CooldownActive>On cooldown for another {0}.</QING_Message_CooldownActive>
+	<QING_Message_NotEmpty>The neural interface slot already holds a trait. Remove it before copying another.</QING_Message_NotEmpty>
+	
+	<!-- 骨头钥匙相关 / Bone Key Related -->
+	<QING_BoneKey_SufferingPointsGained>Gained {0} suffering points</QING_BoneKey_SufferingPointsGained>
+	<QING_BoneKey_SufferingPointsReason>Used bone key</QING_BoneKey_SufferingPointsReason>
+	<QING_BoneKey_Used>{0} used the bone key, triggering a suffering event and gaining 300 suffering points.</QING_BoneKey_Used>
+	
+	<!-- 染血鸦羽相关 / Bloody Raven Feather Related -->
+	<QING_BloodyRavenFeather.label> Bloody Raven Feather</QING_BloodyRavenFeather.label>
+	<QING_BloodyRavenFeather.description>Bloodstained feathers gathered from a flock of ravens. Tougher than thrumbofur, they radiate a strange, dark aura. Used to craft the finest equipment.</QING_BloodyRavenFeather.description>
+
+	<!-- 数据包封装机 / Data Pack Encapsulator -> 已迁移至 DefInjected/ThingDefs/QING_Buildings_Items.xml -->
+
+	<!-- 建筑标签页 / Designation Category -> 已迁移至 DefInjected/DesignationCategoryDefs/QING_DesignationCategory.xml -->
+
+
+	<!-- 数据贸易通讯台 / Data Trade Station -> 已迁移至 DefInjected/ThingDefs/QING_Buildings_Items.xml -->
+
+	<!-- 数据贸易通讯台 - Gizmo -->
+	<QING_TraitTradeStation_OpenLabel>Open Trade</QING_TraitTradeStation_OpenLabel>
+	<QING_TraitTradeStation_OpenDesc>Open the Data Trade Comms Console to see what you can exchange data for.</QING_TraitTradeStation_OpenDesc>
+
+	<!-- 数据贸易通讯台 - Window header / hotkey -->
+	<QING_TraitTradeStation_Title>Data Trade Comms Console</QING_TraitTradeStation_Title>
+	<QING_TraitTradeStation_EditHotkey>Edit hotkey</QING_TraitTradeStation_EditHotkey>
+	<QING_TraitTradeStation_HotkeyLabel>Hotkey to open: {0}</QING_TraitTradeStation_HotkeyLabel>
+
+	<!-- 数据贸易通讯台 - Window -->
+	<QING_TraitTradeStation_NoMap>No available map.</QING_TraitTradeStation_NoMap>
+	<QING_TraitTradeStation_NoData>Trade system not configured. Please check QING_TradeTabDef and QING_TradeCurrencyDef XML configuration.</QING_TraitTradeStation_NoData>
+	<QING_TraitTradeStation_NoBeacon>A powered orbital trade beacon is required for data trading.</QING_TraitTradeStation_NoBeacon>
+
+	<!-- 数据贸易通讯台 - Buttons -->
+	<QING_TraitTradeStation_Exchange>Exchange</QING_TraitTradeStation_Exchange>
+	<QING_TraitTradeStation_NotEnough>Insufficient Data</QING_TraitTradeStation_NotEnough>
+
+	<!-- 数据贸易通讯台 - Messages -->
+	<QING_TraitTradeStation_ExchangeSuccess>Successfully exchanged {0} x{1}!</QING_TraitTradeStation_ExchangeSuccess>
+
+	<!-- 生体发电机 / Bio Generator -->
+	<QING_BioGenerator_SelectPawn>Select Pawn</QING_BioGenerator_SelectPawn>
+	<QING_BioGenerator_SelectPawnDesc>Choose a colonist, prisoner or slave to enter the bio generator. Inside, their physiological needs are suspended and their trait rarity determines power output. A hauler must carry prisoners and downed pawns inside.</QING_BioGenerator_SelectPawnDesc>
+	<QING_BioGenerator_Eject>Eject</QING_BioGenerator_Eject>
+	<QING_BioGenerator_EjectDesc>Eject the occupant from stasis. They will suffer from cryptosleep sickness.</QING_BioGenerator_EjectDesc>
+	<QING_BioGenerator_ColonistOnly>Only colonists, colony prisoners or slaves can use the bio generator.</QING_BioGenerator_ColonistOnly>
+	<QING_BioGenerator_Occupant>Occupant: {0}</QING_BioGenerator_Occupant>
+	<QING_BioGenerator_PowerOutput>Estimated Power Output: {0}W</QING_BioGenerator_PowerOutput>
+	<QING_BioGenerator_Empty>Empty - Load a colonist, prisoner or slave to generate power</QING_BioGenerator_Empty>
+	<QING_BioGenerator_WaitingForCarrier>Waiting for a hauler to load {0} into the generator</QING_BioGenerator_WaitingForCarrier>
+	<QING_BioGenerator_CancelLoad>Cancel Load</QING_BioGenerator_CancelLoad>
+	<QING_BioGenerator_CancelLoadDesc>Cancel loading. If a hauler is already carrying the pawn, they will put the pawn down immediately.</QING_BioGenerator_CancelLoadDesc>
+	<QING_BioGenerator_LoadCancelled>Loading canceled</QING_BioGenerator_LoadCancelled>
+
+	<!-- Basic Bio Battery -->
+	<QING_BasicBioBattery_ColonistOnly>Only colonists, colony prisoners or slaves can use the basic bio battery.</QING_BasicBioBattery_ColonistOnly>
+	<QING_BasicBioBattery_Occupant>Occupant: {0}</QING_BasicBioBattery_Occupant>
+	<QING_BasicBioBattery_PowerOutput>Estimated Power Output: {0}W</QING_BasicBioBattery_PowerOutput>
+	<QING_BasicBioBattery_Empty>Empty - Load a colonist, prisoner or slave to generate power</QING_BasicBioBattery_Empty>
+	<QING_BasicBioBattery_SelectPawn>Select Pawn</QING_BasicBioBattery_SelectPawn>
+	<QING_BasicBioBattery_SelectPawnDesc>Select a colonist, prisoner or slave to load into the battery. Prisoners and downed pawns cannot walk in by themselves and must be carried by a hauler.</QING_BasicBioBattery_SelectPawnDesc>
+	<QING_BasicBioBattery_Eject>Eject</QING_BasicBioBattery_Eject>
+	<QING_BasicBioBattery_EjectDesc>Eject the occupant from the battery</QING_BasicBioBattery_EjectDesc>
+	<QING_BasicBioBattery_WaitingForCarrier>Waiting for a hauler to load {0} into the battery</QING_BasicBioBattery_WaitingForCarrier>
+	<QING_BasicBioBattery_CancelLoad>Cancel Load</QING_BasicBioBattery_CancelLoad>
+	<QING_BasicBioBattery_CancelLoadDesc>Cancel loading. If a hauler is already carrying the pawn, they will put the pawn down immediately.</QING_BasicBioBattery_CancelLoadDesc>
+	<QING_BasicBioBattery_LoadCancelled>Loading canceled</QING_BasicBioBattery_LoadCancelled>
+
+	<!-- Bio Stasis Hediff -->
+	<QING_BioGeneratorStasis.label>Bio Stasis</QING_BioGeneratorStasis.label>
+	<QING_BioGeneratorStasis.description>This pawn is in stasis inside the bio generator. All physiological needs are suspended.</QING_BioGeneratorStasis.description>
+
+	<!-- 共鸣场发生器 / Resonance Field Generator -> 已迁移至 DefInjected/ThingDefs/QING_Buildings_Items.xml -->
+	<QING_Resonance_InsertSlot>Insert Slot</QING_Resonance_InsertSlot>
+	<QING_Resonance_InsertSlotDesc>Choose a neural interface slot to install in the resonance field generator. It will broadcast its trait to all colonists.</QING_Resonance_InsertSlotDesc>
+	<QING_Resonance_EjectSlot>Eject Slot</QING_Resonance_EjectSlot>
+	<QING_Resonance_EjectSlotDesc>Eject the current slot, remove the broadcast trait from all colonists and enter cooldown</QING_Resonance_EjectSlotDesc>
+	<QING_Resonance_Empty>Empty - Requires a neural interface slot to start broadcasting</QING_Resonance_Empty>
+	<QING_Resonance_InstalledSlot>Installed: {0}</QING_Resonance_InstalledSlot>
+	<QING_Resonance_Broadcasting>Broadcasting - Affected colonists: {0}</QING_Resonance_Broadcasting>
+	<QING_Resonance_SlotAlreadyInserted>Resonance field generator already has a slot installed.</QING_Resonance_SlotAlreadyInserted>
+	<QING_Resonance_InsertSuccess>{0} has been inserted into the resonance field generator. Trait broadcasting has started.</QING_Resonance_InsertSuccess>
+	<QING_Resonance_ConfirmEject>Eject the slot broadcasting "{0}"? All colonists will lose this trait and the generator will begin a 5-day cooldown.</QING_Resonance_ConfirmEject>
+	<QING_Resonance_ConfirmEjectWithCooldown>Eject the slot broadcasting "{0}"? All colonists will lose this trait. Estimated cooldown in days: {1}.</QING_Resonance_ConfirmEjectWithCooldown>
+	<QING_Resonance_EjectSuccess>Slot ejected. All colonists have lost the broadcast trait and the generator is cooling down.</QING_Resonance_EjectSuccess>
+	<QING_Resonance_InsertToGenerator>Insert into Generator</QING_Resonance_InsertToGenerator>
+	<QING_Resonance_GeneratorHasSlot>Generator already has a slot installed</QING_Resonance_GeneratorHasSlot>
+	<QING_Resonance_NoAvailableSlots>No available neural interface slots</QING_Resonance_NoAvailableSlots>
+	<QING_Resonance_NoAvailableHaulers>No available haulers</QING_Resonance_NoAvailableHaulers>
+	<QING_Resonance_HaulingStarted>{0} is being hauled to the resonance field generator by {1}</QING_Resonance_HaulingStarted>
+	<QING_Resonance_MultipleGeneratorsWarning>&lt;color=red&gt;Only one resonance field generator can broadcast across all maps. Keep exactly one powered generator with a slot installed and no active cooldown.&lt;/color&gt;</QING_Resonance_MultipleGeneratorsWarning>
+	<!-- Multi-colony haul failure reasons -->
+	<QING_Resonance_SlotInvalid>Neural interface slot is invalid (destroyed or not spawned).</QING_Resonance_SlotInvalid>
+	<QING_Resonance_SlotNotOnCurrentMap>This neural interface slot is in another colony. Only slots in this colony can be installed.</QING_Resonance_SlotNotOnCurrentMap>
+	<QING_Resonance_HaulStartFailed>{0} is unable to haul {1}. Please try another colonist or try again later.</QING_Resonance_HaulStartFailed>
+	<!-- Power requirement: broadcasting is suspended and traits are revoked on power loss, then resumed automatically -->
+	<QING_Resonance_NoPower>No power. Broadcasting will resume automatically when power returns.</QING_Resonance_NoPower>
+	<QING_Resonance_NeedsPowerOnInsert>{0} has been inserted, but the generator has no power. Broadcasting will start once powered.</QING_Resonance_NeedsPowerOnInsert>
+	<!-- Enhanced Neural Slot (Tech T5.1: Precise Neural Interface Adaptation) -->
+	<QING_Slot_EnhancedMode>(Enhanced)</QING_Slot_EnhancedMode>
+	<QING_Slot_EnhancedModeActivated>Enhanced mode active: removing the belt's traits leaves innate traits intact</QING_Slot_EnhancedModeActivated>
+
+	<!-- Live Data Extraction Surgery -->
+	<QING_ExtractLiveData_Success>Collected live data from {0}, yielding 15 units of Trait Modification Data.</QING_ExtractLiveData_Success>
+	<QING_ExtractLiveData_Failed>Live data collection failed. {0} survived but suffered serious injuries.</QING_ExtractLiveData_Failed>
+
+	<!-- Glossary Book -->
+	<QING_GlossaryBook_ReadLabel>Read</QING_GlossaryBook_ReadLabel>
+	<QING_GlossaryBook_ReadDesc>Open Qing's More Traits Manual to look up terms and read about the mod</QING_GlossaryBook_ReadDesc>
+
+	<!-- Everlasting Starlight / Stardust: level trigger messages -->
+	<QING_Stardust_Level3>{0} has gathered 3 stacks of stardust. The power of starlight begins to stir!</QING_Stardust_Level3>
+	<QING_Stardust_Level5>{0} has gathered the maximum amount of stardust! The glory of the old world burns within them once more!</QING_Stardust_Level5>
+
+	<!-- 分子重组枪 / Molecular Reassembly Gun -->
+	<QING_MolecularGun_Status_Loaded>Loaded {0} traits</QING_MolecularGun_Status_Loaded>
+	<QING_MolecularGun_Status_Empty>Empty</QING_MolecularGun_Status_Empty>
+	<QING_MolecularGun_InspectorTitle>Sealed trait templates:</QING_MolecularGun_InspectorTitle>
+	<QING_MolecularGun_NoTraits>The target has no extractable traits (genetic traits cannot be extracted).</QING_MolecularGun_NoTraits>
+	<QING_MolecularGun_ConfirmExtract>Use the Molecular Reassembly Gun on {0}?\nAll traits will be extracted and stored. The gun will permanently remove {0} without causing a death or leaving a corpse. This cannot be undone!</QING_MolecularGun_ConfirmExtract>
+	<QING_MolecularGun_PrepareInject>Preparing to inject the sealed traits into {0}</QING_MolecularGun_PrepareInject>
+	<QING_MolecularGun_ExtractSuccess>{0} used the Molecular Reassembly Gun to extract all of {1}’s traits ({2} in total). {1} was disassembled and removed.</QING_MolecularGun_ExtractSuccess>
+	<QING_MolecularGun_InjectSuccess>{0} used the Molecular Reassembly Gun to inject {2} traits into {1}.</QING_MolecularGun_InjectSuccess>
+	<QING_MolecularGun_NoInjection>This pawn cannot receive any of the stored traits. All templates remain in the gun.</QING_MolecularGun_NoInjection>
+	<QING_MolecularGun_Partial>{0} received {1} traits. The gun retains {2} templates for another pawn.</QING_MolecularGun_Partial>
+	<QING_MolecularGun_Unresolved>Unavailable template {0} (degree {1})</QING_MolecularGun_Unresolved>
+	<QING_MolecularGun_ExtractFailed>Extraction failed. No traits were stored.</QING_MolecularGun_ExtractFailed>
+</LanguageData>

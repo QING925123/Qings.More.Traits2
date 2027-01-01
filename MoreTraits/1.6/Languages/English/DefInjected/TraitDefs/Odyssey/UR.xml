@@ -1,0 +1,12 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!-- 1.7 中文来源 MoreTraits/1.7/Defs/TraitDefs/Odyssey/UR.xml -->
+
+	<!-- EN: 星海之子 -->
+	<QING_XHZZ.degreeDatas.0.label>Child of the Sea of Stars</QING_XHZZ.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}的眼底沉着一整片星海。这片星海，是{PAWN_pronoun}生于斯长于斯的摇篮，温暖而深邃。那份对星空的渴望，如同宇宙风暴穿过光年传来的低语，在宏大而静谧的声响里提醒着每一个聆听者：我们的归处，从不在这颗被重力束缚的岩块之上，而在头顶那片永恒闪烁的、深不见底的自由。\n\n‹color=#00FF00›【状态】\n - 「逐星」「光环」自身及同地图友方角色意识+20%。‹/color› -->
+	<QING_XHZZ.degreeDatas.0.description>A sea of stars lies deep in {PAWN_nameDef}'s eyes. Warm and vast, it cradled {PAWN_nameDef} from birth. The longing to return carries like the whisper of a cosmic storm across light-years. Listen closely and you can hear it too. How could we ever call this gravity-bound rock home, with all that freedom glittering overhead?\n\n&lt;color=#00FF00&gt;【Status】\n - 「Star-Chaser」「Aura」 Grants +20% consciousness to the bearer and allies across the map.&lt;/color&gt;</QING_XHZZ.degreeDatas.0.description>
+
+	<!-- EN: 永耀星辉 -->
+	<QING_YYXH.degreeDatas.0.label>Undying Starlight</QING_YYXH.degreeDatas.0.label>
+</LanguageData>

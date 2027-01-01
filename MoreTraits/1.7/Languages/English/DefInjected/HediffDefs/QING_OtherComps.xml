@@ -1,0 +1,62 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<!-- MoreTraits/1.7/Defs/HediffDefs/QING_OtherComps.xml -->
+	<!-- EN: 晶化护盾 -->
+	<QING_CrystalShield.label>Crystal Shield</QING_CrystalShield.label>
+	<!-- EN: 晶化值在受到伤害后减少，无法抵消伤害。耗尽时治愈全部非永久性伤口，不会消除疤痕、疾病或恢复缺失部位。 -->
+	<QING_CrystalShield.description>Damage drains crystal points without being blocked. At zero, all non-permanent injuries heal. Scars, diseases and missing body parts remain.</QING_CrystalShield.description>
+	<!-- EN: 奴隶主宰者 -->
+	<QING_SlaveMasterDominance.label>Slave Mastery</QING_SlaveMasterDominance.label>
+	<!-- EN: 根据殖民地中奴隶主的数量获得统治力加成 -->
+	<QING_SlaveMasterDominance.description>Gains a dominance bonus based on the number of slave drivers in the colony.</QING_SlaveMasterDominance.description>
+	<!-- EN: 无支配 -->
+	<QING_SlaveMasterDominance.stages.0.label>No Dominance</QING_SlaveMasterDominance.stages.0.label>
+	<!-- EN: 初级支配 -->
+	<QING_SlaveMasterDominance.stages.1.label>Basic Dominance</QING_SlaveMasterDominance.stages.1.label>
+	<!-- EN: 中级支配 -->
+	<QING_SlaveMasterDominance.stages.2.label>Intermediate Dominance</QING_SlaveMasterDominance.stages.2.label>
+	<!-- EN: 高级支配 -->
+	<QING_SlaveMasterDominance.stages.3.label>Advanced Dominance</QING_SlaveMasterDominance.stages.3.label>
+	<!-- EN: 专家支配 -->
+	<QING_SlaveMasterDominance.stages.4.label>Expert Dominance</QING_SlaveMasterDominance.stages.4.label>
+	<!-- EN: 完全支配 -->
+	<QING_SlaveMasterDominance.stages.5.label>Total Dominance</QING_SlaveMasterDominance.stages.5.label>
+	<!-- EN: 极限超频 -->
+	<Hediff_Extreme_overclocking.label>Extreme Overclocking</Hediff_Extreme_overclocking.label>
+	<!-- EN: 对机械体的核心进行超频，使其全局工作速度+1000%，状态结束后会摧毁该机械体 -->
+	<Hediff_Extreme_overclocking.description>Overclocks a mechanoid's core, granting +1000% global work speed. The mechanoid is destroyed when the effect ends.</Hediff_Extreme_overclocking.description>
+	<!-- EN: 泰坦之力 -->
+	<QING_TitanStrength.label>Titan Strength</QING_TitanStrength.label>
+	<!-- EN: 通过超常的负重训练，角色获得了泰坦般的力量。负重越高，力量越强。(每携带30kg，提升一级) -->
+	<QING_TitanStrength.description>Gruelling training under heavy loads has given the bearer the strength of a titan. Gain one level for every 30 kg carried.</QING_TitanStrength.description>
+	<!-- EN: 泰坦之力 I -->
+	<QING_TitanStrength.stages.0.label>Titan Strength I</QING_TitanStrength.stages.0.label>
+	<!-- EN: 泰坦之力 II -->
+	<QING_TitanStrength.stages.1.label>Titan Strength II</QING_TitanStrength.stages.1.label>
+	<!-- EN: 泰坦之力 III -->
+	<QING_TitanStrength.stages.2.label>Titan Strength III</QING_TitanStrength.stages.2.label>
+	<!-- EN: 泰坦之力 IV -->
+	<QING_TitanStrength.stages.3.label>Titan Strength IV</QING_TitanStrength.stages.3.label>
+	<!-- EN: 洞察 -->
+	<QING_InsightDetection.label>Insight</QING_InsightDetection.label>
+	<!-- EN: 敏锐的洞察力，能够察觉到隐藏在表象之下的真相。 -->
+	<QING_InsightDetection.description>Keen insight that perceives the truth hidden beneath appearances.</QING_InsightDetection.description>
+	<!-- EN: 分身存在 -->
+	<QING_CloneDuration.label>Clone Present</QING_CloneDuration.label>
+	<!-- EN: 镜影最多存在6游戏小时。复制的武器和服装随分身消散，离身后也会消失。 -->
+	<QING_CloneDuration.description>The double lasts up to 6 in-game hours. Its copied weapon and apparel vanish when removed or when the double is gone.</QING_CloneDuration.description>
+	<!-- EN: 酸蚀 -->
+	<QING_AcidErosion.label>Acid Erosion</QING_AcidErosion.label>
+	<!-- EN: 强酸性物质正在侵蚀身体组织，造成持续伤害并逐渐破坏护甲（衣着）。一段时间后会导致死亡。 -->
+	<QING_AcidErosion.description>Strong acid keeps eating away at the body and damaging worn apparel. Prolonged exposure is fatal.</QING_AcidErosion.description>
+	<!-- EN: 轻微酸蚀 -->
+	<QING_AcidErosion.stages.0.label>Minor Acid Erosion</QING_AcidErosion.stages.0.label>
+	<!-- EN: 中度酸蚀 -->
+	<QING_AcidErosion.stages.1.label>Moderate Acid Erosion</QING_AcidErosion.stages.1.label>
+	<!-- EN: 重度酸蚀 -->
+	<QING_AcidErosion.stages.2.label>Severe Acid Erosion</QING_AcidErosion.stages.2.label>
+	<!-- EN: 子弹反射力场 -->
+	<QING_ProjectileReflection.label>Projectile Reflection Field</QING_ProjectileReflection.label>
+	<!-- EN: 一种特殊的能量场附着于体表，能够将射向自身的常规射弹反弹回攻击者。反弹的射弹以原持有者为发射者，伤害倍率可配置。 -->
+	<QING_ProjectileReflection.description>An energy field deflects ordinary projectiles back at the attacker. The field's bearer counts as the shooter of the reflected projectile. The damage multiplier is configurable.</QING_ProjectileReflection.description>
+</LanguageData>

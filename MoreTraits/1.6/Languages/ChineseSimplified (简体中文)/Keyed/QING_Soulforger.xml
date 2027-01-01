@@ -1,0 +1,8 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<QING_Soulforger_Tip>当前武器：{0}\n唤醒人格：{1}\n人格效果：{2}\n\n卸下武器后人格消散，已有的击杀记忆会自然消退。</QING_Soulforger_Tip>
+	<QING_Soulforger_Hunger>持有期间饥饿速率提高50%。</QING_Soulforger_Hunger>
+	<QING_Soulforger_Label>{0}（{1}）</QING_Soulforger_Label>
+	<QING_Soulforger_Whisper>{0}的低语（{1}）</QING_Soulforger_Whisper>
+	<QING_Soulforger_Mood>持有期间心情 {0}。</QING_Soulforger_Mood>
+</LanguageData>

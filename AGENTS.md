@@ -10,7 +10,7 @@
 | Mod 名 | 青的更多特性2【Qing's.More.Traits 2】 |
 | packageId | `Qing.More.Traits2` |
 | 工坊 PublishedFileId | `3660313939` |
-| 内容版本 | 2.7.1 |
+| 内容版本 | 2.7.3 |
 | 作者 | 青茗 |
 | 项目根 | 当前 Git 工作树根（`git rev-parse --show-toplevel`），以下路径均相对该目录 |
 | Mod 本体目录 | `<项目根>\MoreTraits` |
@@ -23,7 +23,7 @@
 - RimWorld **1.7.5041 rev1065**（`D:\SteamLibrary\steamapps\common\RimWorld\Version.txt`），`Assembly-CSharp.dll` 版本 **1.7.9846.31964**、`RimWorld.dll` **1.7.5041.1065**；`参考文档\gamedll_1.7\` 已于 2026-12-18 与安装源逐份核对 SHA-256，旧版（1.7.9826.40963）备份在 `已归档\02_历史工程与程序集\参考文档\_gamedll_1.7_backup_20261218_045139\`。
 - `RimWorld.runtimeconfig.json`：`tfm = net10.0`，`includedFrameworks = Microsoft.NETCore.App 10.0.15-waylithclr.dev` —— 1.7 用自研 **WaylithCLR**（基于 CoreCLR）取代 Mono。
 - **引擎真身：Unity 已被整个替换，不是 Unity 升版本。** 1.7 跑的是 Ludeon 自研的 **Waylith Engine**，底层取自 RocketWerkz 的 **Brutal** 框架（游戏根目录那堆 `Brutal.*.dll` 就是它）。官方口径：画面玩法不变，性能提升 2–4 倍，1500 mod 的加载从 14 分钟降到 6 分钟。
-- 图形栈：**纯 Vulkan**（`Brutal.Vulkan.dll` + `Brutal.Vma.dll`，无 D3D/GL 回退）+ **Slang** 着色器运行期编译（`slang-compiler.dll` 约 25 MB）；窗口走 GLFW（`Brutal.Glfw.dll`），字体走 FreeType，UI 走 ImGui。
+- 图形栈：**纯 Vulkan**（`Brutal.Vulkan.dll` + `Brutal.Vma.dll`，无 D3D/GL 回退）+ **Slang** 着色器运行期编译（`slang-compiler.dll` 约 25 MB）；窗口由 `Waylith.Windowing.dll` 选择后端（本机 Windows 的 Auto 默认走 Win32，见 `WindowingPlatform.AutoCandidates`），字体走 FreeType，UI 走 ImGui。
 - 音频栈：`waylithaudio.dll`（`Waylith.Audio.MiniAudio`）—— 1.6 的 `NAudio.dll` / `NVorbis.dll` 已消失。视频走 `Waylith.VideoDecode.dll`。
 - **资源格式没换**：`AssetsTools.NET.dll` 仍在，说明游戏依旧读 Unity 的 `.assets` / `.bundle`。**贴图与音频资产无需任何迁移。**
 - 因此：旧的 `RimWorldWin64_Data\Managed` 目录**不存在**；原版程序集平铺在游戏根目录；`Assembly-CSharp.dll` 约 14.9 MB。
@@ -64,9 +64,9 @@
 **④ 渲染天花板很低，特效别指望引擎给。**
 默认 frag 无光照、无 HDR、无法线、无 emissive；全屏后处理**只有一个 `saturation` uniform**；**没有抗锯齿**（引擎注释明说 stock 从不挂）。
 
-注意分工：上面说的是**自造渲染**的天花板。**对象级特效原版已经铺好了 71 个可用 ShaderTypeDef**（脉冲/流动/火花/序列帧/色相漂移/光束/水面/扭曲/水花），纯 XML 注入 `shaderParameters` 即可，不需要写 C#、也不需要自绘。做特效前先翻 `1.7特效华丽化指南.md` §3.5 抄配方，别从零自造。
+Core 的 ShaderTypes.xml 有 71 个 ShaderTypeDef。对象级效果先查原版材质和参数。自定义 ShaderDef 的注册、编译与显示已在隔离游戏副本验证。残晶屏障通过可选的 1.7 着色器框架接入，实测边界见引擎指南 §3。
 
-→ 特效优先级固定为：**Fleck / Effecter / Glow ＞ AnimationDef ＞ 软件粒子 ＞ 自绘 Graphics ＞ 自定义 Shader**。细节见 `1.7特效华丽化指南.md`。
+→ 特效优先级固定为：**Fleck / Effecter / Glow ＞ AnimationDef ＞ 软件粒子 ＞ 自绘 Graphics ＞ 自定义 Shader**。细节见 `1.7Waylith 新引擎特性指南.md`。
 
 **⑤ C# 语言版本 = 14。**
 本工程使用 C# 14。语言特性和目标框架以 `source/QING_Traits.csproj` 为准。
@@ -125,13 +125,15 @@ if (temporaryStatCache != null) { 写入 (value, TicksGame); }                  
 
 ## 2.6 选型梯度：新内容走哪一档
 
+涉及新特性表现、动作、护盾、界面、资源、批量计算或引擎升级，先查 [Waylith 开发流程](.dsh/skills/waylith-development/SKILL.md)。方案中写明复用入口、玩法不变量、降级与验证。普通数值或翻译调整沿用对应专项。
+
 写任何 1.7 新内容前，按这个顺序问自己，**能停在前一档就绝不下探**。
 
 ### 第一档：原版 Def 体系（默认，零风险）
 
 `TraitDef` / `HediffDef` / `AbilityDef` / `FleckDef` / `EffecterDef` / `AnimationDef` / `ThingDef`…… 纯 XML，是 Ludeon 自己的契约，1.6 → 1.7 基本没动（实测 `Verse.FleckDef` 的 31 个字段 `addedMembers=[]` `removedMembers=[]`）。
 
-- **1.7 白给的红利是 `Verse.AnimationDef`**：1.6 完全没有，管角色抽搐、甩头、起身、施法摆动，纯 XML 无需编译。原版范例在 `<游戏根>\Data\Anomaly\Defs\AnimationDefs\`。
+- `Verse.AnimationDef` 在 1.6 已存在，1.7 继续支持。XML 定义动作，播放需要已有触发入口或代码调用。原版范例在 `<游戏根>\Data\Anomaly\Defs\AnimationDefs\`。
 - 特效优先级（理由见 §2.5 ④）：Fleck / Effecter / Glow ＞ AnimationDef ＞ 软件粒子 ＞ 自绘 Graphics ＞ 自定义 Shader。
 
 ### 第二档：`UnityStubs` 的 Unity API（安全，但先查）
@@ -155,7 +157,7 @@ IMGUI 面完整，**现有界面代码零改动**；兼容原理与陷阱见 §2
 ```
 MoreTraits\
 ├─ About\                共享
-├─ Languages\            共享（ChineseSimplified (简体中文)\Keyed、English\{About,DefInjected,Keyed}）
+├─ Languages/English/About/AuthorNote.md   仅冻结版作者说明，旧 DLL 固定路径
 ├─ Textures\ BookContents\  共享
 ├─ 1.7\  Assemblies\ Defs\ Patches\ Languages\            ★ 唯一维护
 ├─ 1.6\  Assemblies\ Defs\ Patches\ Languages\            ✗ 冻结，只保存档/旧版兼容
@@ -178,7 +180,7 @@ MoreTraits\
 
 **编码**
 
-- 根目录和版本目录的 `Languages\**` 下的语言文件：**恰好 1 个 UTF-8 BOM**。
+- 版本目录的 `Languages\**` 下的语言 XML：**恰好 1 个 UTF-8 BOM**。
 - 其余所有 XML / C#：**UTF-8，无 BOM**。
 - `Keyed` 目录大小写敏感：首字母大写。`deploy.ps1` 最后一步会纠正，但代码里引用时别写小写。
 - `deploy.ps1` 自身必须以 **UTF-8 BOM** 保存（否则 PowerShell 5.1 会按 ANSI/GBK 读，中文注释直接语法错乱）。
@@ -186,8 +188,10 @@ MoreTraits\
 **命名**
 
 - **DefName 前缀统一 `QING_`**；XML 里明确标 `ParentName` 或 `Abstract`；`label`、`description` 等必要标签齐全。
-- **翻译 key 前缀也是 `QING_`**，格式 `QING_<Feature>_<Element>`。共用 Keyed 放在根目录 `Languages\` 下对应语言的 `Keyed\`。两版共用的 DefInjected 放在根目录，版本独有的定义、字段路径或译文放在对应版本的 `Languages\English\DefInjected\`。同一版本加载的目录中不得重复注入同一键。1.6 仍冻结。
+- **翻译 key 前缀也是 `QING_`**，格式 `QING_<Feature>_<Element>`。Keyed 和 DefInjected 全部归入各自版本的 Languages，禁止在根目录放语言 XML。1.7 英文作者说明位于 1.7\Languages\English\About，根目录同名文件只供 1.6 旧程序集读取。1.6 仍冻结。
 - **文件名**沿用「英文名_中文说明」：`TraitWorkerBase_工作器基类.cs`、`HediffComp_Shield_护盾系统.cs`。
+
+**新增或修改 1.7 特性**按[特性开发流程](.dsh/skills/trait-development/references/trait-def.md)执行。人物正文留在 `degreeDatas`，保留原版悬停。先核对自动生成的机制，再按需在同一 TraitDef 的 `QING_Traits.TraitMechanismExtension` 里补中文，英文随对应字段注入。禁止在正文末尾追加旧绿字。字段用法见[机制面板撰写规范](.dsh/skills/trait-writing/references/机制面板撰写规范.md)。
 
 **新增特性必须过三关**（漏了游戏不报错，只会悄悄掉色、掉标签、没心情）
 
@@ -266,6 +270,8 @@ MoreTraits\
 
 ## 8. 常用命令
 
+引擎专项见 [验证与命令](.dsh/skills/waylith-development/references/validation.md)。例如 `python -B -X utf8 tools/TraitAudit/waylith.py --profile effects shader --plan` 可预览组合，去掉 `--plan` 执行严格定向回归。完整模式已包含 Waylith 探针，游戏实验另行运行。
+
 ```powershell
 # 一键回归（默认 Full，检查时不更新审计快照，不部署）
 powershell -NoProfile -File .\tools\Run-Regression.ps1
@@ -285,9 +291,9 @@ powershell -NoProfile -File .\deploy.ps1
 powershell -NoProfile -File .\deploy.ps1 -SkipBuild        # 只同步，不重编译
 # 开关：-ModPath / -SkipBuild / -SkipXmlNormalize / -Force
 
-# 翻译：先铺键（1.7 要显式传 DefsRoot），再回填
+# 翻译：先铺键，再回填。两个脚本默认维护 1.7
 powershell -NoProfile -File .\tools\Export-DefInjections.ps1 -DefsRoot .\MoreTraits\1.7\Defs -WhatIf
-$injections = (Resolve-Path -LiteralPath '.\MoreTraits\Languages\English\DefInjected').Path
+$injections = (Resolve-Path -LiteralPath '.\MoreTraits\1.7\Languages\English\DefInjected').Path
 powershell -NoProfile -File .\tools\Apply-Translations.ps1 -TranslationFile .\tools\Translations\XXX.tsv -DefInjectedDir $injections -WhatIf
 
 # 特性登记体检（只读，默认只警告不阻断）：稀有度定档 / 分类标签 / 心情线 / 稀有度表头计数
@@ -296,7 +302,7 @@ powershell -NoProfile -File .\tools\Check-TraitRegistry.ps1 -Detail   # 完整�
 powershell -NoProfile -File .\tools\Check-TraitRegistry.ps1 -Fail     # 有未定档 / 未打标时退出码 1
 ```
 
-注意：`tools\*.ps1` 两个翻译脚本的**默认路径参数仍写着 `\1.6\`**（历史遗留），1.7 下使用要显式传参。它们的注释示例里出现的 `pwsh` 同样是遗留写法。`Check-TraitRegistry.ps1` 不存在这个问题：它默认从脚本位置推导 `..\MoreTraits\1.7`，也可用 `-ModRoot` 显式指定。
+翻译导出和回填默认使用 1.7。维护其他版本时同时指定对应的输入与输出目录。
 
 ## 9. 开发纪律
 
@@ -322,8 +328,9 @@ powershell -NoProfile -File .\tools\Check-TraitRegistry.ps1 -Fail     # 有未�
 | 技能 | 何时看 |
 |---|---|
 | `rimworld-mod-101` | 开工前、不确定东西放哪 |
+| `waylith-development` | 引擎选型、成熟度、性能、制作范例和专项验证 |
 | `trait-development` | 新增或修改特性。新增必读定档、标签和心情判定，平衡调整查组合强度 |
-| `trait-writing` | **新增或修改特性必读**。仅改数值、关联机制或中英文案也必须逐条核对实际实现与绿字，交付前复查。 |
+| `trait-writing` | **新增或修改特性必读**。仅改数值、关联机制或中英文案也必须逐条核对实际实现、原提示、自动生成项与中英补充说明，交付前复查。 |
 | `trait-audit` | 特性机制、羁绊组合、问题追踪与回归，见 `特性机制审计/README.md` |
 | `rimworld-implementation` | 按需选择原版 API 核实、Def 与 XML 补丁、Harmony 装配和兼容性 |
 | `rimworld-engineering` | C# 设计与注释、共享框架、缓存性能、存档迁移与生命周期 |
@@ -338,7 +345,7 @@ powershell -NoProfile -File .\tools\Check-TraitRegistry.ps1 -Fail     # 有未�
 |---|---|---|
 | `AGENTS.md`（本文件） | **唯一事实源**：路径、版本号、命令、目录约定、制作铁律 | AI 协作者（每次任务自动加载） |
 | `README.md` | 仓库门面：这是什么、怎么装、去哪查细节。**不重复事实细节** | 第一次打开仓库的人 |
-| `1.7特效华丽化指南.md` | 专项知识：1.7 视觉特效在 Vulkan / Slang 栈上到底能做到什么 | 做特效时查 |
+| `1.7Waylith 新引擎特性指南.md` | 引擎能力、项目用例、证据与验证方法 | 选型和性能测试时查 |
 
 三条硬规矩：
 

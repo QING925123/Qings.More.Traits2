@@ -1,0 +1,49 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!-- 1.7 中文来源 MoreTraits/1.7/Defs/HediffDefs/QING_DamageTrigger.xml -->
+
+	<!-- EN: 刚毅 -->
+	<QING_Hediff_Fortitude.label>Fortitude</QING_Hediff_Fortitude.label>
+	<!-- EN: 性格坚强，意志坚定，不屈不挠，在面对困难和压力面前保持坚定和勇敢。 -->
+	<QING_Hediff_Fortitude.description>An unyielding will keeps the bearer steady under pressure.</QING_Hediff_Fortitude.description>
+
+	<!-- EN: 肾上腺素 -->
+	<QING_Hediff_Adrenaline.label>Adrenaline</QING_Hediff_Adrenaline.label>
+	<!-- EN: 身体在受到重大伤害时会像开了闸一样涌出肾上腺素。心跳加速，血管收缩，血液中的氧气利用率飙升至极限——伤口愈合得比平时快得多。\n受到20-50点伤害时激发“肾上腺素”无惧伤痛，减少疲惫 -->
+	<QING_Hediff_Adrenaline.description>A serious injury floods the bloodstream with adrenaline. The heart races, blood vessels tighten and wounds heal much faster.\nA hit dealing 20–50 damage triggers Adrenaline, suppressing pain and reducing fatigue.</QING_Hediff_Adrenaline.description>
+
+	<!-- EN: 相位偏析 -->
+	<QING_Hediff_PhaseSegregation.label>Phase Segregation</QING_Hediff_PhaseSegregation.label>
+	<!-- EN: 一套嵌入皮下的纳米相位场发生器正在待机。单次受到至少15点伤害时，系统自动启动“偏析修复”。基础持续时间为2秒，此次每受到1点伤害额外延长1秒。冷却30秒。 -->
+	<QING_Hediff_PhaseSegregation.description>A nanoscale phase-field generator lies dormant beneath the skin. A single hit dealing at least 15 damage activates Segregation Repair for 2 seconds plus 1 second per point of damage taken. Cooldown: 30 seconds.</QING_Hediff_PhaseSegregation.description>
+
+	<!-- EN: 铸魂甲衣 -->
+	<QING_Hediff_SoulArmor.label>Soul-Forged Armour</QING_Hediff_SoulArmor.label>
+	<!-- EN: 全身的灵能符文构成了一道无形的屏障契约。当承受达到或超过20点的单次伤害时，符文将自行撕裂虚空，召唤血灵护盾。契约之力正在衰减——剩余次数刻在此人的骨骼上，每一次触发都伴随着一根肋骨碎裂的声音。 -->
+	<QING_Hediff_SoulArmor.description>Psychic runes bind the body to an invisible shield. A hit dealing at least 20 damage tears open the void and summons a Blood Soul Shield. Each remaining charge is etched into bone. Each use sounds like a rib snapping.</QING_Hediff_SoulArmor.description>
+
+	<!-- EN: 烈焰新生 -->
+	<QING_Hediff_FlameReborn.label>Flame Rebirth</QING_Hediff_FlameReborn.label>
+	<!-- EN: 火焰带来的不是痛苦，而是狂喜，是新生。（火焰武器伤害） -->
+	<QING_Hediff_FlameReborn.description>The heat of incendiary weapons brings ecstasy and the promise of a new life.</QING_Hediff_FlameReborn.description>
+
+	<!-- EN: 羊羔血 -->
+	<QING_Hediff_LambsBlood.label>Lamb's Blood</QING_Hediff_LambsBlood.label>
+	<!-- EN: 来自爆炸羊的特殊血液，会在承受猛烈一击时，以自身为中心震开小型范围爆炸，同时进入愤怒的状态。 -->
+	<QING_Hediff_LambsBlood.description>A heavy hit ignites the boomalope blood, causing a small explosion around the bearer and sending them into a rage.</QING_Hediff_LambsBlood.description>
+
+	<!-- EN: 载荷晶体 -->
+	<QING_Hediff_PayloadCrystal.label>Payload Crystal</QING_Hediff_PayloadCrystal.label>
+	<!-- EN: 载荷晶体在破裂时会释放纳米物质，受伤时立刻回复15点生命值、并自动治疗伤口,并进入虚弱一小段时间。 -->
+	<QING_Hediff_PayloadCrystal.description>When an injury cracks the crystal, it releases nanomaterials that immediately restore 15 health and tend the wound. The bearer feels weak for a short time afterwards.</QING_Hediff_PayloadCrystal.description>
+
+	<!-- EN: 铁鬃 -->
+	<QING_Hediff_Ironmane.label>Iron Bristles</QING_Hediff_Ironmane.label>
+	<!-- EN: 体表生长出锐利的尖刺，任何胆敢攻击你的敌人都会被尖刺扎伤。 -->
+	<QING_Hediff_Ironmane.description>Sharp spines pierce anyone who attacks the bearer.</QING_Hediff_Ironmane.description>
+
+	<!-- EN: 毒腺 -->
+	<QING_Hediff_VenomGland.label>Venom Gland</QING_Hediff_VenomGland.label>
+	<!-- EN: 一个蕴含着特殊毒素的腺体，任何攻击你的敌人都将逐渐被毒素侵蚀。 -->
+	<QING_Hediff_VenomGland.description>This gland slowly poisons anyone who attacks the bearer.</QING_Hediff_VenomGland.description>
+</LanguageData>

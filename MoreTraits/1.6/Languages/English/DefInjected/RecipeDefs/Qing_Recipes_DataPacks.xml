@@ -1,0 +1,46 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!-- 1.7 中文来源 MoreTraits/1.7/Defs/RecipeDefs/Qing_Recipes_DataPacks.xml -->
+
+	<!-- EN: 制作特性数据包·B -->
+	<QING_CraftTraitDataPack_B.label>Make trait data pack • B</QING_CraftTraitDataPack_B.label>
+	<!-- EN: 将收集到的特性修饰数据封装为劣等级别的特性数据包。使用时赋予目标一个随机的B级特性。 -->
+	<QING_CraftTraitDataPack_B.description>Package trait modification data into packs that each grant one random Poor (B) trait.</QING_CraftTraitDataPack_B.description>
+	<!-- EN: 正在制作特性数据包·B。 -->
+	<QING_CraftTraitDataPack_B.jobString>Making trait data pack • B.</QING_CraftTraitDataPack_B.jobString>
+
+	<!-- EN: 制作特性数据包·N -->
+	<QING_CraftTraitDataPack_N.label>Make trait data pack • N</QING_CraftTraitDataPack_N.label>
+	<!-- EN: 将收集到的特性修饰数据封装为普通级别的特性数据包。使用时赋予目标一个随机的N级特性。 -->
+	<QING_CraftTraitDataPack_N.description>Package trait modification data into packs that each grant one random Normal (N) trait.</QING_CraftTraitDataPack_N.description>
+	<!-- EN: 正在制作特性数据包·N。 -->
+	<QING_CraftTraitDataPack_N.jobString>Making trait data pack • N.</QING_CraftTraitDataPack_N.jobString>
+
+	<!-- EN: 制作特性数据包·R -->
+	<QING_CraftTraitDataPack_R.label>Make trait data pack • R</QING_CraftTraitDataPack_R.label>
+	<!-- EN: 将收集到的特性修饰数据封装为稀有级别的特性数据包。使用时赋予目标一个随机的R级特性。 -->
+	<QING_CraftTraitDataPack_R.description>Package trait modification data into packs that each grant one random Rare (R) trait.</QING_CraftTraitDataPack_R.description>
+	<!-- EN: 正在制作特性数据包·R。 -->
+	<QING_CraftTraitDataPack_R.jobString>Making trait data pack • R.</QING_CraftTraitDataPack_R.jobString>
+
+	<!-- EN: 制作特性数据包·B x 3 -->
+	<QING_CraftTraitDataPack_Bx3.label>Make trait data pack • B x 3</QING_CraftTraitDataPack_Bx3.label>
+	<!-- EN: 将收集到的特性修饰数据封装为劣等级别的特性数据包。使用时赋予目标一个随机的B级特性。 -->
+	<QING_CraftTraitDataPack_Bx3.description>Package trait modification data into packs that each grant one random Poor (B) trait.</QING_CraftTraitDataPack_Bx3.description>
+	<!-- EN: 正在制作特性数据包·B。 -->
+	<QING_CraftTraitDataPack_Bx3.jobString>Making trait data pack • B.</QING_CraftTraitDataPack_Bx3.jobString>
+
+	<!-- EN: 制作特性数据包·N x 3 -->
+	<QING_CraftTraitDataPack_Nx3.label>Make trait data pack • N x 3</QING_CraftTraitDataPack_Nx3.label>
+	<!-- EN: 将收集到的特性修饰数据封装为普通级别的特性数据包。使用时赋予目标一个随机的N级特性。 -->
+	<QING_CraftTraitDataPack_Nx3.description>Package trait modification data into packs that each grant one random Normal (N) trait.</QING_CraftTraitDataPack_Nx3.description>
+	<!-- EN: 正在制作特性数据包·N。 -->
+	<QING_CraftTraitDataPack_Nx3.jobString>Making trait data pack • N.</QING_CraftTraitDataPack_Nx3.jobString>
+
+	<!-- EN: 制作特性数据包·R x 3 -->
+	<QING_CraftTraitDataPack_Rx3.label>Make trait data pack • R x 3</QING_CraftTraitDataPack_Rx3.label>
+	<!-- EN: 将收集到的特性修饰数据封装为稀有级别的特性数据包。使用时赋予目标一个随机的R级特性。 -->
+	<QING_CraftTraitDataPack_Rx3.description>Package trait modification data into packs that each grant one random Rare (R) trait.</QING_CraftTraitDataPack_Rx3.description>
+	<!-- EN: 正在制作特性数据包·R。 -->
+	<QING_CraftTraitDataPack_Rx3.jobString>Making trait data pack • R.</QING_CraftTraitDataPack_Rx3.jobString>
+</LanguageData>

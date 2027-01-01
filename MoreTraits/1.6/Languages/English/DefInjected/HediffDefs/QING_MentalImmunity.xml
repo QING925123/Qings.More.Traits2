@@ -1,0 +1,14 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!-- 1.7 中文来源 MoreTraits/1.7/Defs/HediffDefs/QING_MentalImmunity.xml -->
+
+	<!-- EN: 无心 -->
+	<QING_Hediff_NoIntention.label>Empty Heart</QING_Hediff_NoIntention.label>
+	<!-- EN: 空荡荡的内心感受不到情绪。 -->
+	<QING_Hediff_NoIntention.description>A hollow heart that feels no emotion.</QING_Hediff_NoIntention.description>
+
+	<!-- EN: 情绪稳定剂 -->
+	<QING_MentalImmunity_Example_Blacklist.label>Mood Stabilizer</QING_MentalImmunity_Example_Blacklist.label>
+	<!-- EN: 能够有效抑制特定的极端情绪波动，防止角色陷入狂暴或崩溃。 -->
+	<QING_MentalImmunity_Example_Blacklist.description>Effectively suppresses specific extreme emotional swings, preventing the pawn from going berserk or breaking down.</QING_MentalImmunity_Example_Blacklist.description>
+</LanguageData>

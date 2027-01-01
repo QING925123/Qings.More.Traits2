@@ -1,25 +1,59 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="UTF-8"?>
 <LanguageData>
-    <QING_Tsundere_Pleased.stages.0.label>It was all right, I guess</QING_Tsundere_Pleased.stages.0.label>
-    <QING_Tsundere_Pleased.stages.0.description>We barely talked. Why did it have to end so soon?</QING_Tsundere_Pleased.stages.0.description>
-    <QING_Tsundere_Regret.stages.0.label>That came out wrong</QING_Tsundere_Regret.stages.0.label>
-    <QING_Tsundere_Regret.stages.0.description>It sounded like a compliment in my head.</QING_Tsundere_Regret.stages.0.description>
-    <QING_Tsundere_Flustered.stages.0.label>Someone saw!</QING_Tsundere_Flustered.stages.0.label>
-    <QING_Tsundere_Flustered.stages.0.description>I should have waited until we were alone.</QING_Tsundere_Flustered.stages.0.description>
-    <QING_Tsundere_Quiet.stages.0.label>A moment alone</QING_Tsundere_Quiet.stages.0.label>
-    <QING_Tsundere_Quiet.stages.0.description>It’s easier to be honest without an audience.</QING_Tsundere_Quiet.stages.0.description>
-    <QING_Tsundere_Relief.stages.0.label>You’re safe</QING_Tsundere_Relief.stages.0.label>
-    <QING_Tsundere_Relief.stages.0.description>When I saw you go down, I was terrified.</QING_Tsundere_Relief.stages.0.description>
-    <QING_Tsundere_Reunion.stages.0.label>No more pretending</QING_Tsundere_Reunion.stages.0.label>
-    <QING_Tsundere_Reunion.stages.0.description>For once, “I was worried about you” came without an excuse.</QING_Tsundere_Reunion.stages.0.description>
-    <QING_Tsundere_Care.stages.0.label>An awkward kindness</QING_Tsundere_Care.stages.0.label>
-    <QING_Tsundere_Care.stages.0.description>Just passing by? That was quite a detour.</QING_Tsundere_Care.stages.0.description>
-    <QING_Tsundere_Warmth.stages.0.label>A softer side</QING_Tsundere_Warmth.stages.0.label>
-    <QING_Tsundere_Warmth.stages.0.description>I had no idea how gentle someone could be in private.</QING_Tsundere_Warmth.stages.0.description>
-    <QING_Tsundere_Misread.stages.0.label>A puzzling jab</QING_Tsundere_Misread.stages.0.label>
-    <QING_Tsundere_Misread.stages.0.description>What did I do to deserve that?</QING_Tsundere_Misread.stages.0.description>
-    <QING_Tsundere_Understood.stages.0.label>I know what you meant</QING_Tsundere_Understood.stages.0.label>
-    <QING_Tsundere_Understood.stages.0.description>A roundabout compliment</QING_Tsundere_Understood.stages.0.description>
-    <QING_Tsundere_Kind.stages.0.label>A soft heart</QING_Tsundere_Kind.stages.0.label>
-    <QING_Tsundere_Kind.stages.0.description>Went out of the way to see me</QING_Tsundere_Kind.stages.0.description>
+	<!-- 1.7 中文来源 MoreTraits/1.7/Defs/ThoughtDefs/QING_Tsundere.xml -->
+
+	<!-- EN: 才没有很开心呢 -->
+	<QING_Tsundere_Pleased.stages.0.label>It was all right, I guess</QING_Tsundere_Pleased.stages.0.label>
+	<!-- EN: 也就聊了几句。怎么这么快就聊完了？ -->
+	<QING_Tsundere_Pleased.stages.0.description>We barely talked. Why did it have to end so soon?</QING_Tsundere_Pleased.stages.0.description>
+
+	<!-- EN: 话说重了 -->
+	<QING_Tsundere_Regret.stages.0.label>That came out wrong</QING_Tsundere_Regret.stages.0.label>
+	<!-- EN: 明明想夸一句，怎么一开口就变味了…… -->
+	<QING_Tsundere_Regret.stages.0.description>It sounded like a compliment in my head.</QING_Tsundere_Regret.stages.0.description>
+
+	<!-- EN: 被看见了！ -->
+	<QING_Tsundere_Flustered.stages.0.label>Someone saw!</QING_Tsundere_Flustered.stages.0.label>
+	<!-- EN: 早知道就等没人的时候再去了。 -->
+	<QING_Tsundere_Flustered.stages.0.description>I should have waited until we were alone.</QING_Tsundere_Flustered.stages.0.description>
+
+	<!-- EN: 难得的二人时光 -->
+	<QING_Tsundere_Quiet.stages.0.label>A moment alone</QING_Tsundere_Quiet.stages.0.label>
+	<!-- EN: 没人起哄，连说句关心的话都容易多了。 -->
+	<QING_Tsundere_Quiet.stages.0.description>It's easier to show I care when nobody's there to tease me.</QING_Tsundere_Quiet.stages.0.description>
+
+	<!-- EN: 还好你没事 -->
+	<QING_Tsundere_Relief.stages.0.label>You’re safe</QING_Tsundere_Relief.stages.0.label>
+	<!-- EN: 看见你倒下的那一刻，我真的好害怕。 -->
+	<QING_Tsundere_Relief.stages.0.description>When I saw you go down, I was terrified.</QING_Tsundere_Relief.stages.0.description>
+
+	<!-- EN: 听到了真心话 -->
+	<QING_Tsundere_Reunion.stages.0.label>No more pretending</QING_Tsundere_Reunion.stages.0.label>
+	<!-- EN: 这一次，那句「我很担心你」后面没跟着任何借口。 -->
+	<QING_Tsundere_Reunion.stages.0.description>For once, “I was worried about you” came without an excuse.</QING_Tsundere_Reunion.stages.0.description>
+
+	<!-- EN: 别扭的关心 -->
+	<QING_Tsundere_Care.stages.0.label>An awkward kindness</QING_Tsundere_Care.stages.0.label>
+	<!-- EN: 说是顺路，哪有这么绕的路。 -->
+	<QING_Tsundere_Care.stages.0.description>Just passing by? That was quite a detour.</QING_Tsundere_Care.stages.0.description>
+
+	<!-- EN: 难得的温柔 -->
+	<QING_Tsundere_Warmth.stages.0.label>A softer side</QING_Tsundere_Warmth.stages.0.label>
+	<!-- EN: 原来私底下也能这么温柔。 -->
+	<QING_Tsundere_Warmth.stages.0.description>I had no idea how gentle someone could be in private.</QING_Tsundere_Warmth.stages.0.description>
+
+	<!-- EN: 莫名其妙的挖苦 -->
+	<QING_Tsundere_Misread.stages.0.label>A puzzling jab</QING_Tsundere_Misread.stages.0.label>
+	<!-- EN: 好端端的，干嘛突然挖苦我？ -->
+	<QING_Tsundere_Misread.stages.0.description>What did I do to deserve that?</QING_Tsundere_Misread.stages.0.description>
+
+	<!-- EN: 听懂了弦外之音 -->
+	<QING_Tsundere_Understood.stages.0.label>I know what you meant</QING_Tsundere_Understood.stages.0.label>
+	<!-- EN: 拐着弯夸我 -->
+	<QING_Tsundere_Understood.stages.0.description>A roundabout compliment</QING_Tsundere_Understood.stages.0.description>
+
+	<!-- EN: 嘴硬心软 -->
+	<QING_Tsundere_Kind.stages.0.label>A soft heart</QING_Tsundere_Kind.stages.0.label>
+	<!-- EN: 特意来看我 -->
+	<QING_Tsundere_Kind.stages.0.description>Made a special trip to see me</QING_Tsundere_Kind.stages.0.description>
 </LanguageData>

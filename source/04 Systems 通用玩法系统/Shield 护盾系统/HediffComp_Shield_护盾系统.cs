@@ -430,6 +430,9 @@ namespace QING_Traits
         private float currentEnergy = 100f;
         /// <summary>上次受到伤害的刻</summary>
         public int lastDamageTick;
+        // 只用于显示，不随存档持久化。用独立时间戳避免初始充满和奖励回能触发假命中。
+        internal int VisualHitTick = -1;
+        internal float VisualHitAngle;
         /// <summary>护盾破裂时间</summary>
         public int shieldBrokenTick;
         /// <summary>是否已初始化</summary>
@@ -768,10 +771,10 @@ namespace QING_Traits
         /// <summary>
         /// 尝试吸收伤害
         /// </summary>
-        /// <param name="damageInfo">伤害信息</param>
+        /// <param name="incoming">伤害信息</param>
         /// <param name="damageAmount">伤害量</param>
         /// <returns>是否成功吸收伤害</returns>
-        public bool TryAbsorbDamage(DamageInfo _, ref float damageAmount)
+        public bool TryAbsorbDamage(DamageInfo incoming, ref float damageAmount)
         {
             if (Props == null || !IsShieldActive || IsShieldInCooldown ||
                 !float.IsFinite(currentEnergy) || !float.IsFinite(damageAmount) || damageAmount <= 0f ||
@@ -783,6 +786,13 @@ namespace QING_Traits
             // 计算需要吸收的伤害量
             float damageToAbsorb = damageAmount;
             float energyNeeded = damageToAbsorb / Props.damageAbsorbFactor;
+
+            // 进入这里必然发生吸收。全吸收与部分吸收都只写一次，破盾仍交给原有破裂表现。
+            if (Props.useCrystalShader)
+            {
+                VisualHitTick = GenTicks.TicksGame;
+                VisualHitAngle = incoming.Angle;
+            }
 
             if (currentEnergy >= energyNeeded)
             {

@@ -979,6 +979,10 @@ namespace QING_Traits
         }
 
         #endregion
+
+        // 只读面板接口，复用现有状态。
+        internal int PanelCharges => remainingCharges;
+        internal int PanelCooldown => cooldownUntilTick - GenTicks.TicksGame;
     }
 
     /// <summary>

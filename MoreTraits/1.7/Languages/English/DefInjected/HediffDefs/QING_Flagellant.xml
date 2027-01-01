@@ -1,22 +1,54 @@
-﻿<LanguageData>
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!-- 1.7 中文来源 MoreTraits/1.7/Defs/HediffDefs/QING_Flagellant.xml -->
+
+	<!-- EN: 苦修（1） -->
 	<QING_KXZ_Scars1.label>Penance (1)</QING_KXZ_Scars1.label>
+	<!-- EN: 每多一道永久性疤痕，苦修者的脚步就轻快一分。 -->
 	<QING_KXZ_Scars1.description>Each permanent scar puts a little more spring in the flagellant’s step.</QING_KXZ_Scars1.description>
+
+	<!-- EN: 苦修（2） -->
 	<QING_KXZ_Scars2.label>Penance (2)</QING_KXZ_Scars2.label>
+	<!-- EN: 每多一道永久性疤痕，苦修者的脚步就轻快一分。 -->
 	<QING_KXZ_Scars2.description>Each permanent scar puts a little more spring in the flagellant’s step.</QING_KXZ_Scars2.description>
+
+	<!-- EN: 苦修（3） -->
 	<QING_KXZ_Scars3.label>Penance (3)</QING_KXZ_Scars3.label>
+	<!-- EN: 每多一道永久性疤痕，苦修者的脚步就轻快一分。 -->
 	<QING_KXZ_Scars3.description>Each permanent scar puts a little more spring in the flagellant’s step.</QING_KXZ_Scars3.description>
+
+	<!-- EN: 苦修（4） -->
 	<QING_KXZ_Scars4.label>Penance (4)</QING_KXZ_Scars4.label>
+	<!-- EN: 每多一道永久性疤痕，苦修者的脚步就轻快一分。 -->
 	<QING_KXZ_Scars4.description>Each permanent scar puts a little more spring in the flagellant’s step.</QING_KXZ_Scars4.description>
+
+	<!-- EN: 苦修（5） -->
 	<QING_KXZ_Scars5.label>Penance (5)</QING_KXZ_Scars5.label>
+	<!-- EN: 每多一道永久性疤痕，苦修者的脚步就轻快一分。 -->
 	<QING_KXZ_Scars5.description>Each permanent scar puts a little more spring in the flagellant’s step.</QING_KXZ_Scars5.description>
+
+	<!-- EN: 苦修（6） -->
 	<QING_KXZ_Scars6.label>Penance (6)</QING_KXZ_Scars6.label>
+	<!-- EN: 每多一道永久性疤痕，苦修者的脚步就轻快一分。 -->
 	<QING_KXZ_Scars6.description>Each permanent scar puts a little more spring in the flagellant’s step.</QING_KXZ_Scars6.description>
+
+	<!-- EN: 苦修（7） -->
 	<QING_KXZ_Scars7.label>Penance (7)</QING_KXZ_Scars7.label>
+	<!-- EN: 每多一道永久性疤痕，苦修者的脚步就轻快一分。 -->
 	<QING_KXZ_Scars7.description>Each permanent scar puts a little more spring in the flagellant’s step.</QING_KXZ_Scars7.description>
+
+	<!-- EN: 苦修（8） -->
 	<QING_KXZ_Scars8.label>Penance (8)</QING_KXZ_Scars8.label>
+	<!-- EN: 每多一道永久性疤痕，苦修者的脚步就轻快一分。 -->
 	<QING_KXZ_Scars8.description>Each permanent scar puts a little more spring in the flagellant’s step.</QING_KXZ_Scars8.description>
+
+	<!-- EN: 苦修（9） -->
 	<QING_KXZ_Scars9.label>Penance (9)</QING_KXZ_Scars9.label>
+	<!-- EN: 每多一道永久性疤痕，苦修者的脚步就轻快一分。 -->
 	<QING_KXZ_Scars9.description>Each permanent scar puts a little more spring in the flagellant’s step.</QING_KXZ_Scars9.description>
+
+	<!-- EN: 苦修（10） -->
 	<QING_KXZ_Scars10.label>Penance (10)</QING_KXZ_Scars10.label>
+	<!-- EN: 每多一道永久性疤痕，苦修者的脚步就轻快一分。 -->
 	<QING_KXZ_Scars10.description>Each permanent scar puts a little more spring in the flagellant’s step.</QING_KXZ_Scars10.description>
 </LanguageData>

@@ -1,0 +1,29 @@
+{
+  "bondType": "QING_Traits.QING_BondDef",
+  "manualThoughtLabels": [
+    "QING_DS_Taunted",
+    "QING_DS_TauntJoy",
+    "QING_DS_TauntedMood",
+    "QING_TraitMacroScannerMood"
+  ],
+  "inheritedUseLabel": {
+    "parent": "MechSerumBase",
+    "offset": 1,
+    "defs": [
+      "QING_ArchotechTraitExtractor",
+      "QING_CharacteristicPurifiers",
+      "QING_MolecularReassemblyGun",
+      "QING_TraitCopier",
+      "QING_TraitDataPack_B",
+      "QING_TraitDataPack_N",
+      "QING_TraitDataPack_R",
+      "QING_TraitDataPack_SR",
+      "QING_TraitDataPack_SSR",
+      "QING_TraitDataPack_UR",
+      "QING_TraitDisk",
+      "QING_TraitMutationAgent",
+      "TraitExtractor",
+      "TraitRemover"
+    ]
+  }
+}

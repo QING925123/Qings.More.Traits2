@@ -107,6 +107,8 @@ namespace QING_Traits
         public static StatDef QING_CarryingCapacityFactor;
         public static StatDef QING_MeleeCooldownFactor;
 
+        public static HediffDef QING_Hediff_Exploration;
+
         static QING_TraitsDefOf()
         {
             DefOfHelper.EnsureInitializedInCtor(typeof(QING_TraitsDefOf));

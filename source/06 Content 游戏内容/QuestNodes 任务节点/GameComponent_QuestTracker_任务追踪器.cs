@@ -70,6 +70,12 @@ namespace QING_Traits
         public override void FinalizeInit(bool fromLoad)
         {
             base.FinalizeInit(fromLoad);
+            // 读档时 World.FinalizeInit 早于角色交叉引用解析，此时不能按 owner 清理记录。
+            if (!fromLoad) InitializeAdventurers();
+        }
+
+        internal void InitializeAdventurers()
+        {
             index.Clear();
             records.RemoveAll(r => r?.owner == null || r.owner.Destroyed ||
                 !AdventurerUtility.Owns(r.owner) || !index.TryAdd(r.owner, r));

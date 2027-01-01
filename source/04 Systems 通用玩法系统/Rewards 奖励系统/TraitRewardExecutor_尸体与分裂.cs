@@ -70,7 +70,7 @@ namespace QING_Traits
             DoCorpseRiseCore(pawn, parms, null);
 
         // 仅队列紧接着检查死者及尸体后使用，不跨刻持有或缓存尸体。
-        internal static bool DoCorpseRiseCore(Pawn pawn, CorpseRiseParams parms, Corpse checkedCorpse)
+        internal static bool DoCorpseRiseCore(Pawn pawn, CorpseRiseParams parms, Corpse checkedCorpse, bool requireOriginalCorpse = false)
         {
             using var sample = PerfMonitor.Measure(PerfModule.RiseExecute);
             if (pawn == null || parms == null) return false;
@@ -82,7 +82,7 @@ namespace QING_Traits
             if (parms.skipIfHediff != null && parms.skipIfHediff.Count > 0 && pawn.health?.hediffSet != null)
             {
                 // 黑名单查询可能经过其他模组，查询后继续确认实时尸体。
-                checkedCorpse = null;
+                if (!requireOriginalCorpse) checkedCorpse = null;
                 for (int i = 0; i < parms.skipIfHediff.Count; i++)
                 {
                     string hediffName = parms.skipIfHediff[i];
@@ -157,8 +157,13 @@ namespace QING_Traits
                             using (PerfMonitor.Measure(PerfModule.RiseFaction))
                                 shamblerFaction = ResolveCorpseRiseFaction(parms, pawn);
                             using var shambler = PerfMonitor.MeasurePhases(PerfModule.RiseShambler, pawn);
+                            // 资格与阵营查询可能经过外部补丁，真正调用前再核对原尸体。
+                            if (requireOriginalCorpse && (!pawn.Dead || pawn.Corpse != corpse
+                                || corpse.Destroyed || corpse.InnerPawn != pawn || corpse.MapHeld == null))
+                                return false;
                             MutantUtility.ResurrectAsShambler(pawn, parms.lifespanTicks, shamblerFaction);
-                            success = true;
+                            success = !requireOriginalCorpse
+                                || (!pawn.Dead && pawn.health.hediffSet.HasHediff(HediffDefOf.Shambler));
                         }
                         break;
                     }
@@ -350,8 +355,8 @@ namespace QING_Traits
                     Pawn child = GenerateDivideChild(
                         MPSafeRandom.SelectFromList(randomKinds, deadPawn, "DivideKindPick", i), faction, deadPawn);
                     if (child == null) continue;
-                    SpawnDivideChild(child, deadPawn, position, map, reward);
-                    spawnedChildren.Add(child);
+                    if (SpawnDivideChild(child, deadPawn, position, map, reward))
+                        spawnedChildren.Add(child);
                 }
             }
 
@@ -360,11 +365,12 @@ namespace QING_Traits
             {
                 Pawn child = GenerateDivideChild(forcedKinds[i], faction, deadPawn);
                 if (child == null) continue;
-                SpawnDivideChild(child, deadPawn, position, map, reward);
-                spawnedChildren.Add(child);
+                if (SpawnDivideChild(child, deadPawn, position, map, reward))
+                    spawnedChildren.Add(child);
             }
 
-            if (spawnedChildren.Exists(child => child.Spawned)) QingDeathFxAPI.Play(reward.deathFx, map, position);
+            if (spawnedChildren.Count == 0) return;
+            QingDeathFxAPI.Play(reward.deathFx, map, position);
 
             // ③ 视觉：血肉爆浆（无 Anomaly 时降级为普通血污，绝不报错）
             if (reward.divideMeatSplatter)
@@ -385,7 +391,11 @@ namespace QING_Traits
             }
 
             // ④ 消耗尸体（与「尸体复苏」互斥的机制根据：谁先动手谁生效）
-            if (reward.divideDestroyCorpse && !corpse.Destroyed) corpse.Destroy();
+            if (reward.divideDestroyCorpse && !corpse.Destroyed)
+            {
+                HediffComp_DeathEffectManager.RememberDivisionSite(deadPawn, map, position);
+                corpse.Destroy();
+            }
 
             // ⑤ 敌对阵营且开启开关时，补建袭击 Lord
             //    【注意】死亡触发点已过 Pawn.Kill 的 Notify_PawnLost，GetLord() 恒为 null，
@@ -483,28 +493,34 @@ namespace QING_Traits
         /// 【顺序说明】Hediff 在地图落地前附加（Hediff 与位置无关，最安全）；
         /// 狂暴精神状态放在最后启动（此时 pawn 已进入地图，精神状态才能正常接管行为树）。
         /// </summary>
-        private static void SpawnDivideChild(Pawn child, Pawn parent, IntVec3 position, Map map, TraitRewardConfig reward)
+        private static bool SpawnDivideChild(Pawn child, Pawn parent, IntVec3 position, Map map, TraitRewardConfig reward)
         {
-            if (child == null || map == null) return;
+            if (child == null || map == null) return false;
 
             // ① 出生附加 Hediff（例如「狂暴症」Scaria）
             ApplyDivideChildHediffs(child, reward);
 
-            GenSpawn.Spawn(child, position, map, WipeMode.VanishOrMoveAside);
+            try { GenSpawn.Spawn(child, position, map, WipeMode.VanishOrMoveAside); }
+            catch (Exception ex) { LogUtil.Error($"[Divide] 分裂体落地失败: {ex}"); }
+            if (!child.Spawned) return false;
 
             // 记录「从谁身上分裂出来」，供检视面板显示（Anomaly 专属组件，缺失时自动跳过）
             CompInspectStringEmergence emergence = child.TryGetComp<CompInspectStringEmergence>();
             if (emergence != null) emergence.sourcePawn = parent;
 
             // 飞扑入场：血肉兽式跳跃出场（无 Anomaly 时退化为原地生成）
+            Thing flyer = null;
             if (reward != null && reward.divideSpawnAsFlyer && ModsConfig.AnomalyActive)
             {
-                try { FleshbeastUtility.SpawnPawnAsFlyer(child, map, position); }
+                try { flyer = FleshbeastUtility.SpawnPawnAsFlyer(child, map, position); }
                 catch (Exception ex) { LogUtil.Error($"[Divide] 飞扑入场失败: {ex}"); }
             }
 
             // ② 强制猎杀状态（必须在 Spawn 之后：精神状态的寻敌逻辑依赖已进入地图的 pawn）
             ApplyDivideChildManhunter(child, reward);
+
+            // 飞扑会把子体收进已上图的飞行物，此刻子体自身不再 Spawned。
+            return child.Spawned || flyer is PawnFlyer { Spawned: true } carrier && carrier.FlyingPawn == child;
         }
 
         /// <summary>

@@ -170,7 +170,7 @@ namespace QING_Traits.TraitPool
                 return "";
             }
 
-            return TagLineKey.Translate(string.Join("、", labels));
+            return TagLineKey.Translate(string.Join("QING_Settings_ListSeparator".Translate().ToString(), labels));
         }
 
         /// <summary>

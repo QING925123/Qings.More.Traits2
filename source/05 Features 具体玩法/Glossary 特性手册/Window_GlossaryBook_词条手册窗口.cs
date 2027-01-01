@@ -9,27 +9,13 @@ namespace QING_Traits
 {
     using QING_Traits.TraitRaritySystem;
 
-    /// <summary>
-    /// 青的更多特性说明书 — 主窗口（书卷风）
-    ///
-    /// 外观由 QingBookWindowDrawing 通过 1.7 的 IWindowDrawing 整体接管：
-    /// 皮革封面 + 纸面 + 烫金描边 + 四角角标全部画在背景层，
-    /// 本类只负责「纸面内部的版面」，不再自己画任何边框。
-    ///
-    /// 版面：标题带 → 左目录 / 右内容 → 底部导航（页脚装饰在 LateWindowOnGUI）。
-    /// </summary>
+    /// <summary>双页手册。窄窗口切换单页，正文与导航共用同一阅读位置。</summary>
     public partial class Window_GlossaryBook : Window
     {
         // ==================== 常量 ====================
-        private const float SidebarWidth = 250f;
-        private const float NavBarHeight = 34f;
         private const float BreadcrumbHeight = 24f;
         /// <summary>纸面内边距（纸面本身已由绘制层让出 BookMargin，这里只是纸内的呼吸空）</summary>
         private const float Pad = 10f;
-
-        // 配色一律直取 QingBookTheme（暖皮革 + 烫金），见 QingBookTheme_书卷主题令牌.cs。
-        // 旧实现在这里硬编码了 10 个色值（暖铜 + 冷蓝灰混搭），其中 DrawTitleAccent 还带一段
-        // 全工程孤例的紫色 —— 那些色值已全部删除，不要在这里重新引入局部色。
 
         // ==================== 状态 ====================
         private string currentPageId = "home";
@@ -256,8 +242,12 @@ namespace QING_Traits
         /// 1.7 的 Window 构造接受 IWindowDrawing，注入后窗口背景/关闭按钮/剪裁组
         /// 全部走我们的实现 —— 不需要 Harmony，也不影响任何原版窗口。
         /// </summary>
-        public Window_GlossaryBook() : base(new QingBookWindowDrawing())
+        public Window_GlossaryBook() : this(new QingBookWindowDrawing()) { }
+
+        private Window_GlossaryBook(QingBookWindowDrawing drawing) : base(drawing)
         {
+            drawing.DrawBinding = DrawBinding;
+            drawShadow = false;
             doCloseX = true;
             forcePause = true;
             draggable = true;
@@ -267,9 +257,11 @@ namespace QING_Traits
 
             BookContentDef.EnsureInitialized();
             EnsureLocalizationCache();
+            LoadReading();
+            resizeable = !CanTurn;
         }
 
-        public override Vector2 InitialSize => new(Math.Min(1100f, UI.screenWidth - 16f), Math.Min(760f, UI.screenHeight - 16f));
+        public override Vector2 InitialSize => new(Math.Min(1200f, UI.screenWidth - 16f), Math.Min(810f, UI.screenHeight - 16f));
 
         /// <summary>
         /// 窗口内缩距离必须与绘制层的皮革环宽度一致：
@@ -281,91 +273,9 @@ namespace QING_Traits
         public override void DoWindowContents(Rect inRect)
         {
             EnsureLocalizationCache();
-            if (inRect.width < 600f || inRect.height < 330f)
-            {
-                Widgets.Label(inRect.ContractedBy(16f), Manual("Resize"));
-                return;
-            }
-            // 浏览器淡入
-            if (browserFadeAlpha < 1f)
-            {
-                browserFadeAlpha += Time.deltaTime * 5f;
-                if (browserFadeAlpha > 1f) browserFadeAlpha = 1f;
-            }
-
-            // 背景（皮革封面 + 纸面 + 烫金边 + 角标）已由 QingBookWindowDrawing 在
-            // DoWindowContents 之前画好，这里**绝不能再铺一层底色** ——
-            // 旧实现就是在这一步用不透明面板色盖掉了原版窗口背景。
-
-            // ── 标题带 ──
-            Rect titleRect = new(inRect.x + Pad, inRect.y + 5f, inRect.width - Pad * 2f, 30f);
-            DrawTitleBar(new Rect(titleRect.x, titleRect.y, titleRect.width - 240f, titleRect.height));
-            DrawSearchBox(new Rect(titleRect.xMax - 230f, titleRect.y, 202f, titleRect.height));
-
-            // 标题下的烫金分隔线：用三段渐隐代替旧实现的「三分之一紫、两侧铜」色带，
-            // 中间亮、两端自然消失，视觉上像烫印的压痕而不是贴上去的标签。
-            QingUI.FadeLine(
-                inRect.x + Pad,
-                titleRect.yMax + 3f,
-                inRect.width - Pad * 2f,
-                QingBookTheme.GildingDim);
-
-            float belowTitle = titleRect.yMax + 12f;
-            float bodyBottom = inRect.yMax - NavBarHeight - Pad;
-            float bodyHeight = bodyBottom - belowTitle;
-
-            // ── 左：目录 ──
-            Rect sidebarRect = new(inRect.x + Pad, belowTitle, Math.Min(SidebarWidth, inRect.width * 0.29f), bodyHeight);
-            DrawSidebar(sidebarRect);
-
-            // ── 右：内容 ──
-            // 不再画竖直分隔线：侧栏底色(PaperBgAlt)与内容底色(PaperBg)差 0.045 明度，
-            // 靠明度差分区比画一条线干净得多。
-            float contentX = sidebarRect.xMax + 10f;
-            Rect contentArea = new(contentX, belowTitle, inRect.xMax - contentX - Pad, bodyHeight);
-
-            var currentPage = BookContentDef.GetPage(currentPageId);
-            if (query.Length > 0)
-                DrawMatches(contentArea);
-            else if (selected != null)
-                DrawDetails(contentArea);
-            else if (currentPageId == "home" || currentPageId == "ch1_status")
-                DrawHome(contentArea, currentPageId == "home");
-            else if (currentPage?.pageType == "trait_browser")
-                DrawTraitBrowser(contentArea);
-            else
-                DrawContentArea(contentArea);
-
-            // ── 底部导航 ──
-            Rect navRect = new(inRect.x + Pad, inRect.yMax - NavBarHeight - 2f, inRect.width - Pad * 2f, NavBarHeight);
-            DrawNavBar(navRect);
+            if (!bindingVisible) DrawSpread(inRect);
         }
 
-        /// <summary>
-        /// 窗口页脚：纸面底部居中的一小段烫金装饰线。
-        /// 挂在 Window.LateWindowOnGUI 上 —— 1.7 会在内容剪裁组结束后调用，
-        /// 正好可以在纸面最下沿补一笔书脚的收束感，不占内容空间。
-        /// </summary>
-        protected override void LateWindowOnGUI(Rect inRect)
-        {
-            if (inRect.width < 80f)
-            {
-                return;
-            }
-
-            float cx = inRect.center.x;
-            float y = inRect.yMax - 0.5f;
-            Widgets.DrawBoxSolid(new Rect(cx - 28f, y, 56f, 1f), QingBookTheme.GildingDim);
-            Widgets.DrawBoxSolid(new Rect(cx - 3f, y - 2f, 6f, 5f), QingBookTheme.Gilding);
-        }
-
-        /// <summary>
-        /// 标题带。
-        ///
-        /// 旧实现在这里铺了一块 (0.18,0.14,0.1,0.9) 的不透明底板，等于在纸面上贴了张纸条。
-        /// 现在直接写在纸面上：文字居中，两端各一道渐隐短横线向外延伸 ——
-        /// 烫金印在纸上的观感，而不是「标题栏」这种 UI 原件。
-        /// </summary>
         private void DrawTitleBar(Rect rect)
         {
             Color prevColor = GUI.color;
@@ -440,7 +350,7 @@ namespace QING_Traits
                 article.Any(line => line.Type is MarkdownLineType.Header2 or MarkdownLineType.Header3))
             {
                 breadRect.width -= 124f;
-                if (Widgets.ButtonText(new Rect(breadRect.xMax + 4f, breadRect.y, 120f, BreadcrumbHeight), Manual("Outline")))
+                if (PaperButton(new Rect(breadRect.xMax + 4f, breadRect.y, 120f, BreadcrumbHeight), Manual("Outline"), centered: true))
                     OpenOutline(article);
             }
             DrawBreadcrumb(breadRect, currentPage);
@@ -457,12 +367,15 @@ namespace QING_Traits
                 using (new MarkdownRenderer.Scope(
                     font: FontLevels[fontSizeLevel],
                     onLinkClicked: markdownLinkHandler ??= HandleMarkdownLink,
-                    palette: MarkdownPalette.Book))
+                    palette: QingBookTheme.Night ? MarkdownPalette.Book : MarkdownPalette.Paper))
                 {
                     PushCustomScrollbarStyle();
-                    MarkdownRenderer.Render(mdRect, lines, ref contentScroll, jumpLine);
-                    jumpLine = -1;
-                    PopCustomScrollbarStyle();
+                    try
+                    {
+                        MarkdownRenderer.Render(mdRect, lines, ref contentScroll, jumpLine);
+                        jumpLine = -1;
+                    }
+                    finally { PopCustomScrollbarStyle(); }
                 }
             }
             else

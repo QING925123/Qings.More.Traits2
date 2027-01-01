@@ -1,0 +1,29 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!-- 1.7 中文来源 MoreTraits/1.7/Defs/HediffDefs/QING_StarAbyss_万象归墟.xml -->
+
+	<!-- EN: 星骸化身 -->
+	<QING_StarAvatar.label>Stellar avatar</QING_StarAvatar.label>
+	<!-- EN: 星海重构的身体。无法通过日常练习成长。死亡后失去该化身并返回真身。 -->
+	<QING_StarAvatar.description>A reconstructed body. Practice gives no experience. Death destroys it and restores the true body.</QING_StarAvatar.description>
+
+	<!-- EN: 破军星 -->
+	<QING_StarWar.label>War star</QING_StarWar.label>
+	<!-- EN: 星噬强化·战斗。满级后击杀敌人积累星辰战意。 -->
+	<QING_StarWar.description>Combat. At rank five, hostile kills grant stellar fury.</QING_StarWar.description>
+
+	<!-- EN: 天枢星 -->
+	<QING_StarLife.label>Pole star</QING_StarLife.label>
+	<!-- EN: 星噬强化·生存。满级后修复伤口与断肢，饥饿加快。 -->
+	<QING_StarLife.description>Survival. At rank five, wounds and lost parts regenerate at the cost of increased hunger.</QING_StarLife.description>
+
+	<!-- EN: 天工星 -->
+	<QING_StarCraft.label>Artisan star</QING_StarCraft.label>
+	<!-- EN: 星噬强化·生产。满级后有 25% 概率使造物品质提高一级。 -->
+	<QING_StarCraft.description>Production. At rank five, a 25% chance to improve quality by one grade.</QING_StarCraft.description>
+
+	<!-- EN: 星辰战意 -->
+	<QING_StarFury.label>Stellar fury</QING_StarFury.label>
+	<!-- EN: 击杀敌人后持续 30 秒，最多五层。 -->
+	<QING_StarFury.description>Lasts 30 seconds after a hostile kill. Stacks five times.</QING_StarFury.description>
+</LanguageData>

@@ -1,0 +1,23 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!-- 1.7 中文来源 MoreTraits/1.7/Defs/QuestScriptDefs/Qing_Quests_SiteParts.xml -->
+
+	<!-- EN: 中心监狱 -->
+	<QING_Site_PrisonerCenter.label>Central Prison</QING_Site_PrisonerCenter.label>
+	<!-- EN: 被敌人严密看管的核心监狱，囚犯被关押在地图中心的牢房中。 -->
+	<QING_Site_PrisonerCenter.description>A heavily guarded prison with a cell block at the centre of the map.</QING_Site_PrisonerCenter.description>
+
+	<!-- EN: 敌对哨所 -->
+	<QING_Site_Outpost.label>Hostile Outpost</QING_Site_Outpost.label>
+	<!-- EN: 一座被敌对势力看守的哨所。 -->
+	<QING_Site_Outpost.description>An outpost watched over by a hostile faction.</QING_Site_Outpost.description>
+	<!-- EN: 你侦测到一处被敌对势力占据的哨所。守卫正在巡逻，这里的防守似乎并不松懈。 -->
+	<QING_Site_Outpost.arrivedLetter>Scouts have located a hostile outpost. Sentries patrol the perimeter and the defences look strong.</QING_Site_Outpost.arrivedLetter>
+
+	<!-- EN: 防御炮塔 -->
+	<QING_Site_Turrets.label>Defensive Turrets</QING_Site_Turrets.label>
+	<!-- EN: 一组用于防御的自动炮塔。 -->
+	<QING_Site_Turrets.description>A cluster of automated turrets used for defence.</QING_Site_Turrets.description>
+	<!-- EN: 这片区域布满了敌人的自动炮塔。 -->
+	<QING_Site_Turrets.arrivedLetter>Enemy turrets cover this area.</QING_Site_Turrets.arrivedLetter>
+</LanguageData>

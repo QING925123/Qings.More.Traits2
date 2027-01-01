@@ -1,0 +1,9 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!-- 1.7 中文来源 MoreTraits/1.7/Defs/ThoughtDefs/QING_Thoughts_SharedBed.xml -->
+
+	<!-- EN: 亲密的感觉 -->
+	<QING_T_QJBN_SharedBed.stages.0.label>Sense of Closeness</QING_T_QJBN_SharedBed.stages.0.label>
+	<!-- EN: 能和他人分享床铺太美妙了 -->
+	<QING_T_QJBN_SharedBed.stages.0.description>Being able to share a bed with others is wonderful.</QING_T_QJBN_SharedBed.stages.0.description>
+</LanguageData>

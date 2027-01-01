@@ -1,0 +1,14 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!-- 1.7 中文来源 MoreTraits/1.7/Defs/TraitDefs/Biotech/SSR.xml -->
+
+	<!-- EN: 要塞协议 -->
+	<QING_YSXY.degreeDatas.0.label>Fortress Protocol</QING_YSXY.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}能够为机械体激活“要塞协议”，目标机械体将部署一个消耗大量能量的蜂巢状复合护盾。该护盾能有效抵御包括轨道打击在内的高强度火力，但其超载运转会严重干扰机械师与机械体间的神经同步信号，导致操控精度与响应速度大幅下降。\n\n‹color=#00FF00›【状态】\n - 「羁绊」机械师网络\n - 需要机械师植入原版植入物“远程护盾模块”以启用被强化后的能力‹/color› -->
+	<QING_YSXY.degreeDatas.0.description>{PAWN_nameDef} can activate Fortress Protocol on a mech, making it deploy a power-hungry composite shield with a honeycomb structure. It can withstand even an orbital strike. The strain on the system plays havoc with the neural link between mechanitor and mech, making commands less precise and responses much slower.\n\n&lt;color=#00FF00&gt;【Status】\n - 「Bond」 Mechanitor Network\n - The enhanced ability requires the mechanitor to have a “remote shielder” implant.&lt;/color&gt;</QING_YSXY.degreeDatas.0.description>
+
+	<!-- EN: 血腥宽恕 -->
+	<QING_XXKS.degreeDatas.0.label>Crimson Absolution</QING_XXKS.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}曾是令整个环世界闻风丧胆的血族暴君，{PAWN_possessive}的猩红王座下堆积着无数反抗者的骸骨。直到某次机械族突袭中，{PAWN_pronoun}被俘虏并进行了强制基因重组。如今{PAWN_pronoun}虽失去了往日的嗜血力量，但眼中却闪烁着前所未有的人性光芒。\n\n‹color=#00FF00› - 当成为血族时不再需求死眠‹/color› -->
+	<QING_XXKS.degreeDatas.0.description>{PAWN_nameDef} was once a sanguophage tyrant feared across the rimworld. The bones of countless rebels lay heaped beneath {PAWN_possessive} crimson throne. Then the mechanoids came. They took {PAWN_nameDef} captive and rewrote {PAWN_possessive} genes by force. The old thirst for blood and the power it brought are gone. For the first time, there's a glimmer of humanity in {PAWN_possessive} eyes.\n\n&lt;color=#00FF00&gt; - No longer requires deathrest as a sanguophage.&lt;/color&gt;</QING_XXKS.degreeDatas.0.description>
+</LanguageData>

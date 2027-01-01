@@ -5,7 +5,7 @@
 		<degreeDatas>
 			<li>
 				<label>破碎灵纹</label>
-				<description>{PAWN_nameDef}天生就带着支离破碎的灵魂屏障，{PAWN_possessive}能感知到常人无法察觉的千万重灵魂低语。但这份"天赋"同样让{PAWN_pronoun}在释放灵力时的神经如同被亿万根灵能钢针穿刺。\n\n&lt;color=#00FF00&gt;【状态】\n - 处于运转中的心灵放射器15格范围内时，心情+5。\n - 安抚结束后，获得持续1天的“抚慰余韵”，基础心情+3，随心灵敏感度变化。再次受到安抚时余韵消失。&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}天生就带着支离破碎的灵魂屏障，{PAWN_pronoun}能感知到常人无法察觉的千万重灵魂低语。但这份"天赋"同样让{PAWN_pronoun}在释放灵力时的神经如同被亿万根灵能钢针穿刺。</description>
 				<statOffsets>
 					<PsychicSensitivity>0.2</PsychicSensitivity>
 					<!--心灵敏感度系数-->
@@ -25,7 +25,7 @@
 		<degreeDatas>
 			<li>
 				<label>先天盲视</label>
-				<description>{PAWN_nameDef}习惯通过声音、触感与空气中细微的变化感知周围的世界。即使身处伸手不见五指的黑暗，{PAWN_pronoun}依然能够保持平静。至于别人常挂在嘴边的长相，{PAWN_nameDef}倒很少放在心上。\n\n&lt;color=#00FF00&gt;【状态】\n - 盲视：不受黑暗环境和部分外貌相关心情影响。\n - 豁免部分与失明和致盲仪式有关的文化思想。&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}习惯通过声音、触感与空气中细微的变化感知周围的世界。即使身处伸手不见五指的黑暗，{PAWN_pronoun}依然能够保持平静。至于别人常挂在嘴边的长相，{PAWN_nameDef}倒很少放在心上。</description>
 				<statOffsets>
 					<PsychicSensitivity>0.15</PsychicSensitivity>
 					<!--心灵敏感度系数-->

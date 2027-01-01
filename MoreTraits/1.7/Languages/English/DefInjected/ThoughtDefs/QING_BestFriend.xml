@@ -1,0 +1,89 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!-- 1.7 中文来源 MoreTraits/1.7/Defs/ThoughtDefs/QING_BestFriend.xml -->
+
+	<!-- EN: 无可替代 -->
+	<QING_WEZY_Loss.stages.0.label>Irreplaceable</QING_WEZY_Loss.stages.0.label>
+	<!-- EN: 今天早上我又准备了两份早餐。过了好一会儿，才想起来它已经不需要了。 -->
+	<QING_WEZY_Loss.stages.0.description>I made breakfast for two again. It took a while to remember why I only needed one.</QING_WEZY_Loss.stages.0.description>
+
+	<!-- EN: 你回来了！ -->
+	<QING_WEZY_Reunion.stages.0.label>You're back!</QING_WEZY_Reunion.stages.0.label>
+	<!-- EN: 我不知道这是怎么回事。让我再抱一会儿，就一会儿。 -->
+	<QING_WEZY_Reunion.stages.0.description>I have no idea how this happened. Let me hold you a little longer.</QING_WEZY_Reunion.stages.0.description>
+
+	<!-- EN: 它一直在听 -->
+	<QING_WEZY_Heard.stages.0.label>A good listener</QING_WEZY_Heard.stages.0.label>
+	<!-- EN: 我说了很久。它没打断我，也没教我该怎么做，只是又靠近了一点。 -->
+	<QING_WEZY_Heard.stages.0.description>I talked for ages. No interruptions, no advice. My friend just edged a little closer.</QING_WEZY_Heard.stages.0.description>
+
+	<!-- EN: 照顾挚友 -->
+	<QING_WEZY_Groomed.stages.0.label>All cleaned up</QING_WEZY_Groomed.stages.0.label>
+	<!-- EN: 总算收拾干净了。能干净多久，就看它的了。 -->
+	<QING_WEZY_Groomed.stages.0.description>All clean again. How long that lasts is up to my friend.</QING_WEZY_Groomed.stages.0.description>
+
+	<!-- EN: 和它待了一会儿 -->
+	<QING_WEZY_AtGrave.stages.0.label>A little time together</QING_WEZY_AtGrave.stages.0.label>
+	<!-- EN: 我给它讲了讲最近的事。和以前一样，它很有耐心。 -->
+	<QING_WEZY_AtGrave.stages.0.description>I caught my friend up on the news. Still as patient as ever.</QING_WEZY_AtGrave.stages.0.description>
+
+	<!-- EN: 照料了我的挚友 -->
+	<QING_WEZY_Tended.stages.0.label>Tended to my friend</QING_WEZY_Tended.stages.0.label>
+	<!-- EN: 包扎时那双手很轻。 -->
+	<QING_WEZY_Tended.stages.0.description>Such gentle hands with those bandages.</QING_WEZY_Tended.stages.0.description>
+
+	<!-- EN: 你救了它 -->
+	<QING_WEZY_Rescued.stages.0.label>Rescued my friend</QING_WEZY_Rescued.stages.0.label>
+	<!-- EN: 大家忙着抢救伤员时，你还记得它也躺在那里。 -->
+	<QING_WEZY_Rescued.stages.0.description>With so many wounded to carry, you remembered my friend.</QING_WEZY_Rescued.stages.0.description>
+
+	<!-- EN: 教会它新本领 -->
+	<QING_WEZY_Trained.stages.0.label>Taught my friend a trick</QING_WEZY_Trained.stages.0.label>
+	<!-- EN: 它学会了！我就知道它能行。 -->
+	<QING_WEZY_Trained.stages.0.description>I knew my friend could do it!</QING_WEZY_Trained.stages.0.description>
+
+	<!-- EN: 误伤了我的挚友 -->
+	<QING_WEZY_Accident.stages.0.label>Hurt my friend by accident</QING_WEZY_Accident.stages.0.label>
+	<!-- EN: 我知道是意外。可它还是疼啊。 -->
+	<QING_WEZY_Accident.stages.0.description>I know it was an accident. It still hurt.</QING_WEZY_Accident.stages.0.description>
+
+	<!-- EN: 伤害了我的挚友 -->
+	<QING_WEZY_Attack.stages.0.label>Attacked my friend</QING_WEZY_Attack.stages.0.label>
+	<!-- EN: 我看清楚了，你就是冲着它去的。 -->
+	<QING_WEZY_Attack.stages.0.description>I saw you do it. You meant to hurt my friend.</QING_WEZY_Attack.stages.0.description>
+
+	<!-- EN: 你杀了我的朋友 -->
+	<QING_WEZY_Killed.stages.0.label>Killed my best friend</QING_WEZY_Killed.stages.0.label>
+	<!-- EN: 别再跟我说它只是一只动物。 -->
+	<QING_WEZY_Killed.stages.0.description>Don't tell me it was just an animal.</QING_WEZY_Killed.stages.0.description>
+
+	<!-- EN: 志同道合 -->
+	<QING_WEZY_Kindred.stages.0.label>Kindred spirits</QING_WEZY_Kindred.stages.0.label>
+	<!-- EN: 说起自己的伙伴，我们俩谁也停不下来。 -->
+	<QING_WEZY_Kindred.stages.0.description>Once we got talking about our companions, neither of us could stop.</QING_WEZY_Kindred.stages.0.description>
+
+	<!-- EN: 能不能别再提它了 -->
+	<QING_WEZY_Fear.stages.0.label>Enough about that animal</QING_WEZY_Fear.stages.0.label>
+	<!-- EN: 刚才那段关于牙齿的细节大可不必。 -->
+	<QING_WEZY_Fear.stages.0.description>I could have done without the bit about the teeth.</QING_WEZY_Fear.stages.0.description>
+
+	<!-- EN: 有品位！ -->
+	<QING_WEZY_Taste.stages.0.label>Excellent taste</QING_WEZY_Taste.stages.0.label>
+	<!-- EN: 愿意花半天讲一只猫的人，值得深交。 -->
+	<QING_WEZY_Taste.stages.0.description>Anyone who can spend half a day talking about a cat is worth knowing.</QING_WEZY_Taste.stages.0.description>
+
+	<!-- EN: 很懂动物 -->
+	<QING_WEZY_Expert.stages.0.label>Understands animals</QING_WEZY_Expert.stages.0.label>
+	<!-- EN: 连那么细微的动作都留意到了。 -->
+	<QING_WEZY_Expert.stages.0.description>You noticed even the tiniest movements.</QING_WEZY_Expert.stages.0.description>
+
+	<!-- EN: 有趣的故事 -->
+	<QING_WEZY_Story.stages.0.label>A good story</QING_WEZY_Story.stages.0.label>
+	<!-- EN: 下回我得亲眼看看那个小家伙。 -->
+	<QING_WEZY_Story.stages.0.description>Next time, I want to see that little fellow for myself.</QING_WEZY_Story.stages.0.description>
+
+	<!-- EN: 我真的不是猫 -->
+	<QING_WEZY_NotCat.stages.0.label>I'm not a cat</QING_WEZY_NotCat.stages.0.label>
+	<!-- EN: 我不会替你问它晚饭想吃什么。 -->
+	<QING_WEZY_NotCat.stages.0.description>I won't ask your cat what it wants for dinner.</QING_WEZY_NotCat.stages.0.description>
+</LanguageData>

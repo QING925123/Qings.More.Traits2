@@ -106,6 +106,30 @@ namespace QING_Traits
         /// 明度阶梯刻意做成「H1 最亮 → H6 最暗」的连续坡度，
         /// 而不是原版那种冷暖混排（H1 暖黄、H2 冷蓝、H3~H6 中性灰）。
         /// </summary>
+        public static readonly MarkdownPalette Paper = new()
+        {
+            Header1 = new(.22f,.16f,.11f),
+            Header2 = new(.48f,.27f,.09f),
+            Header3 = new(.22f,.19f,.14f),
+            Header4 = new(.26f,.22f,.18f),
+            Header5 = new(.28f,.24f,.20f),
+            Header6 = new(.30f,.26f,.22f),
+            BlockquoteBar = new(.68f,.42f,.08f),
+            BulletDot = new(.45f,.28f,.08f),
+            BulletDotAlt = new(.36f,.33f,.29f),
+            OrderedNumber = new(.38f,.24f,.07f),
+            CheckboxBorder = new(.33f,.28f,.22f),
+            CheckboxCheck = new(.09f,.33f,.18f),
+            CodeBlockBg = new(.83f,.77f,.66f,.44f),
+            CodeBlockLang = new(.36f,.24f,.13f),
+            CodeBlockText = new(.18f,.19f,.21f),
+            InlineCode = new(.38f,.21f,.10f),
+            TableBg = new(.98f,.95f,.88f,.46f),
+            TableHeaderBg = new(.84f,.76f,.62f,.66f),
+            TableBorder = new(.41f,.34f,.24f,.64f),
+            HorizontalRule = new(.41f,.34f,.24f,.46f)
+        };
+
         public static readonly MarkdownPalette Book = new()
         {
             Header1 = new Color(0.95f, 0.83f, 0.57f),

@@ -1,0 +1,24 @@
+<Defs>
+  <ShaderDef>
+    <defName>QING_CrystalBatch</defName>
+    <shaderProgram>
+      <vertexShaderFileName>Transparent.vert.glsl</vertexShaderFileName>
+      <fragmentShaderFileName>QING_CrystalBatch.frag.glsl</fragmentShaderFileName>
+      <transparent>true</transparent>
+      <depthWrite>false</depthWrite>
+      <renderQueue>3151</renderQueue>
+    </shaderProgram>
+  </ShaderDef>
+  <ShaderTypeDef>
+    <defName>QING_CrystalBatchType</defName>
+    <shaderPath>Map/QING_CrystalBatch</shaderPath>
+  </ShaderTypeDef>
+  <HediffDef>
+    <defName>QING_LabHit</defName>
+    <label>shield hit observer</label>
+    <description>Records actual post-damage callbacks in the isolated shield test.</description>
+    <hediffClass>Qing.ShaderLab.HitObserver</hediffClass>
+    <initialSeverity>0.1</initialSeverity>
+    <isBad>false</isBad>
+  </HediffDef>
+</Defs>

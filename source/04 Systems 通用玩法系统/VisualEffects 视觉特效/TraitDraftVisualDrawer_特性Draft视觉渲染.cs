@@ -19,7 +19,12 @@ namespace QING_Traits
 
         public override void MapComponentTick() => AbilityEffects?.Tick();
 
-        public override void MapRemoved() => AbilityEffects = null;
+        public override void MapRemoved()
+        {
+            AbilityEffects?.StopAnimations();
+            AbilityEffects = null;
+            AbilityFxMaterials.Clear();
+        }
 
         internal void Register(HediffComp_TraitDraftVisualEffect effect)
         {

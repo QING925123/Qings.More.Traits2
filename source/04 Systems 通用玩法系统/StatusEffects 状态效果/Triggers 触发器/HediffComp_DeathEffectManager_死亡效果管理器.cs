@@ -24,24 +24,27 @@ namespace QING_Traits
             if (p == null || parent.TryGetComp<HediffComp_TraitSource>()?.HasActiveSource() == false) return;
             if (Props.rewards == null || Props.rewards.Count == 0) return;
 
-            // ===== 【关键修复】在 Notify_PawnDied 被调用的瞬间立刻捕获 Position/Map =====
-            // RimWorld 死亡时序：SetDead -> Notify_PawnDied -> 生成Corpse -> DeSpawn(p)
-            // 此刻虽然 pawn.Dead=true，但尸体还没DeSpawn，PositionHeld和MapHeld通常还是有效的
-            // 但通用奖励执行器的Simple入口用 selfPawn.Spawned 做判断，DeSpawn后就会丢Map
-            // 所以这里必须主动抓下来，绕开 Simple 版本的 Spawned 守卫
-            IntVec3 position = p.PositionHeld.IsValid ? p.PositionHeld : p.Position;
-            Map map = p.MapHeld ?? p.Map;
-
-            // 如果还是拿不到Map（例如pawn还没生成就被销毁），再尝试从 DrawPos/ParentHolder 兜底
-            if (map == null && p.SpawnedOrAnyParentSpawned)
+            // 原版先放置尸体，再倒序通知各状态。分裂可在通知途中消耗尸体。
+            // 只有依赖尸体的奖励才随之失效，不消耗复苏机会或一次性状态。
+            if (p.Corpse is not { Destroyed: false } corpse || corpse.InnerPawn != p)
             {
-                map = p.MapHeld;
+                if (Props.rewards.TrueForAll(r => r?.rewardType is TraitRewardType.CorpseRise or TraitRewardType.Divide))
+                    return;
             }
 
-            if (map == null || !position.IsValid)
+            IntVec3 position = p.PositionHeld.IsValid ? p.PositionHeld : p.Position;
+            Map map = p.MapHeld ?? p.Map;
+            if (map == null && p.Dead && divisionSite is { } site &&
+                site.tick == GenTicks.TicksGame && site.cell == position)
             {
-                LogUtil.Warning($"死亡效果触发失败：位置/地图无效（pawn={p.LabelShort}），" +
-                                $"死亡效果不会执行。");
+                foreach (Map candidate in Find.Maps)
+                    if (candidate.uniqueID == site.mapId) { map = candidate; break; }
+            }
+            divisionSite = null;
+
+            if (map == null || !position.IsValid || !position.InBounds(map))
+            {
+                LogUtil.Warning($"死亡效果触发失败：位置/地图无效（pawn={p.LabelShort}，状态={parent.def.defName}）。");
                 return;
             }
 
@@ -55,17 +58,19 @@ namespace QING_Traits
         /// </summary>
         private void ExecuteDeathEffects(Pawn deadPawn, Map map)
         {
+            if (deadPawn == null || !DeathEffectTracker.TryStartExecution(deadPawn.thingIDNumber))
+                return;
+
             try
             {
-                if (deadPawn == null) return;
-
-                // 防重入：防止同一个pawn的死亡效果被重复触发多次
-                if (DeathEffectTracker.IsExecuting(deadPawn.thingIDNumber))
+                if (Props.deferCleanupUntilCorpseRise)
                 {
+                    if (Props.rewards.Count == 1 && Props.rewards[0] is { rewardType: TraitRewardType.CorpseRise, corpseRiseMode: CorpseRiseMode.Shambler, corpseRiseDelayTicks: > 0 } rise)
+                        GameComponent_QINGCorpseRiseManager.EnqueueBound(deadPawn, rise, parent);
+                    else
+                        LogUtil.Error($"[CorpseRise] {parent.def.defName} 需要恰好一项延时复苏奖励");
                     return;
                 }
-
-                DeathEffectTracker.StartExecution(deadPawn.thingIDNumber);
 
                 // ===== 统一入口：用已保存的 map，而不是奖励执行器的 Simple(selfPawn.Spawned) =====
                 // traitHolder = organizer = 死亡的pawn
@@ -96,10 +101,7 @@ namespace QING_Traits
             finally
             {
                 // 无论成功失败都必须解除防重入，避免状态残留
-                if (deadPawn != null)
-                {
-                    DeathEffectTracker.EndExecution(deadPawn.thingIDNumber);
-                }
+                DeathEffectTracker.EndExecution(deadPawn.thingIDNumber);
             }
         }
 
@@ -137,10 +139,13 @@ namespace QING_Traits
         ///   - 即便未先行移除，倒序 for 遍历中移除当前元素也不会越界 / 跳过；
         ///   - 特性框架的清理使用「先收集再移除」，不会在遍历中修改集合。
         /// </summary>
-        private void RemoveSourceTrait(Pawn pawn)
+        private void RemoveSourceTrait(Pawn pawn) => SafeRemoveTrait(pawn?.story?.traits, FindSourceTrait(pawn));
+
+        /// <summary>复苏前捕获实际来源，复苏后只清理该对象。</summary>
+        internal Trait FindSourceTrait(Pawn pawn)
         {
             TraitSet traitSet = pawn?.story?.traits;
-            if (traitSet?.allTraits == null) return;
+            if (traitSet?.allTraits == null) return null;
 
             // ===== 路径 1：来源标记精确反查 =====
             TraitDef sourceTraitDef = parent?.TryGetComp<HediffComp_TraitSource>()?.sourceTraitDef;
@@ -151,17 +156,14 @@ namespace QING_Traits
                 {
                     Trait t = traitSet.allTraits[i];
                     if (t?.def == sourceTraitDef)
-                    {
-                        SafeRemoveTrait(traitSet, t);
-                        break;
-                    }
+                        return t;
                 }
-                return;
+                return null;
             }
 
             // ===== 路径 2：兜底 —— 反查特性配置 =====
             HediffDef selfDef = parent?.def;
-            if (selfDef == null) return;
+            if (selfDef == null) return null;
 
             for (int i = traitSet.allTraits.Count - 1; i >= 0; i--)
             {
@@ -176,12 +178,18 @@ namespace QING_Traits
                 {
                     // 只按 hediffDef 比对，不依赖 HediffApplicationConfig 的其他字段
                     if (apps[j]?.hediffDef == selfDef)
-                    {
-                        SafeRemoveTrait(traitSet, t);
-                        return;
-                    }
+                        return t;
                 }
             }
+            return null;
+        }
+
+        internal void FinishDeferredRise(Pawn pawn, Trait source)
+        {
+            if (Props.removeSelfOnTrigger)
+                RemoveSelfHediff(pawn);
+            if (Props.removeSourceTraitOnTrigger)
+                SafeRemoveTrait(pawn?.story?.traits, source);
         }
 
         /// <summary>
@@ -197,7 +205,7 @@ namespace QING_Traits
         private static void SafeRemoveTrait(TraitSet traitSet, Trait trait)
         {
             if (traitSet == null || trait == null || trait.def == null) return;
-            if (!traitSet.HasTrait(trait.def)) return;
+            if (!traitSet.allTraits.Contains(trait)) return;
 
             try
             {
@@ -219,6 +227,20 @@ namespace QING_Traits
                     return "QING_DeathEffect_Status_Prefix".Translate(statusLabel);
                 }
                 return base.CompTipStringExtra;
+            }
+        }
+
+        // 只给同一角色的本次死亡通知传递位置，不持有地图引用，也不写入存档。
+        private (int tick, int mapId, IntVec3 cell)? divisionSite;
+
+        internal static void RememberDivisionSite(Pawn pawn, Map map, IntVec3 cell)
+        {
+            if (!DeathEffectTracker.IsExecuting(pawn.thingIDNumber)) return;
+            foreach (Hediff hediff in pawn.health.hediffSet.hediffs)
+            {
+                var effect = hediff.TryGetComp<HediffComp_DeathEffectManager>();
+                if (effect != null)
+                    effect.divisionSite = (GenTicks.TicksGame, map.uniqueID, cell);
             }
         }
     }
@@ -290,10 +312,9 @@ namespace QING_Traits
             return executingPawns.Contains(pawnId);
         }
 
-        public static void StartExecution(int pawnId)
-        {
-            executingPawns.Add(pawnId);
-        }
+        public static void StartExecution(int pawnId) => TryStartExecution(pawnId);
+
+        internal static bool TryStartExecution(int pawnId) => executingPawns.Add(pawnId);
 
         public static void EndExecution(int pawnId)
         {

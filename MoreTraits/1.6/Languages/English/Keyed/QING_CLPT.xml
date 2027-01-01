@@ -1,0 +1,52 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <QING_CLPT_Header_Ready>Upgradable skills: {0}</QING_CLPT_Header_Ready>
+  <QING_CLPT_Header_Available>Available XP</QING_CLPT_Header_Available>
+  <QING_CLPT_Header_Level>Equivalent level</QING_CLPT_Header_Level>
+  <QING_CLPT_Header_Explain>The level a skill could reach from level 0 using all available XP. The bar shows progress toward the next level.</QING_CLPT_Header_Explain>
+  <QING_CLPT_Header_Granted>Levels granted since reset</QING_CLPT_Header_Granted>
+  <QING_CLPT_Col_Skill>Skill</QING_CLPT_Col_Skill>
+  <QING_CLPT_Col_Level>Base level</QING_CLPT_Col_Level>
+  <QING_CLPT_Col_Granted>Granted</QING_CLPT_Col_Granted>
+  <QING_CLPT_Col_Cost>XP cost</QING_CLPT_Col_Cost>
+  <QING_CLPT_Row_Max>Max level</QING_CLPT_Row_Max>
+  <QING_CLPT_Row_Disabled>Disabled</QING_CLPT_Row_Disabled>
+  <QING_CLPT_Row_Short>{0} short</QING_CLPT_Row_Short>
+  <QING_CLPT_Row_Preview>Base level {0} → {1}. Remaining XP after upgrade: {2}</QING_CLPT_Row_Preview>
+  <QING_CLPT_Footer_Spent>Spent  {0} XP</QING_CLPT_Footer_Spent>
+  <QING_CLPT_Footer_Refund>Refund  {0} XP</QING_CLPT_Footer_Refund>
+
+  <!-- ==================== Cross-Domain Insight (QING_CLPT trait / experience pool) ==================== -->
+
+  <!-- Window title -->
+  <QING_CLPT_Window_Title>One Lesson, Many Skills</QING_CLPT_Window_Title>
+
+  <!-- Header -->
+  <QING_CLPT_Header_Pool>{0} unspent XP</QING_CLPT_Header_Pool>
+  <QING_CLPT_Header_Effective>Effective skill bonus +{0} ({1} levels allocated)</QING_CLPT_Header_Effective>
+
+  <!-- Buttons -->
+  <QING_CLPT_Btn_Invest>Invest</QING_CLPT_Btn_Invest>
+  <QING_CLPT_Btn_Reset>Reset Allocation</QING_CLPT_Btn_Reset>
+
+  <!-- Footer -->
+  <QING_CLPT_Footer_Hint>Resetting refunds {0}% of spent XP. You keep all skill levels gained.</QING_CLPT_Footer_Hint>
+
+  <!-- Messages -->
+  <QING_CLPT_Msg_Invested>{0} gained 1 level for {1} XP</QING_CLPT_Msg_Invested>
+  <QING_CLPT_Msg_Reset>Allocation reset. {0} XP refunded.</QING_CLPT_Msg_Reset>
+
+  <!-- Gizmo -->
+  <QING_CLPT_Gizmo_Label>One Lesson, Many Skills</QING_CLPT_Gizmo_Label>
+  <QING_CLPT_Gizmo_Desc>Review and spend saved XP</QING_CLPT_Gizmo_Desc>
+
+  <!-- Empty state -->
+  <QING_CLPT_Empty_NoPool>No XP available to spend.</QING_CLPT_Empty_NoPool>
+
+  <!-- Failure reasons -->
+  <QING_CLPT_Fail_NoPawn>This pawn cannot use “One Lesson, Many Skills”.</QING_CLPT_Fail_NoPawn>
+  <QING_CLPT_Fail_NoSkill>Skill not found.</QING_CLPT_Fail_NoSkill>
+  <QING_CLPT_Fail_Disabled>This skill is currently disabled.</QING_CLPT_Fail_Disabled>
+  <QING_CLPT_Fail_MaxLevel>This skill is already at maximum level.</QING_CLPT_Fail_MaxLevel>
+  <QING_CLPT_Fail_NotEnough>Not enough XP in the pool.</QING_CLPT_Fail_NotEnough>
+</LanguageData>

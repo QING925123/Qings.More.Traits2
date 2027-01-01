@@ -31,16 +31,18 @@ internal sealed class StarArchives : GameComponent
         Scribe_Collections.Look(ref records, "qingStarArchives", LookMode.Deep);
         records ??= new();
         if (Scribe.mode == LoadSaveMode.PostLoadInit)
-            records.RemoveAll(record => record?.Active == null);
+            records.RemoveAll(record => record == null || (!record.Transformed && record.Active == null));
     }
 
-    internal StarArchive FindRecord(Pawn pawn) => records.Find(record => record.Active == pawn);
+    internal StarArchive FindRecord(Pawn pawn) => pawn == null ? null : records.Find(record => record.Active == pawn);
 
     internal StarArchive Open(Pawn pawn)
     {
         var record = FindRecord(pawn);
         if (record != null) return record;
-        if (pawn.story?.traits?.HasTrait(StarDefs.QING_WXGX) != true) return null;
+        // 真身生成过程中可能同步查询指令，不能为同一个人另开星录。
+        if (pawn?.story?.traits?.HasTrait(StarDefs.QING_WXGX) != true ||
+            records.Exists(r => r.Transformed && r.Original == pawn)) return null;
         record = new StarArchive { Active = pawn };
         records.Add(record);
         return record;
@@ -100,6 +102,10 @@ internal sealed class StarSlot : IExposable
 internal sealed class StarArchive : IExposable, IThingHolder
 {
     internal Pawn Active;
+    private int activeId = -1;
+    private bool identityConflict;
+    private bool recoveryReported;
+    private int nextRecoveryAttempt;
     internal bool Transformed;
     internal int Points, NextMeal, WakeAt;
     private ThingOwner<Thing> vault;
@@ -143,6 +149,9 @@ internal sealed class StarArchive : IExposable, IThingHolder
     public void ExposeData()
     {
         Scribe_References.Look(ref Active, "active");
+        if (Scribe.mode == LoadSaveMode.Saving)
+            activeId = Transformed ? Active?.thingIDNumber ?? activeId : -1;
+        Scribe_Values.Look(ref activeId, "activeId", -1);
         Scribe_Deep.Look(ref vault, "vault", this);
         Scribe_Values.Look(ref Transformed, "transformed");
         Scribe_Values.Look(ref Points, "points");
@@ -151,6 +160,8 @@ internal sealed class StarArchive : IExposable, IThingHolder
         Scribe_Values.Look(ref WakeAt, "wakeAt");
         if (Scribe.mode == LoadSaveMode.Saving) format = 1;
         Scribe_Values.Look(ref format, "slotFormat");
+        if (Scribe.mode == LoadSaveMode.ResolvingCrossRefs && Transformed && Active == null)
+            ResolveMissingAvatar();
         if (format == 0)
         {
             Scribe_References.Look(ref legacyRecent, "recent");
@@ -429,8 +440,83 @@ internal sealed class StarArchive : IExposable, IThingHolder
         StarEffects.Shatter(original);
     }
 
+    // 只在缺引用时检查本次读档的全部实体，包括远行队及嵌套容器中的角色。
+    // 身体的独占容器已经读入，此时槽位引用本身可能还没解析，不能依赖 current.Body。
+    private void ResolveMissingAvatar()
+    {
+        Pawn match = null;
+        var stored = new Dictionary<int, Pawn>();
+        if (vault != null)
+            foreach (var item in vault)
+                if (item is Pawn body && !stored.TryAdd(body.thingIDNumber, body))
+                    identityConflict = true;
+        foreach (var entry in Scribe.loader.crossRefs.crossReferencingExposables)
+        {
+            if (entry is not Pawn pawn) continue;
+            if (stored.TryGetValue(pawn.thingIDNumber, out var body) && body != pawn)
+                identityConflict = true;
+            if (activeId < 0 || pawn.thingIDNumber != activeId) continue;
+            if ((match != null && match != pawn) || vault?.Contains(pawn) == true)
+                identityConflict = true;
+            match = pawn;
+        }
+        if (!identityConflict) Active = match;
+    }
+
+    private void RecoverMissingAvatar(int now)
+    {
+        if (now < nextRecoveryAttempt) return;
+        nextRecoveryAttempt = now + 600;
+        if (!recoveryReported)
+        {
+            recoveryReported = true;
+            Log.Warning($"[QING] 星录化身缺失 (id={activeId})，保留仓库，仅在真身归属明确且家园可用时回归。");
+        }
+        if (identityConflict || current?.Item is not Pawn original) return;
+        var map = Find.AnyPlayerHomeMap;
+        if (map == null || Find.WorldPawns.Contains(original)) return;
+        foreach (var pawn in PawnsFinder.AllMapsWorldAndTemporary_AliveOrDead)
+            if (pawn.thingIDNumber == original.thingIDNumber) return;
+        var root = DropCellFinder.TradeDropSpot(map);
+        if (!root.InBounds(map) || !CellFinder.TryFindRandomSpawnCellForPawnNear(root, map, out var cell) ||
+            !cell.Standable(map) || cell.Fogged(map) || cell.GetFirstPawn(map) != null) return;
+        ReturnFromMissingAvatar(pawn => GenSpawn.Spawn(pawn, cell, map), now);
+    }
+
+    // 只转交仓库中已有的真身。即使生成回调抛错，也按实际归属提交或放回，绝不重建角色。
+    private void ReturnFromMissingAvatar(System.Action<Pawn> place, int now)
+    {
+        if (!Transformed || Active != null || identityConflict || current?.Item is not Pawn original ||
+            original.Dead || original.Destroyed || original.Spawned || vault == null ||
+            original.holdingOwner != vault || saved?.Item == original ||
+            temporary?.Exists(slot => slot?.Item == original) == true || !vault.Remove(original)) return;
+        try
+        {
+            place(original);
+        }
+        finally
+        {
+            if (original.Spawned || (original.holdingOwner != null && original.holdingOwner != vault))
+            {
+                Active = original;
+                activeId = -1;
+                Transformed = false;
+                current = new StarSlot();
+                WakeAt = now + 10 * GenDate.TicksPerDay;
+            }
+            else if (original.holdingOwner == null && !vault.TryAdd(original, false))
+                Log.Error("[QING] 真身回归失败，无法放回星录仓库。");
+        }
+    }
+
     internal void CheckRecovery()
     {
+        if (Transformed && (Active == null || ((Active.Destroyed || Active.Dead) && Active.Corpse == null)))
+        {
+            Active = null;
+            RecoverMissingAvatar(Now);
+            return;
+        }
         if (Transformed && Active.Dead)
         {
             var body = Active.Corpse;

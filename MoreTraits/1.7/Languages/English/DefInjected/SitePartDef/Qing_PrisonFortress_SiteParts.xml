@@ -1,20 +1,40 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
 <LanguageData>
-  <QING_Site_PrisonFortress_SR.label>military prison</QING_Site_PrisonFortress_SR.label>
-  <QING_Site_PrisonFortress_SR.description>A military prison behind granite walls, guarded by soldiers, mini-turrets and steel spike traps.</QING_Site_PrisonFortress_SR.description>
-  <QING_Site_PrisonFortress_SR.arrivedLetter>Scouts report that the prisoner is in the central cell block. Watch for spike traps near the main gate and mini-turrets at all four corners. The generator room in the northeast supplies the turrets.</QING_Site_PrisonFortress_SR.arrivedLetter>
-  <QING_Site_Prisoner_SR.label>central cell block</QING_Site_Prisoner_SR.label>
-  <QING_Site_Prisoner_SR.description>The prisoner is held behind two layers of walls at the center of the fort.</QING_Site_Prisoner_SR.description>
+	<!-- 1.7 中文来源 MoreTraits/1.7/Defs/QuestScriptDefs/Qing_PrisonFortress_SiteParts.xml -->
 
-  <QING_Site_PrisonFortress_SSR.label>heavy fortress</QING_Site_PrisonFortress_SSR.label>
-  <QING_Site_PrisonFortress_SSR.description>Double granite walls surround the inner keep. Corner bunkers mount autocannons and mini-turrets. Spike traps guard the southern gatehouse.</QING_Site_PrisonFortress_SSR.description>
-  <QING_Site_PrisonFortress_SSR.arrivedLetter>The prisoner is held in the center of the keep. Watch for long-range autocannons and close-range mini-turrets at the corners. The northwest and northeast generators each power their own side of the fortress.</QING_Site_PrisonFortress_SSR.arrivedLetter>
-  <QING_Site_Prisoner_SSR.label>central cell block</QING_Site_Prisoner_SSR.label>
-  <QING_Site_Prisoner_SSR.description>The prisoner is held behind two layers of walls at the center of the fort.</QING_Site_Prisoner_SSR.description>
+	<!-- EN: 基础军事监狱 -->
+	<QING_Site_PrisonFortress_SR.label>military prison</QING_Site_PrisonFortress_SR.label>
+	<!-- EN: 花岗岩围墙内的军事监狱，由守军、自动机枪和钢制尖刺陷阱保护。 -->
+	<QING_Site_PrisonFortress_SR.description>A military prison behind granite walls, guarded by soldiers, mini-turrets and steel spike traps.</QING_Site_PrisonFortress_SR.description>
+	<!-- EN: 侦察报告显示，囚犯被关押在堡垒中央。正门附近埋有陷阱，四角部署了自动机枪。东北侧的发电室为机枪供电。 -->
+	<QING_Site_PrisonFortress_SR.arrivedLetter>Scouts report that the prisoner is in the central cell block. Watch for spike traps near the main gate and mini-turrets at all four corners. The generator room in the northeast supplies the turrets.</QING_Site_PrisonFortress_SR.arrivedLetter>
 
-  <QING_Site_PrisonFortress_UR.label>maximum security prison</QING_Site_PrisonFortress_UR.label>
-  <QING_Site_PrisonFortress_UR.description>Three layers of granite protect this prison. Each of its four sectors has a generator room, barracks and heavy gun emplacements.</QING_Site_PrisonFortress_UR.description>
-  <QING_Site_PrisonFortress_UR.arrivedLetter>The prisoner is in the central plasteel cell block. Uranium slug turrets guard the flanks, and autocannons cover the north and south. Each generator supplies only its own sector.</QING_Site_PrisonFortress_UR.arrivedLetter>
-  <QING_Site_Prisoner_UR.label>central cell block</QING_Site_Prisoner_UR.label>
-  <QING_Site_Prisoner_UR.description>Three layers of plasteel surround the cell at the center of the prison.</QING_Site_Prisoner_UR.description>
+	<!-- EN: 中心监狱 -->
+	<QING_Site_Prisoner_SR.label>central cell block</QING_Site_Prisoner_SR.label>
+	<!-- EN: 囚犯被关押在堡垒正中的双层牢房里。 -->
+	<QING_Site_Prisoner_SR.description>The prisoner is held behind two layers of walls at the center of the fort.</QING_Site_Prisoner_SR.description>
+
+	<!-- EN: 重型军事要塞 -->
+	<QING_Site_PrisonFortress_SSR.label>heavy fortress</QING_Site_PrisonFortress_SSR.label>
+	<!-- EN: 双层花岗岩外墙包围着内城。四角碉堡配备自动加农炮和机枪，南侧瓮城设有尖刺陷阱。 -->
+	<QING_Site_PrisonFortress_SSR.description>Double granite walls surround the inner keep. Corner bunkers mount autocannons and mini-turrets. Spike traps guard the southern gatehouse.</QING_Site_PrisonFortress_SSR.description>
+	<!-- EN: 囚犯被关在内城中央。四角碉堡的加农炮射程很远，靠近时仍需提防机枪。西北和东北的发电室分别为各自一侧供电。 -->
+	<QING_Site_PrisonFortress_SSR.arrivedLetter>The prisoner is held in the center of the keep. Watch for long-range autocannons and close-range mini-turrets at the corners. The northwest and northeast generators each power their own side of the fortress.</QING_Site_PrisonFortress_SSR.arrivedLetter>
+
+	<!-- EN: 中心监狱 -->
+	<QING_Site_Prisoner_SSR.label>central cell block</QING_Site_Prisoner_SSR.label>
+	<!-- EN: 囚犯被关押在堡垒正中的双层牢房里。 -->
+	<QING_Site_Prisoner_SSR.description>The prisoner is held behind two layers of walls at the center of the fort.</QING_Site_Prisoner_SSR.description>
+
+	<!-- EN: 最高戒备监狱 -->
+	<QING_Site_PrisonFortress_UR.label>maximum security prison</QING_Site_PrisonFortress_UR.label>
+	<!-- EN: 三层花岗岩外墙包围着戒备森严的监狱。四区各有独立发电室、兵营和重型炮位。 -->
+	<QING_Site_PrisonFortress_UR.description>Three layers of granite protect this prison. Each of its four sectors has a generator room, barracks and heavy gun emplacements.</QING_Site_PrisonFortress_UR.description>
+	<!-- EN: 囚犯被关在要塞正中的塑钢牢房。两翼有铀弹炮塔，南北两侧有自动加农炮。四个区域各自供电，击毁一座发电机只能切断对应区域的电力。 -->
+	<QING_Site_PrisonFortress_UR.arrivedLetter>The prisoner is in the central plasteel cell block. Uranium slug turrets guard the flanks, and autocannons cover the north and south. Destroying a generator cuts power only to its own sector.</QING_Site_PrisonFortress_UR.arrivedLetter>
+
+	<!-- EN: 中心监狱 -->
+	<QING_Site_Prisoner_UR.label>central cell block</QING_Site_Prisoner_UR.label>
+	<!-- EN: 囚犯被关押在堡垒正中的三层塑钢牢房里。 -->
+	<QING_Site_Prisoner_UR.description>Three layers of plasteel surround the cell at the center of the prison.</QING_Site_Prisoner_UR.description>
 </LanguageData>

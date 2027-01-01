@@ -273,7 +273,7 @@ namespace QING_Traits
                 TraitDegreeData degreeData = t.def.DataAtDegree(t.Degree);
                 if (degreeData != null)
                 {
-                    string desc = degreeData.description;
+                    string desc = degreeData.description + TraitMechanismExtension.Preview(t.def, degreeData);
                     if (!string.IsNullOrEmpty(desc))
                     {
                         sb.Append("\n   <i>" + LogUtil.FormatDescription(desc) + "</i>");

@@ -193,8 +193,8 @@ namespace QING_Traits
             // 元气·活力光环
             Register(250, GameComponent_YQ_元气管理器.DoTick, 47, PerfModule.Vitality);
             Register(250, GameComponent_Tsundere.Sample, 131);
-            // 语义事件总线的缓存清理（原先混在 GameComponentTick 里用 IsTickInterval(250) 判断）
-            Register(250, QING_Traits.EventBus.Qing_EventManager.DoCleanupCache, 166, PerfModule.EventCacheCleanup);
+            // 相位 166 每天与复苏检查相遇 40 次。去重窗口由写入时的刻数决定，回收可错开一刻。
+            Register(250, QING_Traits.EventBus.Qing_EventManager.DoCleanupCache, 167, PerfModule.EventCacheCleanup);
 
             // === 360t 频段（约6秒）===
             // 情绪辐振状态更新（原 UpdateInterval = 360）
@@ -203,7 +203,7 @@ namespace QING_Traits
             // === 500t 频段（约8秒）===
             // 创伤应激管理器
             // 错开每 500 刻的创伤检查，避免与每 tick 的落雷检查叠在整数百刻上。
-            Register(500, GameComponent_CSYJManager.DoTick, 137, PerfModule.Trauma);
+            Register(GameComponent_CSYJManager.CheckTicks, GameComponent_CSYJManager.DoTick, 137, PerfModule.Trauma);
             // 灵感触发器（per-config间隔内部自行判断）
             Register(500, GameComponent_InspirationTracker.DoTick, 250, PerfModule.Inspiration);
 
@@ -219,11 +219,15 @@ namespace QING_Traits
             // === 2500t 频段（约42秒，1游戏小时）===
             // 执念管理器
             Register(2500, GameComponent_BJ_执念管理器.DoTick, 709, PerfModule.ObsessionTick);
-            // 条件检测器：冷却记录 / 受伤记录 / 结果缓存 的定期清理
+            // 条件检测器：冷却记录和受伤记录的定期清理
             // 【修复】此前 DoTick2500() 从未被注册，导致下列静态字典无界增长（内存泄漏）：
             //   - ConditionCheckerBase.cooldownRecords（每次 IsInCooldown 写入）
             //   - PawnRecentlyDamagedChecker.lastDamageRecords（每次受伤写入）
             Register(2500, GameComponent_ConditionChecker.DoTick2500, 1250, PerfModule.ConditionCleanup);
+
+            // 1250 与灵感检查重合。结果只在写入当刻有效，延后清理不延长可读期。
+            // 冷却和受伤记录会影响玩法，保持原相位。结果缓存仍由内部的每日门槛限频。
+            Register(2500, ConditionCheckerBase.CleanupResultCache, 1253, PerfModule.ResultPrune);
 
             // === 5000t 频段（约8.3游戏小时）===
             // 羁绊系统全局扫描缓存（P0性能优化：所有羁绊共享一份扫描结果，从M×N²降为N）
@@ -330,6 +334,7 @@ namespace QING_Traits
                 catch (Exception ex) { LogUtil.Error($"[QING] 复苏续批异常 {ex}"); }
             }
 
+            int callbacks = 0;
             // 遍历扁平任务数组，零GC分配；未到点的任务只做一次整数比较。
             for (int i = 0; i < taskCount; i++)
             {
@@ -342,7 +347,7 @@ namespace QING_Traits
                     continue;
                 }
 
-                PerfMonitor.Add(PerfCounter.SchedulerTasks);
+                callbacks++;
                 try
                 {
                     using var callbackSample = PerfMonitor.Measure(task.SampleModule);
@@ -362,6 +367,11 @@ namespace QING_Traits
                     next += missedPeriods * task.Interval;
                 }
                 task.NextTick = next;
+            }
+            if (callbacks != 0)
+            {
+                PerfMonitor.Add(PerfCounter.SchedulerTasks, callbacks);
+                PerfMonitor.RecordPeak(PerfCounter.SchedulerTaskPeak, callbacks);
             }
             if (EventBus.Qing_EventManager.CanAdvance)
             {

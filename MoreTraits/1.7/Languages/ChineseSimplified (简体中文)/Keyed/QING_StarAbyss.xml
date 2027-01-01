@@ -1,0 +1,65 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <QING_Star_Consume>星渊吞噬</QING_Star_Consume>
+  <QING_Star_ConsumeTip>仅真身可用。引导 15 秒吞噬视野内 12 格范围的类人尸体。成功后冷却 1 天。</QING_Star_ConsumeTip>
+  <QING_Star_Confirm>吞噬 {0}？真身预计获得 {1}。</QING_Star_Confirm>
+  <QING_Star_Gained>星渊吞噬 · 真身获得 {0} 经验 +{1}</QING_Star_Gained>
+  <QING_Star_Archive>万象星录</QING_Star_Archive>
+  <QING_Star_ArchiveTip>管理当前化身、一个永久保存位和三个暂存位。交换角色时保留各自的强化。</QING_Star_ArchiveTip>
+  <QING_Star_Switch>星骸化身</QING_Star_Switch>
+  <QING_Star_Return>回归真身</QING_Star_Return>
+  <QING_Star_SwitchTip>自由切换身体。两具身体分别保留伤势和技能。化身死亡后星核沉寂 10 天。</QING_Star_SwitchTip>
+  <QING_Star_Unavailable>需要当前化身，且身体能自主行动。</QING_Star_Unavailable>
+  <QING_Star_Count>已吞噬 {0}    强化 {1}/15</QING_Star_Count>
+  <QING_Star_Saved>永久保存</QING_Star_Saved>
+  <QING_Star_Recent>暂存</QING_Star_Recent>
+  <QING_Star_Sleep>星核沉寂</QING_Star_Sleep>
+  <QING_Star_Upgrade>强化 · 10 点</QING_Star_Upgrade>
+  <QING_Star_Complete>万象星躯 · 三系已满，吞噬仅获取经验。</QING_Star_Complete>
+  <QING_Star_War>破军星 · 战斗</QING_Star_War>
+  <QING_Star_Life>天枢星 · 生存</QING_Star_Life>
+  <QING_Star_Craft>天工星 · 生产</QING_Star_Craft>
+  <QING_Star_War1>近战伤害 +15%，射击精度 +10%</QING_Star_War1>
+  <QING_Star_War2>近战武器穿甲 +20%，瞄准时间 −15%</QING_Star_War2>
+  <QING_Star_War3>近战冷却 −15%，远程冷却 −10%</QING_Star_War3>
+  <QING_Star_War4>近战伤害再加 25%，射击精度再加 15%</QING_Star_War4>
+  <QING_Star_War5>星辰战意 · 击杀敌人提升移速、近战伤害和射速，持续 30 秒，最多五层。</QING_Star_War5>
+  <QING_Star_WarMax>星辰战意 · 已满级</QING_Star_WarMax>
+  <QING_Star_Life1>部位生命上限 +20%</QING_Star_Life1>
+  <QING_Star_Life2>自然愈合速度 +100%，流血速率 −25%</QING_Star_Life2>
+  <QING_Star_Life3>利器与热量护甲 +25%，钝器护甲 +15%</QING_Star_Life3>
+  <QING_Star_Life4>部位生命上限再加 30%，疼痛 −30%</QING_Star_Life4>
+  <QING_Star_Life5>星核再生 · 持续愈合伤疤和创伤，每 5 天再生一个缺失部位，饥饿速率 +50%。</QING_Star_Life5>
+  <QING_Star_LifeMax>星核再生 · 已满级</QING_Star_LifeMax>
+  <QING_Star_Craft1>全局工作速度 +15%</QING_Star_Craft1>
+  <QING_Star_Craft2>操作能力 +10%，移速 +10%</QING_Star_Craft2>
+  <QING_Star_Craft3>一般劳动、建造、采矿速度 +30%</QING_Star_Craft3>
+  <QING_Star_Craft4>全局工作速度再加 25%，休息消耗 −25%</QING_Star_Craft4>
+  <QING_Star_Craft5>星辰造物 · 制作及建造时有 25% 概率使品质提升一级。</QING_Star_Craft5>
+  <QING_Star_CraftMax>星辰造物 · 已满级</QING_Star_CraftMax>
+  <QING_Star_Expire>暂存位已满，最早的记录「{0}」及其强化将永久消失。</QING_Star_Expire>
+  <QING_Star_BodyOnly>仅真身可吞噬，请先回归真身。</QING_Star_BodyOnly>
+  <QING_Star_Current>当前化身</QING_Star_Current>
+  <QING_Star_Empty>空位</QING_Star_Empty>
+  <QING_Star_Meter>星骸</QING_Star_Meter>
+  <QING_Star_Effects>已获得的强化</QING_Star_Effects>
+  <QING_Star_True>真身</QING_Star_True>
+  <QING_Star_Avatar>化身</QING_Star_Avatar>
+  <QING_Star_InBody>当前形态 · 真身</QING_Star_InBody>
+  <QING_Star_InAvatar>当前形态 · 化身</QING_Star_InAvatar>
+  <QING_Star_Promote>启用</QING_Star_Promote>
+  <QING_Star_Keep>保存</QING_Star_Keep>
+  <QING_Star_Forget>确定永久删除「{0}」及其 {1} 级强化？已投入的噬星点不会返还。</QING_Star_Forget>
+  <QING_Star_Inspect>点击头像查看完整角色面板</QING_Star_Inspect>
+  <QING_Star_PromoteTip>与当前化身交换位置，双方保留各自的强化。化形期间请先回归真身。</QING_Star_PromoteTip>
+  <QING_Star_KeepTip>与永久保存位交换。暂存位满后，下一次吞噬会淘汰最早的暂存记录。</QING_Star_KeepTip>
+  <QING_Star_Next>下一级</QING_Star_Next>
+  <QING_Star_Mastery>万象星躯</QING_Star_Mastery>
+  <QING_Star_Points>噬星点</QING_Star_Points>
+  <QING_Star_PointsTip>当前噬星点：{0}\n每次强化消耗：{1}\n距离一次强化还需：{2}\n当前化身可强化次数：{3}</QING_Star_PointsTip>
+  <QING_Star_SelectAvatar>请先启用一个化身。</QING_Star_SelectAvatar>
+  <QING_Star_SaveCurrent>永久保存</QING_Star_SaveCurrent>
+  <QING_Star_SaveCurrentTip>将当前化身移至永久保存位。已有保存角色时，两者交换位置并保留各自的强化。</QING_Star_SaveCurrentTip>
+  <QING_Star_ReturnFirst>请先回归真身，再保存或删除当前化身。</QING_Star_ReturnFirst>
+  <QING_Star_Delete>删除</QING_Star_Delete>
+</LanguageData>

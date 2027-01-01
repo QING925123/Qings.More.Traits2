@@ -1,0 +1,9 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!-- EN: 深吸一口气，胸腔内传来树灵低沉的回响。当这口气缓缓呼出时，空气中浮现出无数微小的翠绿光粒——那是树灵最纯粹的生命气息。光粒所过之处，草叶舒展、花苞轻颤。半径5格内的植物生长进度跃升50%。 -->
+	<QING_Ability_BreathSpiritWood.description>Draw a deep breath, and a deep echo of the spirit-wood resonates within the chest. As the breath is slowly released, countless tiny emerald motes surface in the air - the purest life-breath of the spirit-wood. Where the motes pass, blades of grass unfurl and flower buds tremble. Plant growth within a 5-cell radius jumps by 50%.</QING_Ability_BreathSpiritWood.description>
+	<!-- EN: 创造一个短暂而黑暗的生命连接。在10秒内，将角色身上所有的开放性创口、骨折与组织损伤，都会如同被无形的根须吸取一般，沿着这条痛苦的通道，完整地转移至指定的目标生物体内。（50%概率每次转移创造更大的伤口）连接结束时，施术者将获得暂时的洁净之躯，而承接者则将承受双倍的苦痛叠加。（释放技能必须至少有一个“伤口”） -->
+	<QING_Ability_PainGraft.description>Create a brief, dark link of life. Within 10 seconds, every open wound, fracture and tissue injury on the caster is drawn along this channel of pain - as if siphoned by unseen roots - and transferred whole into the designated target creature. (A 50% chance each transfer creates an even greater wound.) When the link ends the caster gains a temporarily unblemished body, while the recipient bears a doubled burden of agony. (At least one "wound" is required to cast.)</QING_Ability_PainGraft.description>
+	<!-- EN: 透过灵体的眼睛，看穿虚幻的迷雾。在指定位置清除半径3格范围内的战争迷雾，揭示隐藏的地形、建筑和敌人。（备注：主要是建筑迷雾） -->
+	<QING_Ability_SpiritSight.description>See through the mists of illusion with the eyes of a spirit. Clear the fog of war within a 3-cell radius of the designated location, revealing hidden terrain, buildings and enemies. (Note: mainly architectural fog.)</QING_Ability_SpiritSight.description>
+</LanguageData>

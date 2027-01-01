@@ -1,0 +1,136 @@
+# 1.7 翻译审计
+
+共 5501 个键。提示和警告需人工核对，数字差异包含拼写和格式差异。
+
+- **提示 · 数字** ｢AbilityDef:QING_Ability_Obsession.description｣  仅中文 []，仅英文 ['1.7']
+  - [MoreTraits/1.7/Defs/AbilityDefs/Abilities.xml:1431](<../../MoreTraits/1.7/Defs/AbilityDefs/Abilities.xml#L1431>)
+  - [MoreTraits/1.7/Languages/English/DefInjected/AbilityDefs/Abilities.xml:59](<../../MoreTraits/1.7/Languages/English/DefInjected/AbilityDefs/Abilities.xml#L59>)
+- **提示 · 数字** ｢HediffDef:QING_Hediff_Cradle_of_Souls.description｣  仅中文 ['2']，仅英文 []
+  - [MoreTraits/1.7/Defs/HediffDefs/QING_DynamicTrigger.xml:312](<../../MoreTraits/1.7/Defs/HediffDefs/QING_DynamicTrigger.xml#L312>)
+  - [MoreTraits/1.7/Languages/English/DefInjected/HediffDefs/QING_DynamicTrigger.xml:39](<../../MoreTraits/1.7/Languages/English/DefInjected/HediffDefs/QING_DynamicTrigger.xml#L39>)
+- **提示 · 数字** ｢HediffDef:QING_Hediff_CrownOfDawn.description｣  仅中文 ['6']，仅英文 ['06', '00', '00']
+  - [MoreTraits/1.7/Defs/HediffDefs/QING_DynamicTrigger.xml:251](<../../MoreTraits/1.7/Defs/HediffDefs/QING_DynamicTrigger.xml#L251>)
+  - [MoreTraits/1.7/Languages/English/DefInjected/HediffDefs/QING_DynamicTrigger.xml:31](<../../MoreTraits/1.7/Languages/English/DefInjected/HediffDefs/QING_DynamicTrigger.xml#L31>)
+- **提示 · 数字** ｢HediffDef:QING_Hediff_MoonShadowVeil.description｣  仅中文 ['5']，仅英文 ['00', '00', '05']
+  - [MoreTraits/1.7/Defs/HediffDefs/QING_DynamicTrigger.xml:181](<../../MoreTraits/1.7/Defs/HediffDefs/QING_DynamicTrigger.xml#L181>)
+  - [MoreTraits/1.7/Languages/English/DefInjected/HediffDefs/QING_DynamicTrigger.xml:23](<../../MoreTraits/1.7/Languages/English/DefInjected/HediffDefs/QING_DynamicTrigger.xml#L23>)
+- **提示 · 数字** ｢HediffDef:QING_Hediff_PhaseSegregation.description｣  仅中文 ['1']，仅英文 []
+  - [MoreTraits/1.7/Defs/HediffDefs/QING_DamageTrigger.xml:139](<../../MoreTraits/1.7/Defs/HediffDefs/QING_DamageTrigger.xml#L139>)
+  - [MoreTraits/1.7/Languages/English/DefInjected/HediffDefs/QING_DamageTrigger.xml:18](<../../MoreTraits/1.7/Languages/English/DefInjected/HediffDefs/QING_DamageTrigger.xml#L18>)
+- **提示 · 数字** ｢HediffDef:QING_Hediff_SoulFerry.description｣  仅中文 ['1']，仅英文 []
+  - [MoreTraits/1.7/Defs/HediffDefs/QING_RangeCounter.xml:206](<../../MoreTraits/1.7/Defs/HediffDefs/QING_RangeCounter.xml#L206>)
+  - [MoreTraits/1.7/Languages/English/DefInjected/HediffDefs/QING_RangeCounter.xml:25](<../../MoreTraits/1.7/Languages/English/DefInjected/HediffDefs/QING_RangeCounter.xml#L25>)
+- **提示 · 数字** ｢Keyed:QING.MechanistNetwork.EMPImmunityTooltip｣  仅中文 []，仅英文 ['5']
+  - [MoreTraits/1.7/Languages/ChineseSimplified (简体中文)/Keyed/QING_Hediff_Bonds.xml:11](<../../MoreTraits/1.7/Languages/ChineseSimplified (简体中文)/Keyed/QING_Hediff_Bonds.xml#L11>)
+  - [MoreTraits/1.7/Languages/English/Keyed/QING_Hediff_Bonds.xml:15](<../../MoreTraits/1.7/Languages/English/Keyed/QING_Hediff_Bonds.xml#L15>)
+- **提示 · 数字** ｢Keyed:QING.NatureSpiritResonance.Desc.Stage0｣  仅中文 []，仅英文 ['1']
+  - [MoreTraits/1.7/Languages/ChineseSimplified (简体中文)/Keyed/QING_Hediff_Bonds.xml:21](<../../MoreTraits/1.7/Languages/ChineseSimplified (简体中文)/Keyed/QING_Hediff_Bonds.xml#L21>)
+  - [MoreTraits/1.7/Languages/English/Keyed/QING_Hediff_Bonds.xml:27](<../../MoreTraits/1.7/Languages/English/Keyed/QING_Hediff_Bonds.xml#L27>)
+- **提示 · 数字** ｢Keyed:QING.NatureSpiritResonance.Desc.Stage1｣  仅中文 []，仅英文 ['2']
+  - [MoreTraits/1.7/Languages/ChineseSimplified (简体中文)/Keyed/QING_Hediff_Bonds.xml:23](<../../MoreTraits/1.7/Languages/ChineseSimplified (简体中文)/Keyed/QING_Hediff_Bonds.xml#L23>)
+  - [MoreTraits/1.7/Languages/English/Keyed/QING_Hediff_Bonds.xml:29](<../../MoreTraits/1.7/Languages/English/Keyed/QING_Hediff_Bonds.xml#L29>)
+- **提示 · 数字** ｢Keyed:QING.NatureSpiritResonance.Desc.Stage2｣  仅中文 []，仅英文 ['3']
+  - [MoreTraits/1.7/Languages/ChineseSimplified (简体中文)/Keyed/QING_Hediff_Bonds.xml:25](<../../MoreTraits/1.7/Languages/ChineseSimplified (简体中文)/Keyed/QING_Hediff_Bonds.xml#L25>)
+  - [MoreTraits/1.7/Languages/English/Keyed/QING_Hediff_Bonds.xml:31](<../../MoreTraits/1.7/Languages/English/Keyed/QING_Hediff_Bonds.xml#L31>)
+- **提示 · 数字** ｢Keyed:QING_Glossary_Ch1_Welcome｣  仅中文 []，仅英文 ['1']
+  - [MoreTraits/1.7/Languages/ChineseSimplified (简体中文)/Keyed/QING_UI.xml:117](<../../MoreTraits/1.7/Languages/ChineseSimplified (简体中文)/Keyed/QING_UI.xml#L117>)
+  - [MoreTraits/1.7/Languages/English/Keyed/QING_UI.xml:116](<../../MoreTraits/1.7/Languages/English/Keyed/QING_UI.xml#L116>)
+- **提示 · 数字** ｢Keyed:QING_Glossary_Ch2_Traits｣  仅中文 []，仅英文 ['2']
+  - [MoreTraits/1.7/Languages/ChineseSimplified (简体中文)/Keyed/QING_UI.xml:121](<../../MoreTraits/1.7/Languages/ChineseSimplified (简体中文)/Keyed/QING_UI.xml#L121>)
+  - [MoreTraits/1.7/Languages/English/Keyed/QING_UI.xml:120](<../../MoreTraits/1.7/Languages/English/Keyed/QING_UI.xml#L120>)
+- **提示 · 数字** ｢Keyed:QING_Glossary_Ch3_Glossary｣  仅中文 []，仅英文 ['3']
+  - [MoreTraits/1.7/Languages/ChineseSimplified (简体中文)/Keyed/QING_UI.xml:126](<../../MoreTraits/1.7/Languages/ChineseSimplified (简体中文)/Keyed/QING_UI.xml#L126>)
+  - [MoreTraits/1.7/Languages/English/Keyed/QING_UI.xml:125](<../../MoreTraits/1.7/Languages/English/Keyed/QING_UI.xml#L125>)
+- **提示 · 数字** ｢Keyed:QING_Glossary_Ch4_Lore｣  仅中文 []，仅英文 ['4']
+  - [MoreTraits/1.7/Languages/ChineseSimplified (简体中文)/Keyed/QING_UI.xml:138](<../../MoreTraits/1.7/Languages/ChineseSimplified (简体中文)/Keyed/QING_UI.xml#L138>)
+  - [MoreTraits/1.7/Languages/English/Keyed/QING_UI.xml:137](<../../MoreTraits/1.7/Languages/English/Keyed/QING_UI.xml#L137>)
+- **提示 · 数字** ｢Keyed:QING_Glossary_Ch5_Gameplay｣  仅中文 []，仅英文 ['5']
+  - [MoreTraits/1.7/Languages/ChineseSimplified (简体中文)/Keyed/QING_UI.xml:142](<../../MoreTraits/1.7/Languages/ChineseSimplified (简体中文)/Keyed/QING_UI.xml#L142>)
+  - [MoreTraits/1.7/Languages/English/Keyed/QING_UI.xml:141](<../../MoreTraits/1.7/Languages/English/Keyed/QING_UI.xml#L141>)
+- **提示 · 数字** ｢Keyed:QING_Glossary_Ch6_Updates｣  仅中文 []，仅英文 ['6']
+  - [MoreTraits/1.7/Languages/ChineseSimplified (简体中文)/Keyed/QING_UI.xml:147](<../../MoreTraits/1.7/Languages/ChineseSimplified (简体中文)/Keyed/QING_UI.xml#L147>)
+  - [MoreTraits/1.7/Languages/English/Keyed/QING_UI.xml:146](<../../MoreTraits/1.7/Languages/English/Keyed/QING_UI.xml#L146>)
+- **提示 · 数字** ｢Keyed:QING_Glossary_Ch7_Feedback｣  仅中文 []，仅英文 ['7']
+  - [MoreTraits/1.7/Languages/ChineseSimplified (简体中文)/Keyed/QING_UI.xml:150](<../../MoreTraits/1.7/Languages/ChineseSimplified (简体中文)/Keyed/QING_UI.xml#L150>)
+  - [MoreTraits/1.7/Languages/English/Keyed/QING_UI.xml:149](<../../MoreTraits/1.7/Languages/English/Keyed/QING_UI.xml#L149>)
+- **提示 · 数字** ｢Keyed:QING_Perf_Per1kAlloc｣  仅中文 []，仅英文 ['1']
+  - [MoreTraits/1.7/Languages/ChineseSimplified (简体中文)/Keyed/QING_Perf.xml:89](<../../MoreTraits/1.7/Languages/ChineseSimplified (简体中文)/Keyed/QING_Perf.xml#L89>)
+  - [MoreTraits/1.7/Languages/English/Keyed/QING_Perf.xml:89](<../../MoreTraits/1.7/Languages/English/Keyed/QING_Perf.xml#L89>)
+- **提示 · 数字** ｢Keyed:QING_Perf_Per1kTime｣  仅中文 []，仅英文 ['1']
+  - [MoreTraits/1.7/Languages/ChineseSimplified (简体中文)/Keyed/QING_Perf.xml:88](<../../MoreTraits/1.7/Languages/ChineseSimplified (简体中文)/Keyed/QING_Perf.xml#L88>)
+  - [MoreTraits/1.7/Languages/English/Keyed/QING_Perf.xml:88](<../../MoreTraits/1.7/Languages/English/Keyed/QING_Perf.xml#L88>)
+- **提示 · 数字** ｢Keyed:QING_Perf_RenderSplit｣  仅中文 []，仅英文 ['1', '1']
+  - [MoreTraits/1.7/Languages/ChineseSimplified (简体中文)/Keyed/QING_Perf.xml:234](<../../MoreTraits/1.7/Languages/ChineseSimplified (简体中文)/Keyed/QING_Perf.xml#L234>)
+  - [MoreTraits/1.7/Languages/English/Keyed/QING_Perf.xml:234](<../../MoreTraits/1.7/Languages/English/Keyed/QING_Perf.xml#L234>)
+- **提示 · 数字** ｢Keyed:QING_Perf_ReportColumns｣  仅中文 []，仅英文 ['1', '1']
+  - [MoreTraits/1.7/Languages/ChineseSimplified (简体中文)/Keyed/QING_Perf.xml:73](<../../MoreTraits/1.7/Languages/ChineseSimplified (简体中文)/Keyed/QING_Perf.xml#L73>)
+  - [MoreTraits/1.7/Languages/English/Keyed/QING_Perf.xml:73](<../../MoreTraits/1.7/Languages/English/Keyed/QING_Perf.xml#L73>)
+- **提示 · 数字** ｢Keyed:QING_Perf_Steady｣  仅中文 []，仅英文 ['1', '1']
+  - [MoreTraits/1.7/Languages/ChineseSimplified (简体中文)/Keyed/QING_Perf.xml:209](<../../MoreTraits/1.7/Languages/ChineseSimplified (简体中文)/Keyed/QING_Perf.xml#L209>)
+  - [MoreTraits/1.7/Languages/English/Keyed/QING_Perf.xml:209](<../../MoreTraits/1.7/Languages/English/Keyed/QING_Perf.xml#L209>)
+- **提示 · 数字** ｢Keyed:QING_Settings_Category｣  仅中文 ['2']，仅英文 []
+  - [MoreTraits/1.7/Languages/ChineseSimplified (简体中文)/Keyed/QING_Settings.xml:4](<../../MoreTraits/1.7/Languages/ChineseSimplified (简体中文)/Keyed/QING_Settings.xml#L4>)
+  - [MoreTraits/1.7/Languages/English/Keyed/QING_Settings.xml:4](<../../MoreTraits/1.7/Languages/English/Keyed/QING_Settings.xml#L4>)
+- **提示 · 数字** ｢QING_Traits.QING_GuardTeamDef:QING_GuardTeam_PsychicPlague.description｣  仅中文 []，仅英文 ['20%', '20%']
+  - [MoreTraits/1.7/Defs/QuestScriptDefs/Qing_GuardTeams.xml:117](<../../MoreTraits/1.7/Defs/QuestScriptDefs/Qing_GuardTeams.xml#L117>)
+  - [MoreTraits/1.7/Languages/English/DefInjected/QING_Traits.QING_GuardTeamDef/Qing_GuardTeams.xml:38](<../../MoreTraits/1.7/Languages/English/DefInjected/QING_Traits.QING_GuardTeamDef/Qing_GuardTeams.xml#L38>)
+- **提示 · 数字** ｢QuestScriptDef:QING_Quest_GiftedPrisoner.description｣  仅中文 []，仅英文 ['1.7']
+  - [MoreTraits/1.7/Defs/QuestScriptDefs/Qing_Quests.xml:13](<../../MoreTraits/1.7/Defs/QuestScriptDefs/Qing_Quests.xml#L13>)
+  - [MoreTraits/1.7/Languages/English/DefInjected/QuestScriptDefs/Qing_Quests.xml:8](<../../MoreTraits/1.7/Languages/English/DefInjected/QuestScriptDefs/Qing_Quests.xml#L8>)
+- **提示 · 数字** ｢QuestScriptDef:QING_Quest_GiftedPrisoner.questDescriptionRules.rulesStrings.0｣  仅中文 []，仅英文 ['1.7']
+  - [MoreTraits/1.7/Defs/QuestScriptDefs/Qing_Quests.xml:20](<../../MoreTraits/1.7/Defs/QuestScriptDefs/Qing_Quests.xml#L20>)
+  - [MoreTraits/1.7/Languages/English/DefInjected/QuestScriptDefs/Qing_Quests.xml:10](<../../MoreTraits/1.7/Languages/English/DefInjected/QuestScriptDefs/Qing_Quests.xml#L10>)
+- **提示 · 数字** ｢QuestScriptDef:QING_Quest_GiftedPrisoner.questDescriptionRules.rulesStrings.1｣  仅中文 []，仅英文 ['1.7']
+  - [MoreTraits/1.7/Defs/QuestScriptDefs/Qing_Quests.xml:21](<../../MoreTraits/1.7/Defs/QuestScriptDefs/Qing_Quests.xml#L21>)
+  - [MoreTraits/1.7/Languages/English/DefInjected/QuestScriptDefs/Qing_Quests.xml:12](<../../MoreTraits/1.7/Languages/English/DefInjected/QuestScriptDefs/Qing_Quests.xml#L12>)
+- **提示 · 数字** ｢QuestScriptDef:QING_Quest_GiftedPrisoner.questDescriptionRules.rulesStrings.2｣  仅中文 []，仅英文 ['1.7']
+  - [MoreTraits/1.7/Defs/QuestScriptDefs/Qing_Quests.xml:22](<../../MoreTraits/1.7/Defs/QuestScriptDefs/Qing_Quests.xml#L22>)
+  - [MoreTraits/1.7/Languages/English/DefInjected/QuestScriptDefs/Qing_Quests.xml:14](<../../MoreTraits/1.7/Languages/English/DefInjected/QuestScriptDefs/Qing_Quests.xml#L14>)
+- **提示 · 数字** ｢QuestScriptDef:QING_Quest_GiftedPrisoner_SSR.description｣  仅中文 []，仅英文 ['1.7']
+  - [MoreTraits/1.7/Defs/QuestScriptDefs/Qing_Quests.xml:135](<../../MoreTraits/1.7/Defs/QuestScriptDefs/Qing_Quests.xml#L135>)
+  - [MoreTraits/1.7/Languages/English/DefInjected/QuestScriptDefs/Qing_Quests.xml:31](<../../MoreTraits/1.7/Languages/English/DefInjected/QuestScriptDefs/Qing_Quests.xml#L31>)
+- **提示 · 数字** ｢QuestScriptDef:QING_Quest_GiftedPrisoner_SSR.questDescriptionRules.rulesStrings.0｣  仅中文 []，仅英文 ['1.7']
+  - [MoreTraits/1.7/Defs/QuestScriptDefs/Qing_Quests.xml:142](<../../MoreTraits/1.7/Defs/QuestScriptDefs/Qing_Quests.xml#L142>)
+  - [MoreTraits/1.7/Languages/English/DefInjected/QuestScriptDefs/Qing_Quests.xml:33](<../../MoreTraits/1.7/Languages/English/DefInjected/QuestScriptDefs/Qing_Quests.xml#L33>)
+- **提示 · 数字** ｢QuestScriptDef:QING_Quest_GiftedPrisoner_SSR.questDescriptionRules.rulesStrings.1｣  仅中文 []，仅英文 ['1.7']
+  - [MoreTraits/1.7/Defs/QuestScriptDefs/Qing_Quests.xml:143](<../../MoreTraits/1.7/Defs/QuestScriptDefs/Qing_Quests.xml#L143>)
+  - [MoreTraits/1.7/Languages/English/DefInjected/QuestScriptDefs/Qing_Quests.xml:35](<../../MoreTraits/1.7/Languages/English/DefInjected/QuestScriptDefs/Qing_Quests.xml#L35>)
+- **提示 · 数字** ｢QuestScriptDef:QING_Quest_GiftedPrisoner_SSR.questDescriptionRules.rulesStrings.2｣  仅中文 []，仅英文 ['1.7']
+  - [MoreTraits/1.7/Defs/QuestScriptDefs/Qing_Quests.xml:144](<../../MoreTraits/1.7/Defs/QuestScriptDefs/Qing_Quests.xml#L144>)
+  - [MoreTraits/1.7/Languages/English/DefInjected/QuestScriptDefs/Qing_Quests.xml:37](<../../MoreTraits/1.7/Languages/English/DefInjected/QuestScriptDefs/Qing_Quests.xml#L37>)
+- **提示 · 数字** ｢QuestScriptDef:QING_Quest_GiftedPrisoner_UR.description｣  仅中文 []，仅英文 ['1.7']
+  - [MoreTraits/1.7/Defs/QuestScriptDefs/Qing_Quests.xml:252](<../../MoreTraits/1.7/Defs/QuestScriptDefs/Qing_Quests.xml#L252>)
+  - [MoreTraits/1.7/Languages/English/DefInjected/QuestScriptDefs/Qing_Quests.xml:54](<../../MoreTraits/1.7/Languages/English/DefInjected/QuestScriptDefs/Qing_Quests.xml#L54>)
+- **提示 · 数字** ｢QuestScriptDef:QING_Quest_GiftedPrisoner_UR.questDescriptionRules.rulesStrings.0｣  仅中文 []，仅英文 ['1.7']
+  - [MoreTraits/1.7/Defs/QuestScriptDefs/Qing_Quests.xml:259](<../../MoreTraits/1.7/Defs/QuestScriptDefs/Qing_Quests.xml#L259>)
+  - [MoreTraits/1.7/Languages/English/DefInjected/QuestScriptDefs/Qing_Quests.xml:56](<../../MoreTraits/1.7/Languages/English/DefInjected/QuestScriptDefs/Qing_Quests.xml#L56>)
+- **提示 · 数字** ｢QuestScriptDef:QING_Quest_GiftedPrisoner_UR.questDescriptionRules.rulesStrings.1｣  仅中文 []，仅英文 ['1.7']
+  - [MoreTraits/1.7/Defs/QuestScriptDefs/Qing_Quests.xml:260](<../../MoreTraits/1.7/Defs/QuestScriptDefs/Qing_Quests.xml#L260>)
+  - [MoreTraits/1.7/Languages/English/DefInjected/QuestScriptDefs/Qing_Quests.xml:58](<../../MoreTraits/1.7/Languages/English/DefInjected/QuestScriptDefs/Qing_Quests.xml#L58>)
+- **提示 · 数字** ｢QuestScriptDef:QING_Quest_GiftedPrisoner_UR.questDescriptionRules.rulesStrings.2｣  仅中文 []，仅英文 ['1.7']
+  - [MoreTraits/1.7/Defs/QuestScriptDefs/Qing_Quests.xml:261](<../../MoreTraits/1.7/Defs/QuestScriptDefs/Qing_Quests.xml#L261>)
+  - [MoreTraits/1.7/Languages/English/DefInjected/QuestScriptDefs/Qing_Quests.xml:60](<../../MoreTraits/1.7/Languages/English/DefInjected/QuestScriptDefs/Qing_Quests.xml#L60>)
+- **提示 · 数字** ｢ResearchProjectDef:QING_TraitTech_T2.description｣  仅中文 []，仅英文 ['1.7']
+  - [MoreTraits/1.7/Defs/ResearchProjectDefs/Qing_ResearchProjects.xml:76](<../../MoreTraits/1.7/Defs/ResearchProjectDefs/Qing_ResearchProjects.xml#L76>)
+  - [MoreTraits/1.7/Languages/English/DefInjected/ResearchProjectDefs/Qing_ResearchProjects.xml:23](<../../MoreTraits/1.7/Languages/English/DefInjected/ResearchProjectDefs/Qing_ResearchProjects.xml#L23>)
+- **提示 · 数字** ｢ResearchProjectDef:QING_TraitTech_T6.description｣  仅中文 []，仅英文 ['1.7']
+  - [MoreTraits/1.7/Defs/ResearchProjectDefs/Qing_ResearchProjects.xml:248](<../../MoreTraits/1.7/Defs/ResearchProjectDefs/Qing_ResearchProjects.xml#L248>)
+  - [MoreTraits/1.7/Languages/English/DefInjected/ResearchProjectDefs/Qing_ResearchProjects.xml:73](<../../MoreTraits/1.7/Languages/English/DefInjected/ResearchProjectDefs/Qing_ResearchProjects.xml#L73>)
+- **提示 · 数字** ｢TraitDef:QING_AYWZ.modExtensions.0.statusDescription｣  仅中文 ['6']，仅英文 ['00', '00', '06']
+  - [MoreTraits/1.7/Defs/TraitDefs/Ideology/R.xml:200](<../../MoreTraits/1.7/Defs/TraitDefs/Ideology/R.xml#L200>)
+  - [MoreTraits/1.7/Languages/English/DefInjected/TraitDefs/Ideology/R.xml:33](<../../MoreTraits/1.7/Languages/English/DefInjected/TraitDefs/Ideology/R.xml#L33>)
+- **提示 · 数字** ｢TraitDef:QING_QKLS.modExtensions.0.statusDescription｣  仅中文 ['6']，仅英文 ['00', '00', '00', '00', '06']
+  - [MoreTraits/1.7/Defs/TraitDefs/Ideology/R.xml:168](<../../MoreTraits/1.7/Defs/TraitDefs/Ideology/R.xml#L168>)
+  - [MoreTraits/1.7/Languages/English/DefInjected/TraitDefs/Ideology/R.xml:27](<../../MoreTraits/1.7/Languages/English/DefInjected/TraitDefs/Ideology/R.xml#L27>)
+- **提示 · 数字** ｢TraitDef:QING_SJLR.modExtensions.1.statusDescription｣  仅中文 ['1']，仅英文 []
+  - [MoreTraits/1.7/Defs/TraitDefs/Qing_Traits_SR.xml:1072](<../../MoreTraits/1.7/Defs/TraitDefs/Qing_Traits_SR.xml#L1072>)
+  - [MoreTraits/1.7/Languages/English/DefInjected/TraitDefs/Qing_Traits_SR.xml:201](<../../MoreTraits/1.7/Languages/English/DefInjected/TraitDefs/Qing_Traits_SR.xml#L201>)
+- **提示 · 数字** ｢TraitDef:QING_WSBG.modExtensions.0.statusDescription｣  仅中文 ['6']，仅英文 ['00', '00', '06']
+  - [MoreTraits/1.7/Defs/TraitDefs/Qing_Traits_N.xml:134](<../../MoreTraits/1.7/Defs/TraitDefs/Qing_Traits_N.xml#L134>)
+  - [MoreTraits/1.7/Languages/English/DefInjected/TraitDefs/Qing_Traits_N.xml:29](<../../MoreTraits/1.7/Languages/English/DefInjected/TraitDefs/Qing_Traits_N.xml#L29>)
+- **提示 · 数字** ｢TraitDef:QING_XGZM.modExtensions.1.statusDescription｣  仅中文 ['6']，仅英文 ['00', '00', '00', '00', '00', '00', '06']
+  - [MoreTraits/1.7/Defs/TraitDefs/Qing_Traits_SR.xml:1560](<../../MoreTraits/1.7/Defs/TraitDefs/Qing_Traits_SR.xml#L1560>)
+  - [MoreTraits/1.7/Languages/English/DefInjected/TraitDefs/Qing_Traits_SR.xml:301](<../../MoreTraits/1.7/Languages/English/DefInjected/TraitDefs/Qing_Traits_SR.xml#L301>)
+- **提示 · 数字** ｢TraitDef:QING_YYMS.modExtensions.1.statusDescription｣  仅中文 ['6']，仅英文 ['00', '00', '00', '00', '00', '00', '06']
+  - [MoreTraits/1.7/Defs/TraitDefs/Qing_Traits_SR.xml:1534](<../../MoreTraits/1.7/Defs/TraitDefs/Qing_Traits_SR.xml#L1534>)
+  - [MoreTraits/1.7/Languages/English/DefInjected/TraitDefs/Qing_Traits_SR.xml:295](<../../MoreTraits/1.7/Languages/English/DefInjected/TraitDefs/Qing_Traits_SR.xml#L295>)

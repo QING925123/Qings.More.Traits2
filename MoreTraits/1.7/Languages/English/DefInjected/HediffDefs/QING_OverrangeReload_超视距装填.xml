@@ -1,7 +1,14 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="UTF-8"?>
 <LanguageData>
-    <QING_OverrangeReload.label>Rapid reload</QING_OverrangeReload.label>
-    <QING_OverrangeReload.description>Reload 30% faster for 5 seconds after killing an enemy with a ranged attack. Further ranged kills refresh the duration.</QING_OverrangeReload.description>
-    <QING_OverrangeTask.label>Beyond visual range · ranged kill</QING_OverrangeTask.label>
-    <QING_OverrangeTask.description>Kill an enemy with a ranged attack to gain rapid reload for 5 seconds. Repeatable.</QING_OverrangeTask.description>
+	<!-- 1.7 中文来源 MoreTraits/1.7/Defs/HediffDefs/QING_OverrangeReload_超视距装填.xml -->
+
+	<!-- EN: 快速装填 -->
+	<QING_OverrangeReload.label>Rapid reload</QING_OverrangeReload.label>
+	<!-- EN: 远程击杀敌人后，装填速度提高30%，持续5秒。再次触发刷新持续时间。 -->
+	<QING_OverrangeReload.description>Reload 30% faster for 5 seconds after killing an enemy with a ranged attack. Further ranged kills refresh the duration.</QING_OverrangeReload.description>
+
+	<!-- EN: 超视距 · 远程击杀 -->
+	<QING_OverrangeTask.label>Beyond visual range · ranged kill</QING_OverrangeTask.label>
+	<!-- EN: 远程击杀一名敌人，获得5秒快速装填。可重复完成。 -->
+	<QING_OverrangeTask.description>Kill an enemy with a ranged attack to gain rapid reload for 5 seconds. Repeatable.</QING_OverrangeTask.description>
 </LanguageData>

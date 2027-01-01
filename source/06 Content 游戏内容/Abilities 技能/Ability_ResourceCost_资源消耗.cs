@@ -98,7 +98,7 @@ namespace QING_Traits
             }
 
             // 检查是否有足够的资源（遍历所有启用的消耗项）
-            if (!HasEnoughResources(caster))
+            if (!CanPay(caster, null))
             {
                 if (throwMessages)
                     Messages.Message("QING_ResourceCost_NotEnoughResources".Translate(), MessageTypeDefOf.RejectInput);
@@ -110,54 +110,58 @@ namespace QING_Traits
 
         /// <summary>
         /// 检查施法者是否有足够的所有资源配置
-        /// 通过反射式资源检查，自动适配不同类型的Need
+        /// 预览时只检查，执行时记录本次应扣的需求和金额。
         /// </summary>
-        private bool HasEnoughResources(Pawn caster)
+        private bool CanPay(Pawn caster, Dictionary<Need, float> costs)
         {
-            if (caster == null || caster.needs == null)
+            if (caster == null || caster.Dead || caster.needs == null || Props.resourceCosts == null)
                 return false;
 
-            // 过滤出所有启用的消耗项
-            var enabledCosts = Props.resourceCosts?.Where(c => c.enabled && c.costPercent > 0f) ?? [];
-
-            foreach (var costConfig in enabledCosts)
+            foreach (var config in Props.resourceCosts)
             {
-                // 根据资源类型获取对应的Need并检查当前值
-                Need need = GetNeedByType(caster, costConfig.resourceType);
+                if (config == null || !config.enabled || config.costPercent <= 0f)
+                    continue;
 
-                if (need != null && need.CurLevel < CalculateCost(need, costConfig))
-                    return false; // 资源不足
+                // 缺少需求和未知类型均不能免单。鼠标预览时不分配结算表。
+                Need need = GetNeedByType(caster, config.resourceType);
+                if (need == null || need.MaxLevel <= 0f)
+                    return false;
 
-                // 如果找不到对应的Need，跳过此项（不阻止施法）
+                float amount = CalculateCost(need, config);
+                if (costs != null)
+                {
+                    amount += costs.GetValueOrDefault(need);
+                    costs[need] = amount;
+                }
+                if (need.CurLevel < amount)
+                    return false;
             }
-
             return true;
         }
 
-        /// <summary>
-        /// 原版对每个目标调用 Apply，整次施法只调用一次 PostApplied。
-        /// 空列表表示结算时已无有效目标，不扣资源也不发送提示。
-        /// </summary>
+        // 效果执行前一次性核准所有需求与金额，结果只在本次同步调用中使用。
+        internal bool TryPrepare(out Dictionary<Need, float> costs)
+        {
+            costs = [];
+            return CanPay(parent.pawn, costs);
+        }
+
         public override void PostApplied(List<LocalTargetInfo> targets, Map map)
         {
             base.PostApplied(targets, map);
-            // 舍己救人的原始目标是施术者，改由治疗组件在实际包扎后结算。
-            if (parent.def.defName == "QING_Ability_SelfSacrifice" || targets.Count == 0)
+            // 两项技能由效果组件根据实际成功数结算，原始目标数不能代表成功数。
+            if (parent.def.defName is "QING_Ability_SelfSacrifice" or "QING_Ability_DecayingBirthe")
                 return;
-
-            ChargeOnce();
+            if (targets.Count > 0 && TryPrepare(out var costs))
+                ChargeOnce(costs);
         }
 
-        internal void ChargeOnce()
+        internal void ChargeOnce(Dictionary<Need, float> costs)
         {
+            foreach (var (need, amount) in costs)
+                need.CurLevel = Mathf.Max(0f, need.CurLevel - amount);
+
             Pawn caster = parent.pawn;
-            if (caster == null || caster.Dead)
-                return;
-
-            // 执行资源消耗（遍历所有启用的消耗项）
-            ApplyResourceCost(caster);
-
-            // 显示消耗消息（仅对玩家控制的殖民者显示）
             if (Props.showMessages && caster.IsColonistPlayerControlled)
             {
                 Messages.Message(
@@ -169,40 +173,10 @@ namespace QING_Traits
         }
 
         /// <summary>
-        /// 执行实际的资源扣除操作
-        /// 对每个启用的消耗项，找到对应的Need并扣除指定百分比
-        /// </summary>
-        private void ApplyResourceCost(Pawn caster)
-        {
-            if (caster == null || caster.needs == null)
-                return;
-
-            // 过滤出所有启用的消耗项
-            var enabledCosts = Props.resourceCosts?.Where(c => c.enabled && c.costPercent > 0f) ?? [];
-
-            foreach (var costConfig in enabledCosts)
-            {
-                // 根据资源类型获取对应的Need
-                Need need = GetNeedByType(caster, costConfig.resourceType);
-
-                if (need != null)
-                {
-                    // 计算消耗量：与 Valid 阶段共用同一入口，避免「检查按百分比、扣费按绝对值」的错位
-                    float costAmount = CalculateCost(need, costConfig);
-
-                    // 扣除资源，确保不低于0
-                    need.CurLevel = Mathf.Max(0f, need.CurLevel - costAmount);
-                }
-            }
-        }
-
-        /// <summary>
         /// 计算单项资源的实际消耗量（准入检查与扣费必须共用此方法）。
         ///
         /// 语义：costPercent 是「该 Need 最大值的百分比」，不是绝对点数。
-        /// 食物 MaxLevel = 1，所以 0.8 恰好表现为「扣 0.8 点」；
-        /// 但休息、心情等 Need 的 MaxLevel 可能不是 1，历史上 Valid 阶段拿
-        /// costPercent 直接和 CurLevel 比较，会出现「检查通过但扣不动/扣过头」的错位。
+        /// 食物容量可受特性影响，不能假定上限恒为 1。
         /// </summary>
         private static float CalculateCost(Need need, ResourceCostConfig costConfig)
         {

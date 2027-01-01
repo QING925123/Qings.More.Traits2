@@ -68,7 +68,7 @@ The following traits are exclusive to the Odyssey DLC and are available only whe
 - **Gravity Sickness** \
   Long resident on an orbital station; deeply uncomfortable on a surface, but moving fluidly the moment they reach space.\
   **Notable effects**: vacuum resistance increased, carries the "Gravity Sickness" status, and gains movement and efficiency bonuses under microgravity.
-- **Empty Hook Enthusiast** \
+- **Hooked on Catching Nothing** \
   Passionate about fishing but short on technique, unable to judge the moment to strike.\
   **Notable effects**: fishing speed increased but fishing efficiency reduced, breakdown threshold slightly lowered, and Animals skill reduced.
 - **Flare Conductor** \
@@ -99,7 +99,7 @@ The following traits are exclusive to the Odyssey DLC and are available only whe
 
 ### Rare (R)
 
-- **Dweller Among Stars** \
+- **Dweller Among the Stars** \
   A natural space-dweller, at home with every operation aboard an orbital station or a ship.\
   **Notable effects**: vacuum resistance, Mining and Construction speed increased; mining efficiency +30% extra in space; plus Construction and Mining skill bonuses.
 - **Deep Space Mind** \
@@ -116,10 +116,10 @@ The following traits are exclusive to the Odyssey DLC and are available only whe
 
 ### Epic (SR)
 
-- **Fisher's Ballad** \
+- **Song of Net and Bow** \
   With a rod in hand, time itself seems to slow; an ancient rapport with the swimming fish.\
   **Notable effects**: fishing speed and fishing efficiency greatly increased, plus an Animals skill bonus.
-- Deep Space Longing \
+- Yearning for the Stars \
   Deeply attached to the romance of space; gazing at the stars fills the heart with joy.\
   **Notable effects**: mood bonus in space, and vacuum resistance increased.
 - **Navigator** \
@@ -133,7 +133,7 @@ The following traits are exclusive to the Odyssey DLC and are available only whe
 - **Digital Ghost** \
   Once a test subject for neural interface protocols, with digital pattern-recognition protocols etched into the brain and able to form a "digital resonance" with bionics.\
   **Notable effects**: for every bionic implanted, global bionic efficiency +2% (up to +40%); carries a mech control hub; hacking speed increased but global work speed and research speed reduced; plus Intellectual and Crafting skill bonuses.
-- **Station Engineer** \
+- **Space Station Engineer** \
   Family slaughtered by mechanoids, sworn to vengeance, and risen to become one of the rimworlds' finest mechanitors.\
   **Notable effects**: +50% damage to mechanoids in space; repair success chance, construction speed, research speed and hacking speed increased; plus Intellectual and Crafting skill bonuses.
 
@@ -141,10 +141,10 @@ The following traits are exclusive to the Odyssey DLC and are available only whe
 
 ### Anomalous (UR)
 
-- **Child of the Star Sea** \
+- **Child of the Sea of Stars** \
   A whole star sea settles behind the eyes; the hunger for the stars is like a cosmic storm whispering across light years.\
   **Notable effects**: in space, provides an "consciousness +20%" aura to all friendly units on the map.
-- **Everlasting Starshine**\
+- **Undying Starlight**\
   A survivor of the glitterworlds, gaining great power by collecting stardust\
   **Notable effects**: in space, gains a powerful damage-capping ability, and gains stardust when struck to strengthen itself
 

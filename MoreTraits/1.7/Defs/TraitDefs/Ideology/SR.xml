@@ -5,7 +5,7 @@
 		<degreeDatas>
 			<li>
 				<label>技术融合</label>
-				<description>{PAWN_nameDef}是基因工程与纳米微械技术结合的产物。{PAWN_possessive}体内遍布的可编程纳米单元能有效稳定神经电信号与生理功能，保护仿生体免受电磁脉冲干扰。在生长培养槽里，{PAWN_pronoun}的身体发育得格外快。就连生物塑形舱的计时器，也总比旁边那台先归零。\n\n&lt;color=#00FF00&gt; - 「免疫」EMP造成的眩晕和仿生体失效。&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}是基因工程与纳米微械技术结合的产物。{PAWN_possessive}体内遍布的可编程纳米单元能有效稳定神经电信号与生理功能，保护仿生体免受电磁脉冲干扰。在培育舱里，{PAWN_pronoun}的身体发育得格外快。就连塑形舱的计时器，也总比旁边那台先归零。</description>
 				<statOffsets>
 					<WorkSpeedGlobal>0.1</WorkSpeedGlobal>
 					<!--全局工作速度系数-->
@@ -22,6 +22,18 @@
 			<!--需求技能b ;/b-->
 			<li>Intellectual</li>
 		</requiredWorkTags>
+		<modExtensions>
+			<li Class="QING_Traits.TraitMechanismExtension">
+				<description>「免疫」EMP造成的眩晕和仿生体失效。</description>
+				<keywords>
+					<li>
+						<label>免疫</label>
+						<page>ch3_common</page>
+						<heading>「免疫」</heading>
+					</li>
+				</keywords>
+			</li>
+		</modExtensions>
 	</TraitDef>
 	<TraitDef MayRequire="Ludeon.RimWorld.Ideology">
 		<defName>QING_DYZ</defName>
@@ -36,7 +48,7 @@
 		<degreeDatas>
 			<li>
 				<label>典狱长</label>
-				<description>{PAWN_nameDef}曾在闪耀世界的最高安全级别监狱服役，{PAWN_possessive}设计的监禁方案连机械族渗透者都无法破解。当{PAWN_pronoun}在牢房外踱步时，连最凶残的海盗都会安静得像休眠的机械体。\n\n&lt;color=#00FF00&gt;【技能】\n - “严刑拷打”：对一名死忠囚犯施以酷刑，移除其死忠状态。&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}曾在闪耀世界的最高安全级别监狱服役，{PAWN_pronoun}设计的监禁方案连机械族渗透者都无法破解。当{PAWN_pronoun}在牢房外踱步时，连最凶残的海盗都会安静得像休眠的机械体。</description>
 				<statOffsets>
 					<ArrestSuccessChance MayRequire="Ludeon.RimWorld.Ideology">0.35</ArrestSuccessChance>
 					<!--拘捕成功率-->
@@ -59,6 +71,9 @@
 					<li>TortureInterrogation</li>
 				</abilities>
 			</li>
+			<li Class="QING_Traits.TraitMechanismExtension">
+				<skillDescription>对一名死忠囚犯施以酷刑，移除其死忠状态。</skillDescription>
+			</li>
 		</modExtensions>
 		<requiredWorkTags>
 			<li>Violent</li>
@@ -78,7 +93,7 @@
 		<degreeDatas>
 			<li>
 				<label>裹甲衔枚</label>
-				<description>{PAWN_nameDef}如同夜行的山猫般悄无声息，{PAWN_possessive}能在月光被云层遮蔽的瞬间完成致命一击。当哨兵还在睡梦中辗转时，{PAWN_pronoun}的匕首已精准抵住目标的咽喉——这种战斗方式让{PAWN_nameDef}成为最令人胆寒的夜袭专家。\n\n&lt;color=#00FF00&gt;【状态】\n - 「黑暗」禁用美观与舒适需求。&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}如同夜行的山猫般悄无声息，{PAWN_pronoun}能在月光被云层遮蔽的瞬间完成致命一击。当哨兵还在睡梦中辗转时，{PAWN_pronoun}的匕首已精准抵住目标的咽喉——这种战斗方式让{PAWN_nameDef}成为最令人胆寒的夜袭专家。</description>
 				<statOffsets>
 					<MeleeDodgeChanceIndoorsDarkOffset MayRequire="Ludeon.RimWorld.Ideology">0.25</MeleeDodgeChanceIndoorsDarkOffset>
 					<!--近战闪避机会室内黑暗偏移-->
@@ -111,6 +126,15 @@
 					</li>
 				</hediffApplications>
 			</li>
+			<li Class="QING_Traits.TraitMechanismExtension">
+				<keywords>
+					<li>
+						<label>黑暗</label>
+						<page>ch3_common</page>
+						<heading>「黑暗」</heading>
+					</li>
+				</keywords>
+			</li>
 		</modExtensions>
 		<requiredWorkTags>
 			<!--需求工作标签b ;/b-->
@@ -126,7 +150,7 @@
 		<degreeDatas>
 			<li>
 				<label>钢铁意志</label>
-				<description>{PAWN_nameDef}历经无数次的生死考验，{PAWN_possessive}意志如同淬火后的精钢般坚不可摧。无论面对何种困难{PAWN_pronoun}始终如磐石般屹立不倒——这种坚定信念渐渐会成为支撑所有人活下去的精神支柱。\n\n&lt;color=#00FF00&gt; - 对信仰类动摇效果免疫，实际效果接近死忠\n - 「联动：异象DLC」：对金色魔方无动于衷&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}历经无数次的生死考验，{PAWN_possessive}意志如同淬火后的精钢般坚不可摧。无论面对何种困难{PAWN_pronoun}始终如磐石般屹立不倒——这种坚定信念渐渐会成为支撑所有人活下去的精神支柱。</description>
 				<statFactors>
 					<MentalBreakThreshold>0</MentalBreakThreshold>
 					<!--崩溃临界值系数-->
@@ -137,7 +161,7 @@
 				</statFactors>
 			</li>
 		</degreeDatas>
-		<modExtensions MayRequire="Ludeon.RimWorld.Anomaly">
+		<modExtensions>
 			<li Class="QING_Traits.TraitHediffImmunityExtension">
 				<!-- 免疫的状态定义列表 -->
 				<immuneHediffs>
@@ -147,6 +171,9 @@
 					<li MayRequire="Ludeon.RimWorld.Anomaly">CubeWithdrawal</li>
 				</immuneHediffs>
 				<showImmunityNotification>true</showImmunityNotification>
+			</li>
+			<li Class="QING_Traits.TraitMechanismExtension">
+				<description>对信仰类动摇效果免疫，实际效果接近死忠\n「联动：异象DLC」：对金色魔方无动于衷</description>
 			</li>
 		</modExtensions>
 		<conflictingTraits>

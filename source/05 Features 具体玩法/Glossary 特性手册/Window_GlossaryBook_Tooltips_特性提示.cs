@@ -11,6 +11,7 @@ namespace QING_Traits
     public partial class Window_GlossaryBook
     {
         private bool traitTooltipCacheHasGameContext;
+        private int unlockTagRevision;
 
         /// <summary>
         /// 获取特性完整 tooltip（带缓存）。
@@ -26,10 +27,11 @@ namespace QING_Traits
 
             // 在查缓存前切换提示模式，避免跨环境复用同一特性等级的旧说明。
             bool hasGameContext = Qing_Mod.CanBuildPawnTraitTip;
-            if (traitTooltipCacheHasGameContext != hasGameContext)
+            if (traitTooltipCacheHasGameContext != hasGameContext || unlockTagRevision != TraitCompatTagInjector.Revision)
             {
                 traitTooltipCache.Clear();
                 traitTooltipCacheHasGameContext = hasGameContext;
+                unlockTagRevision = TraitCompatTagInjector.Revision;
             }
 
             var key = (def, data.degree, modName ?? "");
@@ -66,14 +68,14 @@ namespace QING_Traits
                 {
                     tip = FormatGlossaryDescription(tip);
                     System.Text.StringBuilder sb = new();
-                    sb.Append(tip);
+                    sb.Append(tip).Append(TraitMechanismExtension.Preview(def, data));
                     if (def.conflictingTraits?.Count > 0)
                     {
                         sb.AppendLine();
                         sb.AppendLine();
                         sb.AppendLine("QING_Glossary_Tip_ConflictingTraits".Translate().Colorize(Color.yellow));
                         var labels = def.conflictingTraits.Where(c => c != null).Select(GetConflictTraitLabel).Where(l => !string.IsNullOrEmpty(l));
-                        sb.AppendLine($"  - {string.Join("、", labels)}");
+                        sb.AppendLine($"  - {string.Join("QING_Settings_ListSeparator".Translate().ToString(), labels)}");
                     }
                     sb.AppendLine();
                     sb.AppendLine($"<color=#888888>{"QING_Glossary_Tip_Source".Translate()}: {modName} | {def.defName}</color>");
@@ -95,7 +97,7 @@ namespace QING_Traits
 
             System.Text.StringBuilder sb = new();
             string desc = data.description ?? def.description ?? "";
-            sb.Append(FormatGlossaryDescription(desc));
+            sb.Append(FormatGlossaryDescription(desc)).Append(TraitMechanismExtension.Preview(def, data));
             Qing_Mod.AppendStaticTraitEffects(sb, def, data);
 
             bool hasStats = data.skillGains.Count > 0 ||
@@ -140,14 +142,14 @@ namespace QING_Traits
             {
                 sb.AppendLine();
                 sb.AppendLine("QING_Glossary_Tip_ImmuneHediffs".Translate().Colorize(Color.yellow));
-                sb.AppendLine($"  - {string.Join("、", imm.immuneHediffs.Where(h => h != null).Select(h => h.LabelCap))}");
+                sb.AppendLine($"  - {string.Join("QING_Settings_ListSeparator".Translate().ToString(), imm.immuneHediffs.Where(h => h != null).Select(h => h.LabelCap))}");
             }
             if (def.conflictingTraits?.Count > 0)
             {
                 sb.AppendLine();
                 sb.AppendLine("QING_Glossary_Tip_ConflictingTraits".Translate().Colorize(Color.yellow));
                 var labels = def.conflictingTraits.Where(c => c != null).Select(GetConflictTraitLabel).Where(l => !string.IsNullOrEmpty(l));
-                sb.AppendLine($"  - {string.Join("、", labels)}");
+                sb.AppendLine($"  - {string.Join("QING_Settings_ListSeparator".Translate().ToString(), labels)}");
             }
             string tip = Qing_Mod.AppendTagLine(sb.ToString().TrimEnd(), def);
             return tip + $"\n\n<color=#888888>{"QING_Glossary_Tip_Source".Translate()}: {modName} | {def.defName}</color>";

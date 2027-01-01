@@ -11,7 +11,7 @@
 | 新增 Def XML | 同类型 defName 唯一，XML 无 BOM。仅对实际可选引用检查缺失时的加载行为 |
 | 新增/改 Patches | ① xpath 语法与目标节点真实存在；② 不确定存在的节点用 `PatchOperationConditional` 包住；③ 有无同目录文件重复定义同一操作 |
 | 改 TraitDef | ① `conflictingTraits` 双向；② 文案里 `{PAWN_*}` 占位符正确；③ 需要新行为时 C# 同步 |
-| 新增或修改特性（含只改关联机制、数值或翻译） | 必须按 [trait-writing](../../trait-writing/SKILL.md) 对每个受影响特性逐条核对最终实现与中英介绍，检查技能名、三类格式、限制与代价。交付说明列出关键依据及未核实项，缺证据不能判通过。 |
+| 新增或修改特性（含只改关联机制、数值或翻译） | 必须按 [trait-writing](../../trait-writing/SKILL.md) 对每个受影响特性逐条核对最终实现与中英介绍，按[双栏清单](../../trait-writing/references/正反案例与自检清单.md)检查原提示、自动项与补充项、技能与状态、限制与代价、数值槽和翻译索引。交付说明列出关键依据及未核实项，缺证据不能判通过。 |
 | 碰了翻译 | ① TSV 第 3 列（文件限定）在 defName 跨类型时已填；② 语言文件恰好 1 个 BOM；③ 导出报表里的红色"重复键文件"已处理 |
 | 动了 `About.xml` | 按 AGENTS.md §4 区分模组依赖、游戏内容依赖与排序，核对共享版本影响 |
 | 变更登记或平衡 | 按 [平衡与登记](../../trait-development/references/balance.md) 对比本轮与既有报告，解释特殊项，不把纯能力型缺少心情线判为失败 |

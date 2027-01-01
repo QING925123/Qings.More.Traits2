@@ -47,7 +47,7 @@
 	<ThingDef ParentName="ResourceBase">
 		<defName>QING_AdvancedDataLogging</defName>
 		<label>高级数据记录</label>
-		<description>一份经由特性宏扫描站深度编译的复合特性数据晶片，凝聚了殖民地全体个体特性因子的交叉信息。。</description>
+		<description>一份经由特性宏扫描站深度编译的复合特性数据晶片，凝聚了殖民地全体个体特性因子的交叉信息。</description>
 		<graphicData>
 			<texPath>Things/AdvancedDataLogging</texPath>
 			<graphicClass>Graphic_Single</graphicClass>
@@ -81,7 +81,7 @@
 			<graphicClass>Graphic_Single</graphicClass>
 		</graphicData>
 		<drawerType>MapMeshOnly</drawerType>
-		<stackLimit>1</stackLimit>
+		<stackLimit>25</stackLimit>
 		<tradeNeverStack>true</tradeNeverStack>
 		<statBases>
 			<MarketValue>2500</MarketValue>
@@ -129,7 +129,7 @@
 			<graphicClass>Graphic_Single</graphicClass>
 		</graphicData>
 		<drawerType>MapMeshOnly</drawerType>
-		<stackLimit>1</stackLimit>
+		<stackLimit>25</stackLimit>
 		<tradeNeverStack>true</tradeNeverStack>
 		<statBases>
 			<MarketValue>800</MarketValue>
@@ -228,7 +228,7 @@
 			<graphicClass>Graphic_Single</graphicClass>
 		</graphicData>
 		<drawerType>MapMeshOnly</drawerType>
-		<stackLimit>1</stackLimit>
+		<stackLimit>25</stackLimit>
 		<tradeNeverStack>true</tradeNeverStack>
 		<statBases>
 			<MarketValue>3500</MarketValue>
@@ -279,7 +279,7 @@
 			<graphicClass>Graphic_Single</graphicClass>
 		</graphicData>
 		<drawerType>MapMeshOnly</drawerType>
-		<stackLimit>1</stackLimit>
+		<stackLimit>25</stackLimit>
 		<tradeNeverStack>true</tradeNeverStack>
 		<statBases>
 			<MarketValue>4500</MarketValue>
@@ -824,7 +824,7 @@
       <graphicClass>Graphic_Single</graphicClass>
       <drawSize>(0.5, 0.5)</drawSize>
     </graphicData>
-    <stackLimit>1</stackLimit>
+    <stackLimit>25</stackLimit>
     <tradeNeverStack>true</tradeNeverStack>
     <useHitPoints>true</useHitPoints>
     <statBases>

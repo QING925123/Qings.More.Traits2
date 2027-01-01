@@ -9,7 +9,7 @@
 		<degreeDatas>
 			<li>
 				<label>灵视研究</label>
-				<description>{PAWN_nameDef}的实验室贴满诡异符号的图纸，{PAWN_possessive}瞳孔里倒映着常人看不见的虚境波纹。当研究异象时，{PAWN_pronoun}会进入某种超然状态——笔尖自动记录启示，仪器自发解析数据，仿佛有不可名状之物正握着{PAWN_possessive}的手书写真理。\n\n&lt;color=#00FF00&gt;【技能】\n - “灵视”：揭开以指定位置为中心、7×7格范围内的迷雾。&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}的实验室贴满诡异符号的图纸，{PAWN_possessive}瞳孔里倒映着常人看不见的虚境波纹。当研究异象时，{PAWN_pronoun}会进入某种超然状态——笔尖自动记录启示，仪器自发解析数据，仿佛有不可名状之物正握着{PAWN_possessive}的手书写真理。</description>
 				<allowedMeditationFocusTypes>
 					<!--冥想类型-->
 					<li MayRequire="Ludeon.RimWorld.Anomaly">Void</li>
@@ -44,6 +44,9 @@
 					<li>QING_Ability_SpiritSight</li>
 				</abilities>
 			</li>
+			<li Class="QING_Traits.TraitMechanismExtension">
+				<skillDescription>揭开以指定位置为中心、7×7格范围内的迷雾。</skillDescription>
+			</li>
 		</modExtensions>
 		<requiredWorkTags>
 			<!--需求技能b ;/b-->
@@ -60,7 +63,7 @@
 		<degreeDatas>
 			<li>
 				<label>牲祭</label>
-				<description>{PAWN_nameDef}全身皮肤都被刻满发光的灵能符文，那些符号在{PAWN_possessive}痛苦时会诡异地蠕动。灵能者们围着{PAWN_pronoun}低声吟唱时，{PAWN_nameDef}的尖叫声总能让{PAWN_nameDef}崩溃，但仪式需要{PAWN_pronoun}保持清醒直到最后一刻。\n\n&lt;color=#00FF00&gt; - 自然生成时携带“亡魂脊柱”。\n - 「祭牲」仪式执行者的所有技能等级+1。\n【状态】\n - 「受击」单次伤害达到20点时激活临时「护盾」血灵护盾，最多触发3次。护盾受击后短暂延迟再充能，若被击穿，超出部分仍会穿透。&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}全身都刻满了发光的灵能符文，那些符号在{PAWN_pronoun}感到痛苦时会诡异地蠕动。灵能者们围着{PAWN_pronoun}低声吟唱时，光是听到自己的尖叫声就足以让{PAWN_nameDef}崩溃，但仪式需要{PAWN_pronoun}保持清醒直到最后一刻。</description>
 				<statOffsets>
 					<PsychicSensitivity>0.05</PsychicSensitivity>
 					<!--心灵敏感度系数-->
@@ -102,6 +105,21 @@
 					</li>
 				</sacrificeEffects>
 			</li>
+			<li Class="QING_Traits.TraitMechanismExtension">
+				<description>自然生成时携带“幽魂脊椎”。</description>
+				<keywords>
+					<li>
+						<label>祭牲</label>
+						<page>ch3_anomaly</page>
+						<heading>「祭牲」</heading>
+					</li>
+					<li>
+						<label>受击</label>
+						<page>ch3_common</page>
+						<heading>「受击」</heading>
+					</li>
+				</keywords>
+			</li>
 		</modExtensions>
 		<conflictingTraits>
 			<!--冲突-->
@@ -120,7 +138,7 @@
 		<degreeDatas>
 			<li>
 				<label>禁忌文库</label>
-				<description>{PAWN_nameDef}的脑子里装着一些不该装的东西。虚空的知识像寄生虫一样寄生在{PAWN_possessive}的记忆里，只在等一个时机。当{PAWN_nameDef}被献祭的那一刻，那些知识就会涌现出来。\n\n&lt;color=#00FF00&gt; - 「祭牲」异象基础研究点数+25，高级异象研究点数+25&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}的脑子里装着一些不该装的东西。虚空的知识像寄生虫一样寄生在{PAWN_possessive}记忆里，只在等一个时机。当{PAWN_nameDef}被献祭的那一刻，那些知识就会涌现出来。</description>
 				<allowedMeditationFocusTypes>
 					<!--冥想类型-->
 					<li MayRequire="Ludeon.RimWorld.Anomaly">Void</li>
@@ -166,6 +184,15 @@
 					</li>
 				</sacrificeEffects>
 			</li>
+			<li Class="QING_Traits.TraitMechanismExtension">
+				<keywords>
+					<li>
+						<label>祭牲</label>
+						<page>ch3_anomaly</page>
+						<heading>「祭牲」</heading>
+					</li>
+				</keywords>
+			</li>
 		</modExtensions>
 
 		<requiredWorkTags>
@@ -180,7 +207,7 @@
 		<degreeDatas>
 			<li>
 				<label>丰饶祭品</label>
-				<description>在{PAWN_nameDef}被献祭的那一刻，鲜血汩汩流入大地。根系开始蠕动，茎秆从干裂的地表钻出，花苞在血渗入土层的同一秒绽开，整张地图绿得像是被春天踩了一脚。\n\n&lt;color=#00FF00&gt; - 「祭牲」催熟献祭点附近半径40格的所有作物&lt;/color&gt;</description>
+				<description>在{PAWN_nameDef}被献祭的那一刻，鲜血汩汩流入大地。根系开始蠕动，茎秆从干裂的地表钻出，花苞在血渗入土层的同一秒绽开，整张地图绿得像是被春天踩了一脚。</description>
 				<statOffsets>
 					<PsychicRitualQualityOffset MayRequire="Ludeon.RimWorld.Anomaly">0.1</PsychicRitualQualityOffset>
 					<!-- 心灵仪式效果 -->
@@ -209,6 +236,15 @@
 						<messageType>Positive</messageType>
 					</li>
 				</sacrificeEffects>
+			</li>
+			<li Class="QING_Traits.TraitMechanismExtension">
+				<keywords>
+					<li>
+						<label>祭牲</label>
+						<page>ch3_anomaly</page>
+						<heading>「祭牲」</heading>
+					</li>
+				</keywords>
 			</li>
 		</modExtensions>
 

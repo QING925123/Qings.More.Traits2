@@ -29,7 +29,7 @@ namespace QING_Traits
     public class TraitWorker_JiJinSiXiang : TraitWorkerBase
     {
         /// <summary>检查间隔：10天（600,000 ticks）</summary>
-        private const int CHECK_INTERVAL = 600000;
+        internal const int CHECK_INTERVAL = 600000;
 
         public override void TickRare(Pawn pawn, Trait trait)
         {

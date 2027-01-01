@@ -1,0 +1,31 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- 建筑名称等级后缀（2级起显示） -->
+  <QING_IndexGeneBank_LevelSuffix>·{0}级</QING_IndexGeneBank_LevelSuffix>
+
+  <!-- Gizmo：升级按钮 -->
+  <QING_IndexGeneBank_UpgradeGizmo>升级到 {0} 级</QING_IndexGeneBank_UpgradeGizmo>
+  <QING_IndexGeneBank_UpgradeGizmoMax>索引阵列（{0}级·已满级）</QING_IndexGeneBank_UpgradeGizmoMax>
+  <QING_IndexGeneBank_MaxLevel>已达最高等级（{0}级），无法继续升级。</QING_IndexGeneBank_MaxLevel>
+  <QING_IndexGeneBank_MissingMaterials>缺少升级材料</QING_IndexGeneBank_MissingMaterials>
+
+  <!-- 升级按钮悬浮提示 -->
+  <QING_IndexGeneBank_UpgradeDescCapacity>基因包容量：{0} → {1}</QING_IndexGeneBank_UpgradeDescCapacity>
+  <QING_IndexGeneBank_UpgradeDescPower>电力消耗：{0}W → {1}W（翻倍）</QING_IndexGeneBank_UpgradeDescPower>
+  <QING_IndexGeneBank_UpgradeDescSkill>需要建造技能：{0}</QING_IndexGeneBank_UpgradeDescSkill>
+  <QING_IndexGeneBank_UpgradeDescCost>所需材料（当前地图库存 / 需求量）：</QING_IndexGeneBank_UpgradeDescCost>
+
+  <!-- Gizmo：取消升级 -->
+  <QING_IndexGeneBank_CancelGizmo>取消升级</QING_IndexGeneBank_CancelGizmo>
+  <QING_IndexGeneBank_CancelGizmoDesc>取消本次扩建订单。已经运到的材料会全部掉落在建筑旁边，不会损失。</QING_IndexGeneBank_CancelGizmoDesc>
+
+  <!-- 消息 -->
+  <QING_IndexGeneBank_RejectNoMaterials>材料不足，无法开始升级：{0}</QING_IndexGeneBank_RejectNoMaterials>
+  <QING_IndexGeneBank_OrderPlaced>已下达索引型基因库扩建订单（目标：{0}级）。殖民者将把材料运到库体旁并现场施工。</QING_IndexGeneBank_OrderPlaced>
+  <QING_IndexGeneBank_UpgradeComplete>索引型基因库扩建完成！已升级至 {0} 级，基因包容量提升至 {1}。</QING_IndexGeneBank_UpgradeComplete>
+  <QING_IndexGeneBank_UpgradeMote>{0}级！</QING_IndexGeneBank_UpgradeMote>
+
+  <!-- 检视面板 -->
+  <QING_IndexGeneBank_CurrentLevel>索引阵列等级：{0}/{1}</QING_IndexGeneBank_CurrentLevel>
+  <QING_IndexGeneBank_WaitingMaterials>等待扩建材料（已交付/需求）：</QING_IndexGeneBank_WaitingMaterials>
+</LanguageData>

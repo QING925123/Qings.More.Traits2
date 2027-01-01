@@ -37,7 +37,7 @@
     ⇒ 反过来：Static 的环上写 speed / angle / fleckUsesAngleForVelocity / rotationRate 全是死参数。
   · **未做**：GlowAnimated 序列帧（需横向图集贴图）、graphicData.color 染色
     （颜色已烘进 PNG，再乘会偏色发黑）、randomGraphics（需同主题多图）。
-    理由与配方见 1.7特效华丽化指南.md §3.5。
+    序列帧的时间参数与实例化限制见 1.7Waylith 新引擎特性指南.md §4。
 -->
 <Defs>
 

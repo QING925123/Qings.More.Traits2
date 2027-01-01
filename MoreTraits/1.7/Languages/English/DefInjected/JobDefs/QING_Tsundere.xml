@@ -1,4 +1,7 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="UTF-8"?>
 <LanguageData>
-    <QING_Tsundere_Visit.reportString>“Just passing by” to check on TargetA.</QING_Tsundere_Visit.reportString>
+	<!-- 1.7 中文来源 MoreTraits/1.7/Defs/JobDefs/QING_Tsundere.xml -->
+
+	<!-- EN: 正在“顺路”看望 TargetA。 -->
+	<QING_Tsundere_Visit.reportString>“Just passing by” to check on TargetA.</QING_Tsundere_Visit.reportString>
 </LanguageData>

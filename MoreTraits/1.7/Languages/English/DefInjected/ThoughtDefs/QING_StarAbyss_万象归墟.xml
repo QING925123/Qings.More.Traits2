@@ -1,0 +1,14 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!-- 1.7 中文来源 MoreTraits/1.7/Defs/ThoughtDefs/QING_StarAbyss_万象归墟.xml -->
+
+	<!-- EN: 星辰陨落 -->
+	<QING_StarFall.stages.0.label>Fallen star</QING_StarFall.stages.0.label>
+	<!-- EN: 我曾用那双眼睛看过世界。如今，那颗星辰熄灭了。 -->
+	<QING_StarFall.stages.0.description>I saw the world through those eyes. Now that star has gone dark.</QING_StarFall.stages.0.description>
+
+	<!-- EN: 星核复苏 -->
+	<QING_StarAwake.stages.0.label>Rekindled star</QING_StarAwake.stages.0.label>
+	<!-- EN: 沉寂的星海再次泛起涟漪。 -->
+	<QING_StarAwake.stages.0.description>The silent sea of stars stirs again.</QING_StarAwake.stages.0.description>
+</LanguageData>

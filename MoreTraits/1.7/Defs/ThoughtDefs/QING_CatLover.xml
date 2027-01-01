@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<ThoughtDef ParentName="QING_Base_Situational">
+		<defName>QING_MN_Company</defName>
+		<workerClass>QING_Traits.ThoughtWorker_MN_Company</workerClass>
+		<requiredTraits><li>QING_MN</li></requiredTraits>
+		<stages>
+			<li>
+				<label>有猫真好</label>
+				<description>没摸着。看它打了个哈欠，也挺好。</description>
+				<baseMoodEffect>3</baseMoodEffect>
+			</li>
+			<li>
+				<label>好大一只猫！</label>
+				<description>耳朵动了一下。刚才绝对动了一下。</description>
+				<baseMoodEffect>3</baseMoodEffect>
+			</li>
+			<li>
+				<label>我家主子天下第一</label>
+				<description>那么多空椅子，它偏偏挑了我的膝盖。</description>
+				<baseMoodEffect>6</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+	<ThoughtDef ParentName="QING_Base_SituationalSocial">
+		<defName>QING_MN_BigCat</defName>
+		<workerClass>QING_Traits.ThoughtWorker_MN_BigCat</workerClass>
+		<requiredTraits><li>QING_MN</li></requiredTraits>
+		<validWhileDespawned>true</validWhileDespawned>
+		<stages>
+			<li>
+				<label>大猫猫</label>
+				<description>我想知道摸摸耳朵会不会打呼噜。</description>
+				<baseOpinionOffset>15</baseOpinionOffset>
+			</li>
+		</stages>
+	</ThoughtDef>
+	<ThoughtDef ParentName="QING_Base_SituationalSocial">
+		<defName>QING_MN_Ears</defName>
+		<workerClass>QING_Traits.ThoughtWorker_MN_Ears</workerClass>
+		<!-- 此处思绪属于绮罗种，猫奴特性在对方身上，由工作器判断。 -->
+		<validWhileDespawned>true</validWhileDespawned>
+		<stages>
+			<li>
+				<label>总想摸我的耳朵</label>
+				<description>我说了多少遍了，手拿开。</description>
+				<baseOpinionOffset>-5</baseOpinionOffset>
+			</li>
+		</stages>
+	</ThoughtDef>
+</Defs>

@@ -25,7 +25,7 @@ namespace QING_Traits
     public class TraitWorker_WuXinZhe : TraitWorkerBase
     {
         /// <summary>检查间隔：5天（300,000 ticks）</summary>
-        private const int CHECK_INTERVAL = 300000;
+        internal const int CHECK_INTERVAL = 300000;
 
         public override void TickRare(Pawn pawn, Trait trait)
         {

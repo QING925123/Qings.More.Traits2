@@ -1,0 +1,74 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!-- 1.7 中文来源 MoreTraits/1.7/Defs/StatDefs/QING_StatDefs.xml -->
+
+	<!-- EN: 射程倍率 -->
+	<QING_WeaponRangeFactor.label>Weapon Range Multiplier</QING_WeaponRangeFactor.label>
+	<!-- EN: 影响持有远程武器射程倍率. -->
+	<QING_WeaponRangeFactor.description>Multiplies the range of the equipped ranged weapon.</QING_WeaponRangeFactor.description>
+
+	<!-- EN: 远程穿甲倍率 -->
+	<QING_RangeWeaponArmorPenetrationFactor.label>Ranged Armour Penetration Multiplier</QING_RangeWeaponArmorPenetrationFactor.label>
+	<!-- EN: 影响持有远程武器护甲穿透倍率. -->
+	<QING_RangeWeaponArmorPenetrationFactor.description>Multiplies armour penetration for ranged weapons.</QING_RangeWeaponArmorPenetrationFactor.description>
+
+	<!-- EN: 近战穿甲倍率 -->
+	<QING_MeleeWeaponArmorPenetrationFactor.label>Melee Armour Penetration Multiplier</QING_MeleeWeaponArmorPenetrationFactor.label>
+	<!-- EN: 影响持有近战武器护甲穿透倍率. -->
+	<QING_MeleeWeaponArmorPenetrationFactor.description>Multiplies armour penetration for melee weapons.</QING_MeleeWeaponArmorPenetrationFactor.description>
+
+	<!-- EN: 远程武器伤害倍率 -->
+	<QING_RangedWeaponDamageFactor.label>Ranged Weapon Damage Multiplier</QING_RangedWeaponDamageFactor.label>
+	<!-- EN: 影响持有远程武器的伤害 -->
+	<QING_RangedWeaponDamageFactor.description>Multiplies the damage dealt by ranged weapons.</QING_RangedWeaponDamageFactor.description>
+
+	<!-- EN: 远程武器暴击几率 -->
+	<QING_RangeCriticalChance.label>Ranged Critical Hit Chance</QING_RangeCriticalChance.label>
+	<!-- EN: 影响持有远程武器暴击几率. 暴击造成1.5倍伤害（大概率摧毁肢体）. -->
+	<QING_RangeCriticalChance.description>The chance that a ranged attack scores a critical hit. Critical hits deal 1.5 times normal damage and can easily destroy a limb.</QING_RangeCriticalChance.description>
+
+	<!-- EN: 近战攻击击晕几率 -->
+	<QING_MeleeStunChance.label>Melee Stun Chance</QING_MeleeStunChance.label>
+	<!-- EN: 近战攻击击晕目标的几率提升. -->
+	<QING_MeleeStunChance.description>The chance that a melee attack stuns its target.</QING_MeleeStunChance.description>
+
+	<!-- EN: 子弹闪避几率 -->
+	<QING_RangeDodgeChance.label>Projectile Dodge Chance</QING_RangeDodgeChance.label>
+	<!-- EN: 角色对投射物的闪避几率提升. -->
+	<QING_RangeDodgeChance.description>The chance to dodge an incoming projectile.</QING_RangeDodgeChance.description>
+
+	<!-- EN: 部位血量乘数 -->
+	<QING_BodyPartMaxHealthFactor.label>Body Part HP Multiplier</QING_BodyPartMaxHealthFactor.label>
+	<!-- EN: 每个身体部位最大生命值的倍率. 也可以理解为部位的耐久度. -->
+	<QING_BodyPartMaxHealthFactor.description>Multiplies the maximum hit points of each body part.</QING_BodyPartMaxHealthFactor.description>
+
+	<!-- EN: 技能遗忘速率 -->
+	<QING_SkillForgetRateFactor.label>Skill Decay Rate</QING_SkillForgetRateFactor.label>
+	<!-- EN: 影响技能遗忘速度的倍率. -->
+	<QING_SkillForgetRateFactor.description>Multiplies the rate at which skills decay.</QING_SkillForgetRateFactor.description>
+
+	<!-- EN: 建筑伤害乘数 -->
+	<QING_BreachDamageFactor.label>Building Damage Multiplier</QING_BreachDamageFactor.label>
+	<!-- EN: 对建筑造成的伤害乘数. -->
+	<QING_BreachDamageFactor.description>Multiplies damage dealt to buildings.</QING_BreachDamageFactor.description>
+
+	<!-- EN: 实体伤害乘数 -->
+	<QING_EntityDamageFactor.label>Entity Damage Multiplier</QING_EntityDamageFactor.label>
+	<!-- EN: 对非自然实体（异常实体、突变体）造成的伤害乘数. -->
+	<QING_EntityDamageFactor.description>Multiplies damage dealt to anomalous entities and mutants.</QING_EntityDamageFactor.description>
+
+	<!-- EN: 机械体伤害乘数 -->
+	<QING_MechanoidDamageFactor.label>Mechanoid Damage Multiplier</QING_MechanoidDamageFactor.label>
+	<!-- EN: 对机械族造成的伤害乘数. -->
+	<QING_MechanoidDamageFactor.description>Multiplies damage dealt to mechanoids.</QING_MechanoidDamageFactor.description>
+
+	<!-- EN: 负重倍率 -->
+	<QING_CarryingCapacityFactor.label>Carrying Capacity Multiplier</QING_CarryingCapacityFactor.label>
+	<!-- EN: 影响角色负重能力的倍率. -->
+	<QING_CarryingCapacityFactor.description>Multiplies the weight a pawn can carry.</QING_CarryingCapacityFactor.description>
+
+	<!-- EN: 近战冷却倍率 -->
+	<QING_MeleeCooldownFactor.label>Melee Cooldown Multiplier</QING_MeleeCooldownFactor.label>
+	<!-- EN: 近战攻击冷却时间的倍率. 值越小攻击越快. -->
+	<QING_MeleeCooldownFactor.description>Multiplies the delay between melee attacks. Lower values allow faster attacks.</QING_MeleeCooldownFactor.description>
+</LanguageData>

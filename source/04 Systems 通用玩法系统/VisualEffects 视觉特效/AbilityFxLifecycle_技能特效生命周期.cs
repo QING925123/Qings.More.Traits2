@@ -20,6 +20,7 @@ internal sealed partial class AbilityFxLifecycle(Map map)
         internal readonly int Duration = duration;
         internal int Start = start;
         internal int Beat = 1;
+        internal AbilityFxAnimation Animation;
         internal List<Pawn>? Candidates;
         internal int RefreshAt;
     }
@@ -27,7 +28,11 @@ internal sealed partial class AbilityFxLifecycle(Map map)
     // 持续任务没有 Stance_Warmup，借用同一张地图的网格批次，避免两次上传覆盖前一批。
     internal MapComponent_FireLane? FireLanes;
     private bool renderFaulted;
+    // 装饰层排到范围与标记之后。列表按需创建，不在无模板的地图分配。
+    private List<(Entry Entry, float Progress, float Alpha, float Seconds)>? decorations;
     private readonly List<Entry> active = new();
+    // 先为所有施法画出范围，再分配目标标记，防止密集人群挤掉下一位施法者的范围提示。
+    private readonly List<(Entry Entry, float Progress, float Alpha)> previews = [];
 
     // 地图持有短时落雷与已生成的护盾。只记录真实事件，不写入存档，也不扫描全图角色。
     private readonly record struct Strike(IntVec3 Cell, int Start, float Radius);
@@ -127,19 +132,46 @@ internal sealed partial class AbilityFxLifecycle(Map map)
         }
     }
 
-    internal void Watch(in AbilityFxContext context, QingCastCue cue, Stance_Warmup stance, int duration) =>
-        active.Add(new Entry(context, cue, stance, -1, duration));
+    internal void Watch(in AbilityFxContext context, QingCastCue cue, Stance_Warmup stance, int duration, bool startAnimation)
+    {
+        var entry = new Entry(context, cue, stance, -1, duration);
+        active.Add(entry);
+        if (startAnimation && cue.animation != null) entry.Animation.Start(context, cue.animation);
+    }
 
-    internal void Tail(in AbilityFxContext context, QingCastCue cue) =>
-        active.Add(new Entry(context, cue, null, Find.TickManager.TicksGame,
-            cue.tailTicks > 0 ? cue.tailTicks : 12));
+    internal void Tail(in AbilityFxContext context, QingCastCue cue)
+    {
+        var entry = new Entry(context, cue, null, Find.TickManager.TicksGame,
+            cue.tailTicks > 0 ? cue.tailTicks : 12);
+        active.Add(entry);
+        if (cue.animation != null) entry.Animation.Start(context, cue.animation);
+    }
+
+    // 设置页也能在暂停中关闭特效，不依赖下一次游戏刻才能还原姿态。
+    internal void RefreshAnimations()
+    {
+        foreach (var entry in active)
+            if (entry.Animation.Active && (!AbilityFxQuality.Current.Animations || !CanPlay(entry)))
+                entry.Animation.Stop();
+    }
+
+    private void RemoveEntry(int index)
+    {
+        active[index].Animation.Stop();
+        active.RemoveAt(index);
+    }
+
+    internal void StopAnimations()
+    {
+        foreach (var entry in active) entry.Animation.Stop();
+    }
 
     // 成功确认只结束尚在等待的前摇，不能误删上一次释放的余韵。
     internal void Confirm(Ability ability)
     {
         for (int i = active.Count - 1; i >= 0; i--)
             if (active[i].Stance != null && active[i].Start < 0 && active[i].Context.Ability == ability)
-                active.RemoveAt(i);
+                RemoveEntry(i);
     }
 
     internal void Tick()
@@ -154,11 +186,11 @@ internal sealed partial class AbilityFxLifecycle(Map map)
         {
             try
             {
-                if (!UpdateEntry(active[i], now)) active.RemoveAt(i);
+                if (!UpdateEntry(active[i], now)) RemoveEntry(i);
             }
             catch (Exception e)
             {
-                active.RemoveAt(i);
+                RemoveEntry(i);
                 Log.ErrorOnce("[QING] 持续特效已停止：" + e, 1904556);
             }
         }
@@ -178,51 +210,84 @@ internal sealed partial class AbilityFxLifecycle(Map map)
     /// <summary>每帧只提交当前地图的图形。进度取游戏时钟，暂停期间不推进。</summary>
     internal void Draw()
     {
-        if (renderFaulted || (active.Count == 0 && strikes.Count == 0 && shields.Count == 0 && pulses.Count == 0 && deaths.Count == 0 && !HasMotion && FireLanes?.HasActive != true) || Find.CurrentMap != map || Find.CameraDriver == null) return;
+        if (renderFaulted) return;
+        if (strikes.Count == 0 && shields.Count == 0 && pulses.Count == 0 && deaths.Count == 0 &&
+            !HasMotion && FireLanes?.HasActive != true)
+        {
+            // 单纯的动作、粒子余韵以及关闭的装饰层都不需要准备网格。
+            if (active.Count == 0) return;
+            bool drawable = false;
+            foreach (var item in active)
+                if (item.Cue.TrackGraphic) { drawable = true; break; }
+            if (!drawable) return;
+        }
+        if (Find.CurrentMap != map || Find.CameraDriver == null || Qing_Mod.Settings?.ShowAllFx == false) return;
         try
         {
-            var geometry = AbilityFxRenderer.Begin();
-            var view = Find.CameraDriver.CurrentViewRect;
-            int now = Find.TickManager.TicksGame;
-            foreach (var entry in active)
+            using (PerfMonitor.Measure(PerfModule.FxGeometry))
             {
-                var cue = entry.Cue;
-                if (cue.visual == QingFxVisual.None || !CanPlay(entry)) continue;
-                float progress, alpha;
-                int age;
-                if (entry.Start < 0 && entry.Stance != null)
+                if (PerfMonitor.Enabled)
                 {
-                    if (entry.Context.Caster.stances?.curStance != entry.Stance) continue;
-                    age = entry.Duration - entry.Stance.ticksLeft;
-                    float percent = 100f * age / entry.Duration;
-                    if (percent < cue.at || percent > cue.until) continue;
-                    progress = (percent - cue.at) / Math.Max(1, cue.until - cue.at);
-                    alpha = AbilityFxTimeline.Envelope(cue, percent, entry.Duration);
+                    // 统计地图上跟踪的记录峰值，包含视野外与等待播放的条目，不等同于已绘制数。
+                    PerfMonitor.Maximum(PerfCounter.FxPeakEntries, active.Count + strikes.Count + shields.Count +
+                        pulses.Count + deaths.Count + results.Count + links.Count + trails.Count);
                 }
-                else
+                var geometry = AbilityFxRenderer.Begin(Find.CameraDriver.CurrentZoom);
+                var view = Find.CameraDriver.CurrentViewRect;
+                int now = Find.TickManager.TicksGame;
+                foreach (var entry in active)
                 {
-                    age = now - entry.Start;
-                    int length = entry.Stance == null ? entry.Duration : cue.cancelTicks;
-                    if (age < 0 || age >= length) continue;
-                    progress = (float)age / length;
-                    alpha = 1f - progress;
+                    var cue = entry.Cue;
+                    if (!cue.TrackGraphic || !CanPlay(entry)) continue;
+                    float progress, alpha;
+                    int age;
+                    if (entry.Start < 0 && entry.Stance != null)
+                    {
+                        if (entry.Context.Caster.stances?.curStance != entry.Stance) continue;
+                        age = entry.Duration - entry.Stance.ticksLeft;
+                        float percent = 100f * age / entry.Duration;
+                        if (percent < cue.at || percent > cue.until) continue;
+                        progress = (percent - cue.at) / Math.Max(1, cue.until - cue.at);
+                        alpha = AbilityFxTimeline.Envelope(cue, percent, entry.Duration);
+                    }
+                    else
+                    {
+                        age = now - entry.Start;
+                        int length = entry.Stance == null ? entry.Duration : cue.cancelTicks;
+                        if (age < 0 || age >= length) continue;
+                        progress = (float)age / length;
+                        alpha = 1f - progress;
+                    }
+                    if (cue.visual is QingFxVisual.Recall or QingFxVisual.Aid)
+                        previews.Add((entry, progress, alpha));
+                    float eased = AbilityFxTimeline.Evaluate(cue.curve, progress);
+                    if (cue.visual >= QingFxVisual.Flash)
+                        (decorations ??= []).Add((entry, eased, alpha, age / 60f));
+                    else AbilityFxRenderer.Append(entry.Context, cue, eased, alpha, age / 60f, view);
                 }
-                if (cue.visual is QingFxVisual.Recall or QingFxVisual.Aid)
-                    Preview(entry, geometry, view, now, progress, alpha);
-                AbilityFxRenderer.Append(entry.Context, cue, AbilityFxTimeline.Evaluate(cue.curve, progress),
-                    alpha, age / 60f, view);
+                if (FireLanes?.HasActive == true) AbilityFxRenderer.AppendLanes(FireLanes, view);
+                foreach (var preview in previews)
+                    Preview(preview.Entry, geometry, view, now, preview.Progress, preview.Alpha);
+                if (HasMotion) DrawMotion(geometry, view, now);
+                DrawEvents(geometry, view, now);
+                DrawPassive(geometry, view, now);
+                DrawDeaths(geometry, view, now);
+                if (decorations is { Count: > 0 })
+                    foreach (var layer in decorations)
+                        AbilityFxRenderer.Append(layer.Entry.Context, layer.Entry.Cue,
+                            layer.Progress, layer.Alpha, layer.Seconds, view);
             }
-            if (FireLanes?.HasActive == true) AbilityFxRenderer.AppendLanes(FireLanes, view);
-            if (HasMotion) DrawMotion(geometry, view, now);
-            DrawEvents(geometry, view, now);
-            DrawPassive(geometry, view, now);
-            DrawDeaths(geometry, view, now);
             AbilityFxRenderer.Flush();
         }
         catch (Exception e)
         {
             renderFaulted = true; // 避免后端异常每帧重试，粒子、音效和结算仍照常运行。
             Log.ErrorOnce("[QING] 技能图形绘制失败：" + e, 1904557);
+        }
+        finally
+        {
+            previews.Clear();
+            decorations?.Clear();
         }
     }
 
@@ -231,6 +296,11 @@ internal sealed partial class AbilityFxLifecycle(Map map)
         var context = entry.Context;
         if (!CanPlay(entry)) return false;
         bool finish = entry.Stance == null;
+        if (entry.Animation.Active && (!AbilityFxQuality.Current.Animations || Find.CurrentMap != map ||
+            entry.Cue.animation == null || (entry.Stance != null &&
+            (context.Caster.stances?.curStance != entry.Stance ||
+             100L * (entry.Duration - entry.Stance.ticksLeft) >= (long)entry.Cue.until * entry.Duration))))
+            entry.Animation.Stop();
 
         if (entry.Start < 0 && entry.Stance != null)
         {

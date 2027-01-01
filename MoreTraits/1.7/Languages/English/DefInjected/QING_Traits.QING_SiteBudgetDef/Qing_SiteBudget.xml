@@ -1,14 +1,15 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
 <LanguageData>
-	<!-- ===================================================================
-	     QING_SiteBudgetDef 英文翻译
-	     =================================================================== -->
+	<!-- 1.7 中文来源 MoreTraits/1.7/Defs/QuestScriptDefs/Qing_SiteBudget.xml -->
 
 	<!-- EN: 站点总分预算表 -->
 	<QING_SiteBudget_Main.label>Site Threat-Point Budget</QING_SiteBudget_Main.label>
 	<!-- EN: 把任务总线威胁点数按档位与份额切分给各站点部件的配置表。 -->
 	<QING_SiteBudget_Main.description>A configuration table that splits a quest's threat points among site parts by tier and share.</QING_SiteBudget_Main.description>
+	<!-- EN: 基础军事监狱 -->
 	<QING_SiteBudget_Main.tiers.0.label>Military Prison</QING_SiteBudget_Main.tiers.0.label>
+	<!-- EN: 重型军事要塞 -->
 	<QING_SiteBudget_Main.tiers.1.label>Heavy Fortress</QING_SiteBudget_Main.tiers.1.label>
+	<!-- EN: 最高戒备监狱 -->
 	<QING_SiteBudget_Main.tiers.2.label>Maximum Security Prison</QING_SiteBudget_Main.tiers.2.label>
 </LanguageData>

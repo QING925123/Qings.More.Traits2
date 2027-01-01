@@ -8,6 +8,7 @@ Below are all the common terms used by this mod, with a brief definition for eac
 
 | Term | Meaning |
 | :--- | :--- |
+| **"Unique"** | Cannot be copied by a trait copier or neural interface slot, or broadcast by a resonance field generator |
 | **"Aura"** | Takes continuous effect on characters within a specified range |
 | **"Quest"** | Provides a counting task in the status bar; completing it grants a reward |
 | **"Hits"** | Triggers when an effective hit is landed with a melee or ranged attack |
@@ -28,6 +29,13 @@ Below are all the common terms used by this mod, with a brief definition for eac
 ---
 
 ## ◆ Terms in Detail
+
+### "Unique"
+
+Trait copiers and neural interface slots cannot copy a Unique trait. Resonance field generators cannot broadcast it. The usual extraction and implantation rules still apply.
+
+Any number of pawns can have the same Unique trait. For example, two colonists with Transcendent each have their own modules and reconstruction history.
+
 
 ### "Aura"
 

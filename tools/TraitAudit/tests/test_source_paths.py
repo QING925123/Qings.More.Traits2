@@ -55,15 +55,20 @@ class SourceTests(unittest.TestCase):
                     f"<LanguageData><{key}>value</{key}></LanguageData>")
 
     def test_active_translations(self):
-        self.translation("", "Shared")
         self.translation("1.7", "Current")
         self.translation("1.6", "Current")
         entries = audit.english_traits(self.root)
-        self.assertEqual(set(entries), {"Current", "Shared"})
+        self.assertEqual(set(entries), {"Current"})
         self.assertIn("/1.7/", entries["Current"][1])
 
-    def test_duplicate_translation(self):
+    def test_shared_xml_rejected(self):
         self.translation("", "Shared")
+        with self.assertRaisesRegex(ValueError, "共享语言"):
+            audit.english_traits(self.root)
+
+    def test_duplicate_translation(self):
+        audit.write(self.root / "1.7/Languages/English/DefInjected/TraitDefs/Other.xml",
+                    "<LanguageData><Shared>value</Shared></LanguageData>")
         self.translation("1.7", "Shared")
         with self.assertRaisesRegex(ValueError, "Shared"):
             audit.english_traits(self.root)

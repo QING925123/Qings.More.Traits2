@@ -1,0 +1,96 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<!-- MoreTraits/1.7/Defs/AbilityDefs/Abilities.xml -->
+	<!-- EN: 晶化护盾 -->
+	<QING_CrystalShield.label>Crystal Shield</QING_CrystalShield.label>
+	<!-- EN: 为10格内的同阵营角色赋予80点晶化值，持续至耗尽，不能重复施加。护盾不抵消伤害，受伤后按实际伤害扣除晶化值。耗尽时治愈全部非永久性伤口，不会消除疤痕、疾病或恢复缺失部位。\n\n施法2秒，冷却10天。 -->
+	<QING_CrystalShield.description>Grant 80 crystal points to a pawn of your faction within 10 cells. The shield lasts until depleted and cannot stack. It does not block damage. Damage taken drains an equal number of points. At zero, all non-permanent injuries heal. Scars, diseases and missing parts remain.\n\nCast time: 2 seconds. Cooldown: 10 days.</QING_CrystalShield.description>
+	<!-- EN: 痛楚嫁接 -->
+	<QING_Ability_PainGraft.label>Pain Graft</QING_Ability_PainGraft.label>
+	<!-- EN: 连接目标10秒，每秒尝试转移一处符合条件的伤口，优先转移最严重的伤口。施术者须有可转移的伤口。\n\n冷却7天。 -->
+	<QING_Ability_PainGraft.description>Link the caster to the target for 10 seconds. Once per second, attempt to transfer one eligible wound from the caster to the target, starting with the most severe. The caster must have at least one eligible wound.\n\nCooldown: 7 days.</QING_Ability_PainGraft.description>
+	<!-- EN: 致命锁定 -->
+	<Ability_FatalLock.label>Fatal Lock</Ability_FatalLock.label>
+	<!-- EN: 锁定距离40至60格的目标，使其受到的伤害提高50%，持续200秒。\n\n施法5秒，冷却5天。 -->
+	<Ability_FatalLock.description>Lock onto a target 40 to 60 cells away. It takes 50% more damage for 200 seconds.\n\nCast time: 5 seconds. Cooldown: 5 days.</Ability_FatalLock.description>
+	<!-- EN: 电磁脉冲信号 -->
+	<Ability_Electromagnetic_pulse_signal.label>Electromagnetic Pulse Signal</Ability_Electromagnetic_pulse_signal.label>
+	<!-- EN: 干扰距离10至40格的机械体，使其移动速度和利器、钝器、热能护甲减半，持续30秒。\n\n施法5秒，冷却1天。 -->
+	<Ability_Electromagnetic_pulse_signal.description>Halve the movement speed and sharp, blunt and heat armor of a mechanoid 10 to 40 cells away for 30 seconds.\n\nCast time: 5 seconds. Cooldown: 1 day.</Ability_Electromagnetic_pulse_signal.description>
+	<!-- EN: 严刑拷打 -->
+	<TortureInterrogation.label>Torture Interrogation</TortureInterrogation.label>
+	<!-- EN: 对死忠囚犯进行长时间的严刑拷打，清除其死忠状态。 -->
+	<TortureInterrogation.description>Use prolonged torture to make an unwaveringly loyal prisoner abandon their allegiance.</TortureInterrogation.description>
+	<!-- EN: 极限超频 -->
+	<Ability_Extreme_overclocking.label>Extreme Overclocking</Ability_Extreme_overclocking.label>
+	<!-- EN: 对一个机械体进行超频，之后对机械体造成完全毁伤。 -->
+	<Ability_Extreme_overclocking.description>Overclock a mechanoid. When the effect ends, the mechanoid is destroyed.</Ability_Extreme_overclocking.description>
+	<!-- EN: “神圣指引” -->
+	<Ability_Divine_Guidance.label>"Divine Guidance"</Ability_Divine_Guidance.label>
+	<!-- EN: 为自己或2格内的非敌对角色刻下永久殉爆烙印。目标死亡时引发半径4.5格、基础伤害50点的爆炸，附近友军也可能受伤。\n\n施法4秒，冷却12游戏小时。 -->
+	<Ability_Divine_Guidance.description>Permanently mark yourself or a non-hostile pawn within 2 cells. On death, the marked pawn explodes in a 4.5-cell radius for 50 base damage. Allies can be caught in the blast.\n\nCast time: 4 seconds. Cooldown: 12 in-game hours.</Ability_Divine_Guidance.description>
+	<!-- EN: 随身血浆 -->
+	<QING_Ability_PortablePlasma.label>Portable Plasma</QING_Ability_PortablePlasma.label>
+	<!-- EN: 为目标注入血浆，失血程度降低35个百分点。伤口仍需包扎止血。 -->
+	<QING_Ability_PortablePlasma.description>Give the target a plasma transfusion to reduce blood loss by 35 percentage points. Bleeding wounds still need tending.</QING_Ability_PortablePlasma.description>
+	<!-- EN: 群体召回 -->
+	<QING_Ability_MassRecall.label>Mass Recall</QING_Ability_MassRecall.label>
+	<!-- EN: 在60格内指定一处位置，将其半径4.5格内除自己外的玩家阵营单位传送到自己身边。请在身边预留落脚空间。\n\n施法6秒，冷却30天。 -->
+	<QING_Ability_MassRecall.description>Select an area within 60 cells. Other player-faction pawns within 4.5 cells of its center teleport to your side. Leave room for them to land.\n\nCast time: 6 seconds. Cooldown: 30 days.</QING_Ability_MassRecall.description>
+	<!-- EN: 始源驯化 -->
+	<QING_PrimalTaming.label>Primal Taming</QING_PrimalTaming.label>
+	<!-- EN: 通过心灵共鸣与虫族建立连接，强制驯服非敌对状态的虫族生物。此技能利用了古老的生物信号，能够绕过常规的驯服难度限制，直接与虫族的原始本能沟通。 -->
+	<QING_PrimalTaming.description>Reach a non-hostile insectoid's primal instincts through an ancient psychic signal. This forces it to become tame regardless of its normal taming difficulty.</QING_PrimalTaming.description>
+	<!-- EN: 灵视 -->
+	<QING_Ability_SpiritSight.label>Spirit Sight</QING_Ability_SpiritSight.label>
+	<!-- EN: 以指定位置为中心，检查7×7格内的迷雾，揭开相连的雾区。\n\n冷却1天。 -->
+	<QING_Ability_SpiritSight.description>Check a 7×7 square centered on the selected cell. Reveal all fogged areas found within it, including connected cells beyond its edges.\n\nCooldown: 1 day.</QING_Ability_SpiritSight.description>
+	<!-- EN: 时空加速 -->
+	<QING_Ability_TimeAcceleration.label>Time Acceleration</QING_Ability_TimeAcceleration.label>
+	<!-- EN: 立即清除同阵营另一名类人角色的技能冷却，时空加速除外。施法距离10格。目标至少有一个可刷新的技能处于冷却中才能施法。\n\n施法10秒，冷却15天。 -->
+	<QING_Ability_TimeAcceleration.description>Immediately resets ability cooldowns on another humanlike pawn of your faction, except for Time Acceleration. Range: 10 cells. The target must have at least one eligible ability on cooldown.\n\nCast time: 10 seconds. Cooldown: 15 days.</QING_Ability_TimeAcceleration.description>
+	<!-- EN: 数字分析 -->
+	<QING_Ability_DigitalAnalysis.label>Digital Analysis</QING_Ability_DigitalAnalysis.label>
+	<!-- EN: 使自己或另一名类人角色的远程暴击率提高100个百分点，持续200秒。施法距离8格。暴击造成1.5倍伤害。\n\n施法1秒，冷却10天。 -->
+	<QING_Ability_DigitalAnalysis.description>You or another humanlike pawn gain 100 percentage points of ranged critical hit chance for 200 seconds. Range: 8 cells. Critical hits deal 1.5 times normal damage.\n\nCast time: 1 second. Cooldown: 10 days.</QING_Ability_DigitalAnalysis.description>
+	<!-- EN: 病娇执念 -->
+	<QING_Ability_Obsession.label>Yandere Obsession</QING_Ability_Obsession.label>
+	<!-- EN: 对一个人病态的爱能激发无数潜能。（不能对自己使用；目标已有执念时不能施放；自己的执念目标存活期间无法使用第二次，目标死亡后刷新技能） -->
+	<QING_Ability_Obsession.description>An obsessive love can unlock extraordinary potential. The caster cannot use this ability again until the target dies.\n\nIn 1.7, the caster cannot target themselves or anyone who is already the object of an obsession.</QING_Ability_Obsession.description>
+	<!-- EN: 朽壤催生 -->
+	<QING_Ability_DecayingBirthe.label>Decayed Soil Quickening</QING_Ability_DecayingBirthe.label>
+	<!-- EN: 使指定位置半径2.5格内的未成熟植物立即成熟。须有饱食需求。成功催生后消耗最大饱食度的80%，不按株数累加。施法距离15格。没有有效目标时不消耗饱食度。\n\n施法3秒，冷却10天。 -->
+	<QING_Ability_DecayingBirthe.description>Instantly ripens immature plants within 2.5 cells of the chosen spot. Requires the food need. Ripening one or more plants costs 80% of maximum food per cast. Range: 15 cells. No food is spent if there are no valid targets.\n\nCast time: 3 seconds. Cooldown: 10 days.</QING_Ability_DecayingBirthe.description>
+	<!-- EN: 灵木之息 -->
+	<QING_Ability_BreathSpiritWood.label>Breath of Spirit Wood</QING_Ability_BreathSpiritWood.label>
+	<!-- EN: 深吸一口气，胸腔内传来树灵低沉的回响。当这口气缓缓呼出时，空气中浮现出无数微小的翠绿光粒——那是树灵最纯粹的生命气息。光粒所过之处，草叶舒展、花苞轻颤。使半径5格内未成熟植物的生长进度增加50个百分点，最多达到成熟。\n\n冷却10天。 -->
+	<QING_Ability_BreathSpiritWood.description>A low echo stirs in the caster's chest. As they breathe out, tiny motes of emerald light drift through the air. Grass unfurls and flower buds tremble in their wake.\n\nAdds 50 percentage points of growth to immature plants within a 5-cell radius, up to full maturity.\n\nCooldown: 10 days.</QING_Ability_BreathSpiritWood.description>
+	<!-- EN: 心理干预 -->
+	<QING_Ability_PsychicIntervention.label>Crisis Intervention</QING_Ability_PsychicIntervention.label>
+	<!-- EN: 通过精密的心理引导技术，强行将处于精神崩溃边缘或已经崩溃的目标拉回理智。立即结束目标当前的精神崩溃状态，并通过深层心理安抚赋予其持续的心理稳定感。\n\n‹color=#00FF00›结束精神崩溃 + 目标获得+20心情，持续3天‹/color› -->
+	<QING_Ability_PsychicIntervention.description>Guide someone back from the brink of a mental break, or help them recover if they've already broken down.\n\n&lt;color=#00FF00&gt;Ends the target's current mental break and grants +20 mood for 3 days.&lt;/color&gt;</QING_Ability_PsychicIntervention.description>
+	<!-- EN: 膝行 -->
+	<QING_Crawl.label>Crawl</QING_Crawl.label>
+	<!-- EN: 伏低身体，改用爬行速度移动。再次点击恢复直立行走。切换没有冷却时间，也不会打断当前工作。 -->
+	<QING_Crawl.description>Drop to all fours and move at crawling speed. Click again to walk upright. Switching has no cooldown and does not interrupt the current task.</QING_Crawl.description>
+	<!-- EN: 高压钻掘 -->
+	<QING_HighPressureDrill.label>Drill at high pressure</QING_HighPressureDrill.label>
+	<!-- EN: 采矿速度变为原来的8倍，采矿效率归零。以此模式挖完的矿格不会掉落资源。可随时关闭，关闭后冷却1天。 -->
+	<QING_HighPressureDrill.description>Mine at 8 times normal speed with zero mining yield. Finishing a cell in this mode produces no resources. You can switch it off at any time, starting a 1-day cooldown.</QING_HighPressureDrill.description>
+	<!-- EN: 破城冲击 -->
+	<QING_BreachShockwave.label>Breach shockwave</QING_BreachShockwave.label>
+	<!-- EN: 摧毁建筑时，对四边相邻的建筑各造成其最大耐久20%的伤害。冲击波不会连锁。关闭后仍保留建筑伤害加成。可随时关闭，关闭后冷却1天。 -->
+	<QING_BreachShockwave.description>Destroying a building sends a shockwave through every building sharing an edge with it. Each loses 20% of its own maximum hit points. Shockwaves cannot trigger further shockwaves. Switching this mode off starts a 1-day cooldown but preserves the building damage bonus.</QING_BreachShockwave.description>
+	<!-- EN: 瞬步 -->
+	<QING_SwiftStep.label>Swift Step</QING_SwiftStep.label>
+	<!-- EN: 沿可通行路径向8格内的空地冲刺，途中获得80%远程闪避加成。最多储存2次，每30秒恢复1次。耗尽充能后，移速降低30%，持续3秒。 -->
+	<QING_SwiftStep.description>Dash along a passable route to an empty cell up to 8 cells away. Gain 80% ranged dodge during the dash. Stores 2 charges and recovers 1 every 30 seconds. Spending the last charge reduces movement speed by 30% for 3 seconds.</QING_SwiftStep.description>
+	<!-- EN: 火力封锁 -->
+	<QING_FireLane.label>Suppressive Fire</QING_FireLane.label>
+	<!-- EN: 原地封锁前方60°扇区30秒，自动向最近的可射击敌人开火。压制使敌人移速降低35%、射击精度降低30%。最远25格，受武器射程限制。移动中断。需要非爆炸性直射武器。冷却6游戏小时。 -->
+	<QING_FireLane.description>Hold position for 30 seconds, firing at the closest exposed enemy in a 60° cone. Suppressed enemies lose 35% movement speed and 30% shooting accuracy. Limited by weapon range and capped at 25 cells. Moving cancels the action. Requires a non-explosive direct-fire weapon. Cooldown: 6 in-game hours.</QING_FireLane.description>
+	<!-- EN: 鱼群盛宴 -->
+	<QING_FishChorus.label>Chorus of the Shoal</QING_FishChorus.label>
+	<!-- EN: 向鱼群歌唱3秒。在同一水域半径8格内垂钓的殖民者，普通渔获量增加25%（向上取整），另有10%概率钓到一条当地少见的鱼。受鱼群余量限制，毒鱼不触发额外鱼种。持续6游戏小时，范围重叠不叠加。点击水面标记查看有效范围和剩余时间。 -->
+	<QING_FishChorus.description>Sing for 3 seconds. For 6 in-game hours, colonists fishing within 8 cells in the same body of water catch 25% more ordinary fish (rounded up), with a 10% chance of an extra local uncommon fish when available. Limited by fish stocks. Toxfish cannot trigger the bonus species. Overlapping areas do not stack. Select the water marker to see the affected area and time remaining.</QING_FishChorus.description>
+</LanguageData>

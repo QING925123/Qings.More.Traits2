@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using RimWorld;
 using Verse;
 
@@ -215,7 +214,7 @@ namespace QING_Traits.ConditionCheckers
         /// <summary>
         /// 思想缓存列表（复用对象避免GC）
         /// </summary>
-        private readonly List<Thought> thoughtCache = [];
+        [ThreadStatic] private static List<Thought> freeThoughts;
 
         #endregion
 
@@ -337,28 +336,23 @@ namespace QING_Traits.ConditionCheckers
             if (cachedNegativeApparelThoughts == null || cachedNegativeApparelThoughts.Count == 0)
                 return false;
 
-            // 清空缓存并获取当前所有心情思想
-            thoughtCache.Clear();
-            context.Pawn.needs.mood.thoughts.GetAllMoodThoughts(thoughtCache);
-
-            // 检查是否存在任何负面服装思想
-            foreach (Thought thought in thoughtCache)
+            var thoughts = freeThoughts ?? new List<Thought>();
+            freeThoughts = null;
+            try
             {
-                if (thought == null)
-                    continue;
-
-                // 检查是否在负面服装思想列表中
-                if (cachedNegativeApparelThoughts.Any(t => t == thought.def))
+                context.Pawn.needs.mood.thoughts.GetAllMoodThoughts(thoughts);
+                foreach (var thought in thoughts)
                 {
-                    // 确保该思想没有被其他机制抵消
-                    if (!ThoughtUtility.ThoughtNullified(context.Pawn, thought.def))
-                    {
-                        return true;
-                    }
+                    if (thought != null && cachedNegativeApparelThoughts.Contains(thought.def) &&
+                        !ThoughtUtility.ThoughtNullified(context.Pawn, thought.def)) return true;
                 }
+                return false;
             }
-
-            return false;
+            finally
+            {
+                thoughts.Clear();
+                if (thoughts.Capacity <= 1024) freeThoughts = thoughts;
+            }
         }
 
         /// <summary>
@@ -371,30 +365,7 @@ namespace QING_Traits.ConditionCheckers
                 return false;
             }
 
-            // 获取Pawn当前所有已覆盖的部位组
-            var coveredGroups = new HashSet<BodyPartGroupDef>();
-            var wornApparel = context.Pawn.apparel.WornApparel;
-
-            foreach (Apparel apparel in wornApparel)
-            {
-                if (apparel?.def?.apparel == null)
-                    continue;
-
-                foreach (BodyPartGroupDef group in apparel.def.apparel.bodyPartGroups)
-                {
-                    coveredGroups.Add(group);
-                }
-            }
-
-            // 检查是否有未覆盖的必需部位
-            var missingGroups = RequiredBodyPartGroups.Where(g => !coveredGroups.Contains(g)).ToList();
-
-            if (missingGroups.Count > 0)
-            {
-                return true;
-            }
-
-            return false;
+            return CheckCoveredGroups(context, true);
         }
 
         /// <summary>
@@ -409,14 +380,8 @@ namespace QING_Traits.ConditionCheckers
                 return false;
             }
 
-            // 检查是否穿着目标服装
-            bool isWearing = context.Pawn.apparel.WornApparel.Any(a => a?.def == targetDef);
-
-            if (isWearing)
-            {
-                return true;
-            }
-
+            foreach (var item in context.Pawn.apparel.WornApparel)
+                if (item?.def == targetDef) return true;
             return false;
         }
 
@@ -472,30 +437,37 @@ namespace QING_Traits.ConditionCheckers
                 return true;
             }
 
-            // 收集所有被覆盖的身体部位组
-            var coveredParts = new HashSet<BodyPartGroupDef>();
+            return CheckCoveredGroups(context, false);
+        }
 
-            foreach (Apparel apparel in wornApparel)
+        [ThreadStatic] private static HashSet<BodyPartGroupDef> freeGroups;
+
+        // 两种模式都需要覆盖部位去重。只缓存空容器，不缓存穿着状态或 Def 引用。
+        private bool CheckCoveredGroups(ConditionCheckContext context, bool checkMissing)
+        {
+            var groups = freeGroups ?? new HashSet<BodyPartGroupDef>();
+            freeGroups = null;
+            try
             {
-                if (apparel?.def?.apparel == null)
-                    continue;
-
-                foreach (BodyPartGroupDef group in apparel.def.apparel.bodyPartGroups)
+                foreach (var apparel in context.Pawn.apparel.WornApparel)
                 {
-                    coveredParts.Add(group);
+                    if (apparel?.def?.apparel == null) continue;
+                    foreach (var group in apparel.def.apparel.bodyPartGroups) groups.Add(group);
                 }
+                if (checkMissing)
+                {
+                    foreach (var required in RequiredBodyPartGroups)
+                        if (!groups.Contains(required)) return true;
+                    return false;
+                }
+                int max = GetMaxCoverableBodyPartGroups().Count;
+                return (max > 0 ? (float)groups.Count / max : 0f) < CoverageThreshold;
             }
-
-            // 计算理论最大覆盖部位数（核心身体部位）
-            int maxCoverableParts = GetMaxCoverableBodyPartGroups().Count;
-            float coverageRatio = maxCoverableParts > 0 ? (float)coveredParts.Count / maxCoverableParts : 0f;
-
-            if (coverageRatio < CoverageThreshold)
+            finally
             {
-                return true;
+                groups.Clear();
+                freeGroups = groups;
             }
-
-            return false;
         }
 
         /// <summary>
@@ -707,12 +679,7 @@ namespace QING_Traits.ConditionCheckers
         /// </summary>
         private bool CheckWearingApparelWithTag(ConditionCheckContext context)
         {
-            var targetTags = GetTargetApparelTags();
-            
-            if (targetTags == null || targetTags.Count == 0)
-            {
-                return false;
-            }
+            if (TargetApparelTag.NullOrEmpty() && TargetApparelTags is not { Count: > 0 }) return false;
 
             var wornApparel = context.Pawn.apparel.WornApparel;
             
@@ -728,7 +695,7 @@ namespace QING_Traits.ConditionCheckers
 
                 foreach (string tag in apparel.def.apparel.tags)
                 {
-                    if (targetTags.Contains(tag))
+                    if (!tag.NullOrEmpty() && (tag == TargetApparelTag || TargetApparelTags?.Contains(tag) == true))
                     {
                         return true;
                     }
@@ -762,33 +729,6 @@ namespace QING_Traits.ConditionCheckers
             }
 
             return null;
-        }
-
-        /// <summary>
-        /// 获取目标服装标签列表
-        /// 优先使用直接配置，其次使用列表配置
-        /// </summary>
-        private List<string> GetTargetApparelTags()
-        {
-            var tags = new List<string>();
-
-            if (!TargetApparelTag.NullOrEmpty())
-            {
-                tags.Add(TargetApparelTag);
-            }
-
-            if (TargetApparelTags != null && TargetApparelTags.Count > 0)
-            {
-                foreach (string tag in TargetApparelTags)
-                {
-                    if (!tag.NullOrEmpty() && !tags.Contains(tag))
-                    {
-                        tags.Add(tag);
-                    }
-                }
-            }
-
-            return tags;
         }
 
         /// <summary>

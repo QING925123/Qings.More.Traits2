@@ -1,5 +1,9 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="UTF-8"?>
 <LanguageData>
-    <QING_SilenceField.label>silence field</QING_SilenceField.label>
-    <QING_SilenceField.description>Deploy a silence field at a point within 15 cells. For 2 in-game hours, it suppresses the effects of traits from Qing's More Traits 2 on everyone within 5 cells, including the caster and allies. Effects resume upon leaving the field. Cooldown: 8 in-game hours.</QING_SilenceField.description>
+	<!-- 1.7 中文来源 MoreTraits/1.7/Defs/AbilityDefs/QING_SilenceField.xml -->
+
+	<!-- EN: 静默立场 -->
+	<QING_SilenceField.label>Silence Field</QING_SilenceField.label>
+	<!-- EN: 在15格内指定一处位置，展开半径5格的静默立场，持续2游戏小时。立场压制范围内所有角色身上由「青的更多特性2」提供的特性效果，包括施放者与友军。离开立场后恢复。冷却8游戏小时。 -->
+	<QING_SilenceField.description>Deploy a silence field at a point within 15 cells. For 2 in-game hours, it suppresses the effects of traits from Qing's More Traits 2 on everyone within 5 cells, including the caster and allies. Effects resume upon leaving the field. Cooldown: 8 in-game hours.</QING_SilenceField.description>
 </LanguageData>

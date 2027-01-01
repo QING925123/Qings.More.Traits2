@@ -63,7 +63,7 @@ The following traits are exclusive to the Anomaly DLC and are available only whe
 
 ### Poor (B)
 
-- **Entity Terror**  
+- **Fear of Entities**  
   An almost instinctive fear of unnameable entities; on encountering them the colonist may panic and attack them.  
   **Notable effects**: a chance to trigger a panic state on encountering an anomaly entity.
 
@@ -115,7 +115,7 @@ The following traits are exclusive to the Anomaly DLC and are available only whe
 
 ### Epic (SR)
 
-- **Second-Sight Research**  
+- **Scholar of the Unseen**  
   The pupils mirror ripples of the Shroud; researching the anomalous brings on a transcendent state.  
   **Notable effects**: unlocks void meditation; entity research rate and knowledge efficiency greatly increased, carries the "Spirit Sight" ability (clears regional fog), starts with a dark archotech shard, but research speed is reduced.
 
@@ -147,7 +147,7 @@ The following traits are exclusive to the Anomaly DLC and are available only whe
   Let something unnameable take up residence in the body, in order to fight other entities.  
   **Notable effects**: carries the "Inhumanized" status, entity damage increased; automatically injects mind-numb serum every 10 days.
 
-- **Contract Offering**  
+- **Offering of the Pact**  
   Sickly from childhood, shackled in dreams, called by some presence.  
   **Notable effects**: when sacrificed, all participants gain a layer of "death refusal"; ritual quality increased, and damage taken reduced.
 
@@ -155,7 +155,7 @@ The following traits are exclusive to the Anomaly DLC and are available only whe
 
 ### Anomalous (UR)
 
-- **Void-Heaven Pact**  
+- **Covenant of Sky and Void**  
   The existence itself has become a stable singularity between the Shroud and reality, forming an "order dome" around it.  
   **Notable effects**: provides mood inheritance to friendly units within 15 cells, and on drafting gives friendly units within 15 cells extra psychic sensitivity; the only breakdown type is "abandon the colony"; psychic sensitivity, meditation bonus, ritual quality and neural heat greatly increased, starts with a dark archotech shard.
 

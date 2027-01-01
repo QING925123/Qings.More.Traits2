@@ -45,6 +45,7 @@ internal static class HistoryBondRemovalPatch
         var owner = ___pawn.RaceProps.Animal ? otherPawn : ___pawn;
         var animal = owner == ___pawn ? otherPawn : ___pawn;
         GameComponent_TraitHistory.Instance?.Bond(owner, animal, lost: true);
+        BestFriend.RelationChanged(owner, animal);
     }
 }
 

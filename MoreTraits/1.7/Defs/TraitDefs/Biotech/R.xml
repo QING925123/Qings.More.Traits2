@@ -6,7 +6,7 @@
 			<li>
 				<label>血仆</label>
 				<description>{PAWN_nameDef}是一名发育不全的血族后裔，血液需求较弱但仍需定期补充。
-                白天行动迟缓，夜晚稍显活跃，对阳光有轻微不适。\n\n&lt;color=#00FF00&gt;【状态】\n - 「光明」-15%意识\n - 「黑暗」+10%意识&lt;/color&gt;</description>
+                白天行动迟缓，夜晚稍显活跃，对阳光有轻微不适。</description>
 				<statOffsets>
 					<GlobalLearningFactor>-0.1</GlobalLearningFactor>
 					<HemogenGainFactor>0.1</HemogenGainFactor>
@@ -27,6 +27,20 @@
 					</li>
 				</hediffApplications>
 			</li>
+			<li Class="QING_Traits.TraitMechanismExtension">
+				<keywords>
+					<li>
+						<label>光明</label>
+						<page>ch3_common</page>
+						<heading>「光明」</heading>
+					</li>
+					<li>
+						<label>黑暗</label>
+						<page>ch3_common</page>
+						<heading>「黑暗」</heading>
+					</li>
+				</keywords>
+			</li>
 		</modExtensions>
 		<conflictingTraits>
 			<!--冲突-->
@@ -43,7 +57,7 @@
 		<degreeDatas>
 			<li>
 				<label>分控核心</label>
-				<description>{PAWN_nameDef}的机械控制单元分裂出多个子处理器，{PAWN_possessive}能同时驾驭更多机械体，但每个指令都要经过冗长的分频传输。\n\n&lt;color=#00FF00&gt;【状态】\n - 「羁绊」机械师网络&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}的机械控制单元分裂出多个子处理器，{PAWN_pronoun}能同时驾驭更多机械体，但每个指令都要经过冗长的分频传输。</description>
 				<statOffsets>
 					<MechBandwidth>-3</MechBandwidth>
 					<!--机械带宽-->
@@ -74,7 +88,7 @@
 		<degreeDatas>
 			<li>
 				<label>巢都意识</label>
-				<description>{PAWN_nameDef}的大脑能并行处理多个机械体的数据流，{PAWN_possessive}操控的机械群会展现出诡异的协同性。那些本该有的指令传输损耗，在{PAWN_pronoun}这里就像被某种群体智能抹除了。\n\n&lt;color=#00FF00&gt;【状态】\n - 「羁绊」机械师网络&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}的大脑能并行处理多个机械体的数据流，{PAWN_pronoun}操控的机械群会展现出诡异的协同性。那些本该有的指令传输损耗，在{PAWN_pronoun}这里就像被某种群体智能抹除了。</description>
 				<statOffsets>
 					<MechBandwidth>1</MechBandwidth>
 					<!--机械带宽-->
@@ -95,7 +109,7 @@
 		<degreeDatas>
 			<li>
 				<label>肉仆</label>
-				<description>{PAWN_nameDef}曾经只是个普通人，直到被基因走私集团捕获。{PAWN_possessive}身体被改造成了高效孕育的活体容器。\n\n&lt;color=#00FF00&gt; - 产下活婴时，额外生下一个孩子。&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}曾经只是个普通人，直到被基因走私集团捕获。{PAWN_possessive}身体被改造成了高效孕育的活体容器。</description>
 				<statOffsets>
 					<PawnBeauty>1</PawnBeauty>
 					<!--魅力-->
@@ -115,13 +129,18 @@
 				<socialFightChanceFactor>0</socialFightChanceFactor>
 			</li>
 		</degreeDatas>
+		<modExtensions>
+			<li Class="QING_Traits.TraitMechanismExtension">
+				<description>产下活婴时，额外生下一个孩子。</description>
+			</li>
+		</modExtensions>
 	</TraitDef>
 	<TraitDef MayRequire="Ludeon.RimWorld.Biotech">
 		<defName>QING_XBSH</defName>
 		<degreeDatas>
 			<li>
 				<label>细胞失衡</label>
-				<description>{PAWN_nameDef}体内的细胞分裂与代谢速度远超常人，旺盛的生理活动让{PAWN_pronoun}干起活来格外利索。然而，这些细胞似乎并不总能听从身体的指挥。每次例行体检，医生都要格外留意那些不该出现的组织增生。\n\n&lt;color=#00FF00&gt;【状态】\n - 癌症发生率大幅提高。\n - 随机身体部位可能出现癌症。&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}体内的细胞分裂与代谢速度远超常人，旺盛的生理活动让{PAWN_pronoun}干起活来格外利索。然而，这些细胞似乎并不总能听从身体的指挥。每次例行体检，医生都要格外留意那些不该出现的组织增生。</description>
 				<statOffsets>
 					<CancerRate MayRequire="Ludeon.RimWorld.Biotech">50.0</CancerRate>
 					<!--患癌症可能性系数-->
@@ -146,6 +165,9 @@
 						<randomBodyPart>true</randomBodyPart>
 					</li>
 				</hediffApplications>
+			</li>
+			<li Class="QING_Traits.TraitMechanismExtension">
+				<statusDescription>癌症发生率大幅提高。\n随机身体部位可能出现癌症。</statusDescription>
 			</li>
 		</modExtensions>
 	</TraitDef>
@@ -183,7 +205,7 @@
 		<degreeDatas>
 			<li>
 				<label>罐装实体</label>
-				<description>在某个隐秘实验室的惨白灯光下，{PAWN_nameDef}的脑组织被完整提取，悬浮在营养液中，被完全改造为格式塔型的控制枢纽。如今{PAWN_possessive}的机械躯壳由计算阵列驱动，并非自由意志。\n\n&lt;color=#00FF00&gt; - 远程闪避率+100%，成功闪避时该次子弹伤害归零。&lt;/color&gt;</description>
+				<description>在某个隐秘实验室的惨白灯光下，{PAWN_nameDef}的脑组织被完整提取，悬浮在营养液中，被完全改造为格式塔型的控制枢纽。如今{PAWN_possessive}机械躯壳由计算阵列驱动，并非自由意志。</description>
 				<statOffsets>
 					<MoveSpeed>-0.35</MoveSpeed>
 					<!--移动速度格每秒-->
@@ -209,6 +231,11 @@
 			<li>Crafting</li>
 			<!--制作-->
 		</requiredWorkTags>
+		<modExtensions>
+			<li Class="QING_Traits.TraitMechanismExtension">
+				<description>远程闪避率+100%，成功闪避时该次子弹伤害归零。</description>
+			</li>
+		</modExtensions>
 	</TraitDef>
 
 	<TraitDef MayRequire="Ludeon.RimWorld.Biotech">
@@ -220,7 +247,7 @@
 		<degreeDatas>
 			<li>
 				<label>污骸血脉</label>
-				<description>在垃圾山与化学废料池之间长大的{PAWN_nameDef}，其代谢系统早已被严酷环境重塑。{PAWN_possessive}的肺叶内壁覆着增生的滤膜组织，肝脏能分解大多数合成毒素——毒雾对{PAWN_pronoun}而言不过是略带刺激的空气。更异质的是，当{PAWN_nameDef}终结一个生命时，某种原始的掠夺本能会被触发，从其肾上腺与神经末梢榨取出短暂的满足感，转化为维持生存所需的生理回馈\n\n&lt;color=#00FF00&gt; - 「击杀」恢复2%饱食度和休息值，每秒最多触发一次。\n - 身处污染地貌时心情提高，反之降低。&lt;/color&gt;</description>
+				<description>在垃圾山与化学废料池之间长大的{PAWN_nameDef}，其代谢系统早已被严酷环境重塑。{PAWN_possessive}的肺叶内壁覆着增生的滤膜组织，肝脏能分解大多数合成毒素——毒雾对{PAWN_pronoun}而言不过是略带刺激的空气。更异质的是，当{PAWN_nameDef}终结一个生命时，某种原始的掠夺本能会被触发，从其肾上腺与神经末梢榨取出短暂的满足感，转化为维持生存所需的生理回馈</description>
 				<skillGains>
 					<Shooting>-2</Shooting>
 					<Melee>-2</Melee>
@@ -235,6 +262,18 @@
 				</statOffsets>
 			</li>
 		</degreeDatas>
+		<modExtensions>
+			<li Class="QING_Traits.TraitMechanismExtension">
+				<description>「击杀」恢复2%饱食度和休息值，每秒最多触发一次。\n身处污染地貌时心情提高，反之降低。</description>
+				<keywords>
+					<li>
+						<label>击杀</label>
+						<page>ch3_common</page>
+						<heading>「击杀」</heading>
+					</li>
+				</keywords>
+			</li>
+		</modExtensions>
 	</TraitDef>
 	
 	<TraitDef MayRequire="Ludeon.RimWorld.Biotech">
@@ -242,7 +281,7 @@
 		<degreeDatas>
 			<li>
 				<label>变异温床</label>
-				<description>{PAWN_nameDef}体内的基因序列不稳定，每隔一阵就会漏出一点随机的东西。有时候是好事，有时候是坏事，唯一确定的是——{PAWN_pronoun}永远不知道自己明天会变成什么。\n\n&lt;color=#00FF00&gt;【状态】\n - 成为殖民者后，每10天获得1个随机基因。&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}体内的基因序列不稳定，每隔一阵就会漏出一点随机的东西。有时候是好事，有时候是坏事，唯一确定的是——{PAWN_pronoun}永远不知道自己明天会变成什么。</description>
 				<skillGains>
 					<Medicine>-6</Medicine>
 				</skillGains>
@@ -271,7 +310,7 @@
 		<degreeDatas>
 			<li>
 				<label>嗜杀</label>
-				<description>{PAWN_nameDef}的脑子里住着一头野兽。它不挑剔理由，也不在乎是非，只认得刀刃划开皮肉的那一声轻响。每一次心跳都在催促：再杀一个，就一个。\n\n&lt;color=#00FF00&gt;【状态】\n - 「任务」每「击杀」3个非动物目标，恢复10点生命值。\n - 获得“杀戮欲”需求，只能靠杀戮维系。仅近战击杀能将其填满。\n - 杀戮欲低于30%时，心情额外降低4至18点。&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}的脑子里住着一头野兽。它不挑剔理由，也不在乎是非，只认得刀刃划开皮肉的那一声轻响。每一次心跳都在催促：再杀一个，就一个。</description>
 				<enablesNeeds>
 					<li>KillThirst</li>
 					<!-- 原版「杀戮欲」需求（生物科技 DLC 自带，默认只对带杀戮欲基因者开放） -->
@@ -296,6 +335,16 @@
 						<hediffDef>QING_Hediff_KillUrge</hediffDef>
 					</li>
 				</hediffApplications>
+			</li>
+			<li Class="QING_Traits.TraitMechanismExtension">
+				<statusDescription>获得“杀欲”需求，只能靠杀戮维系。仅近战击杀能将其填满。\n杀欲低于30%时，心情额外降低4至18点。</statusDescription>
+				<keywords>
+					<li>
+						<label>击杀</label>
+						<page>ch3_common</page>
+						<heading>「击杀」</heading>
+					</li>
+				</keywords>
 			</li>
 		</modExtensions>
 	</TraitDef>

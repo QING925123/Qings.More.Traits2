@@ -1,0 +1,9 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!-- 1.7 中文来源 MoreTraits/1.7/Defs/ResearchProjectDefs/QING_Research_Anomaly.xml -->
+
+	<!-- EN: 人牲献祭 -->
+	<QING_HumanSacrifice.label>Human Sacrifice</QING_HumanSacrifice.label>
+	<!-- EN: 以活人之血肉为祭品，换取物质世界的回馈。这是一门被遗忘的黑暗艺术，只有最疯狂或最绝望的殖民者才会尝试。\n\n献祭一个人的灵魂，根据其市场价值和仪式质量换取白银——这是虚空对凡人最直接的诱惑。\n\n警告：此仪式将导致被献祭者死亡。 -->
+	<QING_HumanSacrifice.description>Only the desperate or the deranged would practise this forgotten art. The void offers silver in exchange for a human life. The amount depends on the victim's market value and the quality of the ritual.\n\nWarning: The victim dies in the ritual.</QING_HumanSacrifice.description>
+</LanguageData>

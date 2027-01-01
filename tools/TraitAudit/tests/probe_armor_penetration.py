@@ -26,6 +26,8 @@ class MassUtility { public static float mass; public static float GearAndInvento
 class HediffCompProperties_TitanStrength { public List<float> armorPenetrationOffsets = [""" +
     ",".join(f"{v}f" for v in values) + """]; }
 class HediffComp_TitanStrength {
+""" + next(line for line in read_source("HediffComp_TitanStrength_*.cs").splitlines()
+           if "const float KilogramsPerLevel =" in line) + """
     public object props = new HediffCompProperties_TitanStrength();
     public Pawn pawn = new();
     HediffComp_TitanStrength parent => this;
@@ -61,6 +63,74 @@ class HediffComp_TitanStrength {
         v.IsMeleeAttack=false; Check(0); v.IsMeleeAttack=true; Check(.45f);
         p.effect=null; Check(0);
         Console.WriteLine("PASS 6 weight boundaries, fixed/derived inputs, removal, suppression, silence, ranged");
+    }
+}
+""")
+
+# 复用正式近战上下文，模拟原版逐段返回及 Harmony 跳过原方法、异常清理的顺序。
+combat = read_source("PatchManager_Combat_*.cs")
+assert "TryStartCastOn" not in combat
+assert "MeleeAttackDamage_Patch.RecordDamage(__instance, dinfo)" in combat
+run("""
+class Thing {}
+class Pawn : Thing {
+    public bool Dead;
+    public object story = new();
+    public Pawn stances => this;
+    public Pawn stunner => this;
+    public int stuns;
+    public float chance = 1;
+    public float GetStatValue(object stat) => chance;
+    public void StunFor(int t, object source, bool a, bool b) {
+        if(t != 100) throw new Exception("duration");
+        stuns++;
+    }
+}
+class LocalTargetInfo { public Thing Thing; }
+class DamageInfo { public Pawn Instigator; }
+class DamageWorker { public class DamageResult { public float totalDamageDealt; } }
+class Verb_MeleeAttackDamage { public Pawn CasterPawn; public bool CasterIsPawn => true; }
+static class PerceptionCombat {
+    public static bool dodge;
+    public static bool BeforeMelee(LocalTargetInfo t, ref DamageWorker.DamageResult r) => !dodge;
+}
+static class QING_TraitsDefOf { public static object QING_MeleeStunChance = new(); }
+static class MPSafeRandom {
+    public static int rolls;
+    public static float Value(Pawn p, string key) { rolls++; return .5f; }
+}
+static class LogUtil { public static void WarningOnce(string s,int k) => throw new Exception(s); }
+class CombatTest {
+    static int others;
+    static void TryTriggerAttackEffect(Pawn a, Pawn b, bool melee, float damage) => others++;
+""" + method("PatchManager_Combat_", "public static class MeleeAttackDamage_Patch") + """
+    static void Main() {
+        var actor=new Pawn(); var victim=new Pawn(); var hit=new DamageInfo{Instigator=actor};
+        var target=new LocalTargetInfo{Thing=victim};
+        var verb=new Verb_MeleeAttackDamage{CasterPawn=actor};
+        void Attack(float last,Action body=null,bool error=false) {
+            var r=new DamageWorker.DamageResult();
+            bool run=MeleeAttackDamage_Patch.Prefix(target,verb,ref r,out var scope);
+            if(run) { body?.Invoke(); r.totalDamageDealt=last; }
+            if(!error) MeleeAttackDamage_Patch.Postfix(target,verb,r,ref scope);
+            MeleeAttackDamage_Patch.Finalizer(ref scope);
+        }
+        void Hit()=>MeleeAttackDamage_Patch.RecordDamage(victim,hit);
+        void Check(int expected,int effects) {
+            if(victim.stuns!=expected || MPSafeRandom.rolls!=expected || others!=effects)
+                throw new Exception($"stuns={victim.stuns}, rolls={MPSafeRandom.rolls}, effects={others}");
+        }
+        Attack(0); PerceptionCombat.dodge=true; Attack(8); PerceptionCombat.dodge=false;
+        Attack(0,()=>MeleeAttackDamage_Patch.RecordDamage(actor,hit));
+        Attack(0,()=>MeleeAttackDamage_Patch.RecordDamage(victim,new DamageInfo{Instigator=victim}));
+        Attack(0,Hit,true); Attack(0); Check(0,0);
+        Attack(0,Hit); Check(1,0);
+        Attack(8,()=>{Hit(); Hit();}); Check(2,1);
+        Attack(0,()=>{Hit(); Attack(0);}); Check(3,1);
+        Attack(0,()=>Attack(4)); Check(4,2);
+        victim.Dead=true; Attack(0,Hit); victim.Dead=false;
+        actor.chance=0; Attack(3); Check(4,3);
+        Console.WriteLine("PASS melee stun: blocked, dodge, nested, exception, multi-hit, dead, unchanged secondary effects");
     }
 }
 """)

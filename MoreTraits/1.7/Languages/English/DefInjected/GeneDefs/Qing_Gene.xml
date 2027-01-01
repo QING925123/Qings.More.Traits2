@@ -1,0 +1,19 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!-- 1.7 中文来源 MoreTraits/1.7/Defs/GeneDefs/Qing_Gene.xml -->
+
+	<!-- EN: 不朽 -->
+	<QING_Ageless.label>Immortal</QING_Ageless.label>
+	<!-- EN: 不朽者 -->
+	<QING_Ageless.labelShortAdj>Immortal</QING_Ageless.labelShortAdj>
+	<!-- EN: 此基因携带者经过黑暗超凡基因改造，细胞衰老进程被重置，代谢错误被持续清除。他们的生物学衰老会被几乎无限期的延长，巅峰生理状态将持续保持。 -->
+	<QING_Ageless.description>Dark archotech has rewritten the carrier's genes. Their cells continually repair metabolic damage, holding the body at its physical peak almost indefinitely.</QING_Ageless.description>
+	<!-- EN: 不朽 -->
+	<QING_Ageless.symbolPack.prefixSymbols.0.symbol>Immortal</QING_Ageless.symbolPack.prefixSymbols.0.symbol>
+	<!-- EN: 永恒 -->
+	<QING_Ageless.symbolPack.prefixSymbols.1.symbol>Eternal</QING_Ageless.symbolPack.prefixSymbols.1.symbol>
+	<!-- EN: 永生 -->
+	<QING_Ageless.symbolPack.prefixSymbols.2.symbol>Everlasting</QING_Ageless.symbolPack.prefixSymbols.2.symbol>
+	<!-- EN: 不灭 -->
+	<QING_Ageless.symbolPack.prefixSymbols.3.symbol>Imperishable</QING_Ageless.symbolPack.prefixSymbols.3.symbol>
+</LanguageData>

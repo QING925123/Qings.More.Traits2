@@ -20,4 +20,17 @@
 		<defaultKeyCodeA>None</defaultKeyCodeA>
 	</KeyBindingDef>
 
+    <KeyBindingDef>
+        <defName>QING_ExpandTraitMechanisms</defName>
+        <label>展开特性机制</label>
+        <category>QING_MoreTraits</category>
+        <defaultKeyCodeA>LeftShift</defaultKeyCodeA>
+        <defaultKeyCodeB>RightShift</defaultKeyCodeB>
+    </KeyBindingDef>
+    <KeyBindingDef>
+        <defName>QING_PinTraitMechanisms</defName>
+        <label>锁定或解锁特性机制面板</label>
+        <category>QING_MoreTraits</category>
+        <defaultKeyCodeA>Mouse2</defaultKeyCodeA>
+    </KeyBindingDef>
 </Defs>

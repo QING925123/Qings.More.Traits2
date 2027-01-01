@@ -1,0 +1,9 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!-- 1.7 中文来源 MoreTraits/1.7/Defs/Items/Item.xml -->
+
+	<!-- EN: 青的更多特性说明书 -->
+	<QING_GlossaryBook.label>Qing's More Traits Manual</QING_GlossaryBook.label>
+	<!-- EN: 一本详尽的模组说明书，包含特性图鉴、词条词典、背景设定及作者信息。\n\n内含完整目录导航，助你快速查阅所需内容。 -->
+	<QING_GlossaryBook.description>A guide to the mod's traits, mechanics, lore and author.\n\nUse the table of contents to jump straight to a topic.</QING_GlossaryBook.description>
+</LanguageData>

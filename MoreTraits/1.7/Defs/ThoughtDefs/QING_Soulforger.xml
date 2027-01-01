@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<ThoughtDef MayRequire="Ludeon.RimWorld.Royalty" ParentName="QING_Base_Situational">
+		<defName>QING_SoulWhisper</defName>
+		<thoughtClass>QING_Traits.Thought_SoulWhisper</thoughtClass>
+		<workerClass>QING_Traits.ThoughtWorker_SoulWhisper</workerClass>
+		<requiredTraits><li>QING_ZHS</li></requiredTraits>
+		<stages>
+			<li>
+				<label>兵器的低语</label>
+				<description>我能听见手中兵器的声音。</description>
+			</li>
+		</stages>
+	</ThoughtDef>
+</Defs>

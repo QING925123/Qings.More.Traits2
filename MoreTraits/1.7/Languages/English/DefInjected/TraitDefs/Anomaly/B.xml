@@ -1,0 +1,18 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<!-- MoreTraits/1.7/Defs/TraitDefs/Anomaly/B.xml -->
+	<!-- EN: 实体恐惧 -->
+	<QING_STKJ.degreeDatas.0.label>Fear of Entities</QING_STKJ.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}对那些不可名状之物有着深层的、近乎本能的恐惧。每当金属怪形、蹒跚怪或其他异象实体在附近出现时，{PAWN_pronoun}就会被恐惧攫住，陷入无法自控的恐慌——僵在原地不敢动弹，也无法与任何人正常交谈。 -->
+	<QING_STKJ.degreeDatas.0.description>{PAWN_nameDef} has a deep, almost instinctive fear of the unspeakable. At the sight of a metalhorror, a shambler or any other entity, {PAWN_pronoun} can freeze in terror, unable to move or hold a conversation.</QING_STKJ.degreeDatas.0.description>
+	<!-- EN: 祭祀幸存者 -->
+	<QING_JSXCZ.degreeDatas.0.label>Ritual Survivor</QING_JSXCZ.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}在某处荒野苏醒之后，发现自己的手臂有一串古怪的刻痕，像某种符号。{PAWN_pronoun}不知道那是什么，只知道当虚空撕裂、怪物涌出时，那些印记会发烫。{PAWN_nameDef}多方打探才知道这是某种密教符文，是那些狂热者在祭祀时刻在祭牲身上的。至于他们最后为什么放过了{PAWN_nameDef}，谁也说不清。 -->
+	<QING_JSXCZ.degreeDatas.0.description>{PAWN_nameDef} woke up in the wilderness with a row of strange symbols cut into {PAWN_possessive} arm. All {PAWN_pronoun} knew was that the marks burned whenever the void tore open and monsters poured out. After a lot of asking around, {PAWN_nameDef} finally learned what they were. Cultists cut these runes into the flesh of their sacrificial victims. Why they let this one go is still a mystery.</QING_JSXCZ.degreeDatas.0.description>
+	<!-- EN: {PAWN_nameDef}身上的祭祀符文在消散时释放出暗淡的知识光辉……获得了关于异常现象的珍贵研究资料。 -->
+	<QING_JSXCZ.modExtensions.0.sacrificeEffects.0.messageText>As the sacrificial runes on {PAWN_nameDef}'s body fade, they give off a faint glow... and yield valuable insights into anomalous phenomena.</QING_JSXCZ.modExtensions.0.sacrificeEffects.0.messageText>
+	<!-- EN: 祭牲 -->
+	<QING_JSXCZ.modExtensions.1.keywords.0.label>Sacrifice</QING_JSXCZ.modExtensions.1.keywords.0.label>
+	<!-- EN: 「祭牲」 -->
+	<QING_JSXCZ.modExtensions.1.keywords.0.heading>"Sacrifice"</QING_JSXCZ.modExtensions.1.keywords.0.heading>
+</LanguageData>

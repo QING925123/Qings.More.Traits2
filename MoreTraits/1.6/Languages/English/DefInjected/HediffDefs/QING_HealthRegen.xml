@@ -1,0 +1,12 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!-- 1.7 中文来源 MoreTraits/1.7/Defs/HediffDefs/QING_HealthRegen.xml -->
+
+	<!-- EN: 肾上腺素激发 -->
+	<QING_Hediff_AdrenalineStimulation.label>Adrenaline Surge</QING_Hediff_AdrenalineStimulation.label>
+	<!-- EN: 体内肾上腺素大量分泌，无惧伤痛，心跳加速，伤口愈合速度大幅提升。 -->
+	<QING_Hediff_AdrenalineStimulation.description>Adrenaline dulls pain, sets the heart racing and helps wounds close much faster.</QING_Hediff_AdrenalineStimulation.description>
+
+	<!-- EN: 生命之织缕 -->
+	<QING_Hediff_Composer_of_Strands.label>Weave of Life</QING_Hediff_Composer_of_Strands.label>
+</LanguageData>

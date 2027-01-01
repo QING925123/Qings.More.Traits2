@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<HediffDef Abstract="False">
+		<defName>QING_Hediff_Exploration</defName>
+		<label>探索足迹</label>
+		<description>在家园以外的地图积累探索心得。点击状态查看探索手记与各项加成的来源。</description>
+		<hediffClass>QING_Traits.Hediff_Exploration</hediffClass>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<initialSeverity>1</initialSeverity>
+		<defaultLabelColor>(0.68, 0.86, 0.79)</defaultLabelColor>
+		<modExtensions>
+			<li Class="QING_Traits.ExplorationRules">
+				<!-- id 同时用于存档来源和语言键。percent 按百分数累加后一次乘算，offsets 使用原版属性单位。 -->
+				<rewards>
+					<li>
+						<id>Travel</id><kind>Maps</kind>
+						<threshold>3</threshold>
+						<percent><MoveSpeed>6</MoveSpeed></percent>
+					</li>
+					<li>
+						<id>Camp</id><kind>Maps</kind>
+						<threshold>10</threshold>
+						<percent><ForagedNutritionPerDay>50</ForagedNutritionPerDay></percent>
+					</li>
+					<li>
+						<id>Home</id><kind>Maps</kind>
+						<threshold>25</threshold>
+						<percent><WorkSpeedGlobal>15</WorkSpeedGlobal></percent>
+					</li>
+					<li>
+						<id>Pack</id><kind>Tiles</kind>
+						<threshold>10</threshold>
+						<mass>15</mass>
+					</li>
+					<li>
+						<id>Learn</id><kind>Biomes</kind>
+						<threshold>3</threshold>
+						<percent><GlobalLearningFactor>20</GlobalLearningFactor></percent>
+					</li>
+					<li>
+						<id>Climate</id><kind>Biomes</kind>
+						<threshold>6</threshold>
+						<offsets><ComfyTemperatureMin>-7.5</ComfyTemperatureMin><ComfyTemperatureMax>7.5</ComfyTemperatureMax></offsets>
+					</li>
+					<li>
+						<id>Terrain</id><kind>Mutators</kind>
+						<threshold>10</threshold>
+						<percent><MoveSpeed>2</MoveSpeed></percent>
+					</li>
+					<li>
+						<id>Cold</id><kind>Environment</kind>
+						<biomes><li>IceSheet</li><li>SeaIce</li><li MayRequire="Ludeon.RimWorld.Odyssey">GlacialPlain</li></biomes>
+						<offsets><ComfyTemperatureMin>-5</ComfyTemperatureMin></offsets>
+					</li>
+					<li>
+						<id>Hot</id><kind>Environment</kind>
+						<biomes><li>ExtremeDesert</li><li MayRequire="Ludeon.RimWorld.Odyssey">LavaField</li></biomes>
+						<offsets><ComfyTemperatureMax>5</ComfyTemperatureMax></offsets>
+					</li>
+					<li>
+						<id>Jungle</id><kind>Environment</kind>
+						<biomes><li>TropicalRainforest</li><li>TropicalSwamp</li></biomes>
+						<percent><ImmunityGainSpeed>5</ImmunityGainSpeed></percent>
+					</li>
+					<li>
+						<id>Under</id><kind>Cave</kind>
+						<mutator>UndergroundCave</mutator>
+						<percent><MiningSpeed>5</MiningSpeed></percent>
+					</li>
+					<li MayRequire="Ludeon.RimWorld.Odyssey">
+						<id>Spring</id><kind>Landmark</kind>
+						<landmark>Oasis</landmark>
+						<percent><ForagedNutritionPerDay>9</ForagedNutritionPerDay></percent>
+					</li>
+					<li MayRequire="Ludeon.RimWorld.Odyssey">
+						<id>Spa</id><kind>Landmark</kind>
+						<landmark>HotSprings</landmark>
+						<percent><RestRateMultiplier>10</RestRateMultiplier></percent>
+					</li>
+					<li MayRequire="Ludeon.RimWorld.Odyssey">
+						<id>Poison</id><kind>Landmark</kind>
+						<landmark>ToxicLake</landmark>
+						<offsets><ToxicEnvironmentResistance>0.05</ToxicEnvironmentResistance></offsets>
+					</li>
+					<li MayRequire="Ludeon.RimWorld.Odyssey">
+						<id>Lava</id><kind>Landmark</kind>
+						<landmark>LavaLake</landmark>
+						<offsets><ComfyTemperatureMax>3</ComfyTemperatureMax></offsets>
+					</li>
+					<li MayRequire="Ludeon.RimWorld.Odyssey">
+						<id>Ice</id><kind>Landmark</kind>
+						<landmark>Iceberg</landmark>
+						<offsets><ComfyTemperatureMin>-3</ComfyTemperatureMin></offsets>
+					</li>
+					<li MayRequire="Ludeon.RimWorld.Odyssey">
+						<id>Quarry</id><kind>Landmark</kind>
+						<landmark>AncientQuarry</landmark>
+						<percent><MiningYield>3.5</MiningYield></percent>
+					</li>
+					<li MayRequire="Ludeon.RimWorld.Odyssey">
+						<id>Rocket</id><kind>Landmark</kind>
+						<landmark>AncientLaunchSite</landmark>
+						<percent><ResearchSpeed>15</ResearchSpeed></percent>
+					</li>
+					<li MayRequire="Ludeon.RimWorld.Odyssey">
+						<id>Cavern</id><kind>Landmark</kind>
+						<landmark>Cavern</landmark>
+						<percent><MiningSpeed>5</MiningSpeed></percent>
+					</li>
+					<li MayRequire="Ludeon.RimWorld.Odyssey">
+						<id>Orbit</id><kind>Space</kind>
+						<offsets><VacuumResistance>0.2</VacuumResistance></offsets>
+					</li>
+				</rewards>
+				<!-- 称号按本局可用心得的完成比例解锁，不计入心得总数。 -->
+				<ranks>
+					<li>
+						<id>Rookie</id><threshold>25</threshold>
+						<percent><MoveSpeed>5</MoveSpeed></percent>
+					</li>
+					<li>
+						<id>Veteran</id><threshold>50</threshold>
+						<percent><RestFallRateFactor>-10</RestFallRateFactor></percent>
+					</li>
+					<li>
+						<id>Wayfarer</id><threshold>75</threshold>
+						<percent><WorkSpeedGlobal>10</WorkSpeedGlobal></percent>
+					</li>
+					<li>
+						<id>Legend</id><threshold>100</threshold>
+						<mass>30</mass>
+					</li>
+				</ranks>
+			</li>
+		</modExtensions>
+	</HediffDef>
+</Defs>

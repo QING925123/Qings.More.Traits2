@@ -1,0 +1,5 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!-- EN: 一座高耸的塔状建筑，能够在整个殖民地范围内创建"特性共鸣场"。当一条装载了特性的神经接口插槽被放入发生器中时，设备会将特性广播到每一个殖民者的神经系统中。弹出插槽后所有殖民者将失去该特性，并进入5天冷却时间。\n‹color=#00FF00›同一时间只能由一个共鸣发生器生效，弹出神经插槽时不会移除原版拥有这个特性的角色的特性‹/color› -->
+	<QING_ResonanceFieldGenerator.description>A towering tower structure capable of creating a "trait resonance field" across the entire colony. When a neural interface slot containing a trait is inserted into the generator, the device broadcasts that trait to every colonist's nervous system. After ejecting the slot, all colonists will lose the trait and a 5-day cooldown will begin.</QING_ResonanceFieldGenerator.description>
+</LanguageData>

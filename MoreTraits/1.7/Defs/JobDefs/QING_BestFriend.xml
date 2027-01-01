@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+    <JobDef Abstract="False">
+        <defName>QING_WEZY_Job_Talk</defName>
+        <driverClass>QING_Traits.JobDriver_BestFriend</driverClass>
+        <allowOpportunisticPrefix>false</allowOpportunisticPrefix>
+        <reportString>正在向TargetA倾诉心事。</reportString>
+    </JobDef>
+    <JobDef Abstract="False">
+        <defName>QING_WEZY_Job_Brush</defName>
+        <driverClass>QING_Traits.JobDriver_BestFriend</driverClass>
+        <allowOpportunisticPrefix>false</allowOpportunisticPrefix>
+        <reportString>正在为TargetA梳理毛发。</reportString>
+    </JobDef>
+    <JobDef Abstract="False">
+        <defName>QING_WEZY_Job_Preen</defName>
+        <driverClass>QING_Traits.JobDriver_BestFriend</driverClass>
+        <allowOpportunisticPrefix>false</allowOpportunisticPrefix>
+        <reportString>正在为TargetA整理羽毛。</reportString>
+    </JobDef>
+    <JobDef Abstract="False">
+        <defName>QING_WEZY_Job_Scales</defName>
+        <driverClass>QING_Traits.JobDriver_BestFriend</driverClass>
+        <allowOpportunisticPrefix>false</allowOpportunisticPrefix>
+        <reportString>正在为TargetA擦拭鳞片。</reportString>
+    </JobDef>
+    <JobDef Abstract="False">
+        <defName>QING_WEZY_Job_Care</defName>
+        <driverClass>QING_Traits.JobDriver_BestFriend</driverClass>
+        <allowOpportunisticPrefix>false</allowOpportunisticPrefix>
+        <reportString>正在悉心照料TargetA。</reportString>
+    </JobDef>
+    <JobDef Abstract="False">
+        <defName>QING_WEZY_Job_Visit</defName>
+        <driverClass>QING_Traits.JobDriver_BestFriend</driverClass>
+        <allowOpportunisticPrefix>false</allowOpportunisticPrefix>
+        <reportString>正在墓前看望挚友。</reportString>
+    </JobDef>
+</Defs>

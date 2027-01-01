@@ -1,0 +1,26 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!-- 1.7 中文来源 MoreTraits/1.7/Defs/TraitDefs/Anomaly/SSR.xml -->
+
+	<!-- EN: 亵渎恩典 -->
+	<QING_XDED.degreeDatas.0.label>Profane Grace</QING_XDED.degreeDatas.0.label>
+	<!-- EN: 霍拉克斯的低语缠绕着{PAWN_nameDef}的梦境，这种不应存在于现实维度的低语，在{PAWN_nameDef}的血液中留下了刻痕。当{PAWN_pronoun}的躯体受损时，伤口深处便会浮现出蠕动着的、半透明的阴影丝络。它们像拥有自我意识般编织着血肉，修复过程伴随着潮湿的粘腻声响和短暂显现的异形特征——皮肤下翻涌的鳞状纹理，指节间滑过的触须虚影，或在眼角一闪而过的非人虹光。\n\n‹color=#00FF00›【状态】\n - 获得食尸鬼一般的再生能力‹/color› -->
+	<QING_XDED.degreeDatas.0.description>Whispers of Horax coil through {PAWN_nameDef}'s dreams. Those sounds have no place in this world, yet they've left their mark on {PAWN_nameDef}'s blood. Deep in each new wound, translucent threads of shadow stir. With a will of their own, they stitch the flesh back together. There's a wet, sticky sound and, for a moment, a glimpse of something alien. Scales ripple beneath the skin. Ghostly tendrils slip between the knuckles. An inhuman shimmer catches in the corner of {PAWN_possessive} eye.\n\n&lt;color=#00FF00&gt;【Status】\n - Gains ghoul-like regeneration.&lt;/color&gt;</QING_XDED.degreeDatas.0.description>
+	<!-- EN: 霍拉克斯之眼正在注视"{PAWN}"..... -->
+	<QING_XDED.modExtensions.0.messageText>The eye of Horax is watching "{PAWN}"...</QING_XDED.modExtensions.0.messageText>
+
+	<!-- EN: 镜影师 -->
+	<QING_JYS.degreeDatas.0.label>Mirrorsmith</QING_JYS.degreeDatas.0.label>
+
+	<!-- EN: 饲灵者 -->
+	<QING_SLZ.degreeDatas.0.label>Spirit-Feeder</QING_SLZ.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}在某次异象事件中，让某种不可名状之物‘住’进了自己的身体。作为代价，{PAWN_pronoun}的瞳孔变成了幽蓝色，皮肤下偶尔有暗影蠕动——但那些实体现在看见{PAWN_pronoun}，就像看见了天敌，但为了对抗这种存在{PAWN_nameDef}付出了太多。\n\n‹color=#00FF00›【状态】\n - 非人化。每10天为自己注射一次思滞血清，效果持续12游戏小时。‹/color› -->
+	<QING_SLZ.degreeDatas.0.description>During an encounter with an anomaly, {PAWN_nameDef} let something nameless take up residence inside {PAWN_possessive} body. Since then, {PAWN_possessive} pupils have turned an eerie blue and shadows sometimes writhe beneath the skin. Other entities now see a natural predator when they look at {PAWN_nameDef}. Keeping the thing inside at bay has cost far too much.\n\n&lt;color=#00FF00&gt;【Status】\n - Inhumanized. Self-administers mind-numb serum every 10 days. The effect lasts 12 in-game hours.&lt;/color&gt;</QING_SLZ.degreeDatas.0.description>
+
+	<!-- EN: 契约祭品 -->
+	<QING_QYJP.degreeDatas.0.label>Offering of the Pact</QING_QYJP.degreeDatas.0.label>
+	<!-- EN: 与那些得到霍拉克斯祝福的人不同{PAWN_nameDef}从小便体弱多病，常常能够梦到一些光怪陆离的其他梦境，这些梦境之中似乎有什么锁链在锁缚着{PAWN_nameDef}，每次从梦中惊醒都会一身冷汗。随着{PAWN_nameDef}的逐渐成长，{PAWN_pronoun}渐渐感觉到有什么东西在呼唤着{PAWN_pronoun}。\n\n‹color=#00FF00› - 「祭牲」仪式参与者获得一层“死亡回避”‹/color› -->
+	<QING_QYJP.degreeDatas.0.description>Unlike those blessed by Horax, {PAWN_nameDef} was a sickly child. In one strange dream after another, {PAWN_pronoun} lay bound in chains, only to wake in a cold sweat. As {PAWN_nameDef} grew older, {PAWN_pronoun} began to sense something calling.\n\n&lt;color=#00FF00&gt; - 「Sacrifice」 Ritual participants gain one charge of “death refusal”.&lt;/color&gt;</QING_QYJP.degreeDatas.0.description>
+	<!-- EN: {PAWN_nameDef}的献祭，获得了霍拉克斯的热情回应。 -->
+	<QING_QYJP.modExtensions.0.sacrificeEffects.0.messageText>Horax eagerly answered {PAWN_nameDef}'s sacrifice.</QING_QYJP.modExtensions.0.sacrificeEffects.0.messageText>
+</LanguageData>

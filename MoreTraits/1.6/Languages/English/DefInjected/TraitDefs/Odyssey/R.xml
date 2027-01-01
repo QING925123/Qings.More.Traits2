@@ -1,0 +1,24 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!-- 1.7 中文来源 MoreTraits/1.7/Defs/TraitDefs/Odyssey/R.xml -->
+
+	<!-- EN: 繁星居者 -->
+	<QING_FXJZ.degreeDatas.0.label>Dweller Among the Stars</QING_FXJZ.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}是天生的太空住民。{PAWN_pronoun}在轨道站或飞船上如鱼得水，一切操作都得心应手，情绪也始终平稳舒畅。\n\n‹color=#00FF00›【状态】\n - 「逐星」采矿效率+30%‹/color› -->
+	<QING_FXJZ.degreeDatas.0.description>{PAWN_nameDef} is a born spacer. Aboard a ship or an orbital station, {PAWN_pronoun} feels right at home. Every task comes naturally and nothing seems to rattle {PAWN_nameDef}.\n\n&lt;color=#00FF00&gt;【Status】\n - 「Star-Chaser」 +30% mining yield.&lt;/color&gt;</QING_FXJZ.degreeDatas.0.description>
+
+	<!-- EN: 深空思维 -->
+	<QING_SKSW.degreeDatas.0.label>Deep Space Mind</QING_SKSW.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}经历过太多亚光速航行，{PAWN_pronoun}的身体似乎已经适应了超长时间的太空旅行。钟慢效应在{PAWN_pronoun}身上体现的远比其他个体身上要敏感的多，尤其是在{PAWN_nameDef}脑子里面。\n\n‹color=#00FF00›【状态】\n - 「逐星」不会遗忘知识‹/color› -->
+	<QING_SKSW.degreeDatas.0.description>After so many sublight voyages, {PAWN_nameDef}'s body seems to have adapted to long stretches in space. Time dilation affects {PAWN_nameDef} more than most, especially between the ears.\n\n&lt;color=#00FF00&gt;【Status】\n - 「Star-Chaser」 Skills do not decay.&lt;/color&gt;</QING_SKSW.degreeDatas.0.description>
+
+	<!-- EN: 酸血毒囊 -->
+	<QING_SXDN.degreeDatas.0.label>Acid-Blood Venom Sac</QING_SXDN.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}的血液被萤光森林的酸性孢子和某种共生菌改造成了发光的淡绿色。划破{PAWN_pronoun}皮肤的人，会沾到这种发光的酸性血液。毒素一点点侵入攻击者的身体，无情的萤光森林正等着吞噬下一个牺牲品。\n\n‹color=#00FF00›【状态】\n - 「受击」时使有机攻击者的毒性累积增加5%，冷却3秒。‹/color› -->
+	<QING_SXDN.degreeDatas.0.description>Acidic glowforest spores and a symbiotic bacterium have turned {PAWN_nameDef}'s blood a luminous pale green. Anyone who breaks {PAWN_possessive} skin gets splashed with the glowing acid. As the poison slowly takes hold, the glowforest waits to claim another victim.\n\n&lt;color=#00FF00&gt;【Status】\n - 「Hit taken」 Organic attackers gain 5% toxic buildup. Cooldown: 3 seconds.&lt;/color&gt;</QING_SXDN.degreeDatas.0.description>
+
+	<!-- EN: 铁鬃 -->
+	<QING_TZ.degreeDatas.0.label>Iron Bristles</QING_TZ.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}为了更好的防御自己，利用基因工程将豪猪刺植入到了自己的身上。它们不光会扎人，还会在宿主被激怒时集体竖起来。攻击{PAWN_pronoun}的人会发现——捅得越狠，扎得越深，让伤口火辣辣的痛。\n\n‹color=#00FF00›【状态】\n - 「受击」时向攻击者随机部位扎入豪猪刺，冷却3秒。‹/color› -->
+	<QING_TZ.degreeDatas.0.description>For protection, {PAWN_nameDef} used genetic engineering to grow a coat of porcupine quills. When {PAWN_pronoun} gets angry, every last one stands on end. Attackers soon learn that the harder they stab, the deeper the quills bite and the worse the wounds burn.\n\n&lt;color=#00FF00&gt;【Status】\n - 「Hit taken」 Lodges a porcupine quill in a random part of the attacker's body. Cooldown: 3 seconds.&lt;/color&gt;</QING_TZ.degreeDatas.0.description>
+</LanguageData>

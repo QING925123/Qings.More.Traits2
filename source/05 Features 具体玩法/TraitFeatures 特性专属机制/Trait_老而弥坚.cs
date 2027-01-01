@@ -30,6 +30,7 @@ namespace QING_Traits
 
         /// <summary>最高档位</summary>
         private const int MaxTier = 4;
+        internal const int ChatPeak = 12;
 
         internal static TraitDef TraitDefCache =>
             _traitDef ??= DefDatabase<TraitDef>.GetNamedSilentFail("QING_LEMJ");
@@ -182,7 +183,7 @@ namespace QING_Traits
                 float delta = Mathf.Abs(selfProgress - otherProgress);
 
                 // 12 - 24Δ：Δ=0 → +12（聊得来），Δ=1 → -12（隔了两辈子）
-                int mood = Mathf.RoundToInt(12f - 24f * delta);
+                int mood = Mathf.RoundToInt(ChatPeak - 2f * ChatPeak * delta);
 
                 // 同一条记忆只存在一份：刷新数值与计时，而不是叠一层新的
                 for (int i = 0; i < handler.Memories.Count; i++)

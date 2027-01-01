@@ -1,0 +1,11 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!-- 1.7 中文来源 MoreTraits/1.7/Defs/Rituals/Sacrifice/PsychicRitual_HumanSacrifice.xml -->
+
+	<!-- EN: 人牲献祭 -->
+	<QING_HumanSacrificeRitual.label>Human Sacrifice</QING_HumanSacrificeRitual.label>
+	<!-- EN: 以活人之血肉为祭品，通过心灵仪式将其生命力量转化为物质财富。被献祭者的市场价值将转化为白银降临——这是虚空对凡人最直接的诱惑。\n\n警告：此仪式将导致被献祭者死亡。 -->
+	<QING_HumanSacrificeRitual.description>Offer a human life to the void. The ritual turns the victim's life force into silver, with a yield based on their market value. Few temptations are so simple.\n\nWarning: The victim dies in the ritual.</QING_HumanSacrificeRitual.description>
+	<!-- EN: 根据仪式质量，将获得相当于被献祭者市场价值 25%~300% 的白银。\n\n被献祭者将在仪式中死亡。 -->
+	<QING_HumanSacrificeRitual.outcomeDescription>Ritual quality determines the amount of silver received, from 25% to 300% of the victim's market value.\n\nThe victim dies in the ritual.</QING_HumanSacrificeRitual.outcomeDescription>
+</LanguageData>

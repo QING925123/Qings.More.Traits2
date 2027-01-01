@@ -1,0 +1,14 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!-- 1.7 中文来源 MoreTraits/1.7/Defs/TradeEntryDefs/Qing_TradeCurrencies.xml -->
+
+	<!-- EN: 特性修饰数据 -->
+	<QING_Currency_TraitData.label>Trait Modification Data</QING_Currency_TraitData.label>
+	<!-- EN: 用于贸易的第一货币，消耗量对应兑换条目的 traitDataCost 字段 -->
+	<QING_Currency_TraitData.description>Primary trade currency. Each offer specifies its cost in traitDataCost.</QING_Currency_TraitData.description>
+
+	<!-- EN: 高级数据记录 -->
+	<QING_Currency_AdvancedData.label>Advanced Data Records</QING_Currency_AdvancedData.label>
+	<!-- EN: 用于贸易的第二货币，消耗量对应兑换条目的 advancedDataCost 字段 -->
+	<QING_Currency_AdvancedData.description>Secondary trade currency. Each offer specifies its cost in advancedDataCost.</QING_Currency_AdvancedData.description>
+</LanguageData>

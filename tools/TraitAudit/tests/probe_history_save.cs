@@ -21,7 +21,7 @@ void Call(object obj, string name, params object[] values) => obj.GetType().GetM
 // 独立进程没有运行模组加载器。只预注册本次反序列化使用的深层对象类型。
 var cache=(IDictionary)verse.GetType("Verse.GenTypes",true)!.GetField("typeCache",BindingFlags.Static|BindingFlags.NonPublic)!.GetValue(null)!;
 var keyType=cache.GetType().GetGenericArguments()[0];
-foreach(string type in new[]{"PawnTraitHistory","Footprints","BondRecord"})
+foreach(string type in new[]{"PawnTraitHistory","Footprints","BondRecord","ExplorationOrigin"})
 {
     var t=History(type);
     cache[Activator.CreateInstance(keyType,t.FullName,null)!]=t;
@@ -79,6 +79,25 @@ try
         var visits=Get(row,"All");
         var animals=(IDictionary)Get(row,"Bonds");
         var away=Get(row,"Away");
+        // 老档无来源时禁止虚构首次到访地点。新记录应跨两次读写保留轨道层号和特殊字符。
+        if (i == 0)
+        {
+            if (Get(row,"Origins") is IDictionary { Count: > 0 }) throw new Exception("旧档凭空生成探索来源");
+            var origins=(IDictionary)Activator.CreateInstance(Field(row,"Origins").FieldType)!;
+            var note=Activator.CreateInstance(History("ExplorationOrigin"))!;
+            Field(note,"layer").SetValue(note,1);
+            Field(note,"tile").SetValue(note,16);
+            Field(note,"mapId").SetValue(note,77);
+            Field(note,"ticks").SetValue(note,120001);
+            Field(note,"biome").SetValue(note,"Orbit");
+            Field(note,"place").SetValue(note,"A & B <轨道>");
+            origins["Orbit"]=note;
+            Field(row,"Origins").SetValue(row,origins);
+        }
+        var origin=((IDictionary)Get(row,"Origins"))["Orbit"]!;
+        if ((int)Get(origin,"layer")!=1 || (int)Get(origin,"tile")!=16 || (int)Get(origin,"mapId")!=77 ||
+            (int)Get(origin,"ticks")!=120001 || (string)Get(origin,"biome")!="Orbit" ||
+            (string)Get(origin,"place")!="A & B <轨道>") throw new Exception("首次探索地点往返不一致");
         var pet=animals[77]!;
         if(people.Count!=2 || animals.Count!=1 || (int)Get(pet,"Deaths")!=2 ||
             !(bool)Get(pet,"Lost") || (string)Get(pet,"Race")!="Dog" || (string)Get(pet,"Kind")!="Husky" ||

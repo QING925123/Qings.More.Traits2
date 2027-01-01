@@ -162,12 +162,27 @@
     <!-- 原版 Verb_Jump 与 Verb_CastAbilityJump 都读取装备的 JumpRange，
          接入穿戴者的跳跃距离倍率/偏移后，两类跳跃同时生效 -->
     <Operation Class="PatchOperationConditional">
-        <success>Always</success>
-        <xpath>/Defs/StatDef[defName = "JumpRange"]/parts</xpath>
-        <nomatch Class="PatchOperationAdd">
-            <xpath>/Defs/StatDef[defName = "JumpRange"]</xpath>
-            <value>
-                <parts>
+        <xpath>/Defs/StatDef[defName = "JumpRange"]</xpath>
+        <match Class="PatchOperationConditional">
+            <xpath>/Defs/StatDef[defName = "JumpRange"]/parts</xpath>
+            <nomatch Class="PatchOperationAdd">
+                <xpath>/Defs/StatDef[defName = "JumpRange"]</xpath>
+                <value>
+                    <parts>
+                        <li Class="QING_Traits.StatPart_FactorFromHolder">
+                            <statDef>QING_JumpRangeFactor</statDef>
+                            <explanationKey>QING_StatExplain_JumpRangeFactor</explanationKey>
+                        </li>
+                        <li Class="QING_Traits.StatPart_OffsetFromHolder">
+                            <statDef>QING_JumpRangeOffset</statDef>
+                            <explanationKey>QING_StatExplain_JumpRangeOffset</explanationKey>
+                        </li>
+                    </parts>
+                </value>
+            </nomatch>
+            <match Class="PatchOperationAdd">
+                <xpath>/Defs/StatDef[defName = "JumpRange"]/parts</xpath>
+                <value>
                     <li Class="QING_Traits.StatPart_FactorFromHolder">
                         <statDef>QING_JumpRangeFactor</statDef>
                         <explanationKey>QING_StatExplain_JumpRangeFactor</explanationKey>
@@ -176,21 +191,8 @@
                         <statDef>QING_JumpRangeOffset</statDef>
                         <explanationKey>QING_StatExplain_JumpRangeOffset</explanationKey>
                     </li>
-                </parts>
-            </value>
-        </nomatch>
-        <match Class="PatchOperationAdd">
-            <xpath>/Defs/StatDef[defName = "JumpRange"]/parts</xpath>
-            <value>
-                <li Class="QING_Traits.StatPart_FactorFromHolder">
-                    <statDef>QING_JumpRangeFactor</statDef>
-                    <explanationKey>QING_StatExplain_JumpRangeFactor</explanationKey>
-                </li>
-                <li Class="QING_Traits.StatPart_OffsetFromHolder">
-                    <statDef>QING_JumpRangeOffset</statDef>
-                    <explanationKey>QING_StatExplain_JumpRangeOffset</explanationKey>
-                </li>
-            </value>
+                </value>
+            </match>
         </match>
     </Operation>
 

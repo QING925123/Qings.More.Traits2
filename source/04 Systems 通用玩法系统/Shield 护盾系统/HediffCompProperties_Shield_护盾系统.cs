@@ -30,6 +30,8 @@ namespace QING_Traits
         // 视觉效果
         /// <summary>护盾贴图路径</summary>
         public string shieldGraphicPath = "Things/Mote/ShieldBubble";
+        /// <summary>仅明确选用晶格外观的护盾进入自定义渲染，原贴图始终作为回退。</summary>
+        public bool useCrystalShader;
         /// <summary>UI颜色：盾条背景颜色</summary>
         public Color uiBackgroundColor = new(0.2f, 0.4f, 0.8f, 0.8f);
         /// <summary>UI颜色：盾条填充颜色</summary>

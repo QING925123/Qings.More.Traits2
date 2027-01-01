@@ -26,6 +26,8 @@
             <li>QING_KXZ</li>
             <li>QING_DHJ</li>
             <li>QING_RMZS</li>
+            <li>QING_MN</li>
+            <li>QING_WEZY</li>
             <li>QING_AJ</li>
             <li>QING_GBZY</li>
             <li>QING_DQP</li>
@@ -110,6 +112,8 @@
         <colorHex>#E04B4B</colorHex>
         <displayPriority>20</displayPriority>
                         <traitDefNames>
+            <li>QING_WEZY</li>
+            <li MayRequire="Ludeon.RimWorld.Royalty">QING_ZHS</li>
             <li>QING_WXGX</li>
             <li>QING_JJLS</li>
             <li>QING_XCSR</li>
@@ -217,6 +221,8 @@
         <colorHex>#E0A93B</colorHex>
         <displayPriority>30</displayPriority>
                         <traitDefNames>
+            <li MayRequire="Ludeon.RimWorld.Royalty">QING_ZHS</li>
+            <li>QING_TXJ</li>
             <li>QING_JPLJ</li>
             <li>QING_STBQ</li>
             <li>QING_MBSD</li>
@@ -323,6 +329,8 @@
                         <traitDefNames>
             <li>QING_DHJ</li>
             <li>QING_RMZS</li>
+            <li>QING_MN</li>
+            <li>QING_WEZY</li>
             <li>QING_AJ</li>
             <li>QING_CZLY</li>
             <li>QING_QSGM</li>
@@ -393,6 +401,7 @@
         <colorHex>#9C6BE0</colorHex>
         <displayPriority>50</displayPriority>
                         <traitDefNames>
+            <li MayRequire="Ludeon.RimWorld.Royalty">QING_ZHS</li>
             <li>QING_KXZ</li>
             <li>QING_WXGX</li>
             <li>QING_JJLS</li>
@@ -500,6 +509,7 @@
         <colorHex>#4BBE6B</colorHex>
         <displayPriority>60</displayPriority>
                         <traitDefNames>
+            <li>QING_TXJ</li>
             <li>QING_MYQX</li>
             <li>QING_CWNG</li>
             <li>QING_TBKR</li>

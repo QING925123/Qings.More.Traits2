@@ -1,0 +1,14 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!--===================================================================
+	      QING_Traits 记仇特性 - 中文翻译
+	      Grudge-Keeper trait - Chinese Simplified
+	      =================================================================-->
+
+	<!-- === 特性悬浮说明里的「账本摘要」 === -->
+	<!-- {0} = 对方短名；{1} = 好感数值 -->
+	<QING_JC_Tip_Hated>最恨的人：{0}（好感 {1}）</QING_JC_Tip_Hated>
+	<QING_JC_Tip_Treasured>最感激的人：{0}（好感 {1}）</QING_JC_Tip_Treasured>
+	<QING_JC_Tip_Neutral>账本上暂时还没有名字。</QING_JC_Tip_Neutral>
+	<QING_JC_Tip_NoMap>（不在场上，无法翻阅账本）</QING_JC_Tip_NoMap>
+</LanguageData>

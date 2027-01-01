@@ -224,7 +224,7 @@ If this mod adds no events at all, the page shows "No events added by this mod f
 | Control | Type | Description |
 |--------|------|-------------|
 | **Disable Trait Notifications** | Checkbox | When enabled, messages from traits no longer appear, including:<br>• Custom health status added messages (customHediffAddedMessage)<br>• Custom skill added messages (customAddedMessage)<br>• Trait holder notification messages (messageText) |
-| **Notify on Legendary Craft** | Checkbox | When disabled, no longer shows the legendary quality item messages triggered by:<br>• Grand Design<br>• Peerless Craftsmanship<br>• Craftsman Alliance (Level 3) |
+| **Notify on Legendary Craft** | Checkbox | When disabled, no longer shows the legendary quality item messages triggered by:<br>• Architect of Wonders<br>• Hands to Rival Heaven<br>• Craftsman Alliance (Level 3) |
 
 #### 4.2 Trait Price Offset Settings
 

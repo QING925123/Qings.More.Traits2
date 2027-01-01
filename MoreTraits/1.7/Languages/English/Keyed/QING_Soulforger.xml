@@ -1,0 +1,8 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<QING_Soulforger_Tip>Weapon: {0}\nAwakened persona: {1}\nEffect: {2}\n\nThe persona fades when the weapon is unequipped. Memories of past kills fade naturally.</QING_Soulforger_Tip>
+	<QING_Soulforger_Hunger>Hunger rate increases by 50% while equipped.</QING_Soulforger_Hunger>
+	<QING_Soulforger_Label>{0} ({1})</QING_Soulforger_Label>
+	<QING_Soulforger_Whisper>{0}’s whispers ({1})</QING_Soulforger_Whisper>
+	<QING_Soulforger_Mood>Mood while equipped: {0}.</QING_Soulforger_Mood>
+</LanguageData>

@@ -239,37 +239,7 @@ namespace QING_Traits.ConditionCheckers
         public static List<CheckResult> CheckAll(CheckFrequency frequency)
         {
             var results = new List<CheckResult>();
-            var checkers = GetCheckersByFrequency(frequency);
-
-            foreach (var checker in checkers)
-            {
-                if (!checker.IsEnabled)
-                    continue;
-
-                var targetPawns = checker.GetTargetPawns();
-
-                foreach (var pawn in targetPawns)
-                {
-                    var context = new ConditionCheckContext(pawn);
-
-                    // GetTargetPawns 已执行过过滤，批量路径直接跳过重复过滤。
-                    bool met = checker is ConditionCheckerBase baseChecker
-                        ? baseChecker.CheckAlreadyFiltered(context)
-                        : checker.Check(context);
-                    if (met)
-                    {
-                        checker.OnConditionMet(context);
-                        results.Add(new CheckResult
-                        {
-                            CheckerId = checker.CheckerId,
-                            Pawn = pawn,
-                            IsConditionMet = true,
-                            Detail = context.ResultDetail
-                        });
-                    }
-                }
-            }
-
+            CollectBatch(frequency, null, results);
             return results;
         }
 
@@ -279,35 +249,38 @@ namespace QING_Traits.ConditionCheckers
         public static List<CheckResult> CheckForAllPawns(string checkerId)
         {
             var results = new List<CheckResult>();
-            var checker = GetChecker(checkerId);
-
-            if (checker == null || !checker.IsEnabled)
-                return results;
-
-            var targetPawns = checker.GetTargetPawns();
-
-            foreach (var pawn in targetPawns)
-            {
-                var context = new ConditionCheckContext(pawn);
-
-                // GetTargetPawns 已执行过过滤，批量路径直接跳过重复过滤。
-                bool met = checker is ConditionCheckerBase baseChecker
-                    ? baseChecker.CheckAlreadyFiltered(context)
-                    : checker.Check(context);
-                if (met)
-                {
-                    checker.OnConditionMet(context);
-                    results.Add(new CheckResult
-                    {
-                        CheckerId = checker.CheckerId,
-                        Pawn = pawn,
-                        IsConditionMet = true,
-                        Detail = context.ResultDetail
-                    });
-                }
-            }
-
+            CollectBatch(null, checkerId, results);
             return results;
+        }
+
+        // 频率批次与单检测器使用相同的回调顺序。上下文和返回记录可被外部持有，不能放回缓冲。
+        internal static void CollectBatch(CheckFrequency? frequency, string checkerId, List<CheckResult> results)
+        {
+            using var sample = PerfMonitor.Measure(PerfModule.ConditionBatch);
+            if (frequency.HasValue)
+            {
+                foreach (var checker in GetCheckersByFrequency(frequency.Value))
+                    if (checker.IsEnabled) ConditionCheckerBase.VisitTargets(checker, results, CheckTarget);
+            }
+            else if (GetChecker(checkerId) is { IsEnabled: true } single)
+                ConditionCheckerBase.VisitTargets(single, results, CheckTarget);
+        }
+
+        private static void CheckTarget(IConditionChecker checker, Pawn pawn, List<CheckResult> results)
+        {
+            var context = new ConditionCheckContext(pawn);
+            bool met = checker is ConditionCheckerBase baseChecker
+                ? baseChecker.CheckAlreadyFiltered(context)
+                : checker.Check(context);
+            if (!met) return;
+            checker.OnConditionMet(context);
+            results.Add(new CheckResult
+            {
+                CheckerId = checker.CheckerId,
+                Pawn = pawn,
+                IsConditionMet = true,
+                Detail = context.ResultDetail
+            });
         }
 
         #endregion

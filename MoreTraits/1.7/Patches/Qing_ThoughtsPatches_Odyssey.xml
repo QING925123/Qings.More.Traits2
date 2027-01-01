@@ -1,222 +1,127 @@
-<?xml version="1.0" encoding="utf-8" ?>
-<!--
-============================================================
-奥德赛DLC 特性补丁文件
-============================================================
-设计意图：
-- 为奥德赛DLC新增的想法(ThoughtDef)添加特性豁免
-- 采用 PatchOperationSequence + 单层 PatchOperationConditional 模式
-- 与 Qing_IdeologyPatches.xml / Qing_ThoughtsPatches_Anomaly.xml 保持统一架构
-============================================================
--->
-<!-- 注：根节点 MayRequire 对补丁文件【不生效】（Verse.ModContentPack.LoadPatches 只读 <Operation> 子节点，从不读根节点属性），
-     奥德赛 DLC 的条件化由下方 Sequence 的首个探针 + success=Always 完成 -->
-<Patch MayRequire="Ludeon.RimWorld.Odyssey">
-	<Operation Class="PatchOperationSequence">
-		<success>Always</success>
-		<operations>
-			<!-- DLC存在性检测：仅当Odyssey已安装时才执行后续所有操作 -->
-			<li Class="PatchOperationTest">
-				<xpath>/Defs/ThoughtDef[defName = "ToxWater"]</xpath>
-			</li>
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+	<!-- Odyssey 心情。先给目标补齐免疫列表，再按特性追加缺项。
+	     每条 Add 独立允许零命中，目标缺失或条目已存在时继续处理后续规则。
+	     新增免疫目标时同步更新建表范围。requiredTraits 只扩展已有列表，不新增限制。 -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/TipSetDef[defName = "OdysseyTips"]</xpath>
+		<match Class="PatchOperationSequence">
+			<operations>
 
-			<!--======================================================= Thoughts_Memory_Misc ========================================================-->
+				<!-- 补齐免疫列表 -->
+				<li Class="PatchOperationAdd">
+					<success>Always</success>
+					<xpath>/Defs/ThoughtDef[
+						defName = "ToxWater"
+						or defName = "HotSpring"
+						or defName = "BlowingSand"
+						or defName = "DestroyedMechhive"
+						or defName = "DestroyedMechhiveMainPawn"
+						or defName = "MadeStatueOfMe"
+						or defName = "VolcanicAsh"
+						or defName = "BioluminescentSpores"
+						or defName = "GravNausea"
+					][not(nullifyingTraits)]</xpath>
+					<value><nullifyingTraits /></value>
+				</li>
 
-			<!--++++++++++++++++++++++++++++++++++++++++++++++++ 毒水 (ToxWater) ++++++++++++++++++++++++++++++++++++++++++++++++-->
-			<li Class="PatchOperationConditional">
-				<xpath>/Defs/ThoughtDef[defName = "ToxWater"]/nullifyingTraits</xpath>
-				<match Class="PatchOperationAdd">
-					<xpath>/Defs/ThoughtDef[defName = "ToxWater"]/nullifyingTraits</xpath>
-					<value>
-						<li>QING_WHXM</li>	<!-- 污骸血脉：免疫毒素相关负面想法 -->
-						<li>QING_YGT</li>	<!-- 异构体：基因改造者，适应恶劣环境 -->
-					</value>
-				</match>
-				<nomatch Class="PatchOperationAdd">
-					<xpath>/Defs/ThoughtDef[defName = "ToxWater"]</xpath>
-					<value>
-						<nullifyingTraits>
-							<li>QING_WHXM</li>	<!-- 污骸血脉 -->
-							<li>QING_YGT</li>	<!-- 异构体 -->
-						</nullifyingTraits>
-					</value>
-				</nomatch>
-			</li>
+				<!-- 污骸血脉 · 免疫 -->
+				<li Class="PatchOperationAdd">
+					<success>Always</success>
+					<xpath>/Defs/ThoughtDef[defName = "ToxWater"]/nullifyingTraits[not(li = "QING_WHXM")]</xpath>
+					<value><li>QING_WHXM</li></value>
+				</li>
 
-			<!--++++++++++++++++++++++++++++++++++++++++++++++++ 温泉 (HotSpring) ++++++++++++++++++++++++++++++++++++++++++++++++-->
-			<li Class="PatchOperationConditional">
-				<xpath>/Defs/ThoughtDef[defName = "HotSpring"]/nullifyingTraits</xpath>
-				<match Class="PatchOperationAdd">
-					<xpath>/Defs/ThoughtDef[defName = "HotSpring"]/nullifyingTraits</xpath>
-					<value>
-						<li>QING_SYZY</li>	<!-- 实用主义 -->
-						<li>QING_YRSY</li>	<!-- 寒凉适应 -->
-						<li>QING_JHSY</li>	<!-- 极寒适应 -->
-						<li>QING_YGT</li>	<!-- 异构体 -->
-					</value>
-				</match>
-				<nomatch Class="PatchOperationAdd">
-					<xpath>/Defs/ThoughtDef[defName = "HotSpring"]</xpath>
-					<value>
-						<nullifyingTraits>
-							<li>QING_SYZY</li>	<!-- 实用主义 -->
-							<li>QING_YRSY</li>	<!-- 寒凉适应 -->
-							<li>QING_JHSY</li>	<!-- 极寒适应 -->
-							<li>QING_YGT</li>	<!-- 异构体 -->
-						</nullifyingTraits>
-					</value>
-				</nomatch>
-			</li>
+				<!-- 异构体 · 免疫 -->
+				<li Class="PatchOperationAdd">
+					<success>Always</success>
+					<xpath>/Defs/ThoughtDef[
+						defName = "ToxWater"
+						or defName = "HotSpring"
+						or defName = "BlowingSand"
+						or defName = "VolcanicAsh"
+						or defName = "BioluminescentSpores"
+						or defName = "GravNausea"
+					]/nullifyingTraits[not(li = "QING_YGT")]</xpath>
+					<value><li>QING_YGT</li></value>
+				</li>
 
-			<!--++++++++++++++++++++++++++++++++++++++++++++++++ 吹沙 (BlowingSand) ++++++++++++++++++++++++++++++++++++++++++++++++-->
-			<li Class="PatchOperationConditional">
-				<xpath>/Defs/ThoughtDef[defName = "BlowingSand"]/nullifyingTraits</xpath>
-				<match Class="PatchOperationAdd">
-					<xpath>/Defs/ThoughtDef[defName = "BlowingSand"]/nullifyingTraits</xpath>
-					<value>
-						<li>QING_CYJC</li>	<!-- 超逸绝尘 -->
-						<li>QING_YGT</li>	<!-- 异构体 -->
-					</value>
-				</match>
-				<nomatch Class="PatchOperationAdd">
-					<xpath>/Defs/ThoughtDef[defName = "BlowingSand"]</xpath>
-					<value>
-						<nullifyingTraits>
-							<li>QING_CYJC</li>	<!-- 超逸绝尘 -->
-							<li>QING_YGT</li>	<!-- 异构体 -->
-						</nullifyingTraits>
-					</value>
-				</nomatch>
-			</li>
+				<!-- 实用主义 · 免疫 -->
+				<li Class="PatchOperationAdd">
+					<success>Always</success>
+					<xpath>/Defs/ThoughtDef[defName = "HotSpring"]/nullifyingTraits[not(li = "QING_SYZY")]</xpath>
+					<value><li>QING_SYZY</li></value>
+				</li>
 
-			<!--++++++++++++++++++++++++++++++++++++++++++++++++ 摧毁机械巢穴 (DestroyedMechhive) ++++++++++++++++++++++++++++++++++++++++++++++++-->
-			<li Class="PatchOperationConditional">
-				<xpath>/Defs/ThoughtDef[defName = "DestroyedMechhive"]/nullifyingTraits</xpath>
-				<match Class="PatchOperationAdd">
-					<xpath>/Defs/ThoughtDef[defName = "DestroyedMechhive"]/nullifyingTraits</xpath>
-					<value>
-						<li MayRequire="Ludeon.RimWorld.Ideology">QING_JSRH</li>	<!-- 技术融合（跨DLC引用：Ideology特性） -->
-						<li>QING_WWTX</li>	<!-- 物我同心 -->
-					</value>
-				</match>
-				<nomatch Class="PatchOperationAdd">
-					<xpath>/Defs/ThoughtDef[defName = "DestroyedMechhive"]</xpath>
-					<value>
-						<nullifyingTraits>
-							<li MayRequire="Ludeon.RimWorld.Ideology">QING_JSRH</li>	<!-- 技术融合（跨DLC引用：Ideology特性） -->
-							<li>QING_WWTX</li>	<!-- 物我同心 -->
-						</nullifyingTraits>
-					</value>
-				</nomatch>
-			</li>
+				<!-- 炎热适应 · 免疫 -->
+				<li Class="PatchOperationAdd">
+					<success>Always</success>
+					<xpath>/Defs/ThoughtDef[defName = "HotSpring"]/nullifyingTraits[not(li = "QING_YRSY")]</xpath>
+					<value><li>QING_YRSY</li></value>
+				</li>
 
-			<!--++++++++++++++++++++++++++++++++++++++++++++++++ 摧毁机械主脑 (DestroyedMechhiveMainPawn) ++++++++++++++++++++++++++++++++++++++++++++++++-->
-			<li Class="PatchOperationConditional">
-				<xpath>/Defs/ThoughtDef[defName = "DestroyedMechhiveMainPawn"]/nullifyingTraits</xpath>
-				<match Class="PatchOperationAdd">
-					<xpath>/Defs/ThoughtDef[defName = "DestroyedMechhiveMainPawn"]/nullifyingTraits</xpath>
-					<value>
-						<li MayRequire="Ludeon.RimWorld.Ideology">QING_JSRH</li>	<!-- 技术融合（跨DLC引用：Ideology特性） -->
-						<li>QING_WWTX</li>	<!-- 物我同心 -->
-					</value>
-				</match>
-				<nomatch Class="PatchOperationAdd">
-					<xpath>/Defs/ThoughtDef[defName = "DestroyedMechhiveMainPawn"]</xpath>
-					<value>
-						<nullifyingTraits>
-							<li MayRequire="Ludeon.RimWorld.Ideology">QING_JSRH</li>	<!-- 技术融合（跨DLC引用：Ideology特性） -->
-							<li>QING_WWTX</li>	<!-- 物我同心 -->
-						</nullifyingTraits>
-					</value>
-				</nomatch>
-			</li>
+				<!-- 极寒适应 · 免疫 -->
+				<li Class="PatchOperationAdd">
+					<success>Always</success>
+					<xpath>/Defs/ThoughtDef[defName = "HotSpring"]/nullifyingTraits[not(li = "QING_JHSY")]</xpath>
+					<value><li>QING_JHSY</li></value>
+				</li>
 
-			<!--======================================================= Thoughts_Situational_Social ========================================================-->
+				<!-- 超逸绝尘 · 免疫 -->
+				<li Class="PatchOperationAdd">
+					<success>Always</success>
+					<xpath>/Defs/ThoughtDef[defName = "BlowingSand"]/nullifyingTraits[not(li = "QING_CYJC")]</xpath>
+					<value><li>QING_CYJC</li></value>
+				</li>
 
-			<!--++++++++++++++++++++++++++++++++++++++++++++++++ 做成雕像 (MadeStatueOfMe) ++++++++++++++++++++++++++++++++++++++++++++++++-->
-			<li Class="PatchOperationConditional">
-				<xpath>/Defs/ThoughtDef[defName = "MadeStatueOfMe"]/nullifyingTraits</xpath>
-				<match Class="PatchOperationAdd">
-					<xpath>/Defs/ThoughtDef[defName = "MadeStatueOfMe"]/nullifyingTraits</xpath>
-					<value>
-						<li>QING_WQ</li>	<!-- 无情 -->
-						<li>QING_BTQL</li>	<!-- 不通情理 -->
-						<li>QING_WSL</li>	<!-- 无神论 -->
-					</value>
-				</match>
-				<nomatch Class="PatchOperationAdd">
-					<xpath>/Defs/ThoughtDef[defName = "MadeStatueOfMe"]</xpath>
-					<value>
-						<nullifyingTraits>
-							<li>QING_WQ</li>	<!-- 无情 -->
-							<li>QING_BTQL</li>	<!-- 不通情理 -->
-							<li>QING_WSL</li>	<!-- 无神论 -->
-						</nullifyingTraits>
-					</value>
-				</nomatch>
-			</li>
+				<!-- 技术融合 · 免疫 -->
+				<li Class="PatchOperationAdd">
+					<success>Always</success>
+					<xpath>/Defs/ThoughtDef[
+						defName = "DestroyedMechhive"
+						or defName = "DestroyedMechhiveMainPawn"
+					]/nullifyingTraits[not(li = "QING_JSRH")]</xpath>
+					<value><li MayRequire="Ludeon.RimWorld.Ideology">QING_JSRH</li></value>
+				</li>
 
-			<!--======================================================= Thoughts_Situation_Special ========================================================-->
+				<!-- 物我同心 · 免疫 -->
+				<li Class="PatchOperationAdd">
+					<success>Always</success>
+					<xpath>/Defs/ThoughtDef[
+						defName = "DestroyedMechhive"
+						or defName = "DestroyedMechhiveMainPawn"
+					]/nullifyingTraits[not(li = "QING_WWTX")]</xpath>
+					<value><li>QING_WWTX</li></value>
+				</li>
 
-			<!--++++++++++++++++++++++++++++++++++++++++++++++++ 火山灰 (VolcanicAsh) ++++++++++++++++++++++++++++++++++++++++++++++++-->
-			<li Class="PatchOperationConditional">
-				<xpath>/Defs/ThoughtDef[defName = "VolcanicAsh"]/nullifyingTraits</xpath>
-				<match Class="PatchOperationAdd">
-					<xpath>/Defs/ThoughtDef[defName = "VolcanicAsh"]/nullifyingTraits</xpath>
-					<value>
-						<li>QING_YGT</li>	<!-- 异构体 -->
-					</value>
-				</match>
-				<nomatch Class="PatchOperationAdd">
-					<xpath>/Defs/ThoughtDef[defName = "VolcanicAsh"]</xpath>
-					<value>
-						<nullifyingTraits>
-							<li>QING_YGT</li>	<!-- 异构体 -->
-						</nullifyingTraits>
-					</value>
-				</nomatch>
-			</li>
+				<!-- 无情 · 免疫 -->
+				<li Class="PatchOperationAdd">
+					<success>Always</success>
+					<xpath>/Defs/ThoughtDef[defName = "MadeStatueOfMe"]/nullifyingTraits[not(li = "QING_WQ")]</xpath>
+					<value><li>QING_WQ</li></value>
+				</li>
 
-			<!--++++++++++++++++++++++++++++++++++++++++++++++++ 发光孢子 (BioluminescentSpores) ++++++++++++++++++++++++++++++++++++++++++++++++-->
-			<li Class="PatchOperationConditional">
-				<xpath>/Defs/ThoughtDef[defName = "BioluminescentSpores"]/nullifyingTraits</xpath>
-				<match Class="PatchOperationAdd">
-					<xpath>/Defs/ThoughtDef[defName = "BioluminescentSpores"]/nullifyingTraits</xpath>
-					<value>
-						<li>QING_YGT</li>	<!-- 异构体 -->
-					</value>
-				</match>
-				<nomatch Class="PatchOperationAdd">
-					<xpath>/Defs/ThoughtDef[defName = "BioluminescentSpores"]</xpath>
-					<value>
-						<nullifyingTraits>
-							<li>QING_YGT</li>	<!-- 异构体 -->
-						</nullifyingTraits>
-					</value>
-				</nomatch>
-			</li>
+				<!-- 不通情理 · 免疫 -->
+				<li Class="PatchOperationAdd">
+					<success>Always</success>
+					<xpath>/Defs/ThoughtDef[defName = "MadeStatueOfMe"]/nullifyingTraits[not(li = "QING_BTQL")]</xpath>
+					<value><li>QING_BTQL</li></value>
+				</li>
 
-			<!--++++++++++++++++++++++++++++++++++++++++++++++++ 重力眩晕 (GravNausea) ++++++++++++++++++++++++++++++++++++++++++++++++-->
-			<li Class="PatchOperationConditional">
-				<xpath>/Defs/ThoughtDef[defName = "GravNausea"]/nullifyingTraits</xpath>
-				<match Class="PatchOperationAdd">
-					<xpath>/Defs/ThoughtDef[defName = "GravNausea"]/nullifyingTraits</xpath>
-					<value>
-						<li>QING_YGT</li>	<!-- 异构体 -->
-						<li>QING_YDJJ</li>	<!-- 运动健将 -->
-					</value>
-				</match>
-				<nomatch Class="PatchOperationAdd">
-					<xpath>/Defs/ThoughtDef[defName = "GravNausea"]</xpath>
-					<value>
-						<nullifyingTraits>
-							<li>QING_YGT</li>	<!-- 异构体 -->
-							<li>QING_YDJJ</li>	<!-- 运动健将 -->
-						</nullifyingTraits>
-					</value>
-				</nomatch>
-			</li>
+				<!-- 无神论 · 免疫 -->
+				<li Class="PatchOperationAdd">
+					<success>Always</success>
+					<xpath>/Defs/ThoughtDef[defName = "MadeStatueOfMe"]/nullifyingTraits[not(li = "QING_WSL")]</xpath>
+					<value><li>QING_WSL</li></value>
+				</li>
 
-		</operations>
+				<!-- 运动健将 · 免疫 -->
+				<li Class="PatchOperationAdd">
+					<success>Always</success>
+					<xpath>/Defs/ThoughtDef[defName = "GravNausea"]/nullifyingTraits[not(li = "QING_YDJJ")]</xpath>
+					<value><li>QING_YDJJ</li></value>
+				</li>
+			</operations>
+		</match>
 	</Operation>
 </Patch>

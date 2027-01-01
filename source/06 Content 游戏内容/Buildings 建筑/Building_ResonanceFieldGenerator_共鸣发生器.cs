@@ -178,13 +178,18 @@ namespace QING_Traits
         {
             Apparel_NeuralInterfaceSlot slot = GetSlot();
             if (slot == null) return false;
-            return !slot.IsEmpty;
+            return TraitCopyPolicy.CanCopy(slot.traitDef);
         }
 
         public bool TryInsertSlot(Thing slot)
         {
             if (slot == null) return false;
             if (slot is not Apparel_NeuralInterfaceSlot neuralSlot) return false;
+            if (TraitCopyPolicy.IsUnique(neuralSlot.traitDef))
+            {
+                TraitCopyPolicy.Reject();
+                return false;
+            }
             if (this.HasSlot)
             {
                 Messages.Message("QING_Resonance_SlotAlreadyInserted".Translate(), MessageTypeDefOf.RejectInput);
@@ -277,7 +282,7 @@ namespace QING_Traits
         private void StartBroadcasting()
         {
             Apparel_NeuralInterfaceSlot slot = GetSlot();
-            if (slot == null || slot.IsEmpty) return;
+            if (!TraitCopyPolicy.CanCopy(slot?.traitDef)) return;
 
             CacheTraitDataFromSlot(slot);
             this.isBroadcasting = true;
@@ -286,6 +291,15 @@ namespace QING_Traits
             if (!this.HasPower) return;
 
             ApplyTraitToAllColonists();
+        }
+
+        // 先按存档的发放清单撤回，再让插槽清空。旧版只保存了受影响角色，不能按全图同名特性删除。
+        private void RetireUniqueBroadcast()
+        {
+            if (activeTraitDef == null && GetSlot() is { } slot) CacheTraitDataFromSlot(slot);
+            if (!TraitCopyPolicy.IsUnique(activeTraitDef)) return;
+            StopBroadcasting();
+            ClearActiveTraitData();
         }
 
         private void StopBroadcasting()
@@ -371,7 +385,7 @@ namespace QING_Traits
         {
             if (pawn == null || pawn.Dead || !pawn.Spawned) return;
             if (pawn.story?.traits == null) return;
-            if (this.activeTraitDef == null || TraitAvailability.IsInternal(this.activeTraitDef)) return;
+            if (!TraitCopyPolicy.CanCopy(this.activeTraitDef)) return;
 
             if (pawn.story.traits.HasTrait(this.activeTraitDef))
             {
@@ -457,7 +471,7 @@ namespace QING_Traits
             for (int i = this.affectedPawns.Count - 1; i >= 0; i--)
             {
                 Pawn pawn = this.affectedPawns[i];
-                if (pawn == null || pawn.Dead) continue;
+                if (pawn == null || (pawn.Dead && !TraitCopyPolicy.IsUnique(activeTraitDef))) continue;
 
                 try
                 {
@@ -495,6 +509,9 @@ namespace QING_Traits
                 }
             }
 
+            if (TraitCopyPolicy.IsUnique(activeTraitDef))
+                traitToRemove = pawn.story.traits.allTraits?.Find(t => t?.def == activeTraitDef &&
+                    t.Degree == activeTraitDegree && t.sourceGene == null);
             if (traitToRemove == null) return;
 
             if (pawn.skills != null)
@@ -915,6 +932,8 @@ namespace QING_Traits
                 this.activeForcedPassions ??= [];
                 this.affectedPawns ??= [];
                 this.affectedPawnSet ??= [];
+                if (TraitCopyPolicy.IsUnique(activeTraitDef ?? GetSlot()?.traitDef))
+                    UniqueCopyMigration.Schedule(RetireUniqueBroadcast, broadcast: true);
 
                 for (int i = this.affectedPawns.Count - 1; i >= 0; i--)
                 {

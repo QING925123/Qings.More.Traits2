@@ -75,7 +75,7 @@ namespace QING_Traits.Utilities
         /// Vanilla Skills Expanded 是否加载
         /// 用于技能遗忘速度补丁的兼容性处理
         /// </summary>
-        public static bool IsVSELoaded => IsModLoaded("OskarPotocki.VanillaSkillsExpanded");
+        public static bool IsVSELoaded => IsNormalizedModLoaded("oskarpotocki.vanillaskillsexpanded");
 
         /// <summary>
         /// Character Editor 是否加载
@@ -105,9 +105,13 @@ namespace QING_Traits.Utilities
                 return false;
             }
 
-            // 标准化PackageId（转小写）
-            string normalizedId = NormalizePackageId(packageId);
+            return IsNormalizedModLoaded(NormalizePackageId(packageId));
+        }
 
+        // 固定包名可直接传规范化键，避免技能遗忘每次查询都分配小写字符串。
+        // 仍走同一缓存，清空或重建后不保留旧的加载状态。
+        private static bool IsNormalizedModLoaded(string normalizedId)
+        {
             // 确保缓存已初始化
             EnsureCacheInitialized();
 

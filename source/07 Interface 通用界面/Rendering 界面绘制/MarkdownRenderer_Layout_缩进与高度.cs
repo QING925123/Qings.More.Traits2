@@ -1,4 +1,6 @@
 using System;
+using System.Collections.Generic;
+using System.Runtime.CompilerServices;
 using System.Text.RegularExpressions;
 using UnityEngine;
 using Verse;
@@ -126,83 +128,147 @@ namespace QING_Traits
             return text;
         }
 
-        /// <summary>
-        /// 估算一行渲染后占用的高度。
-        ///
-        /// ⚠️ 这里的每条公式都**必须**与对应 Render* 方法的 curY 增量逐项一致，
-        /// 否则 Widgets.BeginScrollView(viewRect) 的高度算错，表现为「页面底部滚不到」
-        /// 或「滚到底还有一大片空白」。改动渲染侧行距/缩进时，回来把这边的数字一起改。
-        /// </summary>
-        private static float EstimateHeight(MarkdownLine line, float width)
+        // 三个调用方均按页保留解析列表，换内容时替换列表。弱键让旧页面随窗口一起释放。
+        private static readonly ConditionalWeakTable<List<MarkdownLine>, PageLayout> layouts = new();
+
+        private readonly record struct LayoutKey(int Count, float Width, float Scale, GameFont Font,
+            MarkdownPalette Theme, string Language, float LineHeight);
+
+        private sealed class PageLayout
         {
+            internal LayoutKey Key;
+            internal Block[] Blocks = [];
+            internal float Height;
+
+            internal void Ensure(List<MarkdownLine> lines, float width)
+            {
+                LayoutKey key = new(lines.Count, width, Prefs.UIScale, BodyFont, Palette,
+                    LanguageDatabase.activeLanguage?.folderName, Text.LineHeight);
+                if (Key == key) return;
+
+                var blocks = new Block[lines.Count];
+                float y = 0f;
+                for (int i = 0; i < lines.Count;)
+                {
+                    var block = new Block { Top = y };
+                    if (lines[i].Type == MarkdownLineType.Image)
+                    {
+                        block.Run = CountImageRun(lines, i);
+                        y += EstimateImageRunHeight(lines, i, block.Run, width);
+                    }
+                    else
+                    {
+                        y += MeasureBlock(lines[i], width, block);
+                    }
+                    // 并排图片共享起点，目录跳到其中任意一张都落在整组顶部。
+                    block.End = y;
+                    Array.Fill(blocks, block, i, block.Run);
+                    i += block.Run;
+                }
+                Blocks = blocks;
+                Height = y;
+                Key = key;
+            }
+
+            internal int FirstVisible(float top)
+            {
+                int lo = 0, hi = Blocks.Length;
+                while (lo < hi)
+                {
+                    int mid = lo + (hi - lo) / 2;
+                    if (Blocks[mid].End <= top) lo = mid + 1;
+                    else hi = mid;
+                }
+                return lo;
+            }
+        }
+
+        private sealed class Block
+        {
+            internal float Top, End, TextHeight;
+            internal int Run = 1;
+            internal string RichText;
+            internal string[] CodeLines;
+            internal float[] RowOffsets;
+            internal string[] Cells;
+        }
+
+        private static float MeasureBlock(MarkdownLine line, float width, Block block)
+        {
+            float spacing = 0f;
+            float minimum = 0f;
             switch (line.Type)
             {
-                case MarkdownLineType.Header1:
-                    return HeaderHeight(line, width, 12f);
-                case MarkdownLineType.Header2:
-                    return HeaderHeight(line, width, 8f);
-                case MarkdownLineType.Header3:
-                    return HeaderHeight(line, width, 6f);
-                case MarkdownLineType.Header4:
-                    return HeaderHeight(line, width, 5f);
-                case MarkdownLineType.Header5:
-                    return HeaderHeight(line, width, 4f);
-                case MarkdownLineType.Header6:
-                    return HeaderHeight(line, width, 3f);
-                case MarkdownLineType.Blockquote:
-                    // 与 RenderBlockquote 一致：padLeft 15 + barWidth 4 + 尾巴 10 = 29
-                    return Text.CalcHeight(ConvertToUnityRichText(line.Text), width - 29f) + 15f + BookSpacing;
-                case MarkdownLineType.BulletList:
-                    // 与 RenderBulletList 一致：indent(10+level*20) + bulletSize 6 + 10
-                    return Mathf.Max(
-                        Text.CalcHeight(ConvertToUnityRichText(line.Text), width - 26f - line.ListLevel * 20f),
-                        24f);
-                case MarkdownLineType.OrderedList:
-                    // 与 RenderOrderedList 一致：indent(10+level*20) + numberSize 20 + 10
-                    return Mathf.Max(
-                        Text.CalcHeight(ConvertToUnityRichText(line.Text), width - 40f - line.ListLevel * 20f),
-                        24f);
-                case MarkdownLineType.TaskList:
-                    // 与 RenderTaskList 一致：indent(10+level*20) + checkboxSize 16 + 10
-                    return Mathf.Max(
-                        Text.CalcHeight(ConvertToUnityRichText(line.Text), width - 36f - line.ListLevel * 20f),
-                        24f);
-                case MarkdownLineType.CodeBlock:
-                    string[] lines = line.Text.Split(["\r\n", "\r", "\n"], StringSplitOptions.None);
-                    return lines.Length * Text.LineHeight + 35f; // 25f for header + 10f padding
-                case MarkdownLineType.Table:
-                    int tRows = int.Parse(line.Text) + 1;
-                    int tCols = line.TableCells.Count / tRows;
-                    if (tCols == 0) tCols = 1;
-                    float tCellW = width / tCols;
-                    float minRowH = 32f;
-                    float[] tRowHs = new float[tRows];
-                    for (int i = 0; i < line.TableCells.Count; i++)
+                case >= MarkdownLineType.Header1 and <= MarkdownLineType.Header6:
+                    Text.Font = line.Type == MarkdownLineType.Header1 ? GameFont.Medium : GameFont.Small;
+                    spacing = BookSpacing + (line.Type switch
                     {
-                        int row = i / tCols;
-                        int col = i % tCols;
-                        float cw = tCellW;
-                        if (col == tCols - 1)
-                            cw = width - col * tCellW;
-                        float cwContent = cw - 16f;
-                        if (cwContent < 0) cwContent = 0;
-                        float textH = Text.CalcHeight(StripMarkup(line.TableCells[i].Text), cwContent);
-                        tRowHs[row] = Mathf.Max(tRowHs[row], textH + 10f);
-                    }
-                    float tTotal = 0f;
-                    for (int i = 0; i < tRows; i++)
-                        tTotal += Mathf.Max(tRowHs[i], minRowH);
-                    return tTotal + 15f + BookSpacing;
+                        MarkdownLineType.Header1 => 12f,
+                        MarkdownLineType.Header2 => 8f,
+                        MarkdownLineType.Header3 => 6f,
+                        MarkdownLineType.Header4 => 5f,
+                        MarkdownLineType.Header5 => 4f,
+                        _ => 3f
+                    });
+                    break;
+                case MarkdownLineType.Blockquote:
+                    width -= 29f;
+                    spacing = 15f + BookSpacing;
+                    break;
+                case MarkdownLineType.BulletList:
+                case MarkdownLineType.OrderedList:
+                case MarkdownLineType.TaskList:
+                    width -= 10f + line.ListLevel * 20f;
+                    width -= line.Type switch
+                    {
+                        MarkdownLineType.BulletList => 16f,
+                        MarkdownLineType.OrderedList => 30f,
+                        _ => 26f
+                    };
+                    minimum = 24f;
+                    break;
+                case MarkdownLineType.CodeBlock:
+                    block.CodeLines = line.Text.Split(["\r\n", "\r", "\n"], StringSplitOptions.None);
+                    return block.CodeLines.Length * Text.LineHeight + 35f;
+                case MarkdownLineType.Table:
+                    return MeasureTable(line, width, block);
                 case MarkdownLineType.HorizontalRule:
                     return 16f;
-                case MarkdownLineType.Text:
-                    // 与 RenderRichText 的 curY 增量一致（h + 6f）
-                    return Text.CalcHeight(ConvertToUnityRichText(line.Text), width) + 6f;
                 case MarkdownLineType.Empty:
                     return 10f;
                 default:
-                    return 20f;
+                    spacing = 6f;
+                    break;
             }
+            block.RichText = ConvertToUnityRichText(line.Text);
+            block.TextHeight = Text.CalcHeight(block.RichText, width);
+            Text.Font = BodyFont;
+            return Mathf.Max(block.TextHeight, minimum) + spacing;
+        }
+
+        private static float MeasureTable(MarkdownLine line, float width, Block block)
+        {
+            if (line.TableCells == null || line.TableCells.Count == 0) return 0f;
+            int rows = int.Parse(line.Text) + 1;
+            int cols = Math.Max(1, line.TableCells.Count / rows);
+            float cellWidth = width / cols;
+            var offsets = block.RowOffsets = new float[rows + 1];
+            block.Cells = new string[line.TableCells.Count];
+            for (int i = 0; i < line.TableCells.Count; i++)
+            {
+                int row = i / cols, col = i % cols;
+                float w = col == cols - 1 ? width - col * cellWidth : cellWidth;
+                string raw = line.TableCells[i].Text;
+                string label = row == 0 ? $"<b>{StripMarkup(raw)}</b>" : ConvertToUnityRichText(raw);
+                block.Cells[i] = label;
+                Text.Font = row == 0 ? GameFont.Small : BodyFont;
+                float h = Text.CalcHeight(label, Mathf.Max(0f, w - 16f));
+                offsets[row + 1] = Mathf.Max(offsets[row + 1], h + 10f);
+            }
+            Text.Font = BodyFont;
+            for (int i = 1; i <= rows; i++)
+                offsets[i] = offsets[i - 1] + Mathf.Max(32f, offsets[i]);
+            return offsets[rows] + 15f + BookSpacing;
         }
     }
 }

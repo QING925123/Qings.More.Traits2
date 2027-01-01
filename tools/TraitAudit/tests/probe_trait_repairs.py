@@ -30,6 +30,9 @@ def method(text, signature):
 
 
 slot = read("Apparel_NeuralInterfaceSlot_*.cs")
+copier = read("Item_TraitCopier_*.cs")
+generator = read("Building_ResonanceFieldGenerator_*.cs")
+unique = read("TraitUniqueExtension_*.cs").split("namespace QING_Traits;")[1]
 gun = read("Item_MolecularReassemblyGun_*.cs")
 editor = read("Patch_角色编辑器.cs")
 internal_names = list(json.loads((Path(__file__).resolve().parents[1] / "RegistryExemptions.json").read_text(encoding="utf8")))
@@ -63,7 +66,12 @@ class Skills {
         return skills[key];
     }
 }
+public class DefModExtension {}
+class Game {}
+static class Current {public static Game Game = new();}
 class TraitDef {
+    public bool unique;
+    public bool HasModExtension<T>() => unique && typeof(T)==typeof(TraitUniqueExtension);
     public string defName;
     public float commonality = 1;
     public float GetGenderSpecificCommonality(Gender gender) => commonality;
@@ -101,6 +109,7 @@ static class GainPolicy {public static bool ForcedBy(TraitDef def, Trait t) => d
 class Traits(Pawn pawn) {
     public bool reject;
     public List<Trait> allTraits = [];
+    public Trait GetTrait(TraitDef def) => allTraits.Find(t => t.def==def);
     public bool HasTrait(TraitDef def) => allTraits.Any(t => t.def == def);
     public void GainTrait(Trait t) {
         if (reject || HasTrait(t.def)) return;
@@ -123,7 +132,7 @@ static class DefDatabase<T> {
     public static List<T> AllDefsListForReading => db.Values.ToList();
     public static T GetNamedSilentFail(string key) => db.GetValueOrDefault(key);
 }
-class LogUtil {public static void Warning(string s) {} public static void Error(string s) {}}
+class LogUtil {public static void Message(string s) => throw new Exception(s); public static void Warning(string s) {} public static void Error(string s) {}}
 class GameComponent_HediffExtension {public static IDisposable BeginFullCheckBatch() => null;}
 class TraitAbilityUtility {
     public static int adds, removes;
@@ -170,7 +179,7 @@ class Base {
 # 使用有意放宽的池、正权重和关闭的阅历过滤，确保真实方法能独立拦截内部项。
 policy = """
 #nullable enable annotations
-""" + availability + """
+""" + availability + unique + """
 #nullable restore
 enum Gender {None}
 static class HarmonyLib {
@@ -263,15 +272,38 @@ static class Policy {
 }
 """
 
+# 仅提取腰带状态与授予、撤销逻辑。以成员声明划界，避免图标注释改名或引入 UI 依赖。
+slot_fields = section(slot, "public TraitDef traitDef;", "private static readonly Texture2D CopyIcon")
+slot_methods = section(slot, "public void ApplyTraitToWearer(", "public void RemoveTraitFromWearer(")
+slot_methods += method(slot, "public void RemoveTraitFromWearer(")
+
+broadcast_methods = "\n".join(method(generator, "private void " + name + "(") for name in (
+    "RetireUniqueBroadcast", "CacheTraitDataFromSlot", "StopBroadcasting",
+    "ClearActiveTraitData", "RemoveTraitFromAllColonists", "TryRemoveTraitFromPawn"))
 actual = policy + transfer + """
+class Copier : Base {
+""" + section(copier, "public TraitDef traitDef;", "public override string TransformLabel") + method(copier, "public override void PostExposeData") + """
+}
+class Generator {
+""" + section(generator, "private bool isBroadcasting", "public bool HasSlot") + """
+    Apparel_NeuralInterfaceSlot slot;
+    Apparel_NeuralInterfaceSlot GetSlot() => slot;
+    public void Restore(Apparel_NeuralInterfaceSlot saved, Pawn target, Pawn geneHolder) {
+        slot=saved; affectedPawns.Add(target); affectedPawns.Add(geneHolder);
+        isBroadcasting=true;
+        UniqueCopyMigration.Schedule(RetireUniqueBroadcast, true);
+    }
+    public bool Stopped => !isBroadcasting && activeTraitDef==null && affectedPawns.Count==0;
+""" + broadcast_methods + """
+}
+class Apparel_NeuralInterfaceSlot : Slot {}
 class Slot : Base {
     public Pawn Wearer;
     public bool IsEnhancedTechUnlocked = true;
     public bool IsEmpty => traitDef == null;
-""" + section(slot, "public TraitDef traitDef;", "// 图标缓存") + """
+""" + slot_fields + """
     private bool IsCooldownReady => true;
-""" + method(slot, "public override void ExposeData") + section(
-    slot, "public void ApplyTraitToWearer", "/// 尝试移除映射特性") + """
+""" + method(slot, "public override void ExposeData") + slot_methods + """
     public void Legacy() {traitWasAddedByThisSlot = true;}
 }
 class Gun : Base {
@@ -347,6 +379,56 @@ class Tests {
     static Slot Belt(TraitDef d, int amount, Pawn pawn) => new() {
         traitDef = d, Wearer = pawn, storedSkillGains = new() {{skill,amount}}, storedForcedPassions = [skill]
     };
+    // 同一特性在旧档写入时可复制，加载时新增唯一标记。
+    static void CheckUniqueCopy() {
+        var unique = Make("Unique",6);
+        var holder = new Pawn();
+        var old = Belt(unique,6,holder);
+        old.ApplyTraitToWearer();
+        Scribe.mode = LoadSaveMode.Saving; old.ExposeData();
+        unique.unique = true;
+        var loaded = new Slot { Wearer = holder };
+        Load(loaded.ExposeData);
+        Check(!TraitCopyPolicy.CanCopy(unique) && TraitCopyPolicy.CanCopy(Make("Normal", 0)), "copy policy");
+        Check(holder.story.traits.HasTrait(unique), "removed during deserialization");
+        UniqueCopyMigration.Run();
+        Check(loaded.IsEmpty && !holder.story.traits.HasTrait(unique) &&
+              holder.skills.GetSkill(skill).levelInt==0, "revoke recorded grant");
+        var native = new Pawn();
+        native.story.traits.GainTrait(new(unique));
+        var preowned = Belt(unique,6,native);
+        Scribe.mode = LoadSaveMode.Saving; preowned.ExposeData();
+        var preserved = new Slot {Wearer=native, IsEnhancedTechUnlocked=false};
+        Load(preserved.ExposeData);
+        UniqueCopyMigration.Run();
+        Check(preserved.IsEmpty && native.story.traits.HasTrait(unique), "keep original unique trait");
+        Belt(unique,6,holder).ApplyTraitToWearer();
+        Check(!holder.story.traits.HasTrait(unique), "blocked slot reapplied");
+        var copier = new Copier {traitDef=unique,traitDegree=3,storedSkillGains=new() {{skill,6}},storedForcedPassions=[skill]};
+        Scribe.mode=LoadSaveMode.Saving; copier.PostExposeData();
+        var clean = new Copier();
+        Load(clean.PostExposeData);
+        Check(clean.traitDef==null && clean.traitDegree==0 && clean.storedSkillGains.Count==0 &&
+              clean.storedForcedPassions.Count==0, "clear legacy copier");
+        var receiver = new Pawn();
+        receiver.story.traits.GainTrait(new(unique));
+        var geneHolder = new Pawn();
+        geneHolder.story.traits.GainTrait(new(unique) {sourceGene=new Gene()});
+        var generator = new Generator();
+        var saved = new Apparel_NeuralInterfaceSlot {traitDef=unique};
+        Scribe.mode=LoadSaveMode.Saving; saved.ExposeData();
+        Load(saved.ExposeData);
+        generator.Restore(saved,receiver,geneHolder);
+        UniqueCopyMigration.Run();
+        Check(generator.Stopped && saved.IsEmpty && !receiver.story.traits.HasTrait(unique) &&
+              geneHolder.story.traits.HasTrait(unique) && native.story.traits.HasTrait(unique), "old broadcast");
+        var order = new List<int>();
+        UniqueCopyMigration.Schedule(() => order.Add(2));
+        UniqueCopyMigration.Schedule(() => order.Add(1), true);
+        UniqueCopyMigration.Run(); UniqueCopyMigration.Run();
+        Check(order.SequenceEqual(new[]{1,2}), "migration ordering or repeat");
+        Console.WriteLine("Unique: copy veto, legacy copier, slot, broadcast, native and gene ownership, migration order");
+    }
     static void Main() {
         var d = Make("A",6);
         var b = Make("B",2);
@@ -395,6 +477,7 @@ class Tests {
         Check(sk.levelInt==11 && sk.passion==Passion.Minor,"veto");
         p.story.traits.reject = false;
         Console.WriteLine("05 slot: 60 combinations x 20 cycles, learned level, simulated load, ownership, veto");
+        CheckUniqueCopy();
         var gun = new Gun();
         gun.StoreTraits([new(d)]);
         var receiver = new Pawn();
@@ -563,7 +646,7 @@ class MPSafeRandom {
 }
 class TargetInfo { public TargetInfo(object pos,object map) {} }
 class Sound { public void PlayOneShot(TargetInfo t) {} }
-class Settings {public float damageAbsorbFactor = 1; public Sound absorbSound, breakSound;}
+class Settings {public bool useCrystalShader; public float damageAbsorbFactor = 1; public Sound absorbSound, breakSound;}
 class GenTicks {public static int TicksGame = 1;}
 class EmergencyExpansionUtility {public static void OnModShieldBroken(Hediff_Shield shield) {}}
 class Hediff_Shield(float energy) {
@@ -573,6 +656,8 @@ class Hediff_Shield(float energy) {
     public float Energy => currentEnergy;
     float currentEnergy = energy;
     int lastDamageTick, shieldBrokenTick;
+    public int VisualHitTick = -1;
+    public float VisualHitAngle;
     Pawn pawn = new();
     public int breaks, hits;
     void ShowAbsorbEffect() {}
@@ -582,6 +667,7 @@ class Hediff_Shield(float energy) {
 """ + method(shield, "public bool TryAbsorbDamage(") + """
 }
 struct DamageInfo {
+    public float Angle;
     public float Amount;
     public void SetAmount(float value) => Amount = value;
 }
@@ -592,7 +678,7 @@ class Batch2 {
     public static (float, bool) Hit(float amount, params Hediff_Shield[] shields) {
         var pawn = new Pawn();
         pawn.health.hediffs.AddRange(shields);
-        DamageInfo info = new() { Amount = amount };
+        DamageInfo info = new() { Amount = amount, Angle = 90 };
         PreApplyDamagePrefix(pawn, ref info, out bool full);
         bool absorbed = false;
         PreApplyDamagePostfix(full, ref info, ref absorbed);
@@ -644,6 +730,13 @@ extra_tests = """
         var crystal = new Hediff_Shield(15) {Props = new(){damageAbsorbFactor = 2}};
         var potion = new Hediff_Shield(5) {Props = new(){damageAbsorbFactor = 4}};
         Check(Batch2.Hit(100,potion,crystal)==(50f,false) && potion.breaks==1 && crystal.breaks==1,"factors and break");
+        Check(crystal.VisualHitTick==-1 && potion.VisualHitTick==-1,"plain shield skips visual");
+        var visual = new Hediff_Shield(10) {Props = new(){useCrystalShader=true}};
+        Check(Batch2.Hit(4,visual)==(0f,true) && visual.VisualHitTick==GenTicks.TicksGame && visual.VisualHitAngle==90 && visual.hits==1,"full visual");
+        visual.VisualHitTick=-1;
+        Check(Batch2.Hit(9,visual)==(3f,false) && visual.VisualHitTick==GenTicks.TicksGame && visual.hits==2,"partial visual");
+        visual.VisualHitTick=-1;
+        Check(Batch2.Hit(1,visual)==(1f,false) && visual.VisualHitTick==-1,"inactive visual");
         var intact = new Hediff_Shield(10);
         Check(Batch2.Hit(100,intact,new(120))==(0f,true) && intact.hits==0,"stop after full");
         foreach(float factor in new[]{0f,-1f,float.NaN,float.PositiveInfinity}) {

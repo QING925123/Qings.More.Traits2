@@ -1,0 +1,7 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <QING_Unique_Tip>「唯一」</QING_Unique_Tip>
+  <QING_Unique_Detail>特性复制剂和神经接口插槽无法复制该特性，共鸣场发生器也无法广播它。提取和植入仍按原有规则处理。多人可以同时拥有该特性。</QING_Unique_Detail>
+  <QING_Mech_GuideUnique>「唯一」</QING_Mech_GuideUnique>
+  <QING_Unique_NoCopy>「唯一」特性无法复制或广播。</QING_Unique_NoCopy>
+</LanguageData>

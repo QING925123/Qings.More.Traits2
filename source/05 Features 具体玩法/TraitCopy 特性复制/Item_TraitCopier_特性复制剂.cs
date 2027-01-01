@@ -24,7 +24,7 @@ namespace QING_Traits
         // 存储强制热情数据，用于注入时恢复
         public List<SkillDef> storedForcedPassions;
 
-        // 运行时临时数据
+        // 仅在单件结算期间由作业绑定，选择随 Job 存档。
         public Trait selectedTraitToCopy;
         public bool isCopying;
 
@@ -131,7 +131,6 @@ namespace QING_Traits
             base.PostExposeData();
             Scribe_Defs.Look(ref this.traitDef, "traitDef");
             Scribe_Values.Look(ref this.traitDegree, "traitDegree", 0);
-            Scribe_Values.Look(ref this.isCopying, "isCopying", false);
 
             // 序列化技能加成数据
             if (Scribe.mode == LoadSaveMode.Saving)
@@ -151,6 +150,15 @@ namespace QING_Traits
             {
                 this.storedSkillGains ??= [];
                 this.storedForcedPassions ??= [];
+                if (TraitCopyPolicy.IsUnique(traitDef))
+                {
+                    traitDef = null;
+                    traitDegree = 0;
+                    storedSkillGains.Clear();
+                    storedForcedPassions.Clear();
+                    selectedTraitToCopy = null;
+                    isCopying = false;
+                }
             }
         }
 
@@ -173,12 +181,14 @@ namespace QING_Traits
             {
                 // 筛选可复制的特性
                 var validTraits = targetPawn.story.traits.allTraits
-                    .Where(t => !TraitAvailability.IsInternal(t.def) && !IsGeneTrait(targetPawn, t)) // 排除基因特性
+                    .Where(t => TraitCopyPolicy.CanCopy(t.def) && !IsGeneTrait(targetPawn, t)) // 排除基因特性
                     .ToList();
 
                 if (validTraits.Count == 0)
                 {
-                    Messages.Message("QING_TraitItem_NoValidTraits".Translate(), MessageTypeDefOf.RejectInput);
+                    if (targetPawn.story.traits.allTraits.Any(t => TraitCopyPolicy.IsUnique(t.def)))
+                        TraitCopyPolicy.Reject();
+                    else Messages.Message("QING_TraitItem_NoValidTraits".Translate(), MessageTypeDefOf.RejectInput);
                     return;
                 }
 
@@ -193,17 +203,19 @@ namespace QING_Traits
 
             void StartCopyJob(Trait trait, Pawn target)
             {
-                this.selectedTraitToCopy = trait;
-                this.isCopying = true;
+                if (!TraitCopyPolicy.CanCopy(trait?.def))
+                {
+                    TraitCopyPolicy.Reject();
+                    return;
+                }
 
                 Job job = JobMaker.MakeJob(DefDatabase<JobDef>.GetNamed("QING_TraitExtract"), this.parent, target);
-                job.count = 1;
+                JobDriver_TraitInteract.SetSelection(job, trait);
                 pawn.jobs.TryTakeOrderedJob(job);
             }
 
             void StartInjectJob(Pawn target)
             {
-                this.isCopying = false;
                 Job job = JobMaker.MakeJob(DefDatabase<JobDef>.GetNamed("QING_TraitInject"), this.parent, target);
                 job.count = 1;
                 pawn.jobs.TryTakeOrderedJob(job);
@@ -271,7 +283,9 @@ namespace QING_Traits
             return false;
         }
 
-        public override bool AllowStackWith(Thing other) => false;
+        // 两边都必须为空，避免合并时丢失已记录的数据。
+        public override bool AllowStackWith(Thing other) =>
+            traitDef == null && other.TryGetComp<CompTraitCopier>() is { traitDef: null } && base.AllowStackWith(other);
     }
 
     public class CompProperties_TargetEffectTraitCopy : CompProperties
@@ -289,6 +303,19 @@ namespace QING_Traits
         {
             if (target is not Pawn targetPawn) return;
 
+            // 读档可能丢失未完成作业的选择。先复核，再产生外交或消耗效果。
+            var comp = this.CompTraitCopier;
+            if (comp == null) return;
+            var pending = comp.isCopying ? comp.selectedTraitToCopy?.def : comp.traitDef;
+            if (!TraitCopyPolicy.CanCopy(pending))
+            {
+                comp.isCopying = false;
+                comp.selectedTraitToCopy = null;
+                if (TraitCopyPolicy.IsUnique(pending)) TraitCopyPolicy.Reject();
+                else Messages.Message("QING_TraitItem_NoValidTraits".Translate(), MessageTypeDefOf.RejectInput);
+                return;
+            }
+
             // 外交惩罚：仅限非玩家、非敌对、非囚犯的目标
             if (targetPawn.Faction != null && targetPawn.Faction != Faction.OfPlayer && !targetPawn.Faction.HostileTo(Faction.OfPlayer))
             {
@@ -297,8 +324,6 @@ namespace QING_Traits
                     targetPawn.Faction.TryAffectGoodwillWith(Faction.OfPlayer, -60, true, true, HistoryEventDefOf.UsedHarmfulItem, targetPawn);
                 }
             }
-
-            var comp = this.CompTraitCopier;
 
             if (comp.isCopying && comp.selectedTraitToCopy != null)
             {
@@ -349,12 +374,6 @@ namespace QING_Traits
             }
             else if (comp.traitDef != null)
             {
-                if (TraitAvailability.IsInternal(comp.traitDef))
-                {
-                    Messages.Message("QING_TraitItem_NoValidTraits".Translate(), MessageTypeDefOf.RejectInput);
-                    return;
-                }
-
                 // 再次检查特性冲突
                 if (targetPawn.story.traits.HasTrait(comp.traitDef))
                 {
@@ -425,7 +444,7 @@ namespace QING_Traits
                 string label = newTrait.LabelCap;
                 Messages.Message("QING_Message_InjectSuccess".Translate(user.LabelShort, targetPawn.LabelShort, label), MessageTypeDefOf.PositiveEvent);
 
-                this.parent.Destroy();
+                JobDriver_TraitInteract.ConsumeOne(parent);
             }
 
             if (this.Props.moteDef != null)

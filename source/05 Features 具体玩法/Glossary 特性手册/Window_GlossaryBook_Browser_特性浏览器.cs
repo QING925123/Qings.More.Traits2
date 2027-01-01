@@ -13,6 +13,20 @@ namespace QING_Traits
     {
         // ------------------- 特性浏览器 -------------------
 
+        private static Color NameInk(RarityType rank)
+        {
+            if (QingBookTheme.Night) return QingBookTheme.TextBody;
+            return rank switch
+            {
+                RarityType.B => new(.27f,.29f,.31f),
+                RarityType.R => new(.08f,.30f,.50f),
+                RarityType.SR => new(.39f,.15f,.53f),
+                RarityType.SSR => new(.49f,.24f,0),
+                RarityType.UR => new(.56f,.12f,.15f),
+                _ => QingBookTheme.TextBody
+            };
+        }
+
         private struct TraitBrowserEntry
         {
             public TraitDef def;
@@ -72,7 +86,7 @@ namespace QING_Traits
             // 于是表头和内容永远对不齐。现在两者共用 listWidth 与同一个列起点。
             const float rowHeight = 34f;
             const float rarityWidth = 52f;
-            const float sourceWidth = 130f;
+            float sourceWidth = Math.Min(130, innerRect.width * .30f);
 
             float listWidth = innerRect.width;
             float nameWidth = listWidth - rarityWidth - sourceWidth - QingTheme.ScrollbarW;
@@ -123,7 +137,9 @@ namespace QING_Traits
                 Rect rowRect = new(0f, curY, scrollRect.width, rowHeight);
 
                 // 斑马纹：极淡暖白，只用来提示行边界，不抢稀有色块的注意力
-                if (i % 2 == 0)
+                if (selected?.Data == entry.degreeData && selected.Def == entry.def)
+                    Widgets.DrawBoxSolid(rowRect, QingBookTheme.RowActiveBg);
+                else if (i % 2 == 0)
                 {
                     Widgets.DrawBoxSolid(rowRect, QingBookTheme.RowStripe);
                 }
@@ -141,10 +157,10 @@ namespace QING_Traits
                 Rect pillRect = new(rx, curY + (rowHeight - 18f) * 0.5f, rarityWidth - 8f, 18f);
                 Widgets.DrawBoxSolidWithOutline(
                     pillRect,
-                    new Color(rarityColor.r, rarityColor.g, rarityColor.b, 0.16f),
+                    new Color(.14f,.15f,.17f),
                     new Color(rarityColor.r, rarityColor.g, rarityColor.b, 0.65f),
                     1);
-                GUI.color = rarityColor;
+                GUI.color = Color.white;
                 Text.Font = GameFont.Tiny;
                 Text.Anchor = TextAnchor.MiddleCenter;
                 Widgets.Label(pillRect, rarityTag);
@@ -155,19 +171,19 @@ namespace QING_Traits
                 string displayName = entry.displayName;
                 Rect nameRect = new(rx, curY, nameWidth, rowHeight);
                 Text.Anchor = TextAnchor.MiddleLeft;
-                GUI.color = QingBookTheme.TextBody;
+                GUI.color = NameInk(entry.rarity);
                 Widgets.Label(nameRect, displayName.Truncate(nameRect.width));
                 GUI.color = Color.white;
                 // 惰性取词器：Func 在 RefreshBrowserFilter 构建行数据时创建一次并随条目缓存，
                 // 不再每帧、每行 new 一个闭包；uniqueId 用「特性 shortHash + 等级」组合，
                 // 保证悬停位置稳定、不同行不互相串扰。
-                TooltipHandler.TipRegion(nameRect, entry.tooltip, entry.tooltipId);
+                TraitMechanismHover.Selection(nameRect, entry.def, entry.degreeData, new TipSignal(entry.tooltip, entry.tooltipId));
                 if (Widgets.ButtonInvisible(rowRect)) OpenTrait(entry.def, entry.degreeData);
                 rx += nameWidth;
 
                 Rect sourceRect = new(rx, curY, sourceWidth, rowHeight);
                 GUI.color = QingBookTheme.TextMuted;
-                Text.Font = GameFont.Tiny;
+                Text.Font = GameFont.Small;
                 Widgets.Label(sourceRect, entry.modName.Truncate(sourceRect.width));
                 Text.Font = bodyFont;
                 GUI.color = Color.white;
@@ -209,7 +225,7 @@ namespace QING_Traits
             Widgets.DrawBoxSolidWithOutline(
                 rect,
                 active
-                    ? new Color(accent.r, accent.g, accent.b, 0.30f)
+                    ? QingBookTheme.RowActiveBg
                     : (hover ? QingBookTheme.PaperBgAlt : QingBookTheme.PaperBgDeep),
                 active ? accent : QingBookTheme.SeparatorIn,
                 1);
@@ -303,7 +319,8 @@ namespace QING_Traits
             Rect searchRect = new(x, btnY, searchW, btnH);
 
             string prevSearch = browserSearchText;
-            browserSearchText = Widgets.TextField(searchRect, browserSearchText);
+            GUI.SetNextControlName("QingManualFilter");
+            browserSearchText = PaperField(searchRect, browserSearchText);
             if (browserSearchText != prevSearch)
             {
                 browserNeedsRefresh = true;

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<HediffDef MayRequire="Ludeon.RimWorld.Royalty" Abstract="False">
+		<defName>QING_SoulResonance</defName>
+		<label>铸魂共鸣</label>
+		<description>一缕灵魂寄宿于手中的兵器，赋予了它短暂的生命与独特的性情。</description>
+		<hediffClass>QING_Traits.Hediff_SoulResonance</hediffClass>
+		<isBad>false</isBad>
+		<duplicationAllowed>false</duplicationAllowed>
+		<stages><li><minSeverity>0</minSeverity></li></stages>
+	</HediffDef>
+</Defs>

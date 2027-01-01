@@ -277,6 +277,7 @@ internal static class TraitSilence
             yield return AccessTools.PropertyGetter(typeof(Hediff), nameof(Hediff.CurStage));
             yield return AccessTools.DeclaredPropertyGetter(typeof(Hediff_QING_SeverityContinuous), nameof(Hediff.CurStage));
             yield return AccessTools.DeclaredPropertyGetter(typeof(Hediff_QING_Level), nameof(Hediff.CurStage));
+            yield return AccessTools.DeclaredPropertyGetter(typeof(Hediff_Exploration), nameof(Hediff.CurStage));
         }
 
         private static void Postfix(Hediff __instance, ref HediffStage __result)
@@ -300,20 +301,29 @@ internal static class TraitSilence
                 nameof(Hediff.Notify_EntropyGained), nameof(Hediff.Notify_ImplantUsed)
             })
             {
-                yield return AccessTools.DeclaredMethod(typeof(HediffWithComps), name);
+                // 仅基类 PostTick 需要推进到期计时。子类自行声明的 PostTick 仍走通用拦截。
+                if (name != nameof(Hediff.PostTick))
+                    yield return AccessTools.DeclaredMethod(typeof(HediffWithComps), name);
                 foreach (Type type in typeof(TraitSilence).Assembly.GetTypes())
                     if (type.IsSubclassOf(typeof(Hediff)) && AccessTools.DeclaredMethod(type, name) is { } method)
                         yield return method;
             }
         }
 
-        private static bool Prefix(Hediff __instance, MethodBase __originalMethod)
+        private static bool Prefix(Hediff __instance) => !Suppresses(__instance);
+    }
+
+    // 在装配期区分目标，避免 Harmony 在每次健康状态更新前动态取原方法句柄。
+    [HarmonyPatch(typeof(HediffWithComps), nameof(Hediff.PostTick))]
+    [QingPatchOwner("Trait")]
+    internal static class HediffWithCompsPostTickPatch
+    {
+        [HarmonyPrefix]
+        private static bool Prefix(Hediff __instance)
         {
             if (!Suppresses(__instance)) return true;
             // 持续状态仍可自然到期，静默不会延长临时增益或减益。
-            if (__originalMethod.DeclaringType == typeof(HediffWithComps) &&
-                __originalMethod.Name == nameof(Hediff.PostTick) &&
-                __instance.TryGetComp<HediffComp_Disappears>() is { } expiration)
+            if (__instance.TryGetComp<HediffComp_Disappears>() is { } expiration)
             {
                 float adjustment = 0f;
                 expiration.CompPostTick(ref adjustment);

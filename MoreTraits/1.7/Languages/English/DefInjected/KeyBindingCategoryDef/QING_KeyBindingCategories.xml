@@ -1,0 +1,9 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!-- 1.7 中文来源 MoreTraits/1.7/Defs/KeyBindings/QING_KeyBindingCategories.xml -->
+
+	<!-- EN: 青的更多特性 -->
+	<QING_MoreTraits.label>Qing's More Traits</QING_MoreTraits.label>
+	<!-- EN: 青的更多特性模组的相关快捷键。 -->
+	<QING_MoreTraits.description>Key bindings for Qing's More Traits.</QING_MoreTraits.description>
+</LanguageData>

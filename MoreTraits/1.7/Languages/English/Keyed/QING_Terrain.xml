@@ -1,0 +1,7 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<!-- Terrain related translations (shared by terrain condition checkers etc.) -->
+<LanguageData>
+	<!-- Water depth detection mode labels (PawnTerrainChecker) -->
+	<QING_Terrain_ShallowWater>Shallow Water Detection</QING_Terrain_ShallowWater>
+	<QING_Terrain_DeepWater>Deep Water Detection</QING_Terrain_DeepWater>
+</LanguageData>

@@ -1,9 +1,13 @@
 ---
 name: trait-development
-description: 新增或修改 TraitDef、特性机制、稀有度、标签、心情和组合平衡。核对现有获取路径、登记和玩家说明。
+description: 新增或修改 TraitDef、特性机制、稀有度、标签、心情和组合平衡。核对现有获取路径、登记、双栏悬停、自动生成和机制补充。
 ---
 
 # 特性开发
+
+按[新增与修改流程](references/trait-def.md)从玩法配置开始。先列出原提示与机制面板各自已有的内容，再决定需要补哪些中文、翻译哪些字段。无需补充就省略面板扩展。
+
+策划新特性时判断是否需要动作、持续表现或批量筛选。复杂机制套用 [选型表](../waylith-development/references/technology-selection.md) 与 [策划模板](../waylith-development/templates/plan.md)，先写清关闭表现后必须保持的结果。
 
 从 defName 和具体等级定位定义、父模板、获取入口、消费代码与翻译。先确认希望改变的玩家体验和需要保留的行为。
 

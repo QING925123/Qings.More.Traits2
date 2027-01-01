@@ -1,4 +1,9 @@
-﻿<LanguageData>
-  <QING_ResonanceOverclockModule.label>overclock module</QING_ResonanceOverclockModule.label>
-  <QING_ResonanceOverclockModule.description>An auxiliary module installed adjacent to a resonance field generator. When a neural interface slot is ejected, each powered module reduces that cooldown by one day. Each generator can link to up to four modules, for a minimum cooldown of one day.</QING_ResonanceOverclockModule.description>
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!-- 1.7 中文来源 MoreTraits/1.7/Defs/Buildings/Qing_ResonanceOverclockModule_超频模块.xml -->
+
+	<!-- EN: 超频模块 -->
+	<QING_ResonanceOverclockModule.label>overclock module</QING_ResonanceOverclockModule.label>
+	<!-- EN: 安装在共鸣场发生器旁的辅助模块。弹出神经接口插槽时，每个通电模块将本次冷却缩短1天。每台发生器最多连接4个模块，冷却最短为1天。 -->
+	<QING_ResonanceOverclockModule.description>Place beside a resonance field generator. When the slot is ejected, each powered module cuts the cooldown by 1 day. Each generator supports up to 4 modules, for a minimum cooldown of 1 day.</QING_ResonanceOverclockModule.description>
 </LanguageData>

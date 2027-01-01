@@ -2,6 +2,8 @@
 
 先读 [审计进度](Reports/审计进度报告.md)，按 [问题追踪](问题追踪.md) 进入案例。查单个特性用 [审计总表](审计总表.md)。全量规则结果见 [静态扫描](Reports/静态扫描报告.md)，证据边界见 [审计标准](审计标准.md)。
 
+[2.7.3 机制复审](Reports/2.7.3-机制复审.md) 保留 30 案的原结论、旧基线与本次复核依据。
+
 ## 一键回归
 
 从项目根运行。常用命令见 [AGENTS.md §8](../AGENTS.md)。需要 Python 3.10+，其余环境见 AGENTS.md §2。检查只更新构建产物、临时文件和本地运行报告，不会写入审计快照、历史结论或正式模组。
@@ -10,6 +12,7 @@
 powershell -NoProfile -File .\tools\Run-Regression.ps1
 powershell -NoProfile -File .\tools\Run-Regression.ps1 -Mode Quick
 powershell -NoProfile -File .\tools\Run-Regression.ps1 -Mode Targeted -Probe Repairs,Performance
+powershell -NoProfile -File .\tools\Run-Regression.ps1 -Mode Targeted -Probe TraitSave
 powershell -NoProfile -File .\tools\Run-Regression.ps1 -Mode Quick -Strict
 ~~~
 
@@ -19,7 +22,15 @@ powershell -NoProfile -File .\tools\Run-Regression.ps1 -Mode Quick -Strict
 |Full（默认）|全量|比较|全部|
 |Targeted|增量|跳过|仅所选项|
 
-各模式均检查环境、编译登记、特性登记、静态规则、索引快照和复审状态，并执行全部单元测试。探针名为 Bond、Hediff、Messages、Repairs、Performance、Settings、Slots、Armor、AttackRandom、Fatal、Ideology。Armor 检查负重和近战穿透，AttackRandom 检查共同与独立判定，Fatal 检查致命规避。三者用游戏对象替身执行生产方法，不能代替游戏内补丁时序与读档验证。多项用英文逗号分隔。Ideology 需要本机游戏 Data 下的 Core 和全部官方 DLC 定义，可用 -GameDataPath 指定目录。所有模式均不启动游戏。
+存档专项可选 `HistorySave`（探索与羁绊履历）、`AbilityBinding`（施法器绑定）和 `TraitSave`（五项特性），均使用游戏目录的程序集。完整回归自动执行这些检查。
+
+心情面板专项选择 SocialPanel。独立进程使用游戏程序集和当前模组 DLL 验证社交双方、组合、同伴与关系阈值的关联，另测限定程度免疫、空首档和三栏宽度边界。实际翻译、最终补丁及交互通过隔离游戏复查。
+
+`TraitSave` 使用临时 XML、原版 Scribe 和编译后的模组组件，检查冒险者的读档顺序与手记、触类旁通的经验与加点、影武者的残影与力场、两名嗜读者的独立记录。万象归墟分别从真身和变身状态载入新旧格式，检查容器归属、身体编号、强化、冷却与换槽。正常样本均连续保存和重载两轮。角色与尸体使用精简测试对象，地图扫描被隔离，实际变身、复活、死亡回归和界面仍需游戏验证。
+
+星录异常样本将变身中的 `active` 置空。检查化身仍在时按编号重绑、编号冲突时保留仓库、无家园等待期间重载，以及旧档无备用编号时真身交接失败回仓、重试成功和重复调用。恢复后再存读两轮，核对真身仅保存一次、其他四个身体及强化不变、沉寂期不重置。任一断言不符均会失败。接收方使用独立容器，实际家园落点仍需进游戏验证。
+
+各模式均检查环境、编译登记、特性登记、静态规则、索引快照和复审状态，并执行全部单元测试。探针名为 Bond、Hediff、Messages、Repairs、Performance、AbilityFx、Settings、Slots、Armor、AttackRandom、Fatal、Ideology。Armor 检查负重和近战穿透，AttackRandom 检查共同与独立判定，Fatal 检查致命规避。三者用游戏对象替身执行生产方法，不能代替游戏内补丁时序与读档验证。多项用英文逗号分隔。Ideology 需要本机游戏 Data 下的 Core 和全部官方 DLC 定义，可用 -GameDataPath 指定目录。所有模式均不启动游戏。
 
 ### 如何看结果
 

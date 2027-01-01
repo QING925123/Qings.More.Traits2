@@ -2,6 +2,7 @@
 using System;
 using System.Runtime.InteropServices;
 using UnityEngine;
+using Verse;
 
 namespace QING_Traits;
 
@@ -25,16 +26,61 @@ internal sealed partial class AbilityFxGeometry
         internal readonly Color32 Tint = color;
     }
 
-    // 四个顶点一段。单次动作要么完整画出，要么留给下一帧，避免画出半个法阵。
-    internal const int MaxQuads = 2048;
-    internal readonly Vertex[] Vertices = new Vertex[MaxQuads * 4];
+    // 每个网格独立使用 16 位局部索引。常态只分配一批，密集战斗按需增长并复用。
+    internal const int BatchVertices = 2048 * 4;
+    internal const int MaxBatches = 8;
+    private const int VertexLimit = BatchVertices * MaxBatches;
+    internal Vertex[] Vertices = new Vertex[BatchVertices];
+
+    private bool Fits(int quads)
+    {
+        if ((uint)quads > (uint)(VertexLimit - Count) / 4)
+        {
+            Rejected++;
+            return false;
+        }
+        int required = Count + quads * 4;
+        if (required > Vertices.Length)
+            Array.Resize(ref Vertices, Math.Min(VertexLimit, Math.Max(Vertices.Length * 2, required)));
+        return true;
+    }
+
     internal int Count { get; private set; }
-    internal void Reset() => Count = 0;
+    internal int Rejected { get; private set; }
+    private CameraZoomRange zoom;
+    internal AbilityFxQuality Quality { get; private set; }
+    private int templateQuads;
+
+    // 整个绘制轮次固定一个档位。只改变几何密度，不改变半径、角度、时间轴或目标选择。
+    internal void Reset(CameraZoomRange range)
+    {
+        Count = Rejected = templateQuads = 0;
+        Quality = AbilityFxQuality.Current;
+        zoom = range;
+    }
+
+    private int Detail(int near, int middle, int far, int furthest) => zoom switch
+    {
+        CameraZoomRange.Middle => middle,
+        CameraZoomRange.Far => far,
+        CameraZoomRange.Furthest => furthest,
+        _ => near
+    };
+
+    // 闭环至少保留十二段，小弧保留端点。原本更短的刻度不增段。
+    private int Segments(int steps, float degrees)
+    {
+        if (steps <= 2) return steps;
+        int minimum = Math.Min(steps, Math.Max(2, (int)MathF.Ceiling(MathF.Abs(degrees) / 30f)));
+        return Math.Max(minimum, Detail(steps, (steps * 3 + 3) / 4, (steps * 3 + 7) / 8, (steps * 3 + 15) / 16));
+    }
 
     private static Vector2 Polar(float angle) => new(MathF.Cos(angle), MathF.Sin(angle));
 
     private void Quad(Vector2 a, Vector2 b, Vector2 c, Vector2 d, Color32 start, Color32 end)
     {
+        // 部分复合动作的预算是估算值，最后一道边界检查避免整张地图停绘。
+        if (Count == Vertices.Length && !Fits(1)) return;
         Vertices[Count++] = new(new Vector3(a.x, 0f, a.y), start);
         Vertices[Count++] = new(new Vector3(b.x, 0f, b.y), start);
         Vertices[Count++] = new(new Vector3(c.x, 0f, c.y), end);
@@ -52,6 +98,11 @@ internal sealed partial class AbilityFxGeometry
 
     internal void Append(QingCastCue cue, Vector2 source, Vector2 target, float progress, float alpha, float seconds)
     {
+        if (cue.visual >= QingFxVisual.Flash)
+        {
+            AppendTemplate(cue, target, progress, alpha, seconds);
+            return;
+        }
         float radius = Math.Clamp(cue.radius, 0.01f, 100f);
         float width = Math.Clamp(cue.width, 0.002f, 4f);
         float angle = (cue.angle + cue.spin * seconds) * (MathF.PI / 180f);
@@ -96,10 +147,12 @@ internal sealed partial class AbilityFxGeometry
         {
             QingFxVisual.Beam => 1,
             QingFxVisual.Ticks => Math.Clamp(cue.divisions, 1, 96),
-            QingFxVisual.Trail => 20,
+            QingFxVisual.Trail => Detail(20, 16, 10, 5),
             _ => Math.Clamp((int)(radius * 24f), 24, 128)
         };
-        if (Count + steps * 4 > Vertices.Length) return;
+        if (cue.visual is QingFxVisual.Ring or QingFxVisual.Arc)
+            steps = Segments(steps, cue.visual == QingFxVisual.Ring ? 360f : cue.arc);
+        if (!Fits(steps)) return;
 
         switch (cue.visual)
         {

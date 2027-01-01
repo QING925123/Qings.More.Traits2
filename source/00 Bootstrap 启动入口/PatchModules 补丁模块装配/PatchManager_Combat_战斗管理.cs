@@ -23,9 +23,6 @@ public class PatchManager_Combat_战斗管理 : IPatchModule
 
     public void Patch(Harmony harmony)
     {
-        // 注册近战击晕补丁
-        RegisterMeleeStunPatch(harmony);
-
         // 注册远程暴击和子弹闪避补丁
         RegisterRangedCombatPatch(harmony);
 
@@ -41,21 +38,6 @@ public class PatchManager_Combat_战斗管理 : IPatchModule
 
     public void Unpatch(Harmony harmony)
     {
-        // 移除近战击晕补丁
-        harmony.Unpatch(
-            AccessTools.Method(typeof(Verb), "TryStartCastOn",
-            [
-                typeof(LocalTargetInfo),
-                typeof(LocalTargetInfo),
-                typeof(bool),
-                typeof(bool),
-                typeof(bool),
-                typeof(bool)
-            ]),
-            HarmonyPatchType.Postfix,
-            harmony.Id
-        );
-
         // 移除远程暴击和子弹闪避补丁
         harmony.Unpatch(
             AccessTools.Method(typeof(Thing), nameof(Thing.TakeDamage)),
@@ -66,10 +48,18 @@ public class PatchManager_Combat_战斗管理 : IPatchModule
         // 移除近战攻击效果补丁
         harmony.Unpatch(
             AccessTools.Method(typeof(Verb_MeleeAttackDamage), "ApplyMeleeDamageToTarget"),
+            AccessTools.Method(typeof(MeleeAttackDamage_Patch), nameof(MeleeAttackDamage_Patch.Prefix))
+        );
+        harmony.Unpatch(
+            AccessTools.Method(typeof(Verb_MeleeAttackDamage), "ApplyMeleeDamageToTarget"),
             HarmonyPatchType.Postfix,
             harmony.Id
         );
 
+        harmony.Unpatch(
+            AccessTools.Method(typeof(Verb_MeleeAttackDamage), "ApplyMeleeDamageToTarget"),
+            AccessTools.Method(typeof(MeleeAttackDamage_Patch), nameof(MeleeAttackDamage_Patch.Finalizer))
+        );
         // 移除远程攻击效果补丁
         harmony.Unpatch(
             AccessTools.Method(typeof(Thing), nameof(Thing.TakeDamage)),
@@ -98,25 +88,6 @@ public class PatchManager_Combat_战斗管理 : IPatchModule
     }
 
     /// <summary>
-    /// 注册近战击晕补丁
-    /// </summary>
-    private static void RegisterMeleeStunPatch(Harmony harmony)
-    {
-        harmony.Patch(
-            AccessTools.Method(typeof(Verb), "TryStartCastOn",
-[
-               typeof(LocalTargetInfo),
-               typeof(LocalTargetInfo),
-               typeof(bool),
-               typeof(bool),
-               typeof(bool),
-               typeof(bool)
-          ]),
-            postfix: new HarmonyMethod(typeof(TryStartCastOn_Patch), nameof(TryStartCastOn_Patch.Postfix))
-        );
-    }
-
-    /// <summary>
     /// 注册远程暴击和子弹闪避补丁
     /// </summary>
     private static void RegisterRangedCombatPatch(Harmony harmony)
@@ -135,94 +106,10 @@ public class PatchManager_Combat_战斗管理 : IPatchModule
         {
             harmony.Patch(
                 AccessTools.Method(typeof(Verb_MeleeAttackDamage), "ApplyMeleeDamageToTarget"),
-                postfix: new HarmonyMethod(typeof(MeleeAttackDamage_Patch), nameof(MeleeAttackDamage_Patch.Postfix))
+                prefix: new HarmonyMethod(typeof(MeleeAttackDamage_Patch), nameof(MeleeAttackDamage_Patch.Prefix)),
+                postfix: new HarmonyMethod(typeof(MeleeAttackDamage_Patch), nameof(MeleeAttackDamage_Patch.Postfix)),
+                finalizer: new HarmonyMethod(typeof(MeleeAttackDamage_Patch), nameof(MeleeAttackDamage_Patch.Finalizer))
             );
-        }
-
-        /// <summary>
-        /// 补丁：近战击晕功能
-        /// 
-        /// 修复说明：
-        /// 原版代码在边缘情况下（如模组添加的特殊生物、非标准Pawn）可能触发NullReferenceException，
-        /// 已增加完整的防御性空值检查链，确保在任何情况下都不会崩溃。
-        /// </summary>
-        public static class TryStartCastOn_Patch
-        {
-            public static void Postfix(ref bool __result, ref Verb __instance, LocalTargetInfo castTarg, LocalTargetInfo destTarg, bool surpriseAttack, bool canHitNonTargetPawns, bool preventFriendlyFire, bool nonInterruptingSelfCast)
-            {
-                // 整个方法体用try-catch包裹：补丁方法绝不能因为异常而中断游戏流程
-                try
-                {
-                    // 消除未使用参数警告
-                    _ = __result;
-                    _ = destTarg;
-                    _ = surpriseAttack;
-                    _ = canHitNonTargetPawns;
-                    _ = preventFriendlyFire;
-                    _ = nonInterruptingSelfCast;
-
-                    // ===== 防御性空值检查 =====
-
-                    // 第一层：Verb实例本身不能为空
-                    if (__instance == null)
-                    {
-                        return;
-                    }
-
-                    // 第二层：verbProps不能为空（部分模组特殊Verb可能未初始化verbProps，直接访问IsMeleeAttack会抛NRE）
-                    if (__instance.verbProps == null)
-                    {
-                        return;
-                    }
-
-                    // 第三层：必须是Pawn作为施法者，且Pawn实例和story组件必须有效
-                    if (!__instance.CasterIsPawn || __instance.CasterPawn == null || __instance.CasterPawn.story == null)
-                    {
-                        return;
-                    }
-
-                    // 第四层：近战击晕属性定义必须有效（防止statDef未加载导致GetStatValue崩溃）
-                    if (QING_TraitsDefOf.QING_MeleeStunChance == null)
-                    {
-                        return;
-                    }
-
-                    // 第五层：获取击晕几率
-                    float stunChance = __instance.CasterPawn.GetStatValue(QING_TraitsDefOf.QING_MeleeStunChance);
-
-                    // 第六层：必须是近战攻击、目标必须是有效Pawn、且目标必须有stances组件（防止无stances的特殊生物崩溃）
-                    if (!__instance.IsMeleeAttack || castTarg.Pawn == null || castTarg.Pawn.stances == null)
-                    {
-                        return;
-                    }
-
-                    // 第七层：stunner不能为空（理论上stances存在时stunner必存在，但防御性检查更安全）
-                    if (castTarg.Pawn.stances.stunner == null)
-                    {
-                        return;
-                    }
-
-                    // 使用联机兼容的确定性随机数进行概率判定
-                    // 用try-catch包裹：MPSafeRandom.Value内部可能因边缘Pawn（如模组生物）访问thingIDNumber/Map等属性时抛异常
-                    try
-                    {
-                        if (stunChance > MPSafeRandom.Value(__instance.CasterPawn, "MeleeStun"))
-                        {
-                            castTarg.Pawn.stances.stunner.StunFor(100, null, false, true);
-                        }
-                    }
-                    catch (Exception ex)
-                    {
-                        // 静默失败，不影响游戏继续运行
-                        LogUtil.WarningOnce($"近战击晕随机判定异常: {ex}", 694201);
-                    }
-                }
-                catch (Exception ex)
-                {
-                    // 最外层兜底：任何异常都静默失败，绝不能影响原版攻击流程
-                    LogUtil.WarningOnce($"TryStartCastOn补丁异常: {ex}", 694200);
-                }
-            }
         }
 
         /// <summary>
@@ -303,6 +190,8 @@ public class PatchManager_Combat_战斗管理 : IPatchModule
                     return;
                 }
 
+                MeleeAttackDamage_Patch.RecordDamage(__instance, dinfo);
+
                 // 暴击视觉反馈：只有伤害确实落在目标身上才跳字，避免「跳了暴击却没伤害」
                 if (__state)
                 {
@@ -366,21 +255,72 @@ public class PatchManager_Combat_战斗管理 : IPatchModule
         /// </summary>
         public static class MeleeAttackDamage_Patch
         {
-            [HarmonyPostfix]
-            public static void Postfix(LocalTargetInfo target, Verb_MeleeAttackDamage __instance, DamageWorker.DamageResult __result)
+            // 原版循环调用 TakeDamage，只返回最后一段。按攻击保存实伤标记，嵌套调用独立结算。
+            internal struct Strike
             {
-                // 如果没有实际造成伤害，不触发攻击效果（护盾拦截、闪避等情况）
-                if (__result == null || __result.totalDamageDealt <= 0f)
+                internal Pawn Attacker, Victim;
+                internal bool Hit;
+            }
+
+            internal struct Scope
+            {
+                internal Strike Previous;
+                internal bool Entered;
+            }
+
+            [ThreadStatic] private static Strike current;
+
+            internal static bool Prefix(LocalTargetInfo target, Verb_MeleeAttackDamage __instance,
+                ref DamageWorker.DamageResult __result, out Scope __state)
+            {
+                __state = new Scope { Previous = current, Entered = true };
+                current = default;
+                if (!PerceptionCombat.BeforeMelee(target, ref __result)) return false;
+                if (__instance.CasterIsPawn && target.Thing is Pawn victim)
+                    current = new Strike { Attacker = __instance.CasterPawn, Victim = victim };
+                return true;
+            }
+
+            internal static void RecordDamage(Thing victim, DamageInfo damage)
+            {
+                if (current.Victim == victim && current.Attacker != null && damage.Instigator == current.Attacker)
+                    current.Hit = true;
+            }
+
+            internal static void Finalizer(ref Scope __state)
+            {
+                if (!__state.Entered) return;
+                current = __state.Previous;
+                __state.Entered = false;
+            }
+
+            internal static void Postfix(LocalTargetInfo target, Verb_MeleeAttackDamage __instance,
+                DamageWorker.DamageResult __result, ref Scope __state)
+            {
+                if (!__state.Entered) return;
+                var strike = current;
+                Finalizer(ref __state);
+                var attacker = strike.Attacker;
+                var victim = strike.Victim;
+                if (attacker == null || victim == null || attacker == victim) return;
+                bool lastHit = __result != null && __result.totalDamageDealt > 0f;
+                if ((strike.Hit || lastHit) && !victim.Dead && victim.stances?.stunner != null &&
+                    attacker.story != null && QING_TraitsDefOf.QING_MeleeStunChance != null)
                 {
-                    return;
+                    try
+                    {
+                        float chance = attacker.GetStatValue(QING_TraitsDefOf.QING_MeleeStunChance);
+                        if (chance > 0f && chance > MPSafeRandom.Value(attacker, "MeleeStun"))
+                            victim.stances.stunner.StunFor(100, null, false, true);
+                    }
+                    catch (Exception ex)
+                    {
+                        LogUtil.WarningOnce($"近战击晕判定异常: {ex}", 694201);
+                    }
                 }
 
-                // 如果攻击成功且目标存在
-                if (__instance.CasterPawn != null && target.Thing is Pawn targetPawn)
-                {
-                    // 尝试触发攻击效果
-                    TryTriggerAttackEffect(__instance.CasterPawn, targetPawn, true, __result.totalDamageDealt);
-                }
+                // 保留既有缴械等效果的结算口径。
+                if (lastHit) TryTriggerAttackEffect(attacker, victim, true, __result.totalDamageDealt);
             }
         }
 

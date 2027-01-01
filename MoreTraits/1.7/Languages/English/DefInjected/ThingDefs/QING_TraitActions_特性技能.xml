@@ -1,0 +1,9 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!-- 1.7 中文来源 MoreTraits/1.7/Defs/QingEffects/QING_TraitActions_特性技能.xml -->
+
+	<!-- EN: 鱼群盛宴 -->
+	<QING_FishChorusMarker.label>Chorus of the Shoal</QING_FishChorusMarker.label>
+	<!-- EN: 选中查看同一水域内受歌声影响的范围。 -->
+	<QING_FishChorusMarker.description>Select to see the affected part of this body of water.</QING_FishChorusMarker.description>
+</LanguageData>

@@ -13,6 +13,10 @@ namespace QING_Traits.Components
     /// </summary>
     public class GameComponent_CSYJManager : GameComponent
     {
+        // 检测与只读说明共用门槛，避免平衡改动后面板失真。
+        internal const int CheckTicks = 500;
+        internal const float PanelRadius = 15f;
+        internal const float PanicChance = 0.1f;
         /// <summary>
         /// 拥有创伤应激特性的角色集合
         /// </summary>
@@ -104,7 +108,7 @@ namespace QING_Traits.Components
                 }
 
                 // 使用联机兼容的确定性概率判断，确保联机同步
-                if (!MPSafeRandom.Chance(0.1f, pawn, "CombatPanicCheck"))
+                if (!MPSafeRandom.Chance(PanicChance, pawn, "CombatPanicCheck"))
                 {
                     continue;
                 }
@@ -160,7 +164,7 @@ namespace QING_Traits.Components
                     }
 
                     // 检查距离（15格范围内，距离平方<225）
-                    if (targetThing.Position.DistanceToSquared(pawn.Position) >= 225f)
+                    if (targetThing.Position.DistanceToSquared(pawn.Position) >= PanelRadius * PanelRadius)
                     {
                         return false;
                     }

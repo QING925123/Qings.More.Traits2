@@ -8,7 +8,7 @@ namespace QING_Traits
     /// 由 TraitCompatTagInjector 在运行时统一把「解锁于：XXX」标签追加到特性描述末尾，
     /// 从而避免在每个 XML 的 description 里手写这一行。
     ///
-    /// 未来接入新的 Mod 联动时，只需给目标 TraitDef 加上本扩展，
+    /// 普通联动从 TraitDef 根节点的 MayRequire / MayRequireAnyOf 自动识别。仅自定义来源时加本扩展，
     /// 并补充一个语言 key（QING_CompatTag_&lt;tagGroup&gt;）即可。
     /// </summary>
     public class CompatTagExtension : DefModExtension

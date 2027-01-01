@@ -1,0 +1,16 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!-- 1.7 中文来源 MoreTraits/1.7/Defs/TraitDefs/Royalty/UR.xml -->
+
+	<!-- EN: 魂寄虚渊 -->
+	<QING_HJXY.degreeDatas.0.label>Voidbound Soul</QING_HJXY.degreeDatas.0.label>
+	<!-- EN: 一名被放逐的流浪者"{PAWN}"前来，让几乎所有殖民者都感到内心悸动... -->
+	<QING_HJXY.modExtensions.0.messageText>An exiled wanderer named "{PAWN}" has arrived. Nearly every colonist feels a strange stirring within...</QING_HJXY.modExtensions.0.messageText>
+
+	<!-- EN: 诞资圣武 -->
+	<QING_DZSW.degreeDatas.0.label>Born to Command</QING_DZSW.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}是陨落的闪耀世界的遗腹子，身为帝国那宏大遗产的一部分{PAWN_nameDef}本身就是其文明巅峰时期关于“卓越人类”理念的结晶。{PAWN_pronoun}在诞生前就接受了最精密的胚胎优化与神经潜能开发，其基因序列中编译了超越常人的学习适应性与生理协调基准。流亡至边缘世界，对{PAWN_pronoun}而言就是一场对“天授”实质极端现实的压力测试。\n\n‹color=#00FF00› - 超凡的领袖魅力，不会与任何人发生社交冲突‹/color› -->
+	<QING_DZSW.degreeDatas.0.description>Born after the fall of a glitterworld, {PAWN_nameDef} embodies the Empire's ideal of the “exceptional human” at the height of its civilisation. Before birth, {PAWN_pronoun} underwent painstaking genetic and neural refinement. The ability to learn and adapt at extraordinary speed, along with exceptional physical coordination, is written into {PAWN_possessive} genes. Exile on the rim will put those “divine gifts” to the harshest possible test.\n\n&lt;color=#00FF00&gt; - An exceptionally charismatic leader who never starts or joins social fights.&lt;/color&gt;</QING_DZSW.degreeDatas.0.description>
+	<!-- EN: 伴随着一些流言蜚语，曾经闪耀世界的遗腹子"{PAWN}"决定到你的殖民地观摩一番 -->
+	<QING_DZSW.modExtensions.0.messageText>Rumours abound as "{PAWN}", a child born after the fall of a glitterworld, arrives to take a look around your colony.</QING_DZSW.modExtensions.0.messageText>
+</LanguageData>

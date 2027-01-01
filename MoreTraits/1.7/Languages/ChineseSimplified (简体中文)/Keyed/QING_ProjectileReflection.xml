@@ -1,0 +1,11 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<!-- 反射子弹系统 / Projectile Reflection System -->
+	<!-- 面板显示文本 / Panel Display Text -->
+	<QING_ProjectileReflection_Chance>反射几率：{0}%</QING_ProjectileReflection_Chance>
+	<QING_ProjectileReflection_DamageBoost>反弹伤害：{0}%</QING_ProjectileReflection_DamageBoost>
+	<QING_ProjectileReflection_DamageReduce>反弹伤害：{0}%</QING_ProjectileReflection_DamageReduce>
+	<QING_ProjectileReflection_ScatterFactor>散射因子：{0}</QING_ProjectileReflection_ScatterFactor>
+	<QING_ProjectileReflection_FallbackDist>兜底反弹距离：{0}</QING_ProjectileReflection_FallbackDist>
+	<QING_ProjectileReflection_FallbackMissRadius>兜底散射半径：{0}</QING_ProjectileReflection_FallbackMissRadius>
+</LanguageData>

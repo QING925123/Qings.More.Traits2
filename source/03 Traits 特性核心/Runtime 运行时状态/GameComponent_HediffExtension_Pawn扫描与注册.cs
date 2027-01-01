@@ -93,6 +93,8 @@ namespace QING_Traits
         {
             if (pawn?.story?.traits == null) return;
 
+            // 进入游戏时沿用地图和世界角色的同一轮登记，恢复非持久化的临时人格。
+            SoulforgerUtility.Refresh(pawn);
             var allTraits = pawn.story.traits.allTraits;
             if (allTraits == null) return;
 

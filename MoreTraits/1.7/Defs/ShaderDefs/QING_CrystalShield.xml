@@ -1,0 +1,16 @@
+<Defs>
+  <ShaderDef>
+    <defName>QING_FxCrystalShield</defName>
+    <shaderProgram>
+      <vertexShaderFileName>Transparent.vert.glsl</vertexShaderFileName>
+      <fragmentShaderFileName>QING_FxCrystalShield.frag.glsl</fragmentShaderFileName>
+      <transparent>true</transparent>
+      <depthWrite>false</depthWrite>
+      <renderQueue>3151</renderQueue>
+    </shaderProgram>
+  </ShaderDef>
+  <ShaderTypeDef>
+    <defName>QING_FxCrystalShieldType</defName>
+    <shaderPath>Map/QING_FxCrystalShield</shaderPath>
+  </ShaderTypeDef>
+</Defs>

@@ -1,0 +1,29 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <QING_Cycle_Title>{0}的重构记录（{1}/7）</QING_Cycle_Title>
+  <QING_Cycle_Body>{0}已满血复活。本次重构永久损毁了负责「{1}」的模块，剩余 {2} 组。\n\n请选择一项强化。七次选择全部完成后，强化将随“完整的人”永久生效。</QING_Cycle_Body>
+  <QING_Cycle_Last>最后一组循环单元停机了。微型机械渐渐融进血肉，意识中只留下一条消息。\n\n「生命维持协议终止。愿您享受余生。」\n\n选完全部七项强化后，超逸绝尘将升变为空白特性•异常。</QING_Cycle_Last>
+  <QING_Cycle_Cooldown>重构冷却还剩 {0}</QING_Cycle_Cooldown>
+  <QING_Cycle_Pending>已选强化（{0}/7，暂未生效）</QING_Cycle_Pending>
+  <QING_Cycle_MeleeDamageFactor>近战伤害</QING_Cycle_MeleeDamageFactor>
+  <QING_Cycle_QING_RangedWeaponDamageFactor>远程武器伤害</QING_Cycle_QING_RangedWeaponDamageFactor>
+  <QING_Cycle_MeleeHitChance>近战命中</QING_Cycle_MeleeHitChance>
+  <QING_Cycle_MeleeDodgeChance>近战闪避</QING_Cycle_MeleeDodgeChance>
+  <QING_Cycle_ShootingAccuracyPawn>射击精度</QING_Cycle_ShootingAccuracyPawn>
+  <QING_Cycle_AimingDelayFactor>瞄准时间</QING_Cycle_AimingDelayFactor>
+  <QING_Cycle_IncomingDamageFactor>承受伤害</QING_Cycle_IncomingDamageFactor>
+  <QING_Cycle_InjuryHealingFactor>伤口愈合速度</QING_Cycle_InjuryHealingFactor>
+  <QING_Cycle_PainShockThreshold>疼痛休克临界值</QING_Cycle_PainShockThreshold>
+  <QING_Cycle_ImmunityGainSpeed>免疫获得速度</QING_Cycle_ImmunityGainSpeed>
+  <QING_Cycle_Hunger>饥饿速度</QING_Cycle_Hunger>
+  <QING_Cycle_RestFallRateFactor>休息需求下降速度</QING_Cycle_RestFallRateFactor>
+  <QING_Cycle_MentalBreakThreshold>精神崩溃临界值</QING_Cycle_MentalBreakThreshold>
+  <QING_Cycle_Armor>利器与钝器护甲</QING_Cycle_Armor>
+  <QING_Cycle_WorkSpeedGlobal>全局工作速度</QING_Cycle_WorkSpeedGlobal>
+  <QING_Cycle_GlobalLearningFactor>全局学习速度</QING_Cycle_GlobalLearningFactor>
+  <QING_Cycle_MoveSpeed>移动速度</QING_Cycle_MoveSpeed>
+  <QING_Cycle_Manipulation>操作能力</QING_Cycle_Manipulation>
+  <QING_Cycle_Consciousness>意识</QING_Cycle_Consciousness>
+  <QING_Cycle_QING_SkillForgetRateFactor>技能遗忘速率</QING_Cycle_QING_SkillForgetRateFactor>
+  <QING_Cycle_CarryingCapacity>携带能力</QING_Cycle_CarryingCapacity>
+</LanguageData>

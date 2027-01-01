@@ -351,6 +351,12 @@ namespace QING_Traits.PatchSystem.Need
         /// <param name="__result">原版方法的判定结果</param>
         public static void Postfix(NeedDef nd, Pawn ___pawn, ref bool __result)
         {
+            // 循环模块优先于下方的特性需求放行，损毁后交还原版判定。
+            if (Hediff_PerfectCycle.Disables(___pawn, nd))
+            {
+                __result = false;
+                return;
+            }
             // 原版已判定"应该有"，或关键对象缺失 → 不干预
             if (__result || nd == null || ___pawn == null)
             {

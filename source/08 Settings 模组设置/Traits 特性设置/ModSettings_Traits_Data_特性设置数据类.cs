@@ -52,7 +52,14 @@ namespace QING_Traits
         /// <summary>上次排序时记录的 Settings.DisplayRevision</summary>
         private static int lastSortRevision = -1;
 
-        /// <summary>过滤结果复用缓冲区（#23），避免每帧分配 List</summary>
-        private static readonly List<TraitRowData> filteredRowsBuffer = new();
+        // 只缓存行号。颜色编辑会原地替换行结构体，重绘必须读取最新的 Label。
+        private readonly record struct TraitFilterKey(
+            List<TraitRowData> Rows, Qing_ModSettings Owner, int DisplayRevision, int PoolVersion,
+            SortMode Sort, string Search, string Source, string Pool, bool Active, bool Disabled);
+
+        private static TraitFilterKey lastFilter;
+        private static readonly List<int> filteredRowIndices = [];
+        private static int filteredGlobalActiveCount;
+        private static bool filteredHasEnabled, filteredHasDisabled;
     }
 }

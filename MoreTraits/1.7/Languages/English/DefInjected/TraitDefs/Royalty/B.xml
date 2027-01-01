@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<!-- MoreTraits/1.7/Defs/TraitDefs/Royalty/B.xml -->
+	<!-- EN: 破碎灵纹 -->
+	<QING_PSLW.degreeDatas.0.label>Shattered Soul-Script</QING_PSLW.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}天生就带着支离破碎的灵魂屏障，{PAWN_pronoun}能感知到常人无法察觉的千万重灵魂低语。但这份"天赋"同样让{PAWN_pronoun}在释放灵力时的神经如同被亿万根灵能钢针穿刺。 -->
+	<QING_PSLW.degreeDatas.0.description>{PAWN_nameDef} was born with a shattered barrier around {PAWN_possessive} soul. Through the cracks, {PAWN_pronoun} hears countless overlapping whispers that other people never notice. This “gift” comes at a price. Every time {PAWN_pronoun} channels psychic power, it feels like a million steel needles driving into {PAWN_possessive} nerves.</QING_PSLW.degreeDatas.0.description>
+	<!-- EN: 先天盲视 -->
+	<QING_XTMS.degreeDatas.0.label>Congenital Blindness</QING_XTMS.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}习惯通过声音、触感与空气中细微的变化感知周围的世界。即使身处伸手不见五指的黑暗，{PAWN_pronoun}依然能够保持平静。至于别人常挂在嘴边的长相，{PAWN_nameDef}倒很少放在心上。 -->
+	<QING_XTMS.degreeDatas.0.description>{PAWN_nameDef} knows a room by its sounds, the feel of its surfaces and the faintest shifts in the air. Even in pitch darkness, {PAWN_pronoun} feels at ease. What people look like rarely seems worth all the fuss.</QING_XTMS.degreeDatas.0.description>
+	<!-- EN: 盲视：不受黑暗环境和部分外貌相关心情影响。\n豁免部分与失明和致盲仪式有关的文化思想。 -->
+</LanguageData>

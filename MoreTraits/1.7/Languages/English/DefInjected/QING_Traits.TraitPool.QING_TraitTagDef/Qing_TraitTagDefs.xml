@@ -1,9 +1,6 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
 <LanguageData>
-	<!-- ===================================================================
-	     QING_Traits.TraitPool.QING_TraitTagDef 英文翻译（DefInjected 机制）
-	     中文原文在 MoreTraits\1.7\Defs\TraitPool\Qing_TraitTagDefs.xml
-	     =================================================================== -->
+	<!-- 1.7 中文来源 MoreTraits/1.7/Defs/TraitPool/Qing_TraitTagDefs.xml -->
 
 	<!-- EN: 人格 -->
 	<QING_TraitTag_Personality.label>Personality</QING_TraitTag_Personality.label>
@@ -39,12 +36,14 @@
 	<QING_TraitTag_Constitution.label>Constitution</QING_TraitTag_Constitution.label>
 	<!-- EN: 源自血脉、异种躯体、合成改造或天生身体构造的特性。 -->
 	<QING_TraitTag_Constitution.description>Traits rooted in bloodline, alien anatomy, synthetic modification or innate body structure.</QING_TraitTag_Constitution.description>
+
 	<!-- EN: 工业 -->
 	<QING_TraitTag_Industrial.label>Industrial</QING_TraitTag_Industrial.label>
-	<!-- EN: 离开电气、机械、化学合成、基因工程或仿生义体就立不住的特性。 -->
-	<QING_TraitTag_Industrial.description>Traits that cannot stand without electricity, machinery, chemical synthesis, genetic engineering or bionic implants. Filter by this tag in the trait list if you play a tribal or medieval colony.</QING_TraitTag_Industrial.description>
+	<!-- EN: 离开电气、机械、化学合成、基因工程或仿生义体就立不住的特性。想在部落或中世纪档游玩时，可在特性列表页用「池」筛选本标签并逐个禁用。 -->
+	<QING_TraitTag_Industrial.description>Traits that depend on electricity, machinery, chemical synthesis, genetic engineering or bionics. For tribal or medieval games, use the Pool filter in the trait list to find these traits and disable them individually.</QING_TraitTag_Industrial.description>
+
 	<!-- EN: 阅历 -->
 	<QING_TraitTag_Experience.label>Experience</QING_TraitTag_Experience.label>
 	<!-- EN: 需要一段人生经历才成立的特性：职业、头衔、创伤、改造、异象遭遇。儿童不该凭空拥有。 -->
-	<QING_TraitTag_Experience.description>Traits that only make sense after a lived history: careers, titles, traumas, transformations, anomaly encounters. Excluded from childhood growth moments by default.</QING_TraitTag_Experience.description>
+	<QING_TraitTag_Experience.description>Traits that reflect life experience, such as a career, a title, trauma, body modification or an encounter with an anomaly. Children shouldn't acquire them out of nowhere.</QING_TraitTag_Experience.description>
 </LanguageData>

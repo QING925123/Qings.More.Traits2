@@ -555,6 +555,7 @@
 		<cooldownTicksRange>180000</cooldownTicksRange>
 		<warmupEffecter>QING_Effecter_Overclock</warmupEffecter>
 		<!-- 自建过热漩涡 + 齿轮 + 火星 -->
+		<warmupMote MayRequire="Ludeon.RimWorld.Royalty">Mote_WarmupNeuroquake</warmupMote>
 		<statBases>
 			<Ability_Duration>300</Ability_Duration>
 		</statBases>
@@ -705,8 +706,8 @@
 			<!-- 近距离使用 -->
 			<targetParams>
 				<!-- 可以瞄准生物（包含人类、动物、机械等） -->
-				<canTargetBuildings>true</canTargetBuildings>
-				<!-- 以建筑为目标 -->
+				<canTargetBuildings>false</canTargetBuildings>
+				<!-- 不以建筑为目标 -->
 				<canTargetItems>false</canTargetItems>
 				<!-- 以物品为目标 -->
 				<mustBeSelectable>true</mustBeSelectable>
@@ -749,7 +750,7 @@
 	<QING_Traits.QING_AbilityDef>
 		<defName>QING_Ability_SelfSacrifice</defName>
 		<label>舍己救人</label>
-		<description>消耗饱食度和休息值各自上限的50%，为半径3格内同阵营的其他伤员紧急包扎，包扎质量为30%。\n\n施法5秒，冷却10天。</description>
+		<description>须有饱食和休息需求。为半径3格内同阵营的其他伤员紧急包扎，包扎质量为30%。成功包扎后一次性消耗饱食度和休息值各自上限的50%。\n\n施法5秒，冷却10天。</description>
 		<iconPath>UI/Abilities/SelfSacrifice</iconPath>
 		<!-- 施法者是否需要能进行暴力行为 -->
 		<casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
@@ -1334,7 +1335,7 @@
 		<defName>QING_Ability_ConcentrateCalm</defName>
 		<warmupEffecter>QING_Effecter_Calm</warmupEffecter>
 		<label>凝神静气</label>
-		<description>自身近战击晕几率提高100个百分点，移动速度-0.4格/秒，持续120秒。\n\n施法4秒，冷却5天。</description>
+		<description>自身近战击晕几率提高100个百分点，移动速度降低0.4格/秒，持续120秒。每次近战攻击造成实际伤害时只判定一次击晕。施法4秒，冷却5天。</description>
 		<iconPath>UI/Abilities/ConcentrateCalm</iconPath>
 		<hostile>false</hostile>
 		<casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
@@ -1505,7 +1506,7 @@
 		<defName>QING_Ability_DecayingBirthe</defName>
 		<warmupEffecter>QING_Effecter_Decay</warmupEffecter>
 		<label>朽壤催生</label>
-		<description>使指定位置半径2.5格内的未成熟植物立即成熟。每次施法只消耗最大饱食度的80%，不按株数累加。施法距离15格。没有有效目标时不消耗饱食度。\n\n施法3秒，冷却10天。</description>
+		<description>使指定位置半径2.5格内的未成熟植物立即成熟。须有饱食需求。成功催生后消耗最大饱食度的80%，不按株数累加。施法距离15格。没有有效目标时不消耗饱食度。\n\n施法3秒，冷却10天。</description>
 		<iconPath>UI/Abilities/DecayingBirthe</iconPath>
 		<cooldownTicksRange>600000</cooldownTicksRange>
 		<!-- 10天冷却 -->
@@ -1748,7 +1749,7 @@
 		<defName>QING_Ability_BattleSpiritActivation</defName>
 		<warmupEffecter>QING_Effecter_BattleSpirit</warmupEffecter>
 		<label>战意激发</label>
-		<description>激发自身身体潜能，短暂进入战狂状态，在一定时间内提高自身所有伤害，以及造成的近战伤害。</description>
+		<description>自身近战伤害提高50%，受到的单次伤害至少为4点，持续200秒。施放时尝试进入狂暴。冷却1天。</description>
 		<level>0</level>
 		<iconPath>UI/Abilities/BattleSpiritActivation</iconPath>
 		<hostile>false</hostile>

@@ -30,77 +30,117 @@ internal sealed partial class AbilityFxGeometry
                 Append(q, c, q.visual == QingFxVisual.Beam ? c+Ray(q.angle,q.radius) : c, p, alpha, seconds);
                 continue;
             }
-            var ink = Fade(Color.Lerp(q.tint, q.endTint ?? q.tint, p), alpha);
-            float r = q.radius, w = q.width, a = q.angle + seconds*q.spin;
-            int n = q.count;
-            if (q.visual == QingFxVisual.Shockwave || q.visual == QingFxVisual.Flash)
-            {
-                if (!Fits(52)) continue;
-                bool flash = q.visual == QingFxVisual.Flash;
-                float size = r*(flash ? 1-p : p);
-                if (size > .001f) Band(c,size,0,360,flash ? size : Math.Min(size,w),ink,52);
-                continue;
-            }
+            DrawLayer(q, c, p, alpha, seconds, true);
+        }
+    }
+
+    // 复用死亡图层的无状态算法。可选技能图层在基础提示提交后绘制，按整层预留最大四边形数。
+    private void AppendTemplate(QingCastCue q, Vector2 c, float progress, float alpha, float seconds)
+    {
+        if (!Quality.Advanced || !ValidLayer(q) || !float.IsFinite(seconds) ||
+            !float.IsFinite(progress) || !float.IsFinite(alpha) || alpha <= 0f) return;
+        int remaining = Quality.TemplateBudget - templateQuads;
+        int n = Quality.Particles(q.count, false);
+        int maximum = q.visual switch
+        {
+            QingFxVisual.Flash or QingFxVisual.Shockwave => 52,
+            QingFxVisual.Shatter => n * 2,
+            QingFxVisual.Cloud => n * 10,
+            QingFxVisual.ParticleBurst or QingFxVisual.ParticleInward or QingFxVisual.Spiral => n,
+            QingFxVisual.Rune => q.count * 4,
+            QingFxVisual.Wing => q.count * 2,
+            QingFxVisual.Wriggle => q.count * 15,
+            QingFxVisual.SoulRise => 48 + q.count,
+            QingFxVisual.Rupture => 52 + q.count,
+            _ => q.count
+        };
+        if (maximum > remaining) { Rejected++; return; }
+        if (!Fits(maximum)) return;
+        int before = Count;
+        DrawLayer(q, c, Math.Clamp(progress, 0f, 1f), Math.Clamp(alpha, 0f, 1f), seconds, false);
+        templateQuads += (Count - before) / 4;
+    }
+
+    private void DrawLayer(QingCastCue q, Vector2 c, float p, float alpha, float seconds, bool legacy)
+    {
+        var ink = Fade(Color.Lerp(q.tint, q.endTint ?? q.tint, p), alpha);
+        float r = q.radius, w = q.width, a = q.angle + seconds*q.spin;
+        // 只稀疏装饰粒子，符文、翅膀等由数量决定轮廓的图层维持原样。
+        int n = q.count;
+        if (q.visual is QingFxVisual.ParticleBurst or QingFxVisual.ParticleInward or QingFxVisual.Shatter
+            or QingFxVisual.Cloud or QingFxVisual.Spiral)
+        {
+            n = Quality.Particles(n, legacy);
+            if (n == 0) return;
+            n = Detail(n, (n * 3 + 3) / 4, (n + 1) / 2, (n + 3) / 4);
+        }
+        if (q.visual == QingFxVisual.Shockwave || q.visual == QingFxVisual.Flash)
+        {
+            if (!Fits(Segments(52, 360))) return;
+            bool flash = q.visual == QingFxVisual.Flash;
+            float size = r*(flash ? 1-p : p);
+            if (size > .001f) Band(c,size,0,360,flash ? size : Math.Min(size,w),ink,52);
+            return;
+        }
+        switch (q.visual)
+        {
+            case QingFxVisual.Wriggle: Wriggle(c, p, r, w, a, n, ink); return;
+            case QingFxVisual.SoulRise: SoulRise(c, p, r, w, n, ink); return;
+            case QingFxVisual.Rupture: Rupture(c, p, r, w, a, n, ink); return;
+        }
+        int cost = q.visual switch { QingFxVisual.Cloud => 10, QingFxVisual.Rune => 4,
+            QingFxVisual.Wing => 2, QingFxVisual.Shatter => 2, _ => 1 };
+        if (!Fits(n*cost)) return;
+        // 粒子序号决定速度和角度，不消耗游戏随机数。每帧从绝对时间还原位置。
+        for (int i=0; i<n; i++)
+        {
+            float k = (i*37%67)/67f;
+            float travel = Math.Min(1,p*q.speed);
+            float angle = a + i*137.508f;
+            float dist = r*(.38f+.62f*k);
+            var pos = c + Ray(angle,dist*travel);
             switch (q.visual)
             {
-                case QingFxVisual.Wriggle: Wriggle(c, p, r, w, a, n, ink); continue;
-                case QingFxVisual.SoulRise: SoulRise(c, p, r, w, n, ink); continue;
-                case QingFxVisual.Rupture: Rupture(c, p, r, w, a, n, ink); continue;
-            }
-            int cost = q.visual switch { QingFxVisual.Cloud => 10, QingFxVisual.Rune => 4,
-                QingFxVisual.Wing => 2, QingFxVisual.Shatter => 2, _ => 1 };
-            if (!Fits(n*cost)) continue;
-            // 粒子序号决定速度和角度，不消耗游戏随机数。每帧从绝对时间还原位置。
-            for (int i=0; i<n; i++)
-            {
-                float k = (i*37%67)/67f;
-                float travel = Math.Min(1,p*q.speed);
-                float angle = a + i*137.508f;
-                float dist = r*(.38f+.62f*k);
-                var pos = c + Ray(angle,dist*travel);
-                switch (q.visual)
-                {
-                    case QingFxVisual.Shatter:
-                        pos += new Vector2(0,r*.19f*p*(1-2*p));
-                        var axis = Ray(angle+410*p*(k-.5f), w*(.7f+k));
-                        var cross = new Vector2(-axis.y,axis.x)*.41f;
-                        Quad(pos-axis,pos+cross,pos+axis,pos+axis,ink,Fade(ink,.45f));
-                        Stroke(pos-axis,pos+axis,w*.12f,ink);
-                        break;
-                    case QingFxVisual.Cloud:
-                        float size = w*(.45f+k)*(.2f+travel);
-                        Band(pos,size,angle,360,size,Fade(ink,1-p),10);
-                        break;
-                    case QingFxVisual.Rays:
-                        var dir = Ray(a+i*360f/n,dist);
-                        Stroke(c+dir*p,c+dir,w*(1-p),ink);
-                        break;
-                    case QingFxVisual.Rune:
-                        float b = a+i*360f/n;
-                        var pivot = c+Ray(b,r);
-                        for (int j=0;j<4;j++)
-                            Stroke(pivot+Ray(b+90*j,w),pivot+Ray(b+90*j+90,w),w*.16f,ink);
-                        break;
-                    case QingFxVisual.Wing:
-                        for (int side=-1; side<=1; side+=2)
-                        {
-                            var tip = c+new Vector2(side*r*(1-.46f*i/n),r*(.87f-1.2f*i/n))*p;
-                            var root = c+new Vector2(side*r*.35f,r*.41f)*p;
-                            Quad(c,root,tip,tip,Fade(ink,.3f),ink);
-                        }
-                        break;
-                    case QingFxVisual.ParticleInward:
-                        pos = c+Ray(angle,dist*(1-travel));
-                        Stroke(pos,pos+Ray(angle,w*3),w,ink);
-                        break;
-                    case QingFxVisual.Spiral:
-                        var origin = c+Ray(angle+travel*360,r*travel);
-                        Stroke(origin,origin+Ray(angle+travel*360+90,w*3),w,ink);
-                        break;
-                    default:
-                        Stroke(pos,c+Ray(angle,Math.Max(0,dist*travel-w*(2+4*k))),w,ink);
-                        break;
-                }
+                case QingFxVisual.Shatter:
+                    pos += new Vector2(0,r*.19f*p*(1-2*p));
+                    var axis = Ray(angle+410*p*(k-.5f), w*(.7f+k));
+                    var cross = new Vector2(-axis.y,axis.x)*.41f;
+                    Quad(pos-axis,pos+cross,pos+axis,pos+axis,ink,Fade(ink,.45f));
+                    Stroke(pos-axis,pos+axis,w*.12f,ink);
+                    break;
+                case QingFxVisual.Cloud:
+                    float size = w*(.45f+k)*(.2f+travel);
+                    Band(pos,size,angle,360,size,Fade(ink,1-p),10);
+                    break;
+                case QingFxVisual.Rays:
+                    var dir = Ray(a+i*360f/n,dist);
+                    Stroke(c+dir*p,c+dir,w*(1-p),ink);
+                    break;
+                case QingFxVisual.Rune:
+                    float b = a+i*360f/n;
+                    var pivot = c+Ray(b,r);
+                    for (int j=0;j<4;j++)
+                        Stroke(pivot+Ray(b+90*j,w),pivot+Ray(b+90*j+90,w),w*.16f,ink);
+                    break;
+                case QingFxVisual.Wing:
+                    for (int side=-1; side<=1; side+=2)
+                    {
+                        var tip = c+new Vector2(side*r*(1-.46f*i/n),r*(.87f-1.2f*i/n))*p;
+                        var root = c+new Vector2(side*r*.35f,r*.41f)*p;
+                        Quad(c,root,tip,tip,Fade(ink,.3f),ink);
+                    }
+                    break;
+                case QingFxVisual.ParticleInward:
+                    pos = c+Ray(angle,dist*(1-travel));
+                    Stroke(pos,pos+Ray(angle,w*3),w,ink);
+                    break;
+                case QingFxVisual.Spiral:
+                    var origin = c+Ray(angle+travel*360,r*travel);
+                    Stroke(origin,origin+Ray(angle+travel*360+90,w*3),w,ink);
+                    break;
+                default:
+                    Stroke(pos,c+Ray(angle,Math.Max(0,dist*travel-w*(2+4*k))),w,ink);
+                    break;
             }
         }
     }

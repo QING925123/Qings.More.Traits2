@@ -10,6 +10,9 @@ namespace QING_Traits
     /// </summary>
     public class InteractionWorker_DS : InteractionWorker
     {
+        internal const int OpinionBoundary = 50;
+        internal const float LowWeight = 2f;
+        internal const float HighWeight = 1.5f;
         /// <summary>
         /// 随机选择权重
         /// </summary>
@@ -27,10 +30,10 @@ namespace QING_Traits
             int opinion = initiator.relations.OpinionOf(recipient);
 
             // 根据好感度返回不同的互动权重
-            if (opinion < 50)
-                return 2.0f; // 负面互动权重
+            if (opinion < OpinionBoundary)
+                return LowWeight; // 负面互动权重
             else
-                return 1.5f; // 正面互动权重
+                return HighWeight; // 正面互动权重
         }
 
         /// <summary>
@@ -44,7 +47,7 @@ namespace QING_Traits
             int opinion = initiator.relations.OpinionOf(recipient);
 
             // 根据好感度添加不同的效果
-            if (opinion < 50)
+            if (opinion < OpinionBoundary)
             {
                 // 好感度低：添加负面的社交记忆和心情
                 recipient.needs.mood?.thoughts.memories.TryGainMemory(ThoughtDef.Named("QING_DS_Taunted"), initiator);

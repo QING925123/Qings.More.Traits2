@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <QING_Perception_Name>刹那永恒</QING_Perception_Name>
+  <QING_Perception_On>开启</QING_Perception_On>
+  <QING_Perception_Off>关闭</QING_Perception_Off>
+  <QING_Perception_Ready>感知充盈</QING_Perception_Ready>
+  <QING_Perception_Cooling>感知冷却</QING_Perception_Cooling>
+  <QING_Perception_Locked>冷却中</QING_Perception_Locked>
+  <QING_Perception_Low>即将耗尽</QING_Perception_Low>
+  <QING_Perception_Disabled>不可用</QING_Perception_Disabled>
+  <QING_Perception_Description> - 每1%意识提供1点感知容量。关闭3秒后，每秒恢复上限的5%。\n【技能】\n - “刹那永恒”：点击感知条开关。开启时移动速度提高50%，每秒消耗3点，规避普通子弹或近战攻击另耗15或25点。余量不足仍可规避最后一次。耗尽时强制关闭，冷却与虚弱均持续6小时。</QING_Perception_Description>
+  <QING_Perception_Tip>点击面板开启或关闭。手动关闭保留余量，不触发冷却。\n\n开启时移速提高50%，每秒消耗3点。\n普通子弹每发另耗15点，普通近战每击另耗25点。无法规避爆炸、燃烧等伤害。\n\n余量不足也能完成最后一次规避。耗尽后冷却6小时，并虚弱6小时。关闭3秒后，每秒恢复上限的5%。</QING_Perception_Tip>
+</LanguageData>

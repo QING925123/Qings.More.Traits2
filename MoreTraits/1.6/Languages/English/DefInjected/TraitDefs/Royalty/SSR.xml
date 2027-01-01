@@ -1,0 +1,14 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!-- 1.7 中文来源 MoreTraits/1.7/Defs/TraitDefs/Royalty/SSR.xml -->
+
+	<!-- EN: 虚境行者 -->
+	<QING_XJXZ.degreeDatas.0.label>Void Walker</QING_XJXZ.degreeDatas.0.label>
+
+	<!-- EN: 金印紫绶 -->
+	<QING_JYZS.degreeDatas.0.label>Golden Seal and Purple Cord</QING_JYZS.degreeDatas.0.label>
+	<!-- EN: 在闪耀世界彻底沉沦之前，{PAWN_nameDef}曾因超凡的治理与协调能力被正式册封为帝国星区总督。{PAWN_possessive}举止、谈吐乃至决策节奏，都遵循着一套高度程式化的古典官僚与外交礼仪。即便身处最蛮荒的边缘殖民地，{PAWN_pronoun}也本能地维持着那份与周遭环境形成鲜明对比的、近乎刻板的优雅与秩序感。这种特质在应对帝国使节或其他遵循旧世界礼仪的派系时，能发挥出意想不到的沟通优势。\n\n‹color=#00FF00› - 「晋衔」重置自身能力的冷却时间，补满精神力。\n - 角色交易价值提高。‹/color› -->
+	<QING_JYZS.degreeDatas.0.description>Before the fall of the glitterworld, the Empire appointed {PAWN_nameDef} sector governor in recognition of {PAWN_possessive} exceptional skill at managing people and resources. {PAWN_possessive} speech, bearing and even the timing of {PAWN_possessive} decisions follow the strict conventions of the old Imperial civil service and diplomatic corps. On the wildest frontier, {PAWN_pronoun} still observes every formality with an almost rigid grace. It can look absurdly out of place, right up until an Imperial envoy or a faction that still honours the old customs comes to negotiate.\n\n&lt;color=#00FF00&gt; - 「Promotion」 Resets the bearer’s ability cooldowns and fully restores psyfocus.\n - Increases the pawn’s trade value.&lt;/color&gt;</QING_JYZS.degreeDatas.0.description>
+	<!-- EN: {PAWN_nameDef}晋衔为{TITLE_label}，帝国的荣耀赐予{PAWN_nameDef}全新的力量！所有技能冷却已重置，精神力完全恢复！ -->
+	<QING_JYZS.modExtensions.1.titleEffects.0.messageText>{PAWN_nameDef} has risen to the rank of {TITLE_label}. The glory of the Empire fills {PAWN_objective} with new power! All ability cooldowns have reset and psyfocus is fully restored!</QING_JYZS.modExtensions.1.titleEffects.0.messageText>
+</LanguageData>

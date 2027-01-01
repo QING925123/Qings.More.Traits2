@@ -1,0 +1,46 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<!-- MoreTraits/1.7/Defs/TraitDefs/Anomaly/SR.xml -->
+	<!-- EN: 灵视研究 -->
+	<QING_LSYJ.degreeDatas.0.label>Scholar of the Unseen</QING_LSYJ.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}的实验室贴满诡异符号的图纸，{PAWN_possessive}瞳孔里倒映着常人看不见的虚境波纹。当研究异象时，{PAWN_pronoun}会进入某种超然状态——笔尖自动记录启示，仪器自发解析数据，仿佛有不可名状之物正握着{PAWN_possessive}的手书写真理。 -->
+	<QING_LSYJ.degreeDatas.0.description>Diagrams covered in strange symbols paper the walls of {PAWN_nameDef}'s laboratory. Ripples in the void shimmer in {PAWN_possessive} eyes, invisible to anyone else. When {PAWN_pronoun} studies an anomaly, a trance sets in. Instruments analyze their own readings. The pen writes down revelation after revelation, as though something nameless were guiding {PAWN_possessive} hand.</QING_LSYJ.degreeDatas.0.description>
+	<!-- EN: 揭开以指定位置为中心、7×7格范围内的迷雾。 -->
+	<QING_LSYJ.modExtensions.1.skillDescription>Reveals fogged areas in a 7×7 square centered on the chosen cell.</QING_LSYJ.modExtensions.1.skillDescription>
+	<!-- EN: 牲祭 -->
+	<QING_SJ.degreeDatas.0.label>Living Offering</QING_SJ.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}全身都刻满了发光的灵能符文，那些符号在{PAWN_pronoun}感到痛苦时会诡异地蠕动。灵能者们围着{PAWN_pronoun}低声吟唱时，光是听到自己的尖叫声就足以让{PAWN_nameDef}崩溃，但仪式需要{PAWN_pronoun}保持清醒直到最后一刻。 -->
+	<QING_SJ.degreeDatas.0.description>Glowing psychic runes cover every inch of {PAWN_nameDef}'s skin. They writhe whenever {PAWN_pronoun} feels pain. As the psychics gather round and chant under their breath, the sound of {PAWN_possessive} own screams threatens to break {PAWN_nameDef}'s mind. The ritual demands that {PAWN_pronoun} stay conscious to the very end.</QING_SJ.degreeDatas.0.description>
+	<!-- EN: {PAWN_nameDef}的符文在消散了，力量被源源不断的注入了{ORGANIZER_nameDef}体内！{ORGANIZER_pronoun}感觉所有技艺都精进了。 -->
+	<QING_SJ.modExtensions.1.sacrificeEffects.0.messageText>As {PAWN_nameDef}'s runes fade, their power pours into {ORGANIZER_nameDef}! {ORGANIZER_pronoun} can feel every skill growing sharper.</QING_SJ.modExtensions.1.sacrificeEffects.0.messageText>
+	<!-- EN: 自然生成时携带“幽魂脊椎”。 -->
+	<QING_SJ.modExtensions.2.description>Spawns with a “revenant spine” when generated naturally.</QING_SJ.modExtensions.2.description>
+	<!-- EN: 祭牲 -->
+	<QING_SJ.modExtensions.2.keywords.0.label>Sacrifice</QING_SJ.modExtensions.2.keywords.0.label>
+	<!-- EN: 「祭牲」 -->
+	<QING_SJ.modExtensions.2.keywords.0.heading>"Sacrifice"</QING_SJ.modExtensions.2.keywords.0.heading>
+	<!-- EN: 受击 -->
+	<QING_SJ.modExtensions.2.keywords.1.label>Being hit</QING_SJ.modExtensions.2.keywords.1.label>
+	<!-- EN: 「受击」 -->
+	<QING_SJ.modExtensions.2.keywords.1.heading>"Being hit"</QING_SJ.modExtensions.2.keywords.1.heading>
+	<!-- EN: 禁忌文库 -->
+	<QING_JJWK.degreeDatas.0.label>Forbidden Archive</QING_JJWK.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}的脑子里装着一些不该装的东西。虚空的知识像寄生虫一样寄生在{PAWN_possessive}记忆里，只在等一个时机。当{PAWN_nameDef}被献祭的那一刻，那些知识就会涌现出来。 -->
+	<QING_JJWK.degreeDatas.0.description>{PAWN_nameDef}'s head holds things it should not. Knowledge of the void clings to {PAWN_possessive} memory like a parasite, waiting for its moment. And when {PAWN_nameDef} is sacrificed, that knowledge pours out.</QING_JJWK.degreeDatas.0.description>
+	<!-- EN: {PAWN_nameDef}脑海中的禁忌知识在消散时彻底爆发！大量关于异象的研究资料涌入殖民地档案。 -->
+	<QING_JJWK.modExtensions.0.sacrificeEffects.0.messageText>The forbidden knowledge in {PAWN_nameDef}'s mind bursts free in one last surge! A flood of anomaly research data pours into the colony's archives.</QING_JJWK.modExtensions.0.sacrificeEffects.0.messageText>
+	<!-- EN: 祭牲 -->
+	<QING_JJWK.modExtensions.1.keywords.0.label>Sacrifice</QING_JJWK.modExtensions.1.keywords.0.label>
+	<!-- EN: 「祭牲」 -->
+	<QING_JJWK.modExtensions.1.keywords.0.heading>"Sacrifice"</QING_JJWK.modExtensions.1.keywords.0.heading>
+	<!-- EN: 丰饶祭品 -->
+	<QING_FRJP.degreeDatas.0.label>Offering of Abundance</QING_FRJP.degreeDatas.0.label>
+	<!-- EN: 在{PAWN_nameDef}被献祭的那一刻，鲜血汩汩流入大地。根系开始蠕动，茎秆从干裂的地表钻出，花苞在血渗入土层的同一秒绽开，整张地图绿得像是被春天踩了一脚。 -->
+	<QING_FRJP.degreeDatas.0.description>The moment {PAWN_nameDef} is sacrificed, blood pours into the earth. Roots writhe. Stalks push through cracked soil. As the first drops soak in, buds burst into flower. The whole map goes green, as if spring had just planted a foot on it.</QING_FRJP.degreeDatas.0.description>
+	<!-- EN: {PAWN_nameDef}的鲜血渗入大地，根系开始蠕动，茎秆从干裂的地表钻出，花苞在血渗入土层的同一秒绽开……献祭点周围大片的作物瞬间成熟。 -->
+	<QING_FRJP.modExtensions.0.sacrificeEffects.0.messageText>{PAWN_nameDef}'s blood seeps into the earth. Roots writhe, stalks push up through cracked soil, buds bloom the very second the blood soaks in... and vast swathes of crops around the sacrifice spot ripen instantly.</QING_FRJP.modExtensions.0.sacrificeEffects.0.messageText>
+	<!-- EN: 祭牲 -->
+	<QING_FRJP.modExtensions.1.keywords.0.label>Sacrifice</QING_FRJP.modExtensions.1.keywords.0.label>
+	<!-- EN: 「祭牲」 -->
+	<QING_FRJP.modExtensions.1.keywords.0.heading>"Sacrifice"</QING_FRJP.modExtensions.1.keywords.0.heading>
+</LanguageData>

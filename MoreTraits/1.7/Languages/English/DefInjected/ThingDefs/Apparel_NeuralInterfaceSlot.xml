@@ -1,0 +1,9 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!-- 1.7 中文来源 MoreTraits/1.7/Defs/Items/Apparel_NeuralInterfaceSlot.xml -->
+
+	<!-- EN: 神经接口插槽 -->
+	<QING_NeuralInterfaceSlot.label>Neural Interface Slot</QING_NeuralInterfaceSlot.label>
+	<!-- EN: 一种先进的神经接口装置，安装在腰带上。空置时可以从其他角色身上复刻特性，搭载后会让佩戴者获得该特性。移除映射特性后需要等待 15 天冷却时间才能再次使用。‹color=#00FF00›！！！未完成精准适配科技前，如果对有该特性的角色佩戴脱下时会移除该特性‹/color› -->
+	<QING_NeuralInterfaceSlot.description>An empty belt can copy a trait from another pawn. Wear the loaded belt to gain the stored trait. Clearing the slot starts a 15-day cooldown.\n\n&lt;color=#00FF00&gt;Warning: Until you research Precision Neural Interface, removing the belt can erase the wearer's own copy of the same trait.&lt;/color&gt;</QING_NeuralInterfaceSlot.description>
+</LanguageData>

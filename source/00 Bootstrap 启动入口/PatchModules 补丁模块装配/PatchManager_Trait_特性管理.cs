@@ -124,6 +124,7 @@ namespace QING_Traits.PatchSystem.Trait
             ThoughtWorker_Reiatsu.Invalidate(map);
             GameComponent_QXFZManager.Instance?.Invalidate(map);
             GameComponent_HediffExtension.MarkAbilityDirty(pawn);
+            SoulforgerUtility.Refresh(pawn);
         }
 
         #region 特性变更相关补丁
@@ -156,6 +157,8 @@ namespace QING_Traits.PatchSystem.Trait
                 List<global::RimWorld.Trait> ___allTraits, out global::RimWorld.Trait __state)
             {
                 __state = null;
+                if (trait?.def == CycleDefs.QING_CYJC && ___pawn?.health?.hediffSet?.HasHediff(CycleDefs.QING_WholePerson) == true)
+                    return false;
                 if (!TraitSet_GainTrait_Setting_Patch.Prefix(trait, suppressConflicts, ___pawn)) return false;
                 if (trait != null && !ContainsInstance(___allTraits, trait)) __state = trait;
                 return true;

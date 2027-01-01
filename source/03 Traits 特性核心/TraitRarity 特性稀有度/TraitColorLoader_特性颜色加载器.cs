@@ -511,6 +511,17 @@ namespace QING_Traits.TraitRaritySystem
             return RarityType.Unset;
         }
 
+        // 面板按当前程度判断来源。全局默认档位不代表外部作者或玩家明确指定的稀有度。
+        internal static bool HasPanelRarity(RimWorld.TraitDef def, int degree)
+        {
+            if (Qing_Mod.Settings?.CustomTraitRarities?.TryGetValue($"{def.defName}_{degree}", out var custom) == true &&
+                custom != RarityType.Unset) return true;
+            if (def.HasModExtension<TraitRarityExtension>()) return true;
+            if (listRarityCache == null) BuildListRarityCache();
+            return listRarityCache.TryGetValue(def.defName, out var map) &&
+                (map.ContainsKey(degree) || map.ContainsKey(ALL_DEGREES));
+        }
+
         /// <summary>
         /// 判定一个特性是否「显式标注过」稀有度：
         /// 自己带 TraitRarityExtension，或在任意 TraitRarityListDef 里被列出。

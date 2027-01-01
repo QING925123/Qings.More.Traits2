@@ -1,7 +1,4 @@
 using RimWorld;
-using System.Collections.Generic;
-using System.Linq;
-using UnityEngine;
 using Verse;
 
 namespace QING_Traits
@@ -12,9 +9,9 @@ namespace QING_Traits
     public class CompProperties_AbilityPortablePlasma : CompProperties_AbilityEffect
     {
         /// <summary>
-        /// 移除失血状态时恢复的血量百分比
+        /// 失血严重度的固定扣减量
         /// </summary>
-        public float bloodLossRecoveryPercent = 0.35f; // 默认恢复35%血量，与血包输血相同
+        public float bloodLossRecoveryPercent = 0.35f;
 
         /// <summary>
         /// 是否显示治疗消息
@@ -91,8 +88,10 @@ namespace QING_Traits
             if (targetPawn == null || targetPawn.Dead)
                 return;
 
-            // 移除失血状态
-            RemoveBloodLoss(targetPawn);
+            if (Props.bloodLossRecoveryPercent <= 0f || !HasBloodLoss(targetPawn))
+                return;
+
+            HealthUtility.AdjustSeverity(targetPawn, HediffDefOf.BloodLoss, -Props.bloodLossRecoveryPercent);
 
             // 显示治疗消息
             if (Props.showMessage && targetPawn.IsColonistPlayerControlled)
@@ -109,35 +108,6 @@ namespace QING_Traits
             {
                 // 使用治疗十字特效替代 MedicalTreatment[161]
                 FleckMaker.ThrowMetaIcon(targetPawn.Position, targetPawn.Map, FleckDefOf.HealingCross);
-            }
-        }
-
-        /// <summary>
-        /// 移除失血状态
-        /// </summary>
-        private void RemoveBloodLoss(Pawn pawn)
-        {
-            if (pawn == null || pawn.health == null || pawn.health.hediffSet == null)
-                return;
-
-            // 获取所有失血hediff
-            List<Hediff> bloodLossHediffs = [.. pawn.health.hediffSet.hediffs.Where(h => h.def == HediffDefOf.BloodLoss)];
-
-            // 移除所有失血hediff
-            foreach (Hediff bloodLoss in bloodLossHediffs)
-            {
-                pawn.health.RemoveHediff(bloodLoss);
-            }
-
-            // 可选：恢复部分血量（模拟输血效果）
-            if (Props.bloodLossRecoveryPercent > 0f)
-            {
-                // 计算恢复的血量
-                float maxHealth = pawn.health.summaryHealth.SummaryHealthPercent * 100f;
-                float healAmount = maxHealth * Props.bloodLossRecoveryPercent;
-
-                // 应用治疗效果
-                HealthUtility.AdjustSeverity(pawn, HediffDefOf.BloodLoss, -Props.bloodLossRecoveryPercent);
             }
         }
 

@@ -746,7 +746,7 @@ namespace QING_Traits
             // uniqueId 用行数据里预置的 TipId，保证同一行跨帧稳定。
             if (entry.TipGetter != null)
             {
-                TooltipHandler.TipRegion(labelRect, new TipSignal(entry.TipGetter, entry.TipId));
+                TraitMechanismHover.Selection(labelRect, def, entry.Data, new TipSignal(entry.TipGetter, entry.TipId));
             }
             else
             {

@@ -1,0 +1,18 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!-- 1.7 中文来源 MoreTraits/1.7/Defs/TraitDefs/Ideology/UR.xml -->
+
+	<!-- EN: 先驱 -->
+	<QING_XQ.degreeDatas.0.label>Pioneer</QING_XQ.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}站在旧信仰的边界上，回头望去，尽是盈盈火光。先驱的宿命就是走在所有人的最前面，永远看不到身后那些亦步亦趋追随者的脸。\n\n‹color=#00FF00› - 「仪轨」参与仪式后，直接补满本次文化改革所需的发展点数（仅演进模式生效）。\n - 远程攻击每「命中」同一敌人8次，召来一道落雷，仅对该目标造成25点爆炸伤害。‹/color› -->
+	<QING_XQ.degreeDatas.0.description>{PAWN_nameDef} stands at the edge of the old faith. Looking back, {PAWN_pronoun} sees only the flicker of countless fires. Such is the fate of a pioneer, always walking out in front, never seeing the faces of those who follow so closely behind.\n\n&lt;color=#00FF00&gt; - 「Ritual」 After participating in a ritual, gains all remaining development points needed for the next reform (fluid ideoligions only).\n - 「Hit」 Every 8 ranged hits on the same enemy call down lightning, dealing 25 explosive damage to that enemy alone.&lt;/color&gt;</QING_XQ.degreeDatas.0.description>
+	<!-- EN: {PAWN_nameDef}作为先驱参与仪式，让文化产生了飞跃性的进展！ -->
+	<QING_XQ.modExtensions.0.ritualEffects.0.messageText>With {PAWN_nameDef} taking part as a pioneer, the ritual has brought the ideoligion a great leap forward!</QING_XQ.modExtensions.0.ritualEffects.0.messageText>
+
+	<!-- EN: 驻灵者 -->
+	<QING_ZLZ.degreeDatas.0.label>Spirit-Keeper</QING_ZLZ.degreeDatas.0.label>
+	<!-- EN: 从记事起，{PAWN_nameDef}身后就跟着一个别人看不见的小家伙。它喜欢在仪式上绕着人群打转，仪式开始后，它会悄悄爬到每位参与者脚边，把断裂的弓弦接上，把凹陷的肩甲顶平，忙得像个赶集的小工匠。\n\n‹color=#00FF00› - 「仪轨」参与者获得2天“器灵祝福”，每天修复武器和服装15%的耐久。\n【状态】\n - 「共鸣」自身拥有“器灵祝福”时获得“魂灵附身”，提高近战闪避和疼痛休克阈值。\n - 「共鸣奖励」「最大限伤」单次伤害上限为1点，超过上限才消耗次数，共10次。耗尽后失去祝福和附身效果，并陷入“魂灵消散”，暂时降低意识、移速、工作速度和近战伤害，受到的伤害和疼痛增加。‹/color› -->
+	<QING_ZLZ.degreeDatas.0.description>For as long as {PAWN_pronoun} can remember, {PAWN_nameDef} has had a tiny companion no one else can see. It loves weaving through the crowd at rituals. As soon as the ceremony begins, it scurries from one pair of feet to the next, mending snapped bowstrings and tapping dents out of pauldrons, as busy as a little smith on market day.\n\n&lt;color=#00FF00&gt; - 「Ritual」 Ritual participants gain “Artifact Spirit Blessing” for 2 days, restoring 15% weapon and apparel durability per day.\n【Status】\n - 「Resonance」 While the Spirit-Keeper has “Artifact Spirit Blessing”, the trait grants “Soul Possession”, improving melee dodge and raising the pain shock threshold.\n - 「Resonance reward」「Damage cap」 Caps damage at 1 per hit for 10 uses. Only hits above the cap consume a charge. Using the last charge ends the blessing and possession and causes “Soul Dissipation”, temporarily reducing consciousness, move speed, work speed and melee damage while increasing pain and damage taken.&lt;/color&gt;</QING_ZLZ.degreeDatas.0.description>
+	<!-- EN: {PAWN_nameDef}的魂灵萦绕在仪式周围，让每个人都感受到一种特殊的“活力” -->
+	<QING_ZLZ.modExtensions.0.ritualEffects.0.messageText>As {PAWN_nameDef}'s spirit circles the gathering, everyone feels a curious surge of vitality.</QING_ZLZ.modExtensions.0.ritualEffects.0.messageText>
+</LanguageData>

@@ -10,11 +10,8 @@ namespace QING_Traits
     /// <summary>
     /// 堆叠限制修复器。
     ///
-    /// 背景：本 Mod 的几件关键物品（特性提取剂 / 移除剂 / 复制剂 / 突变剂 / 特性磁盘 / 提纯剂）
-    /// 必须在世界上以「堆叠数恒为 1」存在，原因是它们要么一边使用一边存储状态
-    /// （例如特性复制剂第一次使用存储特性、第二次使用注入），要么各自持有独立实例数据
-    /// （例如突变剂 CompMutationTraits.Traits）。一旦被外部 Mod 提升堆叠上限，
-    /// 就会出现「两个不同特性的突变剂叠在一起」「用了其中一个、另一个的特性数据错乱」这类问题。
+    /// 突变剂与磁盘各自保存独立数据。空白提取剂和复制剂允许堆叠，
+    /// 写入特性后由组件拒绝合并，因此无需在这里限制整个 Def。
     ///
     /// 三道防线（按执行顺序）：
     ///   防线 0【源头】  各 ThingDef 的 XML 已显式声明 &lt;stackLimit&gt;1&lt;/stackLimit&gt;，
@@ -35,20 +32,11 @@ namespace QING_Traits
         /// 命名提醒：本 Mod 中部分物品的 defName 带 QING_ 前缀、部分不带，
         /// 填写时必须与 XML 中的 defName 逐字一致，
         /// 否则 GetNamedSilentFail 只会静默返回 null，监控条目会彻底失效且难以察觉。
-        /// 每一项都已核对 MoreTraits/1.6/Defs/Items/Trait_Item.xml 中的实际写法。
         /// </summary>
         private static readonly List<string> DefsToFix = new List<string>
         {
-            // ── 有状态物品：使用过程中会存/取数据，堆叠必然导致数据紊乱 ──
-            "TraitExtractor",                  // 特性提取剂（第一次使用提取特性并存储）
-            "TraitRemover",                    // 特性移除剂
-            "QING_TraitCopier",                // 特性复制剂（第一次存储、第二次注入）
-            "QING_TraitMutationAgent",         // 特性突变剂（CompMutationTraits 各持有一份随机特性）
-
-            // ── 唯一性高级物品：堆叠无收益，且会破坏"一件一物"的呈现与逻辑 ──
-            "QING_ArchotechTraitExtractor",    // 超凡特性提取剂
-            "QING_TraitDisk",                  // 特性磁盘（磁盘记录单一特性，堆叠会混淆）
-            "QING_CharacteristicPurifiers"     // 特性提纯剂
+            "QING_TraitMutationAgent",
+            "QING_TraitDisk"
         };
 
         /// <summary>

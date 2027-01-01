@@ -1,0 +1,28 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+
+  <!-- Protect VIP quest: letters and quest panel text -->
+
+  <QING_QuestProtectVIP_ArriveLabel>VIP arrived</QING_QuestProtectVIP_ArriveLabel>
+  <QING_QuestProtectVIP_ArriveText>{PAWN_nameDef} has settled in at {MAP_definite}, where {PAWN_pronoun} will stay a while to recover. Unfortunately, {PAWN_possessive} enemies will soon come looking.</QING_QuestProtectVIP_ArriveText>
+
+  <QING_QuestProtectVIP_WaveLabel>VIP's pursuers attack</QING_QuestProtectVIP_WaveLabel>
+  <QING_QuestProtectVIP_WaveText>{FACTION_name} has sent pursuers after your VIP, {PAWN_nameDef}. They've arrived. Hold them off.</QING_QuestProtectVIP_WaveText>
+
+  <QING_QuestProtectVIP_ThanksLabel>VIP departs with thanks</QING_QuestProtectVIP_ThanksLabel>
+  <QING_QuestProtectVIP_ThanksText>Rested and ready to leave, {PAWN_nameDef} thanks you warmly and sets off, promising that {PAWN_pronoun} will remember your kindness.</QING_QuestProtectVIP_ThanksText>
+
+  <QING_QuestProtectVIP_JoinedLabel>VIP joins the colony</QING_QuestProtectVIP_JoinedLabel>
+  <QING_QuestProtectVIP_JoinedText>Moved by your protection, {PAWN_nameDef} decides to stay and formally joins your colony.</QING_QuestProtectVIP_JoinedText>
+
+  <QING_QuestProtectVIP_RewardLabel>A gift from the VIP</QING_QuestProtectVIP_RewardLabel>
+  <QING_QuestProtectVIP_RewardText>The VIP has kept their promise. A shipment of gifts has arrived by drop pod near the colony.</QING_QuestProtectVIP_RewardText>
+
+  <QING_QuestProtectVIP_Delay>VIP departs</QING_QuestProtectVIP_Delay>
+  <QING_QuestProtectVIP_DelayTip>On this date the VIP will decide whether to join the colony or leave</QING_QuestProtectVIP_DelayTip>
+
+  <!-- Enemy scale preview (referenced as [QING_guardPreview] in the quest rules; square brackets are RulePack syntax, do not change to curly braces) -->
+  <QING_QuestProtectVIP_PreviewWavesHeader>The pursuers are expected to arrive in {0} wave(s), composed as follows:</QING_QuestProtectVIP_PreviewWavesHeader>
+  <QING_QuestProtectVIP_PreviewWaveLabel>Wave {0}:</QING_QuestProtectVIP_PreviewWaveLabel>
+
+</LanguageData>

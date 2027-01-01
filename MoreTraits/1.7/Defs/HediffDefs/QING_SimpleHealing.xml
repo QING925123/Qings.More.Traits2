@@ -65,7 +65,7 @@
 	<HediffDef>
 		<defName>QING_Hediff_SegregationRepair</defName>
 		<label>偏析修复</label>
-		<description>相位偏析装甲超载运转中。受损组织正被临时置换为平行相位中的完好副本，伤口以违背常理的方式逆向愈合，缺失的肢体在像素化闪烁中重新凝实。修复速度与此次承受的伤害总量成正比。（不包括疤痕修复）</description>
+		<description>相位偏析装甲超载运转中。受损组织正被临时置换为平行相位中的完好副本，伤口以违背常理的方式逆向愈合，缺失的肢体在像素化闪烁中重新凝实。此次承受的伤害越高，修复持续时间越长。（不包括疤痕修复）</description>
 		<hediffClass>HediffWithComps</hediffClass>
 		<defaultLabelColor>(0.70, 0.72, 0.75)</defaultLabelColor>
 		<!-- 亮银金属灰 -->

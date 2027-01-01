@@ -1,0 +1,9 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!-- 1.7 中文来源 MoreTraits/1.7/Defs/Rituals/Sacrifice/PsychicRitualRoles_Sacrifice.xml -->
+
+	<!-- EN: 献祭目标 -->
+	<QING_SacrificeTarget.label>Sacrifice Target</QING_SacrificeTarget.label>
+	<!-- EN: 将被献祭给虚空的存在。 -->
+	<QING_SacrificeTarget.description>The one who will be sacrificed to the void.</QING_SacrificeTarget.description>
+</LanguageData>

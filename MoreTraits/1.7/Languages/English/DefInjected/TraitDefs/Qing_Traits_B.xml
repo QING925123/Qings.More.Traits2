@@ -1,0 +1,145 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<!-- MoreTraits/1.7/Defs/TraitDefs/Qing_Traits_B.xml -->
+	<!-- EN: 刚愎自用 -->
+	<QING_GBZY.degreeDatas.0.label>Obstinate</QING_GBZY.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}非常以自我为中心，会将他人建议统统视为噪音。当团队陷入危机时，{PAWN_pronoun}依然固执地执行着自己漏洞百出的计划——这种偏执既令人愤怒又莫名令人敬畏。 -->
+	<QING_GBZY.degreeDatas.0.description>{PAWN_nameDef} is so wrapped up in {PAWN_possessive} own ideas that everyone else's advice is just background noise. Even when the whole team is in trouble, {PAWN_pronoun} sticks to a plan full of holes with a stubbornness that's as infuriating as it is strangely impressive.</QING_GBZY.degreeDatas.0.description>
+	<!-- EN: 筋疲力尽 -->
+	<QING_JPLJ.degreeDatas.0.label>Easily Exhausted</QING_JPLJ.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}的肌肉纤维中寄生着微型机械蠕虫，它们吞噬疲劳物质的同时也榨取着{PAWN_possessive}生命力。这群小东西催着{PAWN_pronoun}干起活来一个顶俩。可往往还没到午饭时间，{PAWN_nameDef}就已经开始惦记那张床了。 -->
+	<QING_JPLJ.degreeDatas.0.description>{PAWN_nameDef}'s muscle fibers play host to microscopic mechanical worms. They devour fatigue compounds while draining {PAWN_possessive} life force. With the worms hard at work, {PAWN_nameDef} can do the work of two. Long before lunch, though, all {PAWN_pronoun} can think about is bed.</QING_JPLJ.degreeDatas.0.description>
+	<!-- EN: 免疫缺陷 -->
+	<QING_MYQX.degreeDatas.0.label>Immunodeficiency</QING_MYQX.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}的淋巴系统布满童年怪病留下的空洞，任何风吹草动都能引发{PAWN_possessive}免疫警报。当瘟疫来袭时，{PAWN_pronoun}总是第一个倒下，又最后一个痊愈——那些在{PAWN_nameDef}体内反复变异的病原体，连医疗AI都感到棘手。 -->
+	<QING_MYQX.degreeDatas.0.description>A mysterious childhood illness left {PAWN_nameDef}'s lymphatic system riddled with gaps. The slightest disturbance sends {PAWN_possessive} immune system into a panic. When plague strikes, {PAWN_pronoun} is the first to fall ill and the last to recover. Even medical AIs struggle to keep up with the pathogens mutating inside {PAWN_nameDef}.</QING_MYQX.degreeDatas.0.description>
+	<!-- EN: 目不识丁 -->
+	<QING_MBSD.degreeDatas.0.label>Illiterate</QING_MBSD.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}眼中的文字会扭曲成爬行的蚂蚁，{PAWN_possessive}阅读障碍让最简单的操作手册都变成天书。好在殖民地有的是不用脑子的工作——比如当{PAWN_pronoun}第一千次搞混毒药和营养剂时，大家终于学会了给所有容器贴上图画标签。 -->
+	<QING_MBSD.degreeDatas.0.description>On the page, {PAWN_nameDef} sees letters squirm like ants. Even the simplest manual is gibberish. Luckily, the colony has plenty of mindless jobs. And after {PAWN_pronoun} mixed up the poison and the nutritional supplements for the thousandth time, everyone finally learned to put pictures on the containers.</QING_MBSD.degreeDatas.0.description>
+	<!-- EN: 阅读时，智识有小火则心情−3，有大火则心情−5，无兴趣时不受影响。 -->
+	<QING_MBSD.modExtensions.0.statusDescription>While reading, a minor passion for Intellectual gives −3 mood and a burning passion gives −5. No passion means no penalty.</QING_MBSD.modExtensions.0.statusDescription>
+	<!-- EN: 四体不勤 -->
+	<QING_STBQ.degreeDatas.0.label>Work-Shy</QING_STBQ.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}将劳动视为最可憎的折磨，{PAWN_pronoun}连系鞋带都要侍从代劳。当殖民地集体劳作时，{PAWN_pronoun}总是躲在阴凉处，用那双养尊处优的手优雅地擦拭根本不存在的汗水，这同时也导致{PAWN_nameDef}的免疫力下降，易被疾病侵蚀。 -->
+	<QING_STBQ.degreeDatas.0.description>To {PAWN_nameDef}, work is torture. Even tying shoelaces is a job for a servant. While everyone else pitches in, {PAWN_pronoun} sits in the shade, one delicate hand dabbing at imaginary beads of sweat. A life of such ease has left {PAWN_nameDef} with little resistance to disease.</QING_STBQ.degreeDatas.0.description>
+	<!-- EN: 反应迟钝 -->
+	<QING_FYCD.degreeDatas.0.label>Sluggish Reflexes</QING_FYCD.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}的反应总比别人慢上半拍。别人已经躲开的拳头，{PAWN_pronoun}往往还没来得及看清。不过这种迟钝也有好处，旁人热得翻来覆去时，{PAWN_nameDef}照样睡得香。至于昨晚那场尴尬的演讲，反正{PAWN_pronoun}也没怎么听进去。 -->
+	<QING_FYCD.degreeDatas.0.description>{PAWN_nameDef} is always half a beat behind. By the time {PAWN_pronoun} spots an incoming punch, everyone else has already ducked. There are advantages, though. While the others toss and turn in the heat, {PAWN_nameDef} sleeps soundly. As for last night’s dreadful speech, hardly a word of it sank in.</QING_FYCD.degreeDatas.0.description>
+	<!-- EN: 不受在炎热或寒冷环境中睡眠的心情减益影响。\n不受糟糕、乏味的演讲及部分麻醉相关心情影响。 -->
+	<!-- EN: 囚首垢面 -->
+	<QING_QSGM.degreeDatas.0.label>Ragged and Grimy</QING_QSGM.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}的外表令人本能地退避三舍——{PAWN_possessive}皮肤上布满可疑的斑块，头发里永远栖息着跳蚤家族。当{PAWN_pronoun}靠近时，连最不讲究的流浪狗都会夹着尾巴逃走。 -->
+	<QING_QSGM.degreeDatas.0.description>{PAWN_nameDef}'s appearance makes people recoil on instinct — {PAWN_possessive} skin is covered in suspicious patches, and a whole dynasty of fleas lives in {PAWN_possessive} hair. Even the mangiest stray dog tucks its tail and flees when {PAWN_pronoun} comes near.</QING_QSGM.degreeDatas.0.description>
+	<!-- EN: 不修边幅 -->
+	<QING_BXBF.degreeDatas.0.label>Slovenly</QING_BXBF.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}的厨房如同生化实验室，{PAWN_possessive}围裙上的污渍已经形成独特生态系统。当{PAWN_pronoun}端出菜肴时，人们总能从食物里发现惊喜——比如上周的指甲碎屑，或是昨日的头发标本。 -->
+	<QING_BXBF.degreeDatas.0.description>{PAWN_nameDef}'s kitchen is a biolab, and the stains on {PAWN_possessive} apron have grown into an ecosystem of their own. When {PAWN_pronoun} serves a meal, people always find a little surprise in it — last week's fingernail clippings, or yesterday's hair sample.</QING_BXBF.degreeDatas.0.description>
+	<!-- EN: 藏污纳垢 -->
+	<QING_CWNG.degreeDatas.0.label>Filth Magnet</QING_CWNG.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}非常肮脏，也不喜爱打扫，因此常被人诟病，{PAWN_nameDef}平时能产生比他人多得多的污物 -->
+	<QING_CWNG.degreeDatas.0.description>{PAWN_nameDef} leaves a trail of filth that puts everyone else's to shame. No matter how often people complain, {PAWN_pronoun} never shows the slightest interest in cleaning it up.</QING_CWNG.degreeDatas.0.description>
+	<!-- EN: 痛不堪忍 -->
+	<QING_TBKR.degreeDatas.0.label>Low Pain Tolerance</QING_TBKR.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}对疼痛的忍耐力很差，一道浅浅的伤口就能让{PAWN_pronoun}坐立难安。每当医务室里传来撕心裂肺的叫喊，大家都会先确认一下今天是不是轮到{PAWN_nameDef}换药，再决定有没有必要放下手里的活赶去帮忙。 -->
+	<QING_TBKR.degreeDatas.0.description>Even a shallow cut can leave {PAWN_nameDef} squirming in pain. When a bloodcurdling scream comes from the infirmary, everyone checks whether {PAWN_nameDef} is due for a dressing change before dropping everything to rush over.</QING_TBKR.degreeDatas.0.description>
+	<!-- EN: 更容易因疼痛陷入休克。\n疼痛引起的心情惩罚随程度加重，依次为-12、-24、-36、-48。 -->
+	<QING_TBKR.modExtensions.0.description>Pain shock sets in more easily.\nAs pain increases, the mood penalty rises through four stages of -12, -24, -36 and -48.</QING_TBKR.modExtensions.0.description>
+	<!-- EN: 伤春悲秋 -->
+	<QING_SCBQ.degreeDatas.0.label>A Poet's Melancholy</QING_SCBQ.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}会在丰收季对着麦田流泪，就连一台生锈的机械体，也能让{PAWN_pronoun}怀疑起生命的意义。当其他人庆祝时，{PAWN_pronoun}总在角落撰写着关于生命无常的十四行诗。 -->
+	<QING_SCBQ.degreeDatas.0.description>{PAWN_nameDef} weeps at the wheat fields during harvest. {PAWN_possessive} melancholia runs so deep that even a rusting mechanoid can trigger an existential crisis. While others celebrate, {PAWN_pronoun} sits in a corner composing sonnets on the impermanence of life.</QING_SCBQ.degreeDatas.0.description>
+	<!-- EN: 长期心情低落，建立新殖民地时也不会获得希望与乐观带来的心情加成。\n部分与食人和穿戴人皮服装有关的文化观念不再影响心情。 -->
+	<QING_SCBQ.modExtensions.0.description>Suffers a lasting mood penalty and gains no hope or optimism from starting a colony.\nSome precepts about cannibalism and wearing human leather no longer affect mood.</QING_SCBQ.modExtensions.0.description>
+	<!-- EN: 迁延不愈 -->
+	<QING_QYBY.degreeDatas.0.label>Festering Wounds</QING_QYBY.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}的伤口会自行发展成慢性病，{PAWN_possessive}免疫系统似乎把康复程序删除了。医疗师们已经放弃治疗，转而给{PAWN_pronoun}的病历本单独建了个仓库——毕竟{PAWN_nameDef}的擦伤都能恶化成需要截肢的坏疽。 -->
+	<QING_QYBY.degreeDatas.0.description>Even minor wounds turn into chronic ailments for {PAWN_nameDef}. It's as if {PAWN_possessive} immune system deleted the instructions for healing. The medics have given up on treatment and built a warehouse just for the records. After all, even a scratch can turn gangrenous and cost {PAWN_nameDef} a limb.</QING_QYBY.degreeDatas.0.description>
+	<!-- EN: 温室花朵 -->
+	<QING_WSHD.degreeDatas.0.label>Hothouse Flower</QING_WSHD.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}从小就是温室里的花朵，既无法忍受骄阳也无法忍受冬风，只能够在恒温恒湿的室内才会好受一些 -->
+	<QING_WSHD.degreeDatas.0.description>{PAWN_nameDef} has always been a hothouse flower — unable to bear the blazing sun or the winter wind, and comfortable only indoors where temperature and humidity stay constant.</QING_WSHD.degreeDatas.0.description>
+	<!-- EN: 吞咽障碍 -->
+	<QING_TYZA.degreeDatas.0.label>Dysphagia</QING_TYZA.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}的咽喉肌肉协调性极差，{PAWN_pronoun}每吃一口都要咽上好几次。那些本该简单的进食过程，对{PAWN_pronoun}而言就像在完成高难度体操动作。 -->
+	<QING_TYZA.degreeDatas.0.description>{PAWN_nameDef} has trouble getting the muscles in {PAWN_possessive} throat to work together. Each bite takes several swallows to get down. A simple meal feels like a gymnastics routine.</QING_TYZA.degreeDatas.0.description>
+	<!-- EN: 品尝食物味同嚼蜡，很难从食物中获得快感 -->
+	<QING_TYZA.modExtensions.0.description>Food tastes like wax and brings little pleasure.</QING_TYZA.modExtensions.0.description>
+	<!-- EN: 心慈手软 -->
+	<QING_XCSR.degreeDatas.0.label>Tenderhearted</QING_XCSR.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}的每根神经似乎都与某种道德准则紧密相连。当被迫夺走生命时，{PAWN_possessive}大脑会释放出异常强烈的痛苦信号，其强度相当于常人遭受三级烧伤，这使得{PAWN_pronoun}能切身感受到受害者的临终体验。殖民地医疗日志记载：即使是在自卫情况下，{PAWN_nameDef}战后仍需接受长达数周的心理干预治疗。 -->
+	<QING_XCSR.degreeDatas.0.description>Every nerve in {PAWN_nameDef}'s body seems wired to a moral code. When forced to take a life, {PAWN_pronoun} feels the victim's last moments in a surge of pain as fierce as a third-degree burn. According to the colony's medical records, even killing in self-defense leaves {PAWN_nameDef} in need of weeks of counseling.</QING_XCSR.degreeDatas.0.description>
+	<!-- EN: 「击杀」类人目标后心情下降，可叠加。最初的负罪感消退后，仍会留下阴影。 -->
+	<QING_XCSR.modExtensions.0.description>「Kill」 Killing a humanlike causes a stacking mood penalty. The memory lingers after the initial guilt fades.</QING_XCSR.modExtensions.0.description>
+	<!-- EN: 击杀 -->
+	<QING_XCSR.modExtensions.0.keywords.0.label>Killing</QING_XCSR.modExtensions.0.keywords.0.label>
+	<!-- EN: 「击杀」 -->
+	<QING_XCSR.modExtensions.0.keywords.0.heading>"Killing"</QING_XCSR.modExtensions.0.keywords.0.heading>
+	<!-- EN: 空间失调 -->
+	<QING_KJST.degreeDatas.0.label>Spatial Disorientation</QING_KJST.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}存在一种罕见的神经性空间感知失调。{PAWN_pronoun}难以准确判断中远距离目标的真实位置与动态关系，导致使用远程武器时校准严重偏差，有效射程大幅下降。 -->
+	<QING_KJST.degreeDatas.0.description>A rare neurological disorder distorts {PAWN_nameDef}'s sense of space. At medium to long distances, {PAWN_pronoun} struggles to tell where a target is or how it's moving. This throws off {PAWN_possessive} aim and sharply reduces the effective range of any ranged weapon.</QING_KJST.degreeDatas.0.description>
+	<!-- EN: 手术恐惧 -->
+	<QING_SSKJ.degreeDatas.0.label>Scalpel Phobia</QING_SSKJ.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}刚刚从一个屠宰场一样的殖民地逃出来。那座表面平静的殖民地，暗中将每一个误入者肢解、分拣、再利用——{PAWN_pronoun}是少数爬出那堆碎肉堆的人，却永远没能爬出那段记忆。如今，任何手术器械的寒光都会让{PAWN_pronoun}瞬间回到那个充满血腥味的棚屋，心跳失控，冷汗浸透脊背。 -->
+	<QING_SSKJ.degreeDatas.0.description>{PAWN_nameDef} recently escaped a slaughterhouse disguised as a quiet colony. There, anyone who wandered in was cut apart, sorted and put to use. {PAWN_pronoun} was one of the few who crawled out of the meat pile. The memory proved harder to escape. One glint of surgical steel and {PAWN_nameDef} is back in that shed with the smell of blood, a pounding heart and cold sweat running down {PAWN_possessive} back.</QING_SSKJ.degreeDatas.0.description>
+	<!-- EN: 持有该特性的角色在接受手术或通过医疗账单接受喂药、输血、单独麻醉等处置后会感到恐惧。同地图的其他特性持有者也会受到影响，操作者除外。 -->
+	<QING_SSKJ.modExtensions.0.description>Trait holders feel fear after undergoing surgery or receiving treatment through a medical bill, such as drug administration, a blood transfusion, or standalone anesthesia. Other trait holders on the same map are also affected, except the person performing the procedure.</QING_SSKJ.modExtensions.0.description>
+	<!-- EN: 笨拙 -->
+	<QING_BZ.degreeDatas.0.label>Clumsy</QING_BZ.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}学东西总是比别人慢半拍。复杂的操作步骤转头就忘，昨天叮嘱的事今天得再讲一遍。 -->
+	<QING_BZ.degreeDatas.0.description>{PAWN_nameDef} takes a little longer than most to learn. Turn your back and {PAWN_pronoun} has already forgotten the steps of a complicated job. Whatever you explained yesterday, expect to explain it again today.</QING_BZ.degreeDatas.0.description>
+	<!-- EN: 创伤应激 -->
+	<QING_CSYJ.degreeDatas.0.label>Shell-Shocked</QING_CSYJ.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}经历过残酷的战争，所以对枪炮声和火药味格外敏感。 -->
+	<QING_CSYJ.degreeDatas.0.description>Ever since surviving a brutal war, {PAWN_nameDef} has been painfully sensitive to the sound of gunfire and the smell of gunpowder.</QING_CSYJ.degreeDatas.0.description>
+	<!-- EN: 胆小鬼 -->
+	<QING_DXG.degreeDatas.0.label>Coward</QING_DXG.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}一听到警报就腿软。平时还好，但一旦被征召去面对危险，{PAWN_pronoun}的双腿就开始不听使唤——跑不快，也跑不远。{PAWN_pronoun}自己也知道这样很丢人，但就是控制不住。 -->
+	<QING_DXG.degreeDatas.0.description>{PAWN_nameDef}'s knees turn to jelly at the sound of an alarm. Normally {PAWN_pronoun} is quick on foot, but once drafted, {PAWN_pronoun} can't run fast or far. It's embarrassing, and there's nothing {PAWN_nameDef} can do about it.</QING_DXG.degreeDatas.0.description>
+	<!-- EN: 机械恐惧 -->
+	<QING_JXKJ.degreeDatas.0.label>Mechanophobia</QING_JXKJ.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}对机械体怀有深入骨髓的恐惧。一点点机械关节的嗡鸣声、传感器闪烁的红光，都足以让{PAWN_possessive}心跳失控、手心冒汗。 -->
+	<QING_JXKJ.degreeDatas.0.description>{PAWN_nameDef} harbors a bone-deep terror of mechanoids. The faintest whine of a mechanical joint or the red flicker of a sensor is enough to send {PAWN_possessive} heart racing and palms sweating.</QING_JXKJ.degreeDatas.0.description>
+	<!-- EN: 盗窃癖 -->
+	<QING_DQP.degreeDatas.0.label>Kleptomaniac</QING_DQP.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}的手指像被祖先的摸金符开了光，总会不由自主地探向别人的钱袋。每当夜深人静，{PAWN_pronoun}的铺盖卷里总会多出几枚不属于自己的钱币——而失主们永远想不通，为什么殖民地明明富得流油，自己却总凑不齐买一份奢侈食物的钱。 -->
+	<QING_DQP.degreeDatas.0.description>{PAWN_nameDef}'s fingers seem blessed by an ancestral grave robber's charm. They keep finding their way into other people's purses. By midnight, a few of the missing coins have usually found their way into {PAWN_possessive} bedroll. Their owners can never work out why, in a colony this wealthy, they still can't afford a single lavish meal.</QING_DQP.degreeDatas.0.description>
+	<!-- EN: 每天有3%概率偷走殖民地白银的20%（向上取整）。 -->
+	<QING_DQP.modExtensions.0.description>Each day, has a 3% chance to steal 20% of the colony’s silver, rounded up.</QING_DQP.modExtensions.0.description>
+	<!-- EN: 餐桌礼仪 -->
+	<QING_CZLY.degreeDatas.0.label>No Table, No Peace</QING_CZLY.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}对"在哪里吃饭"这件事有着近乎偏执的讲究，{PAWN_pronoun}无法忍受蹲在地上、靠在墙边或是站在冷风里解决任何食物，{PAWN_pronoun}始终认为吃好饭是一个人应当保有的最低尊严。 -->
+	<QING_CZLY.degreeDatas.0.description>{PAWN_nameDef} is particular about where {PAWN_pronoun} eats. Squatting on the ground, leaning against a wall, standing in a cold wind? Out of the question. Sitting down to a proper meal is the least dignity anyone deserves.</QING_CZLY.degreeDatas.0.description>
+	<!-- EN: 不在餐桌吃饭情绪减益 × {selectedMood|5} -->
+	<QING_CZLY.modExtensions.1.description>Eating without a table applies the usual mood penalty × {selectedMood|5}.</QING_CZLY.modExtensions.1.description>
+	<!-- EN: 易碎 -->
+	<QING_YS.degreeDatas.0.label>Fragile</QING_YS.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}从小身子就非常脆弱，很容易在各处磕碰而形成大小不一的瘀伤。哪怕是树枝刮过、石子崩到，都能让{PAWN_pronoun}感到莫大的痛苦，只有在安全的地方才能让{PAWN_pronoun}安心。 -->
+	<QING_YS.degreeDatas.0.description>{PAWN_nameDef} has bruised easily since childhood. The brush of a branch or the sting of a flying pebble can hurt terribly. Only when {PAWN_pronoun} feels safe can {PAWN_pronoun} truly relax.</QING_YS.degreeDatas.0.description>
+	<!-- EN: 最小限伤 -->
+	<QING_YS.modExtensions.1.keywords.0.label>Minimum damage limit</QING_YS.modExtensions.1.keywords.0.label>
+	<!-- EN: 「最小限伤」 -->
+	<QING_YS.modExtensions.1.keywords.0.heading>"Minimum damage limit"</QING_YS.modExtensions.1.keywords.0.heading>
+	<!-- EN: 弱智 -->
+	<QING_RZ.degreeDatas.0.label>Simple-Minded</QING_RZ.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}的脑袋像是实心的，知识灌进去大半会漏出来。读书看报对{PAWN_pronoun}来说是酷刑，算术更是一团乱麻。可{PAWN_pronoun}活得轻松，烦恼在{PAWN_possessive}脑子里待不住。 -->
+	<QING_RZ.degreeDatas.0.description>{PAWN_nameDef}'s head might as well be solid. Most of what goes in runs right back out. Reading is torture and arithmetic is a hopeless tangle. Still, {PAWN_pronoun} leads a carefree life. Worries don't stick around either.</QING_RZ.degreeDatas.0.description>
+	<!-- EN: 惧水 -->
+	<QING_JS.degreeDatas.0.label>Aquaphobic</QING_JS.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}对水有一种说不清的抵触。无论是溪流、浅滩还是雨后的积水，只要水能没过脚踝，{PAWN_pronoun}就会全身颤抖。被逼下水时，{PAWN_pronoun}会全程绷着肩膀，即便上岸以后还要很久才能缓过来。 -->
+	<QING_JS.degreeDatas.0.description>{PAWN_nameDef} can't explain the dread that water brings. A stream, a ford, even a puddle after rain will do it. Once the water reaches {PAWN_possessive} ankles, {PAWN_pronoun} starts to shake. When forced to wade across, {PAWN_pronoun} keeps both shoulders hunched long after reaching dry land.</QING_JS.degreeDatas.0.description>
+	<!-- EN: 在浅水区域移动速度大幅下降，寻路时会主动绕开浅水。且依旧会受到湿身的影响。 -->
+	<QING_JS.modExtensions.1.statusDescription>Avoids shallow water when choosing a route and moves much more slowly through it. Still gets wet.</QING_JS.modExtensions.1.statusDescription>
+	<!-- EN: 火焰恐惧 -->
+	<QING_HYKJ.degreeDatas.0.label>Pyrophobia</QING_HYKJ.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}对火焰的恐惧刻在骨子里，哪怕只是远处跳动的火苗，也足以让{PAWN_pronoun}的瞳孔紧缩、呼吸急促。 -->
+	<QING_HYKJ.degreeDatas.0.description>{PAWN_nameDef}'s fear of fire is carved into the bone. Even a distant flicker of flame is enough to make {PAWN_possessive} pupils contract and {PAWN_possessive} breath quicken.</QING_HYKJ.degreeDatas.0.description>
+	<!-- EN: 幽闭恐惧 -->
+	<QING_YBKJ.degreeDatas.0.label>Claustrophobia</QING_YBKJ.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}无法忍受狭小封闭的空间，房间越小{PAWN_pronoun}越喘不过气来。 -->
+	<QING_YBKJ.degreeDatas.0.description>{PAWN_nameDef} can't stand being cooped up. The smaller the room, the harder {PAWN_pronoun} finds it to breathe.</QING_YBKJ.degreeDatas.0.description>
+	<!-- EN: 身处30格以内的封闭房间时，有概率陷入恐慌\n判定条件：四面围合、完全有屋顶，且房间格数不超过30格 -->
+	<QING_YBKJ.modExtensions.0.description>May panic when inside an enclosed room of 30 cells or fewer.\nThe room must be fully enclosed and roofed, with no more than 30 cells.</QING_YBKJ.modExtensions.0.description>
+</LanguageData>

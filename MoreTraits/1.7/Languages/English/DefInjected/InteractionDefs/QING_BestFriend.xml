@@ -1,0 +1,89 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!-- 1.7 中文来源 MoreTraits/1.7/Defs/InteractionDefs/QING_BestFriend.xml -->
+
+	<!-- EN: 说说心里话 -->
+	<QING_WEZY_Talk.label>Confide</QING_WEZY_Talk.label>
+	<!-- EN: r_logentry-›[INITIATOR_nameDef]对[RECIPIENT_nameDef]讲了一个从来没敢告诉别人的秘密。[RECIPIENT_nameDef]安静地听完了。 -->
+	<QING_WEZY_Talk.logRulesInitiator.rulesStrings.0>r_logentry-&gt;[INITIATOR_nameDef] told [RECIPIENT_nameDef] a secret nobody else had ever heard. [RECIPIENT_nameDef] listened quietly.</QING_WEZY_Talk.logRulesInitiator.rulesStrings.0>
+
+	<!-- EN: 梳理毛发 -->
+	<QING_WEZY_Brush.label>Brush fur</QING_WEZY_Brush.label>
+	<!-- EN: r_logentry-›[INITIATOR_nameDef]给[RECIPIENT_nameDef]梳好了毛，自己倒沾了一身。 -->
+	<QING_WEZY_Brush.logRulesInitiator.rulesStrings.0>r_logentry-&gt;[INITIATOR_nameDef] brushed [RECIPIENT_nameDef] and ended up covered in fur.</QING_WEZY_Brush.logRulesInitiator.rulesStrings.0>
+
+	<!-- EN: 整理羽毛 -->
+	<QING_WEZY_Preen.label>Preen feathers</QING_WEZY_Preen.label>
+	<!-- EN: r_logentry-›[INITIATOR_nameDef]轻轻理顺了[RECIPIENT_nameDef]翅膀上的羽毛。 -->
+	<QING_WEZY_Preen.logRulesInitiator.rulesStrings.0>r_logentry-&gt;[INITIATOR_nameDef] gently smoothed the feathers on [RECIPIENT_nameDef]'s wings.</QING_WEZY_Preen.logRulesInitiator.rulesStrings.0>
+
+	<!-- EN: 擦拭鳞片 -->
+	<QING_WEZY_Scales.label>Clean scales</QING_WEZY_Scales.label>
+	<!-- EN: r_logentry-›[INITIATOR_nameDef]用软布擦去了[RECIPIENT_nameDef]鳞片上的泥。 -->
+	<QING_WEZY_Scales.logRulesInitiator.rulesStrings.0>r_logentry-&gt;[INITIATOR_nameDef] wiped the dirt off [RECIPIENT_nameDef]'s scales with a soft cloth.</QING_WEZY_Scales.logRulesInitiator.rulesStrings.0>
+
+	<!-- EN: 悉心照料 -->
+	<QING_WEZY_Care.label>Care for companion</QING_WEZY_Care.label>
+	<!-- EN: r_logentry-›[INITIATOR_nameDef]替[RECIPIENT_nameDef]仔细清理了身上的污垢。 -->
+	<QING_WEZY_Care.logRulesInitiator.rulesStrings.0>r_logentry-&gt;[INITIATOR_nameDef] took great care cleaning [RECIPIENT_nameDef].</QING_WEZY_Care.logRulesInitiator.rulesStrings.0>
+
+	<!-- EN: 看望挚友 -->
+	<QING_WEZY_Visit.label>Visit a friend</QING_WEZY_Visit.label>
+	<!-- EN: r_logentry-›[INITIATOR_nameDef]在墓旁坐了一会儿，把最近发生的事从头讲了一遍。 -->
+	<QING_WEZY_Visit.logRulesInitiator.rulesStrings.0>r_logentry-&gt;[INITIATOR_nameDef] sat by the grave and shared all the latest news.</QING_WEZY_Visit.logRulesInitiator.rulesStrings.0>
+
+	<!-- EN: 睡前道晚安 -->
+	<QING_WEZY_Night.label>Goodnight</QING_WEZY_Night.label>
+	<!-- EN: r_logentry-›[INITIATOR_nameDef]轻声向[RECIPIENT_nameDef]道了晚安。 -->
+	<QING_WEZY_Night.logRulesInitiator.rulesStrings.0>r_logentry-&gt;[INITIATOR_nameDef] whispered goodnight to [RECIPIENT_nameDef].</QING_WEZY_Night.logRulesInitiator.rulesStrings.0>
+
+	<!-- EN: 无人回应 -->
+	<QING_WEZY_Silence.label>No answer</QING_WEZY_Silence.label>
+	<!-- EN: r_logentry-›[INITIATOR_nameDef]睡前习惯性地说了一声晚安。房间里没有回应。 -->
+	<QING_WEZY_Silence.logRulesInitiator.rulesStrings.0>r_logentry-&gt;[INITIATOR_nameDef] said goodnight out of habit. The room stayed silent.</QING_WEZY_Silence.logRulesInitiator.rulesStrings.0>
+
+	<!-- EN: 习惯性呼唤 -->
+	<QING_WEZY_Calling.label>An old habit</QING_WEZY_Calling.label>
+	<!-- EN: r_logentry-›[INITIATOR_nameDef]吹了一声熟悉的口哨，等了很久才继续手头的事。 -->
+	<QING_WEZY_Calling.logRulesInitiator.rulesStrings.0>r_logentry-&gt;[INITIATOR_nameDef] gave a familiar whistle and waited a long time before getting back to work.</QING_WEZY_Calling.logRulesInitiator.rulesStrings.0>
+
+	<!-- EN: 炫耀挚友 -->
+	<QING_WEZY_Boast.label>Brag about a friend</QING_WEZY_Boast.label>
+	<!-- EN: r_logentry-›[INITIATOR_nameDef]向[RECIPIENT_nameDef]细数挚友的聪明事迹，讲到一半又想起了三件。 -->
+	<QING_WEZY_Boast.logRulesInitiator.rulesStrings.0>r_logentry-&gt;[INITIATOR_nameDef] told [RECIPIENT_nameDef] about a clever animal companion and remembered three more stories halfway through.</QING_WEZY_Boast.logRulesInitiator.rulesStrings.0>
+
+	<!-- EN: 聪明的主子 -->
+	<QING_WEZY_Box.label>A brilliant cat</QING_WEZY_Box.label>
+	<!-- EN: r_logentry-›[INITIATOR_nameDef]向[RECIPIENT_nameDef]保证自家猫能打开任何门。纸箱倒是经常出得去进不来。 -->
+	<QING_WEZY_Box.logRulesInitiator.rulesStrings.0>r_logentry-&gt;[INITIATOR_nameDef] assured [RECIPIENT_nameDef] the cat could open any door. Getting back into a cardboard box after climbing out was another matter.</QING_WEZY_Box.logRulesInitiator.rulesStrings.0>
+
+	<!-- EN: 请教猫语 -->
+	<QING_WEZY_Translate.label>A translation request</QING_WEZY_Translate.label>
+	<!-- EN: r_logentry-›[INITIATOR_nameDef]请[RECIPIENT_nameDef]帮忙问问自家猫晚饭想吃什么。[RECIPIENT_nameDef]建议[INITIATOR_nameDef]去读一读生物学。 -->
+	<QING_WEZY_Translate.logRulesInitiator.rulesStrings.0>r_logentry-&gt;[INITIATOR_nameDef] asked [RECIPIENT_nameDef] to find out what the cat wanted for dinner. [RECIPIENT_nameDef] suggested [INITIATOR_nameDef] read a biology textbook.</QING_WEZY_Translate.logRulesInitiator.rulesStrings.0>
+
+	<!-- EN: 让出枕头 -->
+	<QING_WEZY_Pillow.label>Pillow privileges</QING_WEZY_Pillow.label>
+	<!-- EN: r_logentry-›[INITIATOR_nameDef]把枕头让给了[RECIPIENT_nameDef]，然后小声道了晚安。 -->
+	<QING_WEZY_Pillow.logRulesInitiator.rulesStrings.0>r_logentry-&gt;[INITIATOR_nameDef] gave [RECIPIENT_nameDef] the pillow and whispered goodnight.</QING_WEZY_Pillow.logRulesInitiator.rulesStrings.0>
+
+	<!-- EN: 喵言喵语 -->
+	<QING_WEZY_CatTalk.label>Talking cat</QING_WEZY_CatTalk.label>
+	<!-- EN: r_logentry-›[INITIATOR_nameDef]向[RECIPIENT_nameDef]倾诉了半天烦恼。[RECIPIENT_nameDef]回了一声喵，[INITIATOR_nameDef]若有所思。 -->
+	<QING_WEZY_CatTalk.logRulesInitiator.rulesStrings.0>r_logentry-&gt;[INITIATOR_nameDef] poured out every worry to [RECIPIENT_nameDef]. [RECIPIENT_nameDef] gave a single meow, leaving [INITIATOR_nameDef] deep in thought.</QING_WEZY_CatTalk.logRulesInitiator.rulesStrings.0>
+
+	<!-- EN: 亲亲主子 -->
+	<QING_WEZY_Kiss.label>A kiss for the cat</QING_WEZY_Kiss.label>
+	<!-- EN: r_logentry-›[INITIATOR_nameDef]给[RECIPIENT_nameDef]梳洗完，试图亲上一口，遭到了无情的拒绝。 -->
+	<QING_WEZY_Kiss.logRulesInitiator.rulesStrings.0>r_logentry-&gt;[INITIATOR_nameDef] tried to give [RECIPIENT_nameDef] a kiss after grooming and was firmly rebuffed.</QING_WEZY_Kiss.logRulesInitiator.rulesStrings.0>
+
+	<!-- EN: 说说心里话 -->
+	<QING_WEZY_BirdTalk.label>Confide</QING_WEZY_BirdTalk.label>
+	<!-- EN: r_logentry-›[INITIATOR_nameDef]把满腹牢骚讲给了[RECIPIENT_nameDef]听。说到气头上时，[RECIPIENT_nameDef]抖了抖羽毛。 -->
+	<QING_WEZY_BirdTalk.logRulesInitiator.rulesStrings.0>r_logentry-&gt;[INITIATOR_nameDef] complained at length to [RECIPIENT_nameDef]. At the height of the tirade, [RECIPIENT_nameDef] ruffled a few feathers.</QING_WEZY_BirdTalk.logRulesInitiator.rulesStrings.0>
+
+	<!-- EN: 说说心里话 -->
+	<QING_WEZY_ScalesTalk.label>Confide</QING_WEZY_ScalesTalk.label>
+	<!-- EN: r_logentry-›[INITIATOR_nameDef]向[RECIPIENT_nameDef]征求意见。阳光下的鳞片闪了一下，[INITIATOR_nameDef]就当它同意了。 -->
+	<QING_WEZY_ScalesTalk.logRulesInitiator.rulesStrings.0>r_logentry-&gt;[INITIATOR_nameDef] asked [RECIPIENT_nameDef] for advice. Sunlight glinted on a scale, and [INITIATOR_nameDef] took that as a yes.</QING_WEZY_ScalesTalk.logRulesInitiator.rulesStrings.0>
+</LanguageData>

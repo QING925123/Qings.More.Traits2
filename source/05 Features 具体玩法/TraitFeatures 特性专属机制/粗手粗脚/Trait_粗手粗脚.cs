@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
 using HarmonyLib;
@@ -13,7 +12,7 @@ namespace QING_Traits
     /// 粗手粗脚特性补丁 - 修理失败返还材料
     ///
     /// 设计意图：
-    /// - 修理失败时返还「整栋建筑建造材料」的 70%
+    /// - 修理失败时按实际消耗量尝试回收，期望返还 70%
     /// - 同一栋建筑在同一轮损坏中只结算一次，防止反复修理失败无限刷材料
     /// - 建筑被真正修好后清除记录，下一次损坏可以重新结算一次
     ///
@@ -30,7 +29,7 @@ namespace QING_Traits
         private static readonly string RepairFailReturnMaterialKey = "QING.CSCJ.RepairFailReturnMaterial";
 
         /// <summary>
-        /// 返还比例：整栋建筑建造材料的 70%
+        /// 按本次消耗计算，余数作为额外回收一件的概率。
         /// </summary>
         private const float RefundRatio = 0.7f;
 
@@ -92,6 +91,10 @@ namespace QING_Traits
                 tookOver = true;
 
                 // 复刻原版行为：无论成败，本次消耗的零部件照旧销毁
+                // 销毁前记录实际消耗，建筑造价与本次维修无关。
+                ThingDef materialDef = components.def;
+                ThingDef stuff = components.Stuff;
+                int consumed = components.stackCount;
                 components.Destroy();
 
                 if (!failed)
@@ -114,42 +117,19 @@ namespace QING_Traits
                 if (!GameComponent_CSCJRefundTracker.TryMarkRefunded(building))
                     return false;
 
-                // 尝试获取材料清单
-                List<Thing> materialsToReturn = [];
-
-                // 从 CostList 获取建筑的材料成本
-                if (building.def?.costList != null)
-                {
-                    foreach (ThingDefCountClass cost in building.def.costList)
-                    {
-                        if (cost?.thingDef == null)
-                            continue;
-
-                        // 向下取整：不足 1 个的零头不返还
-                        int returnCount = (int)(cost.count * RefundRatio);
-                        if (returnCount < 1)
-                            continue;
-
-                        Thing thing = ThingMaker.MakeThing(cost.thingDef);
-                        if (thing == null)
-                            continue;
-
-                        thing.stackCount = returnCount;
-                        materialsToReturn.Add(thing);
-                    }
-                }
-
-                if (materialsToReturn.Count == 0)
+                // 先登记再抽取。即使一件也没收回，本轮损坏也不能重新抽取。
+                float expected = consumed * RefundRatio;
+                int totalMaterials = (int)expected;
+                float remainder = expected - totalMaterials;
+                if (remainder > 0f && MPSafeRandom.Chance(remainder, pawn, "CSCJ_Refund"))
+                    totalMaterials++;
+                if (totalMaterials <= 0)
                     return false;
 
-                // 生成返还的材料
-                foreach (Thing material in materialsToReturn)
-                {
-                    GenSpawn.Spawn(material, pawn.Position, building.Map);
-                }
+                Thing recovered = ThingMaker.MakeThing(materialDef, stuff);
+                recovered.stackCount = totalMaterials;
+                GenSpawn.Spawn(recovered, pawn.Position, building.Map);
 
-                // 显示返还消息
-                int totalMaterials = materialsToReturn.Sum(m => m.stackCount);
                 string message = RepairFailReturnMaterialKey.Translate(pawn.LabelShortCap, totalMaterials);
                 Messages.Message(message, new LookTargets(pawn), MessageTypeDefOf.NeutralEvent);
 

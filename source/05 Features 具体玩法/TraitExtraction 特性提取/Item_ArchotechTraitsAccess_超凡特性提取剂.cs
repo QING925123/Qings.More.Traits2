@@ -34,12 +34,10 @@ namespace QING_Traits
 
                 Find.WindowStack.Add(new Dialog_TraitSelect(targetPawn, validTraits, this.parent.LabelCapNoCount, "QING_Action_Extract".Translate(), (t) =>
                 {
-                    this.selectedTraitToExtract = t;
-                    this.isExtracting = true;
 
                     // 启动 Job 进行 3 秒读条（远程）
                     Job job = JobMaker.MakeJob(DefDatabase<JobDef>.GetNamed("QING_TraitExtract"), this.parent, targetPawn);
-                    job.count = 1;
+                    JobDriver_TraitInteract.SetSelection(job, t);
                     pawn.jobs.TryTakeOrderedJob(job);
 
                     Messages.Message("QING_Message_ArchoLocking".Translate(targetPawn.LabelShort, t.LabelCap), MessageTypeDefOf.NeutralEvent);
@@ -213,7 +211,7 @@ namespace QING_Traits
 
                 string label = newTrait.LabelCap;
                 Messages.Message("QING_Message_InjectSuccess".Translate(user.LabelShort, targetPawn.LabelShort, label), MessageTypeDefOf.PositiveEvent);
-                this.parent.Destroy();
+                JobDriver_TraitInteract.ConsumeOne(parent);
             }
 
             if (this.Props.moteDef != null)

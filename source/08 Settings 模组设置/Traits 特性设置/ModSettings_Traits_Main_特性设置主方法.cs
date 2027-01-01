@@ -452,51 +452,24 @@ namespace QING_Traits
                 TooltipHandler.TipRegion(editModeRect, "QING_Settings_EditMode_Tooltip".Translate());
             }
 
-            // 数据过滤
-            //
-            // 【为什么从 LINQ 改写成 for 循环】这一段每帧都跑一遍（设置窗口 60 帧/秒）。
-            // 旧版是 allRows.Where(...).ToList()：每帧为整张表重新分配一个 List，闭包还要捕获
-            // this 与多个局部变量；行数 400~550 时分配量可观。更要紧的是搜索判定
-            // r.PlainLabel.ToLower().Contains(searchKey.ToLower()) —— 每行两次字符串分配。
-            //
-            // 现在：① 容量按 allRows.Count 一次性预分配（筛选结果必然 ≤ 全量，不会扩容）；
-            // ② 搜索改用 IndexOf(..., StringComparison.OrdinalIgnoreCase)，零分配；
-            // ③ 判定顺序与旧版完全一致（几率 → 搜索 → 来源 → 池），行为不变。
-            // 优化（#23）：复用字段缓冲区，避免每帧分配 List；
-            // 单循环同时统计启/禁用状态，替代旧版对 filteredRows 的第二次遍历。
-            List<TraitRowData> filteredRows = filteredRowsBuffer;
-            filteredRows.Clear();
-            int activeCount = 0;
-            bool anyEnabledForFiltered = false;
-            bool anyDisabledForFiltered = false;
-            bool hasSearchKeyword = !string.IsNullOrEmpty(searchKey);
-            bool filterBySource = selectedModSource != "All";
-            bool filterByPool = selectedTraitPoolFilter != "All";
-            for (int i = 0; i < allRows.Count; i++)
+            // 排序特性行（#22：脏标记 + 设置版本号，未变更时不重排）
+            if (rowsNeedSort || lastSortRevision != Settings.DisplayRevision)
             {
-                TraitRowData row = allRows[i];
-
-                // 页眉统计全部可见定义，必须在应用搜索和池筛选之前计数。
-                bool rowActive = Settings.GetCommonalityForKey(row.Def, row.Data, row.Key) > 0f;
-                if (rowActive) activeCount++;
-                if (showActiveOnly && !rowActive) continue;
-                if (showDisabledOnly && rowActive) continue;
-
-                // OrdinalIgnoreCase：大小写不敏感，但不做 culture 折叠、不产生临时字符串
-                if (hasSearchKeyword && row.PlainLabel.IndexOf(searchKey, StringComparison.OrdinalIgnoreCase) < 0) continue;
-                if (filterBySource && row.ModSource != selectedModSource) continue;
-
-                // 池筛选：只保留落在该池里的（特性, 等级）行。
-                // 走 TraitPoolRegistry.PoolContains 而不是自己判，是为了让这里与抽取端用的是同一套口
-                // （标签池、池引用池、稀有度池全都自动支持）。
-                if (filterByPool && !TraitPool.TraitPoolRegistry.PoolContains(selectedTraitPoolFilter, row.Def, row.Data)) continue;
-
-                filteredRows.Add(row);
-
-                // 表头三态复选框统计（与被过滤掉的行无关）
-                if (rowActive) anyEnabledForFiltered = true;
-                else anyDisabledForFiltered = true;
+                SortTraitRows();
+                rowsNeedSort = false;
+                lastSortRevision = Settings.DisplayRevision;
             }
+
+            // 先排后筛。概率编辑即便暂不 ApplySettings，也会递增池版本。
+            var key = new TraitFilterKey(allRows, Settings, Settings.DisplayRevision,
+                TraitPool.TraitPoolRegistry.IndexVersion, currentSortMode, searchKey, selectedModSource,
+                selectedTraitPoolFilter, showActiveOnly, showDisabledOnly);
+            if (lastFilter != key)
+                RebuildTraitFilter(key);
+
+            int activeCount = filteredGlobalActiveCount;
+            bool anyEnabledForFiltered = filteredHasEnabled;
+            bool anyDisabledForFiltered = filteredHasDisabled;
 
             // 用筛选前累计的全局启用数绘制页眉。
             using (QingUI.WithAnchor(TextAnchor.MiddleRight))
@@ -599,7 +572,7 @@ namespace QING_Traits
             if (Widgets.ButtonInvisible(checkHeaderRect))
             {
                 bool turnOn = anyDisabled;
-                ToggleAll(filteredRows, turnOn);
+                ToggleAll(filteredRowIndices.ConvertAll(static i => allRows[i]), turnOn);
             }
             TooltipHandler.TipRegion(checkHeaderRect, "QING_Settings_BulkToggleTooltip".Translate());
 
@@ -683,17 +656,9 @@ namespace QING_Traits
                 // 非等级设置模式：不显示复制粘贴和重置的列名
             }
 
-            // 排序特性行（#22：脏标记 + 设置版本号，未变更时不重排）
-            if (rowsNeedSort || lastSortRevision != Settings.DisplayRevision)
-            {
-                SortTraitRows();
-                rowsNeedSort = false;
-                lastSortRevision = Settings.DisplayRevision;
-            }
-
             // 列表内容
             Rect scrollOutRect = new(listRect.x, listRect.y + titleRowHeight, listRect.width, listRect.height - titleRowHeight);
-            float listContentHeight = filteredRows.Count * rowHeight;
+            float listContentHeight = filteredRowIndices.Count * rowHeight;
             Rect viewRect = new(0, 0, scrollOutRect.width - 16f, listContentHeight);
 
             // 换成自绘平滑滚动：与 General / Other 页手感一致。
@@ -706,16 +671,59 @@ namespace QING_Traits
             int firstIndex = (int)(scrollPosition.y / rowHeight);
             int lastIndex = (int)((scrollPosition.y + scrollOutRect.height) / rowHeight) + 1;
             firstIndex = Mathf.Max(0, firstIndex);
-            lastIndex = Mathf.Min(filteredRows.Count, lastIndex);
+            lastIndex = Mathf.Min(filteredRowIndices.Count, lastIndex);
 
             for (int i = firstIndex; i < lastIndex; i++)
             {
                 Rect rowRect = new(0, i * rowHeight, viewRect.width, rowHeight);
-                DrawRow(rowRect, filteredRows[i], colNameWidth, colSourceWidth, colNumWidth, colInputWidth, colValueWidth, colColorWidth, colPriceWidth, colResetWidth);
+                DrawRow(rowRect, allRows[filteredRowIndices[i]], colNameWidth, colSourceWidth, colNumWidth, colInputWidth, colValueWidth, colColorWidth, colPriceWidth, colResetWidth);
             }
 
             QingUIScroll.End();
         }
+
+        private void RebuildTraitFilter(TraitFilterKey key)
+        {
+            lastFilter = default;
+            filteredRowIndices.Clear();
+            int activeCount = 0;
+            bool anyEnabledForFiltered = false;
+            bool anyDisabledForFiltered = false;
+            bool hasSearchKeyword = !string.IsNullOrEmpty(searchKey);
+            bool filterBySource = selectedModSource != "All";
+            bool filterByPool = selectedTraitPoolFilter != "All";
+            for (int i = 0; i < allRows.Count; i++)
+            {
+                TraitRowData row = allRows[i];
+
+                // 页眉统计全部可见定义，必须在应用搜索和池筛选之前计数。
+                bool rowActive = Settings.GetCommonalityForKey(row.Def, row.Data, row.Key) > 0f;
+                if (rowActive) activeCount++;
+                if (showActiveOnly && !rowActive) continue;
+                if (showDisabledOnly && rowActive) continue;
+
+                // OrdinalIgnoreCase：大小写不敏感，但不做 culture 折叠、不产生临时字符串
+                if (hasSearchKeyword && row.PlainLabel.IndexOf(searchKey, StringComparison.OrdinalIgnoreCase) < 0) continue;
+                if (filterBySource && row.ModSource != selectedModSource) continue;
+
+                // 池筛选：只保留落在该池里的（特性, 等级）行。
+                // 走 TraitPoolRegistry.PoolContains 而不是自己判，是为了让这里与抽取端用的是同一套口
+                // （标签池、池引用池、稀有度池全都自动支持）。
+                if (filterByPool && !TraitPool.TraitPoolRegistry.PoolContains(selectedTraitPoolFilter, row.Def, row.Data)) continue;
+
+                filteredRowIndices.Add(i);
+
+                // 表头三态复选框统计（与被过滤掉的行无关）
+                if (rowActive) anyEnabledForFiltered = true;
+                else anyDisabledForFiltered = true;
+            }
+
+            filteredGlobalActiveCount = activeCount;
+            filteredHasEnabled = anyEnabledForFiltered;
+            filteredHasDisabled = anyDisabledForFiltered;
+            lastFilter = key;
+        }
+
         // ═══════════════════════════════════════════════════════════
         // 题头游标布局
         // ═══════════════════════════════════════════════════════════

@@ -1,4 +1,4 @@
-# 加一个特性：标准流程
+# 新增或修改特性的工作流程
 
 新增或修改特性前必读 [trait-writing](../../trait-writing/SKILL.md)。只改数值、关联 Def、C# 行为或文案也要查受影响的特性，按最终实现核对中英介绍。
 
@@ -14,67 +14,43 @@
 - **绝不要写进 `MoreTraits\1.6\`**，那是冻结分支。
 - 文件编码 UTF-8 **不带 BOM**（BOM 只给 `Languages\` 下的语言文件，见 [部署说明](../../build-and-review/references/deploy.md)）。
 
-## 2. TraitDef 字段示例（节选，按实际父模板和项目约定填写）
+## 2. 先实现玩法，确定文字的来源
 
-```xml
-<TraitDef>
-  <defName>QING_XXXX</defName>
-  <degreeDatas>
-    <li>
-      <label>中文标签</label>
-      <description>{PAWN_nameDef}的……{PAWN_possessive}……{PAWN_pronoun}……</description>
-      <statFactors>                          <!-- 乘算（百分比直觉：0.1 = 降到 10%） -->
-        <LearningRateFactor>0.1</LearningRateFactor>
-        <MentalBreakThreshold>1.5</MentalBreakThreshold>
-      </statFactors>
-      <statOffsets>                          <!-- 加算 -->
-        <WorkSpeedGlobal>1.0</WorkSpeedGlobal>
-      </statOffsets>
-      <skillGains>                           <!-- 特性自带技能加成 -->
-        <Shooting>2</Shooting>
-        <Melee>2</Melee>
-      </skillGains>
-    </li>
-  </degreeDatas>
-  <requiredWorkTags>
-    <li>AllWork</li>
-  </requiredWorkTags>
-  <conflictingTraits>
-    <li>QING_MQRC</li>
-  </conflictingTraits>
-</TraitDef>
-```
+按每个程度列出「触发条件 → 对谁生效 → 结果 → 代价或失效条件」。先做 Def 和实际执行逻辑，最后才补说明。改共享技能、状态、奖励或代码时，反查引用者，列出哪些特性的行为或显示会随之改变。
 
-要点：
-- `description` 里用 RimWorld 的占位符 `{PAWN_nameDef}` / `{PAWN_possessive}` / `{PAWN_pronoun}`，不要写死"他/她"。
-- `degreeDatas` 可以有多个 `<li>`（程度分级）；**只有一个 `<li>` 时也不会丢**——但注意 `tools\Export-DefInjections.ps1` 的历史坑就是"单 `<li>` 列表"（见 [translation-pipeline](../../translation-pipeline/SKILL.md)）。
-- 相邻条目只供参考语气。正文、绿字分类和机制依据按 [trait-writing](../../trait-writing/SKILL.md) 执行，旧描述不能作为机制证据。
+1. 在 `degreeDatas/li` 写 `label` 和人物 `description`。用 `{PAWN_nameDef}` 等原版占位符，按[正文风格](../../trait-writing/references/正文写作风格.md)写人物经历。常驻加算填 `statOffsets`，乘算填 `statFactors`，技能等级填 `skillGains`。检查工作要求、实际获取入口和双向 `conflictingTraits`。
+2. 能力、健康状态、事件计数、奖励、羁绊优先复用已有配置。确认引用能解析、触发代码已注册，可选 DLC 缺失时仍能加载。确需新行为时按 [AGENTS.md `6](../../../../AGENTS.md) 选源码目录，在 `source/QING_Traits.csproj` 显式登记新文件。Def 由目录扫描。
+3. 按[平衡与登记](balance.md)定档、打标、判断心情线。稀有度表和 `TraitRarityExtension` 二选一。至少一个分类，建议一到三个，单独判断工业和阅历。有情绪指向再配 `ThoughtDef.requiredTraits` 并核对心情预算。登记文件见 [AGENTS.md `5](../../../../AGENTS.md)。
 
-## 3. 六步同步（漏一处就白干）
+## 3. 从玩家能看到的内容找缺口
 
-前三步让特性「能跑」，后三步让特性「在对的位置上」。后三步的判定标准见 [平衡与登记](balance.md)。
+先不挂面板扩展。按下表逐项检查，同一特性可以走多行。只有最后仍缺信息才补字段。
 
-| # | 步骤 | 位置 | 检查 |
-|---|---|---|---|
-| ① | Def 本体 | `MoreTraits\1.7\Defs\TraitDefs\*.xml` | defName 唯一、XML 无 BOM |
-| ② | 英文翻译 | `MoreTraits\Languages\English\DefInjected\TraitDefs\*.xml` | 跑 `tools\Export-DefInjections.ps1` 铺键，再用 `Apply-Translations.ps1` 回填（见 [translation-pipeline](../../translation-pipeline/SKILL.md)） |
-| ③ | C# 类（仅当需要新行为） | 专属机制查 `source/05 Features 具体玩法/TraitFeatures 特性专属机制`，公共规则查 `source/03 Traits 特性核心`，其余见 AGENTS.md §6 | 别忘了把新 `.cs` 写进 `source\QING_Traits.csproj` 的 `<Compile Include>` |
-| ④ | **稀有度定档** | `MoreTraits\1.7\Defs\TraitRarity\Qing_TraitRarity.xml` 对应档位 | 机制优先四问定档；**只走表或只挂扩展，别双写** |
-| ⑤ | **分类标签** | `MoreTraits\1.7\Defs\TraitPool\Qing_TraitTagDefs.xml` | 至少 1 个、建议 1~3 个；工业/阅历必须显式过一遍 |
-| ⑥ | **心情线**（按情绪指向，非必填） | `MoreTraits\1.7\Defs\ThoughtDefs\*.xml` | 写了就用 `requiredTraits` 挂回特性，并守 3~8 的心情预算 |
+| 已实现的效果 | 先看哪里 | 需要作者做什么 |
+|---|---|---|
+| 人物故事、属性、技能等级、其他动态提示 | 左侧原提示 | 已完整就结束，允许没有右栏 |
+| 通用主动技能 | 右栏的技能名和说明 | 先修正 AbilityDef 源文。只有一个技能且详情过长才用 `skillDescription` 摘要 |
+| 计数任务、羁绊、平均患病间隔 | 右栏的目标、档位或间隔 | 核对过滤条件、奖励、重置时机和例外，缺什么补什么 |
+| 指定免疫、崩溃限制、单阶段常驻效果 | 先看原提示，再查扩展可选开关 | 能准确表达才开启，检查是否与左侧重复 |
+| 自定义按钮、隐藏被动、条件分支 | 实际按钮、触发与清理代码 | 用 `skills`、`statusDescription` 或 `sections` 补充，能绑定的数字用数值槽 |
 
-三件事漏掉**不会报错**，只会让特性安静地变成白色、没标签、没心情——所以当成流程一环，别靠灵感。
+按[字段与实例](../../trait-writing/references/机制面板撰写规范.md)在已有 `modExtensions` 中修改同一个面板扩展，首次添加尽量放末尾。面板只说明已有玩法。迁移旧条目时先逐条确定旧说明的新去处，再同步去掉中英正文的旧颜色段，保留人物正文和原有动态提示。
 
-## 4. 自检清单（交付前逐条过）
+## 4. 同步英文
 
-- [ ] 逐项完成 [绿字双向核对](../../trait-writing/references/正反案例与自检清单.md)，包括无绿字时的省略理由。未核实项单列，不能勾选通过。
+按[翻译流程](../../translation-pipeline/SKILL.md)检查本版 DefInjected。原版字段、能力和状态各译在来源 Def，手写面板译在特性下。只改数值也检查中英备用值和已有摘要。调整列表、继承或补丁后重新核对实际索引。不要顺带刷新冻结版。
 
-- 在当前加载范围核对同类型 defName 唯一性，跨类型同名时按翻译流程限定目标文件。
-- 双向检查 `conflictingTraits`、等级和实际获取入口。按项目约定维护互斥，避免只凭单侧 XML 推断运行结果。
-- 普通特性保持独立。确实使用可选内容时核对缺失场景，不按文件名判断加载条件。
-- 新增/改动的文件不需要额外登记（Defs 是目录扫描），但**`.cs` 必须登记**。
-- **稀有度已定档**（表里有一行，或特性挂了 `TraitRarityExtension`，二选一）。
-- **标签已打**（至少 1 个；依赖科技的加了「工业」，需要人生经历的加了「阅历」）。
-- **心情线已判定**（该写的写了，不该写的明确写下「纯能力型，不需要」）。
-- 按 [平衡与登记](balance.md) 运行登记体检，区分新增遗漏、历史特殊项和合理无心情线。涉及运行状态时按 [trait-audit](../../trait-audit/SKILL.md) 验证获得、抑制、恢复、移除和读档。
-- 按 [交付清单](../../build-and-review/references/review.md) 选择验证。纯 XML 做静态核对，涉及工程或 C# 再编译，部署单独确认。
+## 5. 验收与交付
+
+在项目根按改动范围运行。前两项检查登记和翻译，涉及行为、扩展或多项联动时再做快速回归和对应的[专项验证](../../trait-audit/SKILL.md)。
+
+~~~powershell
+powershell -NoProfile -File .\tools\Check-TraitRegistry.ps1 -Fail
+powershell -NoProfile -File .\tools\Check-Translations.ps1 -Strict
+powershell -NoProfile -File .\tools\Run-Regression.ps1 -Mode Quick
+~~~
+
+如果 PowerShell 在启动翻译检查时提示 `AuthorizationManager check failed`，可在项目根直接运行同一检查器 `python -B -X utf8 tools/Translations/audit.py --strict`。严格检查通过后仍要查看与本次修改有关的数字提示。
+
+- 按[双向核对清单](../../trait-writing/references/正反案例与自检清单.md)记录每项效果由哪一栏、哪个字段负责。区分静态通过、已进游戏验证和待测。历史特殊项分开报告。
+- 有状态的机制覆盖获得、抑制、恢复、移除和读档。改 C# 或工程时按[交付清单](../../build-and-review/references/review.md)编译。正式部署单独授权。

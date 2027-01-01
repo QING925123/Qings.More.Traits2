@@ -11,10 +11,12 @@ namespace QING_Traits
         /// <summary>只释放本来源，无法确认所有权的旧档状态保留。</summary>
         private bool RemoveHediffFromPawn(Pawn target, HediffDef hediffDef)
         {
-            if (target?.health?.hediffSet == null || hediffDef == null) return false;
+            var hediffs = target?.health?.hediffSet?.hediffs;
+            if (hediffs == null || hediffDef == null) return false;
 
+            // 直接遍历 List，避免每次轮询把枚举器装箱。仍在扫描结束后统一移除。
             List<Hediff>? remove = null;
-            foreach (var hediff in target.SafeGetHediffs())
+            foreach (var hediff in hediffs)
             {
                 if (hediff.def != hediffDef) continue;
                 var source = FindTraitSource(hediff);

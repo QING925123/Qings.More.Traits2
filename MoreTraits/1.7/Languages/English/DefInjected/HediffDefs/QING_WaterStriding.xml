@@ -1,0 +1,24 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!-- 1.7 中文来源 MoreTraits/1.7/Defs/HediffDefs/QING_WaterStriding.xml -->
+
+	<!-- EN: 水域亲和 -->
+	<QING_Hediff_WaterAffinity.label>Water Affinity</QING_Hediff_WaterAffinity.label>
+	<!-- EN: 足尖轻踏水面如履平地，在浅水区域移动几乎不损失速度，也不会因为泡水而心情低落。 -->
+	<QING_Hediff_WaterAffinity.description>Feet skim the water as if it were solid ground. Shallow water barely slows movement, and getting soaked no longer spoils the bearer's mood.</QING_Hediff_WaterAffinity.description>
+
+	<!-- EN: 惧水 -->
+	<QING_Hediff_Hydrophobia.label>Aquaphobia</QING_Hediff_Hydrophobia.label>
+	<!-- EN: 水一没过脚踝，双腿就像灌了铅，每一步都沉重得让人心慌。泡在水里的每一分钟，都在消耗心神。 -->
+	<QING_Hediff_Hydrophobia.description>As soon as the water rises past the ankles, each leg feels like lead. Panic builds with every step, and every minute in the water takes a toll.</QING_Hediff_Hydrophobia.description>
+
+	<!-- EN: 踏波无痕 -->
+	<QING_Hediff_TideTrace.label>Steps Without Ripples</QING_Hediff_TideTrace.label>
+	<!-- EN: 水在脚边自行让开一条路，每一步都像踏在看不见的桥面上。无论浅滩还是急流，速度与呼吸都比平时更稳，走过之后连裤脚都不曾湿透。 -->
+	<QING_Hediff_TideTrace.description>Water parts underfoot like an invisible bridge. Even in a swift current the stride stays steady, the breath comes easily and the trouser cuffs stay dry.</QING_Hediff_TideTrace.description>
+
+	<!-- EN: 深流之佑 -->
+	<QING_Hediff_DeepCurrentGrace.label>Deep Current's Grace</QING_Hediff_DeepCurrentGrace.label>
+	<!-- EN: 只有站在真正深的水里，这份从容才显出来。脚踝以下的浅水，对这份天赋毫无意义。 -->
+	<QING_Hediff_DeepCurrentGrace.description>Only deep water brings this sense of calm. An ankle-deep puddle won't do.</QING_Hediff_DeepCurrentGrace.description>
+</LanguageData>

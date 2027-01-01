@@ -1,6 +1,0 @@
-﻿<?xml version="1.0" encoding="UTF-8"?>
-<LanguageData>
-	<!-- EN: 万象归墟 -->
-	<QING_WXGX.degreeDatas.0.label>Abyss of a Thousand Forms</QING_WXGX.degreeDatas.0.label>
-	<QING_WXGX.degreeDatas.0.description>A lightless star sleeps within {PAWN_nameDef}. Each time it swallows a body, another reflection opens its eyes in the sea of stars.\n\n&lt;color=#00FF00&gt;【Ability】\n - “Devour”：In your true body, channel for 15 seconds to consume a humanlike corpse and gain 1 star point. Cooldown on success: 1 day. Unnatural corpses, stellar avatars and other bearers of Abyss of a Thousand Forms are ineligible. If your true body can use the deceased’s best skill, you also gain 5% of its total XP.\n - “Assume avatar”：Switch between your true body and the current avatar. Avatars neither learn nor forget skills. If an avatar dies, you return to your true body and lose that avatar and its upgrades. You cannot transform again for 10 days.\n - “Stellar archive”：Keep 1 permanent and 3 temporary records in addition to the current avatar. Each upgrade costs 10 star points. Combat, survival and production each have 5 ranks. Devouring grants no star points while the current avatar has mastered all three branches.&lt;/color&gt;</QING_WXGX.degreeDatas.0.description>
-</LanguageData>

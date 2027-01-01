@@ -91,7 +91,7 @@ namespace QING_Traits
             }
 
             // 销毁道具
-            parent.Destroy(DestroyMode.Vanish);
+            JobDriver_TraitInteract.ConsumeOne(parent);
         }
 
         /// <summary>

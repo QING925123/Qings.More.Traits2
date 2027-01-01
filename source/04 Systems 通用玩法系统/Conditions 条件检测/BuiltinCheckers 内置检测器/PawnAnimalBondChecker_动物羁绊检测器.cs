@@ -135,6 +135,21 @@ internal sealed class PawnAnimalBondChecker : RuleChecker
                (!past || lost.Includes(missing) && deaths.Includes(dead));
     }
 
+    /// <summary>以当前模式的默认范围取得唯一存活伙伴，不按地图过滤，供需要具体目标的奖励使用。</summary>
+    internal static Pawn? SoleLivingAnimal(Pawn owner)
+    {
+        if (owner.relations?.DirectRelations is not { } relations) return null;
+        Pawn? result = null;
+        foreach (var r in relations)
+        {
+            if (r.def != PawnRelationDefOf.Bond || r.otherPawn is not { Dead: false } animal ||
+                !animal.RaceProps.Animal) continue;
+            if (result != null) return null;
+            result = animal;
+        }
+        return result;
+    }
+
     private bool Matches(Pawn pawn, Pawn animal) => animal.RaceProps.Animal && (!alive || !animal.Dead) &&
         (!sameMap || animal.MapHeld == pawn.MapHeld) && Accept(races, animal.def.defName) &&
         Accept(kinds, animal.kindDef.defName);

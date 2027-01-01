@@ -5,9 +5,14 @@
 		<degreeDatas>
 			<li>
 				<label>贵族子弟</label>
-				<description>{PAWN_nameDef}曾因某种贡献被边缘世界的帝国分支授予低阶贵族头衔。{PAWN_possessive}言谈举止间仍保留着那份疏离的优雅，也使{PAWN_pronoun}在帝国体系中更容易获得认可。\n\n&lt;color=#00FF00&gt; - 每次获得帝国荣誉时，额外获得2点。&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}曾因某种贡献被边缘世界的帝国分支授予低阶贵族头衔。{PAWN_possessive}言谈举止间仍保留着那份疏离的优雅，也使{PAWN_pronoun}在帝国体系中更容易获得认可。</description>
 			</li>
 		</degreeDatas>
+		<modExtensions>
+			<li Class="QING_Traits.TraitMechanismExtension">
+				<description>每次获得帝国荣誉时，额外获得2点。</description>
+			</li>
+		</modExtensions>
 	</TraitDef>
 	
 		<TraitDef MayRequire="Ludeon.RimWorld.Royalty">
@@ -15,7 +20,7 @@
 		<degreeDatas>
 			<li>
 				<label>星宇契约</label>
-				<description>{PAWN_nameDef}的血液中流淌着古老的效忠誓言，中枢神经内植的帝国信标每过一定周期，帝国的星宇厅将通过松果体向在边缘世界的{PAWN_nameDef}发送效度认证，以此奖励那些为帝国尽忠的战士。那些被{PAWN_possessive}触碰过的武器总带着金色辉光，仿佛帝皇本人正在星炬彼端注视。\n\n&lt;color=#00FF00&gt;【状态】\n - 每象获得3点荣誉点数（该点数用于爵位升级）&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}的血液中流淌着古老的效忠誓言，中枢神经内植的帝国信标每过一定周期，帝国的星宇厅将通过松果体向在边缘世界的{PAWN_nameDef}发送效度认证，以此奖励那些为帝国尽忠的战士。那些被{PAWN_objective}触碰过的武器总带着金色辉光，仿佛帝皇本人正在星炬彼端注视。</description>
 				<statOffsets>
 					<PsychicSensitivity>0.15</PsychicSensitivity>
 					<MeditationFocusGain>0.15</MeditationFocusGain>
@@ -51,7 +56,7 @@
 		<degreeDatas>
 			<li>
 				<label>心灵超敏</label>
-				<description>{PAWN_nameDef}的感知像裸露的神经末梢般敏锐。{PAWN_pronoun}能听见殖民者们未说出口的怨念，感知到冷藏库尸体的残存记忆，甚至在暴雨夜声称能触碰到「群星的低语」。\n\n&lt;color=#00FF00&gt;【状态】\n - 约每33秒自然恢复0.5%精神力。&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}的感知像裸露的神经末梢般敏锐。{PAWN_pronoun}能听见殖民者们未说出口的怨念，感知到冷藏库尸体的残存记忆，甚至在暴雨夜声称能触碰到「群星的低语」。</description>
 				<statOffsets>
 					<PsychicSensitivity>1.75</PsychicSensitivity>
 					<!--心灵敏感度系数-->
@@ -81,7 +86,7 @@
 		<degreeDatas>
 			<li>
 				<label>灵能代谢</label>
-				<description>{PAWN_nameDef}来自一个将灵能视作日常养分的梦境世界，{PAWN_possessive}体内流淌的是完全迥异于寻常血液的液态化的灵能流。当{PAWN_pronoun}施展灵能时，周身会浮现出的幻影——但这种独特体质也让{PAWN_nameDef}如同精致的灵能容器，随时可能被过强的灵压撑裂。\n\n&lt;color=#00FF00&gt;【状态】\n - 精神力低于15%时，每2秒恢复1%精神力。\n - 「共鸣」殖民地内有“休眠代谢”或“亢进代谢”持有者。\n - 「共鸣奖励」分别获得同名状态，两项可同时生效。&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}来自一个将灵能视作日常养分的梦境世界，{PAWN_possessive}体内流淌的是完全迥异于寻常血液的液态化的灵能流。当{PAWN_pronoun}施展灵能时，周身会浮现出的幻影——但这种独特体质也让{PAWN_nameDef}如同精致的灵能容器，随时可能被过强的灵压撑裂。</description>
 				<statFactors>
 					<PsychicSensitivity>1.3</PsychicSensitivity>
 					<!--心灵敏感度系数-->
@@ -113,6 +118,20 @@
 					</li>
 				</hediffApplications>
 			</li>
+			<li Class="QING_Traits.TraitMechanismExtension">
+				<keywords>
+					<li>
+						<label>共鸣</label>
+						<page>ch3_common</page>
+						<heading>「共鸣」</heading>
+					</li>
+					<li>
+						<label>共鸣奖励</label>
+						<page>ch3_common</page>
+						<heading>「共鸣奖励」</heading>
+					</li>
+				</keywords>
+			</li>
 		</modExtensions>
 		<conflictingTraits>
 			<li>QING_XMDX</li>
@@ -126,7 +145,7 @@
 		<degreeDatas>
 			<li>
 				<label>军功贵胄</label>
-				<description>{PAWN_nameDef}出身于一个帝国中的军事贵族家庭。历代战功赫赫的祖辈的画像都挂在家中谒见厅的侧廊上，他们的名字如晨星般闪亮，但{PAWN_pronoun}本人，还没有任何头衔。为了证明自己{PAWN_nameDef}来到了边缘世界接受考验。\n\n&lt;color=#00FF00&gt; - 「晋衔」获得2枚“反粒子弹头”&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}出身于一个帝国中的军事贵族家庭。历代战功赫赫的祖辈的画像都挂在家中谒见厅的侧廊上，他们的名字如晨星般闪亮，但{PAWN_pronoun}本人，还没有任何头衔。为了证明自己{PAWN_nameDef}来到了边缘世界接受考验。</description>
 				<statOffsets>
 					<IncomingDamageFactor>-0.05</IncomingDamageFactor>
 					<!--受到伤害乘数-->
@@ -154,10 +173,44 @@
 					</li>
 				</titleEffects>
 			</li>
+			<li Class="QING_Traits.TraitMechanismExtension">
+				<keywords>
+					<li>
+						<label>晋衔</label>
+						<page>ch3_royalty</page>
+						<heading>「晋衔」</heading>
+					</li>
+				</keywords>
+			</li>
 		</modExtensions>
 	</TraitDef>
 	
 	
 
 	
+	<TraitDef MayRequire="Ludeon.RimWorld.Royalty">
+		<defName>QING_ZHS</defName>
+		<forcedPassions><li>Crafting</li></forcedPassions>
+		<degreeDatas>
+			<li>
+				<label>铸魂师</label>
+				<description>在每个夜深人静时，{PAWN_nameDef}都会听见来自兵器灵魂的低语。时间长了，{PAWN_pronoun}偶尔会分不清脑海中的声音究竟属于谁。</description>
+				<allowedMeditationFocusTypes><li>Flame</li></allowedMeditationFocusTypes>
+				<statOffsets><MentalBreakThreshold>0.15</MentalBreakThreshold></statOffsets>
+				<skillGains><Crafting>3</Crafting></skillGains>
+			</li>
+		</degreeDatas>
+		<conflictingTraits>
+			<li>QING_TL</li>
+			<li>QING_WSL</li>
+			<li>QING_QX</li>
+			<li MayRequire="Ludeon.RimWorld.Ideology">QING_WXZ</li>
+		</conflictingTraits>
+		<modExtensions>
+			<li Class="QING_Traits.TraitMechanismExtension">
+				<description>解锁火焰灵媒。</description>
+				<statusDescription>装备近战武器时获得“铸魂共鸣”，赋予武器1个随机人格特性，卸下后消失。\n同一角色与同一武器唤醒的人格固定。</statusDescription>
+			</li>
+		</modExtensions>
+	</TraitDef>
 </Defs>

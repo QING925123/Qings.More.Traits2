@@ -58,7 +58,7 @@ def loc(path, line):
 
 _AMOUNT = r"\d+(?:\.\d+)?%?"
 _DECREASE = re.compile(
-    r"\b(?:(?:move(?:ment)? speed|mood|consciousness) (?:falls|drops|decreases)"
+    r"\b(?:(?:move(?:ment)? speed|mood|consciousness|opinion(?: of (?:[a-z]+ ){0,2}[a-z]+)?) (?:falls|drops|decreases)"
     r"|(?:reduces?|reducing) (?:move(?:ment)? speed|mood|consciousness)) by "
     rf"(?P<amounts>{_AMOUNT}(?:(?:,\s*(?:and )?| and ){_AMOUNT})*)")
 
@@ -71,6 +71,8 @@ def nums(s):
     s = re.sub(r"(?<=\d)[~～–—-](?=\d)", " ", s)
     # 英文降低动词只作用于紧随其后的数列，不影响后句或正向增益。
     s = _DECREASE.sub(lambda m: re.sub(_AMOUNT, r"-\g<0>", m["amounts"]), s)
+    # “消耗减少”只给紧邻 less food 的百分比加负号，不改变同句的行进速度。
+    s = re.sub(r"\bconsume[sd]? (\d+(?:\.\d+)?%) less food\b", r"-\1", s)
     s = re.sub(r"\bper (?:non-animal )?kill\b", "per 1 kill", s)
     s = re.sub(r"\b(?:gain|grants?) a stack\b", "gain 1 stack", s)
     s = re.sub(r"(?<=各限)五(?=级)", "5", s)
@@ -124,14 +126,44 @@ def definitions():
 
 def english_traits(mod):
     entries = {}
-    for base in (mod, mod / "1.7"):
-        for path in sorted((base / "Languages/English/DefInjected/TraitDefs").rglob("*.xml")):
-            origin = path.relative_to(mod.parent).as_posix()
-            for node in ET.parse(path).getroot():
-                if node.tag in entries:
-                    raise ValueError(f"重复英文键 {node.tag}: {entries[node.tag][1]}, {origin}")
-                entries[node.tag] = (node.text or "", origin)
+    if any((mod / "Languages").rglob("*.xml")):
+        raise ValueError("根目录不应含共享语言 XML")
+    base = mod / "1.7"
+    for path in sorted((base / "Languages/English/DefInjected/TraitDefs").rglob("*.xml")):
+        origin = path.relative_to(mod.parent).as_posix()
+        for node in ET.parse(path).getroot():
+            if node.tag in entries:
+                raise ValueError(f"重复英文键 {node.tag}: {entries[node.tag][1]}, {origin}")
+            entries[node.tag] = (node.text or "", origin)
     return entries
+
+
+def panel_text(node, key, degree, en, files):
+    """只收集面板可见文案。数值槽以回退值比对，运行值另由实机探针核对。"""
+    cn, us = [], []
+    for index, ext in enumerate(node.findall("modExtensions/li")):
+        if ext.get("Class") != "QING_Traits.TraitMechanismExtension" or ext.findtext("degree", "0") != degree:
+            continue
+        prefix = f"{key}.modExtensions.{index}."
+        fields = [(name, ext.findtext(name)) for name in ("description", "statusDescription", "skillDescription")]
+        for group in ("skills", "sections", "keywords"):
+            for i, item in enumerate(ext.findall(group + "/li")):
+                for name in ("label", "description", "heading"):
+                    fields.append((f"{group}.{i}.{name}", item.findtext(name)))
+        for field, value in fields:
+            if not value:
+                continue
+            translated, origin = en.get(prefix + field, ("", ""))
+            if not translated:
+                raise ValueError("缺少面板英文注入 " + prefix + field)
+            slots = r"\{([A-Za-z]+\|[^{}]+|\d+)\}"
+            if sorted(re.findall(slots, value)) != sorted(re.findall(slots, translated)):
+                raise ValueError("面板数值槽不一致 " + prefix + field)
+            files.add(origin)
+            if not field.startswith("keywords."):
+                cn.append(value)
+                us.append(translated)
+    return tuple(re.sub(r"\{[A-Za-z]+\|([^{}]+)\}", r"\1", "\\n".join(lines)) for lines in (cn, us))
 
 
 def build():
@@ -171,6 +203,9 @@ def build():
                     files.add(path)
             for field in ("statOffsets", "statFactors", "skillGains"):
                 row[field] = {a.tag: a.text for a in degree.findall(field + "/*")}
+            cn, us = panel_text(node, key, row["degree"], en, files)
+            if cn:
+                row.update(mechanism=cn, mechanismEN=us)
             degrees.append(row)
         links, classes, missing, code = {}, set(), set(), set()
         conflicts = [x.text for x in node.findall("conflictingTraits/li")]
@@ -236,6 +271,8 @@ def check(index):
                 flag("TXT001", "缺少标签或描述，等级 " + d["degree"])
             elif nums(d["description"]) != nums(d["descriptionEN"]):
                 flag("TXT002", f'{nums(d["description"])} / {nums(d["descriptionEN"])}')
+            if d.get("mechanism") and nums(d["mechanism"]) != nums(d["mechanismEN"]):
+                flag("TXT002", f'panel {nums(d["mechanism"])} / {nums(d["mechanismEN"])}')
         for other in t["conflicts"]:
             if other in traits and key not in traits[other]["conflicts"]:
                 flag("CON001", "仅单向声明 " + other)
@@ -258,7 +295,11 @@ def xml_checks(index=None):
             if rates:
                 for i, degree in enumerate(index["traits"][key]["degrees"]):
                     for field in ("description", "descriptionEN"):
-                        issue = probability_mismatch(degree[field], rates)
+                        # 纯自动命中由面板探针核对。人物正文无概率声明时不要求在故事里复写概率。
+                        text = degree.get(field.replace("description", "mechanism")) or degree[field]
+                        if not re.search(r"「(?:命中|hit)」|[%％]|\{hitChance\|", text, re.I):
+                            continue
+                        issue = probability_mismatch(text, rates)
                         if issue:
                             yield "TXT003", key, f"degreeDatas.{i}.{field} {issue}"
             for x in node.findall(".//abilities/li"):

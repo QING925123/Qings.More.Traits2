@@ -273,5 +273,9 @@ namespace QING_Traits
 
             return sb.ToString().TrimEnd();
         }
+
+        // 只读面板接口，复用现有状态。
+        internal int PanelRemaining => Props.maxTriggerCount > 0 ? Math.Max(0, Props.maxTriggerCount - triggerCount) : -1;
+        internal int PanelCooldown => Props.cooldownTicks - (GenTicks.TicksGame - lastTriggerTick);
     }
 }

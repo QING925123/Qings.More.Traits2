@@ -1,0 +1,22 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!--===================================================================
+	      QING_Traits 精神状态免疫系统 - 中文翻译
+	      Mental State Immunity System - Chinese Simplified
+	      =================================================================-->
+
+	<!-- === 消息栏文本 === -->
+	<!-- 免疫触发时显示在消息栏的格式：免疫(来源): 状态名称 -->
+	<QING_MentalImmunity.Immune>免疫({0}): {1}</QING_MentalImmunity.Immune>
+
+	<!-- 未知来源的兜底名称 -->
+	<QING_MentalImmunity.UnknownSource>未知来源</QING_MentalImmunity.UnknownSource>
+
+	<!-- === 健康面板显示文本 === -->
+	<!-- 面板标签前缀：免疫精神状态: ... -->
+	<QING_MentalImmunity.ImmuneStates>免疫精神状态：</QING_MentalImmunity.ImmuneStates>
+	<!-- All模式下的固定文本 -->
+	<QING_MentalImmunity.AllImmune>全部免疫</QING_MentalImmunity.AllImmune>
+	<!-- 无免疫状态时的兜底文本 -->
+	<QING_MentalImmunity.None>无</QING_MentalImmunity.None>
+</LanguageData>

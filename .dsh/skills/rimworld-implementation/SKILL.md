@@ -5,6 +5,8 @@ description: 核对 RimWorld 原版程序集和 Def，编写 XML、PatchOperatio
 
 # 机制实现
 
+接入引擎 API 前核实安装源、调用者与接口，按 [Waylith 选型](../waylith-development/references/technology-selection.md) 选择现成入口。地图自定义材质按 [Shader 检查](../waylith-development/references/shader.md) 保留回退。
+
 先从同类功能追踪数据到执行入口。依次检查 Def 配置、已有扩展和工作器。确实需要改变原版调用时才进入 Harmony 流程。
 
 | 当前问题 | 按需阅读 | 需要得到的结果 |

@@ -24,10 +24,10 @@ namespace QING_Traits.Patches
     {
         private const string EffecterDefName = "QING_Effecter_ZhenDiZheQuake";
 
-        private const float QuakeRadius = 3f;
+        internal const float QuakeRadius = 3f;
         private const float QuakeRadiusSquared = QuakeRadius * QuakeRadius;
-        private const float DamageFraction = 0.05f;
-        private const int StunTicks = 120;
+        internal const float DamageFraction = 0.05f;
+        internal const int StunTicks = 120;
         private const int EffecterLifetimeTicks = 90;
 
         // WarningOnce 的去重 key：本 Mod 内任意常量均可，只需不要与其它 Once 冲突。

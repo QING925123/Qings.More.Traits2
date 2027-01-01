@@ -1,0 +1,32 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<!-- MoreTraits/1.7/Defs/TraitDefs/Odyssey/SR.xml -->
+	<!-- EN: 渔猎笙歌 -->
+	<QING_YLSG.degreeDatas.0.label>Song of Net and Bow</QING_YLSG.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}走到哪儿，哪儿就自动变成渔场和猎场。{PAWN_possessive}倒影与游鱼共享着某种古老的默契——钓线每一次轻颤都描摹出水之精灵的舞蹈轨迹，而咬钩的瞬间恰似晨露坠入莲心的天意。 -->
+	<QING_YLSG.degreeDatas.0.description>Wherever {PAWN_nameDef} goes, hunting and fishing grounds seem to spring up. There is an ancient understanding between {PAWN_possessive} reflection and the fish below. Each twitch of the line traces a water spirit’s dance, and each bite feels as inevitable as morning dew falling into the heart of a lotus.</QING_YLSG.degreeDatas.0.description>
+	<!-- EN: 向鱼群歌唱3秒。在同一水域半径8格内垂钓的殖民者，普通渔获量增加25%（向上取整），另有10%概率钓到一条当地少见的鱼。受鱼群余量限制，毒鱼不触发额外鱼种。持续6游戏小时，范围重叠不叠加。 -->
+	<QING_YLSG.modExtensions.1.skillDescription>Sings to the fish for 3 seconds. For 6 in-game hours, colonists fishing within 8 cells in the same body of water catch 25% more ordinary fish (rounded up) and have a 10% chance to catch an extra uncommon local fish. Catches are limited by fish stocks. Toxfish cannot trigger the extra catch. Overlapping areas do not stack.</QING_YLSG.modExtensions.1.skillDescription>
+	<!-- EN: 深空眷恋 -->
+	<QING_SKJL.degreeDatas.0.label>Yearning for the Stars</QING_SKJL.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}深深眷恋着浪漫的太空，当{PAWN_pronoun}透过舷窗望见那片纯粹的、无垠的黑色深渊，{PAWN_possessive}嘴角便会不由自主地扬起，这是一种发自内心的微笑。 -->
+	<QING_SKJL.degreeDatas.0.description>{PAWN_nameDef} is in love with space. One look through a porthole into that endless, perfect black and {PAWN_pronoun} can't help smiling.</QING_SKJL.degreeDatas.0.description>
+	<!-- EN: 「逐星」心情+30 -->
+	<QING_SKJL.modExtensions.0.description>「Star-Chaser」 +30 mood</QING_SKJL.modExtensions.0.description>
+	<!-- EN: 逐星 -->
+	<QING_SKJL.modExtensions.0.keywords.0.label>Star-Chaser</QING_SKJL.modExtensions.0.keywords.0.label>
+	<!-- EN: 「逐星」 -->
+	<QING_SKJL.modExtensions.0.keywords.0.heading>"Star-Chaser"</QING_SKJL.modExtensions.0.keywords.0.heading>
+	<!-- EN: 领航员 -->
+	<QING_LHY.degreeDatas.0.label>Navigator</QING_LHY.degreeDatas.0.label>
+	<!-- EN: 两万小时的驾驶时长让{PAWN_nameDef}即便不依靠辅助驾驶模块也能够轻易的操控飞船，如臂挥使。不仅如此{PAWN_nameDef}还非常擅长维护船舰上的一切破损设备，这让{PAWN_pronoun}成为了最可靠的星际飞船领航员。 -->
+	<QING_LHY.degreeDatas.0.description>With twenty thousand hours of flight time, {PAWN_nameDef} can handle a ship as naturally as moving a hand, even with the autopilot off. If anything on board breaks, {PAWN_pronoun} can fix it. You couldn't ask for a more dependable navigator.</QING_LHY.degreeDatas.0.description>
+	<!-- EN: 厌氧菌合体 -->
+	<QING_YYJHT.degreeDatas.0.label>Anaerobic Symbiont</QING_YYJHT.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}在一次太空实验中被一群变异的厌氧菌附着，久而久之形成了一种其他的共生状态。这些厌氧菌在有大气的星球上，毫无反应，但一旦{PAWN_pronoun}暴露在太空环境中，这些小家伙立刻精神抖擞地开始修补宿主。 -->
+	<QING_YYJHT.degreeDatas.0.description>A colony of mutant anaerobic bacteria latched onto {PAWN_nameDef} during an experiment in space. Over time, a curious partnership developed. On a planet with an atmosphere, the bacteria lie dormant. The moment {PAWN_pronoun} gets back into space, the little things perk right up and start patching up their host.</QING_YYJHT.degreeDatas.0.description>
+	<!-- EN: 逐星 -->
+	<QING_YYJHT.modExtensions.1.keywords.0.label>Star-Chaser</QING_YYJHT.modExtensions.1.keywords.0.label>
+	<!-- EN: 「逐星」 -->
+	<QING_YYJHT.modExtensions.1.keywords.0.heading>"Star-Chaser"</QING_YYJHT.modExtensions.1.keywords.0.heading>
+</LanguageData>

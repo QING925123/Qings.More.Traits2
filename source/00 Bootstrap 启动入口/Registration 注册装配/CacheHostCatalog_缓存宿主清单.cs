@@ -19,6 +19,7 @@ internal static class CacheHostCatalog
         typeof(QING_Traits.PatchSystem.UI.TraitColorCache),                     // 20
         typeof(QING_Traits.Patches.Patch_特性心情统一修正),                      // 25
         typeof(QING_Traits.PatchSystem.UI.PatchManager_UI_界面管理),            // 30 / 30
+        typeof(QING_Traits.TraitThoughtIndex),                                  // 31
         typeof(QING_Traits.Qing_TraitManager),                                  // 100
         typeof(QING_Traits.Patches.BodyPartHealthFactorCache),                  // 100
         typeof(QING_Traits.TraitAbilityUtility),                                // 103

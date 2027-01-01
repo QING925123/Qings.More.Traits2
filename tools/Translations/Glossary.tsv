@@ -1,0 +1,29 @@
+中文	推荐英文	适用范围	需复核的英文正则
+致命规避	Fatal Avoidance	状态和引用	\bLethal Dodge\b
+伤害免疫	Damage Immunity	状态名	\bpoints? of damage immunity\b
+星尘	Stardust	状态名	\bstar dust\b
+层	stack	叠层效果	\blayers?\b
+格	cell	局部地图距离，不含世界地图	\b\d+\s*(?:-|\s)tiles?\b
+世界地图地块	world tile	世界地图距离
+个百分点	percentage points	绝对加减，不含乘数	\d+(?:\.\d+)?%
+冷却	cooldown	技能冷却
+施法时间	cast time	技能施法
+持续时间	duration	状态与技能
+特性	trait	特性系统
+特性池	trait pool	特性系统
+生成权重	spawn weight	按权重抽取	\brefresh[- ]rate\b
+生成频率	spawn frequency	出现频率	\brefresh[- ]rate\b
+羁绊	bond	羁绊机制
+心情	mood	心情效果
+好感	opinion	社交关系
+意识	consciousness	身体能力
+近距离	short range	射击距离
+远距离	long range	射击距离
+痛楚嫁接	Pain Graft	技能名
+灵视	Spirit Sight	技能名
+灵木之息	Breath of Spirit Wood	技能名
+召唤商队	Summon Caravan	技能名
+共鸣场发生器	Resonance Field Generator	建筑名
+超频模块	Overclock Module	建筑名
+火力封锁	Suppressive Fire	技能名
+交叉火力网	Crossfire Network	羁绊名

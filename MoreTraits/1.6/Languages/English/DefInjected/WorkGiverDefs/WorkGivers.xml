@@ -1,0 +1,25 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!-- 1.7 中文来源 MoreTraits/1.7/Defs/WorkGiverDefs/WorkGivers.xml -->
+
+	<!-- EN: 在特性修饰工作台工作 -->
+	<QING_DoBillsTraitModificationWorkbench.label>Do bills at trait modification workbench</QING_DoBillsTraitModificationWorkbench.label>
+	<!-- EN: 制作特性药剂 -->
+	<QING_DoBillsTraitModificationWorkbench.verb>craft trait serums</QING_DoBillsTraitModificationWorkbench.verb>
+	<!-- EN: 制作特性药剂于 -->
+	<QING_DoBillsTraitModificationWorkbench.gerund>crafting trait serums at</QING_DoBillsTraitModificationWorkbench.gerund>
+
+	<!-- EN: 在数据包封装机工作 -->
+	<QING_DoBillsTraitDataPackEncapsulator.label>Do bills at data pack encapsulator</QING_DoBillsTraitDataPackEncapsulator.label>
+	<!-- EN: 封装数据包 -->
+	<QING_DoBillsTraitDataPackEncapsulator.verb>encapsulate data packs</QING_DoBillsTraitDataPackEncapsulator.verb>
+	<!-- EN: 封装数据包于 -->
+	<QING_DoBillsTraitDataPackEncapsulator.gerund>encapsulating data packs at</QING_DoBillsTraitDataPackEncapsulator.gerund>
+
+	<!-- EN: 升级基因库（索引型） -->
+	<QING_UpgradeIndexGeneBank.label>Upgrade indexed gene bank</QING_UpgradeIndexGeneBank.label>
+	<!-- EN: 升级 -->
+	<QING_UpgradeIndexGeneBank.verb>upgrade</QING_UpgradeIndexGeneBank.verb>
+	<!-- EN: 正在升级 -->
+	<QING_UpgradeIndexGeneBank.gerund>upgrading</QING_UpgradeIndexGeneBank.gerund>
+</LanguageData>

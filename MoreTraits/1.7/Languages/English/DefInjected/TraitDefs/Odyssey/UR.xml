@@ -1,0 +1,28 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<!-- MoreTraits/1.7/Defs/TraitDefs/Odyssey/UR.xml -->
+	<!-- EN: 星海之子 -->
+	<QING_XHZZ.degreeDatas.0.label>Child of the Sea of Stars</QING_XHZZ.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}的眼底沉着一整片星海。这片星海，是{PAWN_pronoun}生于斯长于斯的摇篮，温暖而深邃。那份对星空的渴望，如同宇宙风暴穿过光年传来的低语，在宏大而静谧的声响里提醒着每一个聆听者：我们的归处，从不在这颗被重力束缚的岩块之上，而在头顶那片永恒闪烁的、深不见底的自由。 -->
+	<QING_XHZZ.degreeDatas.0.description>A sea of stars lies deep in {PAWN_nameDef}'s eyes. Warm and vast, it cradled {PAWN_nameDef} from birth. The longing to return carries like the whisper of a cosmic storm across light-years. Listen closely and you can hear it too. How could we ever call this gravity-bound rock home, with all that freedom glittering overhead?</QING_XHZZ.degreeDatas.0.description>
+	<!-- EN: 逐星 -->
+	<QING_XHZZ.modExtensions.1.keywords.0.label>Star-Chaser</QING_XHZZ.modExtensions.1.keywords.0.label>
+	<!-- EN: 「逐星」 -->
+	<QING_XHZZ.modExtensions.1.keywords.0.heading>"Star-Chaser"</QING_XHZZ.modExtensions.1.keywords.0.heading>
+	<!-- EN: 光环 -->
+	<QING_XHZZ.modExtensions.1.keywords.1.label>Aura</QING_XHZZ.modExtensions.1.keywords.1.label>
+	<!-- EN: 「光环」 -->
+	<QING_XHZZ.modExtensions.1.keywords.1.heading>"Aura"</QING_XHZZ.modExtensions.1.keywords.1.heading>
+	<!-- EN: 永耀星辉 -->
+	<QING_YYXH.degreeDatas.0.label>Undying Starlight</QING_YYXH.degreeDatas.0.label>
+	<!-- EN: 当闪耀世界陨落时，它的光散成了无数细碎的残辉“星尘”，飘散在宇宙的浩渺中。而{PAWN_nameDef}作为闪耀世界的孑遗，自认为有义务帮助收集这些遗散的闪耀世界的遗产重燃“旧世界的荣光”。这些被收集的“星尘”能够在{PAWN_pronoun}体内一点一点地重新聚拢，并强化{PAWN_nameDef}自身。 -->
+	<QING_YYXH.degreeDatas.0.description>When the glitterworld fell, its light scattered across the universe in countless motes of “stardust”. As one of the last survivors, {PAWN_nameDef} feels duty-bound to gather those fragments and rekindle “the glory of the old world”. As {PAWN_pronoun} gathers the stardust, its light coalesces within, and {PAWN_nameDef} grows stronger.</QING_YYXH.degreeDatas.0.description>
+	<!-- EN: 逐星 -->
+	<QING_YYXH.modExtensions.1.keywords.0.label>Star-Chaser</QING_YYXH.modExtensions.1.keywords.0.label>
+	<!-- EN: 「逐星」 -->
+	<QING_YYXH.modExtensions.1.keywords.0.heading>"Star-Chaser"</QING_YYXH.modExtensions.1.keywords.0.heading>
+	<!-- EN: 最大限伤 -->
+	<QING_YYXH.modExtensions.1.keywords.1.label>Max damage per hit</QING_YYXH.modExtensions.1.keywords.1.label>
+	<!-- EN: 「最大限伤」 -->
+	<QING_YYXH.modExtensions.1.keywords.1.heading>"Max damage per hit"</QING_YYXH.modExtensions.1.keywords.1.heading>
+</LanguageData>

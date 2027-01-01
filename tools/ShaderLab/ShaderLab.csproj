@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>14</LangVersion>
+    <EnableDefaultItems>false</EnableDefaultItems>
+    <AssemblyName>QING_ShaderLab</AssemblyName>
+    <Refs>../../参考文档/gamedll_1.7</Refs>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="CrystalBatch_合批与受击.cs" />
+    <Compile Include="CrystalStress_护盾压测.cs" />
+    <Compile Include="ShaderLab_着色器实验.cs" />
+    <Reference Include="Assembly-CSharp" HintPath="$(Refs)/Assembly-CSharp.dll" Private="false"/>
+    <Reference Include="UnityStubs" HintPath="$(Refs)/UnityStubs.dll" Private="false"/>
+    <Reference Include="Waylith" HintPath="$(Refs)/Waylith.dll" Private="false"/>
+  </ItemGroup>
+</Project>

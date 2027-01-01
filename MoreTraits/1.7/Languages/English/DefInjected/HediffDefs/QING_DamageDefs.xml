@@ -1,0 +1,23 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!-- 1.7 中文来源 MoreTraits/1.7/Defs/DamageDefs/QING_DamageDefs.xml -->
+
+	<!-- EN: 酸蚀烧伤 -->
+	<QING_AcidBurn.label>Acid Burn</QING_AcidBurn.label>
+	<!-- EN: 由腐蚀性物质造成的化学烧伤，组织正在被持续破坏。 -->
+	<QING_AcidBurn.description>A corrosive substance continues to eat away at the tissue.</QING_AcidBurn.description>
+	<!-- EN: 包扎 -->
+	<QING_AcidBurn.comps.0.labelTendedWell>tended</QING_AcidBurn.comps.0.labelTendedWell>
+	<!-- EN: 已包扎 -->
+	<QING_AcidBurn.comps.0.labelTendedWellInner>tended</QING_AcidBurn.comps.0.labelTendedWellInner>
+	<!-- EN: 已包扎 -->
+	<QING_AcidBurn.comps.0.labelSolidTendedWell>tended</QING_AcidBurn.comps.0.labelSolidTendedWell>
+	<!-- EN: 酸蚀疤痕 -->
+	<QING_AcidBurn.comps.1.permanentLabel>Acid Burn Scar</QING_AcidBurn.comps.1.permanentLabel>
+	<!-- EN: 轻微酸蚀烧伤 -->
+	<QING_AcidBurn.stages.0.label>Minor Acid Burn</QING_AcidBurn.stages.0.label>
+	<!-- EN: 中度酸蚀烧伤 -->
+	<QING_AcidBurn.stages.1.label>Moderate Acid Burn</QING_AcidBurn.stages.1.label>
+	<!-- EN: 严重酸蚀烧伤 -->
+	<QING_AcidBurn.stages.2.label>Severe Acid Burn</QING_AcidBurn.stages.2.label>
+</LanguageData>

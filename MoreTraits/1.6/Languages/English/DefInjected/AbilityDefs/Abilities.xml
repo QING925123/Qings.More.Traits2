@@ -1,0 +1,67 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!-- 1.7 中文来源 MoreTraits/1.7/Defs/AbilityDefs/Abilities.xml -->
+
+	<!-- EN: 晶化护盾 -->
+	<QING_CrystalShield.label>Crystal Shield</QING_CrystalShield.label>
+
+	<!-- EN: 痛楚嫁接 -->
+	<QING_Ability_PainGraft.label>Pain Graft</QING_Ability_PainGraft.label>
+
+	<!-- EN: 致命锁定 -->
+	<Ability_FatalLock.label>Fatal Lock</Ability_FatalLock.label>
+
+	<!-- EN: 电磁脉冲信号 -->
+	<Ability_Electromagnetic_pulse_signal.label>Electromagnetic Pulse Signal</Ability_Electromagnetic_pulse_signal.label>
+
+	<!-- EN: 严刑拷打 -->
+	<TortureInterrogation.label>Torture Interrogation</TortureInterrogation.label>
+	<!-- EN: 对死忠囚犯进行长时间的严刑拷打，清除其死忠状态。 -->
+	<TortureInterrogation.description>Use prolonged torture to make an unwaveringly loyal prisoner abandon their allegiance.</TortureInterrogation.description>
+
+	<!-- EN: 极限超频 -->
+	<Ability_Extreme_overclocking.label>Extreme Overclocking</Ability_Extreme_overclocking.label>
+	<!-- EN: 对一个机械体进行超频，之后对机械体造成完全毁伤。 -->
+	<Ability_Extreme_overclocking.description>Overclock a mechanoid. When the effect ends, the mechanoid is destroyed.</Ability_Extreme_overclocking.description>
+
+	<!-- EN: “神圣指引” -->
+	<Ability_Divine_Guidance.label>"Divine Guidance"</Ability_Divine_Guidance.label>
+
+	<!-- EN: 随身血浆 -->
+	<QING_Ability_PortablePlasma.label>Portable Plasma</QING_Ability_PortablePlasma.label>
+	<!-- EN: 为目标注入血浆，失血程度降低35个百分点。伤口仍需包扎止血。 -->
+	<QING_Ability_PortablePlasma.description>Give the target a plasma transfusion to reduce blood loss by 35 percentage points. Bleeding wounds still need tending.</QING_Ability_PortablePlasma.description>
+
+	<!-- EN: 群体召回 -->
+	<QING_Ability_MassRecall.label>Mass Recall</QING_Ability_MassRecall.label>
+
+	<!-- EN: 始源驯化 -->
+	<QING_PrimalTaming.label>Primal Taming</QING_PrimalTaming.label>
+	<!-- EN: 通过心灵共鸣与虫族建立连接，强制驯服非敌对状态的虫族生物。此技能利用了古老的生物信号，能够绕过常规的驯服难度限制，直接与虫族的原始本能沟通。 -->
+	<QING_PrimalTaming.description>Reach a non-hostile insectoid's primal instincts through an ancient psychic signal. This forces it to become tame regardless of its normal taming difficulty.</QING_PrimalTaming.description>
+
+	<!-- EN: 灵视 -->
+	<QING_Ability_SpiritSight.label>Spirit Sight</QING_Ability_SpiritSight.label>
+
+	<!-- EN: 时空加速 -->
+	<QING_Ability_TimeAcceleration.label>Time Acceleration</QING_Ability_TimeAcceleration.label>
+
+	<!-- EN: 数字分析 -->
+	<QING_Ability_DigitalAnalysis.label>Digital Analysis</QING_Ability_DigitalAnalysis.label>
+
+	<!-- EN: 病娇执念 -->
+	<QING_Ability_Obsession.label>Yandere Obsession</QING_Ability_Obsession.label>
+	<!-- EN: 对一个人病态的爱能激发无数潜能。（不能对自己使用；目标已有执念时不能施放；自己的执念目标存活期间无法使用第二次，目标死亡后刷新技能） -->
+	<QING_Ability_Obsession.description>An obsessive love can unlock extraordinary potential. The caster cannot use this ability again until the target dies.\n\nIn 1.7, the caster cannot target themselves or anyone who is already the object of an obsession.</QING_Ability_Obsession.description>
+
+	<!-- EN: 朽壤催生 -->
+	<QING_Ability_DecayingBirthe.label>Decayed Soil Quickening</QING_Ability_DecayingBirthe.label>
+
+	<!-- EN: 灵木之息 -->
+	<QING_Ability_BreathSpiritWood.label>Breath of Spirit Wood</QING_Ability_BreathSpiritWood.label>
+
+	<!-- EN: 心理干预 -->
+	<QING_Ability_PsychicIntervention.label>Crisis Intervention</QING_Ability_PsychicIntervention.label>
+	<!-- EN: 通过精密的心理引导技术，强行将处于精神崩溃边缘或已经崩溃的目标拉回理智。立即结束目标当前的精神崩溃状态，并通过深层心理安抚赋予其持续的心理稳定感。\n\n‹color=#00FF00›结束精神崩溃 + 目标获得+20心情，持续3天‹/color› -->
+	<QING_Ability_PsychicIntervention.description>Guide someone back from the brink of a mental break, or help them recover if they've already broken down.\n\n&lt;color=#00FF00&gt;Ends the target's current mental break and grants +20 mood for 3 days.&lt;/color&gt;</QING_Ability_PsychicIntervention.description>
+</LanguageData>

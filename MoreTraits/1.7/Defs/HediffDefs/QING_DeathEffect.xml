@@ -314,6 +314,7 @@
 						<corpseRiseIgnoreIndoors>true</corpseRiseIgnoreIndoors>
 					</li>
 				</rewards>
+				<deferCleanupUntilCorpseRise>true</deferCleanupUntilCorpseRise>
 				<removeSelfOnTrigger>true</removeSelfOnTrigger>
 				<removeSourceTraitOnTrigger>true</removeSourceTraitOnTrigger>
 			</li>
@@ -323,7 +324,7 @@
 	<HediffDef>
 		<defName>QING_Hediff_DivideFleshbeast</defName>
 		<label>畸变分裂：血肉兽</label>
-		<description>死亡时躯体炸裂，从残骸中爬出1-2只不属于任何派系的血肉兽，攻击所有见到的目标。</description>
+		<description>死亡时躯体炸裂，从残骸中爬出1-2只实体阵营的血肉兽，攻击敌对目标。</description>
 		<hediffClass>HediffWithComps</hediffClass>
 		<isBad>false</isBad>
 		<tendable>false</tendable>
@@ -343,6 +344,7 @@
 						<divideFaction>Entities</divideFaction>
 						<!-- 血肉兽式飞扑出场 -->
 						<divideSpawnAsFlyer>true</divideSpawnAsFlyer>
+						<divideDestroyCorpse>true</divideDestroyCorpse>
 						<divideMeatSplatter>true</divideMeatSplatter>
 						<divideFilthCount>2~4</divideFilthCount>
 					</li>

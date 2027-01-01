@@ -1,0 +1,453 @@
+﻿批次,特性,defName,条号,按原分段,候选去向,处理建议,中文原句,英文原句,术语候选
+A1,免疫缺陷,QING_MYQX,1,description,平均患病间隔,新增通用模板,平均每30天随机患病一次。,"Falls ill at random, on average once every 30 days.",
+A1,四体不勤,QING_STBQ,1,description,平均患病间隔,新增通用模板,平均每5天随机患病一次。,"Falls ill at random, on average once every 5 days.",
+A1,潮涌范式,QING_CYFS,1,statusDescription,羁绊,自动，核组别,「羁绊」匠师同盟,「Bond」 Craftsmen's Alliance,羁绊
+A1,大巧若拙,QING_DQRZ,1,statusDescription,羁绊,自动，核组别,「羁绊」匠师同盟,「Bond」 Craftsmen's Alliance,羁绊
+A1,营建之术,QING_YJZS,1,statusDescription,羁绊,自动，核组别,「羁绊」匠师同盟,「Bond」 Craftsmen's Alliance,羁绊
+A1,集约范式,QING_JYFS,1,statusDescription,羁绊,自动，核组别,「羁绊」匠师同盟,「Bond」 Craftsmen's Alliance,羁绊
+A1,帝国通缉犯（弄臣）,QING_DGTJF_NC,1,statusDescription,羁绊,自动，核组别,「羁绊」帝国流亡者,「Bond」 Imperial Exiles,羁绊
+A1,帝国通缉犯（军医）,QING_DGTJF_JY,1,statusDescription,羁绊,自动，核组别,「羁绊」帝国流亡者,「Bond」 Imperial Exiles,羁绊
+A1,帝国通缉犯（骑士）,QING_DGTJF_QS,1,statusDescription,羁绊,自动，核组别,「羁绊」帝国流亡者,「Bond」 Imperial Exiles,羁绊
+A1,帝国通缉犯（匠师）,QING_DGTJF_JS,1,statusDescription,羁绊,自动，核组别,「羁绊」帝国流亡者,「Bond」 Imperial Exiles,羁绊
+A1,帝国通缉犯（农民）,QING_DGTJF_NM,1,statusDescription,羁绊,自动，核组别,「羁绊」帝国流亡者,「Bond」 Imperial Exiles,羁绊
+A1,分控核心,QING_FKHX,1,statusDescription,羁绊,自动，核组别,「羁绊」机械师网络,「Bond」 Mechanitor Network,羁绊
+A1,巢都意识,QING_CDYS,1,statusDescription,羁绊,自动，核组别,「羁绊」机械师网络,「Bond」 Mechanitor Network,羁绊
+A1,物我同心,QING_WWTX,1,statusDescription,羁绊,自动，核组别,「羁绊」机械师网络,「Bond」 Mechanitor Network,羁绊
+A1,驯兽师,QING_XSS,1,statusDescription,羁绊,自动，核组别,「羁绊」自然之灵,「Bond」 Nature Spirit,羁绊
+B1,运维,QING_YW,1,skillDescription,skillDescription,自动名，核短句,“电磁脉冲信号”：使机械体的移速和三类护甲减半，持续30秒。,“Electromagnetic Pulse Signal”：Halve a mechanoid’s movement speed and all three armor ratings for 30 seconds.,
+B1,高效进食,QING_GXJS,1,skillDescription,skillDescription,自动名，核短句,“狼吞虎咽”：自身进食速度增加1000个百分点，意识降至原来的90%，持续300秒，冷却1天。,"“Wolfing Down”：For 300 seconds, eating speed increases by 1000 percentage points and consciousness drops to 90% of normal. Cooldown: 1 day.",
+B1,晶蚀体,QING_JST,1,skillDescription,skillDescription,自动名，核短句,“晶化护盾”：赋予同阵营角色80点晶化值，不抵消伤害。受伤耗尽晶化值时治愈全部非永久性伤口，冷却10天。,“Crystal Shield”：Give a pawn of your faction 80 crystal points. Damage drains points without being blocked. Depletion heals all non-permanent injuries. Cooldown: 10 days.,
+B1,荒祖巫医,QING_HZWY,1,skillDescription,skillDescription,自动名，核短句,“荒野祈灵”：为非敌对目标包扎伤口并随机治愈1至3项符合条件的疾病，可用于倒地者。引发持续2游戏小时至3天的环境事件，冷却10天。,"“Wilderness Prayer”：Tend wounds and cure 1 to 3 random eligible conditions on a non-hostile pawn, including a downed pawn. Triggers an environmental event lasting 2 in-game hours to 3 days. Cooldown: 10 days.",
+B1,膝行曳尾,QING_XXYW,1,skillDescription,skillDescription,自动名，核短句,“膝行”：可随时在直立行走和爬行之间切换。,“Crawl”：Switch between walking upright and crawling at will.,
+B1,贯甲蓄击,QING_GJXJ,1,skillDescription,skillDescription,自动名，核短句,“凝神静气”：自身近战击晕几率提高100个百分点，移动速度-0.4格/秒，持续120秒。冷却5天。,"“Concentrated Calm”：For 120 seconds, your melee stun chance increases by 100 percentage points and your movement speed drops by 0.4 cells per second. Cooldown: 5 days.",
+B1,操虫师,QING_CCS,1,skillDescription,skillDescription,自动名，核短句,“始源驯化”：驯服一只非敌对的虫族生物。,“Primal Taming”：Tame a non-hostile insectoid.,
+B1,复合医疗,QING_FHYL,1,skillDescription,skillDescription,自动名，核短句,“随身血浆”：为目标注入血浆，失血程度降低35个百分点。伤口仍需包扎止血。,“Portable Plasma”：Inject the target with plasma to reduce blood loss by 35 percentage points. Bleeding wounds still need tending.,
+B1,高压岩掘,QING_GYYJ,1,skillDescription,skillDescription,自动名，核短句,“高压钻掘”：采矿速度变为原来的8倍，采矿效率归零。以此模式挖完的矿格不会掉落资源。可随时关闭，关闭后冷却1天。,“Drill at high pressure”：Mine at 8 times normal speed with zero yield. Cells finished in this mode drop no resources. Switch off at any time to start a 1-day cooldown.,
+B1,迅捷,QING_XJ,1,skillDescription,skillDescription,自动名，核短句,“瞬步”：沿可通行路径冲向8格内的空地，途中远程闪避+80%。最多储存2次，每30秒恢复1次。耗尽后移速降低30%，持续3秒。,“Swift Step”：Dash along a passable path to an open cell within 8 cells. Gain +80% ranged dodge during the dash. Stores up to 2 charges and recovers 1 every 30 seconds. Using the last charge slows movement by 30% for 3 seconds.,
+B1,烁口金言,QING_SKJY,1,skillDescription,skillDescription,自动名，核短句,“召唤商队”：随机召来一支友好商队。,“Summon Caravan”：Call a random friendly trade caravan.,
+B1,安乐天使,QING_ALTS,1,skillDescription,skillDescription,自动名，核短句,“神圣指引”：永久赋予殉爆烙印，死亡时在半径4.5格内引发50点伤害的爆炸，可能伤及友军。,“Divine Guidance”：Permanently mark a pawn to explode on death for 50 base damage within 4.5 cells. Allies are also at risk.,
+B2,心理医生,QING_XLYS,1,skillDescription,skillDescription,自动名，核短句,“心理干预”：帮助目标结束精神崩溃。,“Crisis Intervention”：Bring the target out of a mental break.,
+B2,破城槌,QING_PCC,1,skillDescription,skillDescription,自动名，核短句,“破城冲击”：摧毁建筑时，对四边相邻的建筑各造成其最大耐久20%的伤害，不会连锁。关闭后冷却1天，仍保留建筑伤害加成。,"“Breach shockwave”：When you destroy a building, each building sharing an edge with it takes damage equal to 20% of its own maximum hit points. This does not chain. Switching off starts a 1-day cooldown. The damage bonus against buildings remains active.",
+B2,唤雷者,QING_HLZ,1,skillDescription,skillDescription,自动名，核短句,“雷击”：在目标区域连续召下5道雷。每道雷在落点周围造成12点爆炸伤害。冷却2天。,“Lightning Strike”：Call down 5 lightning bolts in the selected area. Each bolt deals 12 explosive damage around its impact point. Cooldown: 2 days.,
+B2,寂静猎手,QING_JJLS,1,skillDescription,skillDescription,自动名，核短句,“静默立场”：在指定位置展开半径5格的静默立场，持续2游戏小时。压制范围内所有角色的本模组特性效果（包括友军和施放者）。,"“Silence Field”：Suppresses traits from this mod within 5 cells of the chosen spot for 2 in-game hours. Affects everyone in the field, including allies and the caster.",
+B2,追风逐电,QING_ZFZD,1,skillDescription,skillDescription,自动名，核短句,“加速”：自身移动能力变为原来的5倍，持续200秒。冷却2天。,“Accelerate”：Multiplies your Moving capacity by 5 for 200 seconds. Cooldown: 2 days.,
+B2,授业之师,QING_SYZS,1,skillDescription,skillDescription,自动名，核短句,“工匠试炼”：让自己或一名友方角色踏上“工匠之路”，制作30件物品后进入下一阶段。,“Craft Trial”：Set yourself or an ally on the “Artisan's Path”. Craft 30 items to advance to the next stage.,
+B2,折冲尊俎,QING_ZCZZ,1,skillDescription,skillDescription,自动名，核短句,“群体召回”：施法6秒，将指定位置半径4.5格内除自己外的玩家阵营单位传送到身边，需预留空间。,"“Mass Recall”：After 6 seconds, teleport other player-faction pawns within 4.5 cells of the chosen spot to your side. Leave room for them.",
+B2,灵视研究,QING_LSYJ,1,skillDescription,skillDescription,自动名，核短句,“灵视”：揭开以指定位置为中心、7×7格范围内的迷雾。,“Spirit Sight”：Reveals fogged areas in a 7×7 square centered on the chosen cell.,
+B2,镜影师,QING_JYS,1,skillDescription,skillDescription,自动名，核短句,“镜影”：创造一个持续6游戏小时的分身，不继承主动能力。每人限一个，复制的装备无法保留。冷却7天。,“Mirror Image”：Create a double for 6 in-game hours without active abilities. Only one double can exist per caster. Copied equipment cannot be kept. Cooldown: 7 days.,
+B2,树灵共鸣,QING_SLGM,1,skillDescription,skillDescription,自动名，核短句,“灵木之息”：促进目标区域内的植物生长。,“Breath of Spirit Wood”：Boosts plant growth in the target area.,
+B2,典狱长,QING_DYZ,1,skillDescription,skillDescription,自动名，核短句,“严刑拷打”：对一名死忠囚犯施以酷刑，移除其死忠状态。,“Torture Interrogation”：Tortures an unwaveringly loyal prisoner to break their loyalty.,
+B2,渔猎笙歌,QING_YLSG,1,skillDescription,skillDescription,自动名，核短句,“鱼群盛宴”：向鱼群歌唱3秒。在同一水域半径8格内垂钓的殖民者，普通渔获量增加25%（向上取整），另有10%概率钓到一条当地少见的鱼。受鱼群余量限制，毒鱼不触发额外鱼种。持续6游戏小时，范围重叠不叠加。,"“Chorus of the Shoal”：Sings to the fish for 3 seconds. For 6 in-game hours, colonists fishing within 8 cells in the same body of water catch 25% more ordinary fish (rounded up) and have a 10% chance to catch an extra uncommon local fish. Catches are limited by fish stocks. Toxfish cannot trigger the extra catch. Overlapping areas do not stack.",
+B3,虚境行者,QING_XJXZ,1,skillDescription,skillDescription,自动名，核短句,“时空加速”：立即清除同阵营另一名类人角色的技能冷却，时空加速除外。冷却15天。,"“Time Acceleration”：Immediately resets ability cooldowns on another humanlike pawn of your faction, except for Time Acceleration. Cooldown: 15 days.",
+B3,鹰隼凝视,QING_YSNS,1,description,description,保留原句,贴近＜3格，近＜12格，中＜25格，远＞40格。,"Point-blank <3 cells, short <12, medium <25, long >40.",
+B3,鹰隼凝视,QING_YSNS,2,skillDescription,skillDescription,自动名，核短句,“致命锁定”：施法5秒，使距离40至60格的目标受到的伤害提高50%，持续200秒。,"“Fatal Lock”：After a 5-second cast, a target 40 to 60 cells away takes 50% more damage for 200 seconds.",
+B3,枪火艺术,QING_QHYS,1,description,description,保留原句,射击距离参考（格）　贴近＜3，近＜12，中＜25，远＞40。,"Shooting distances in cells — point-blank <3, short <12, medium <25, long >40.",
+B3,枪火艺术,QING_QHYS,2,skillDescription,skillDescription,自动名，核短句,“火力封锁”：原地封锁前方60°扇区，自动向最近的可射击敌人开火。压制使敌人移速降低35%、射击精度降低30%。最远25格，受武器射程限制。移动中断。需要非爆炸性直射武器。,“Suppressive Fire”：Hold position and automatically fire at the nearest enemy you can shoot in a 60° cone ahead. Suppressed enemies lose 35% movement speed and 30% shooting accuracy. Limited by weapon range and capped at 25 cells. Moving cancels the action. Requires a non-explosive direct-fire weapon.,
+B3,不朽,QING_BX,1,description,description,保留原句,“不朽”基因赋予此特性。,The “Immortal” gene grants this trait.,
+B3,不朽,QING_BX,2,skillDescription,skillDescription,自动名，核短句,“痛楚嫁接”：将自身符合条件的伤势逐一转移给目标，转移时伤势会加重。,“Pain Graft”：Transfer your eligible injuries to the target one at a time. Transferred injuries become more severe.,
+B3,悬壶济世,QING_XHJS,1,description,平均患病间隔,新增通用模板,平均每20天随机患病一次。,"Falls ill at random, on average once every 20 days.",
+B3,悬壶济世,QING_XHJS,2,skillDescription,skillDescription,自动名，核短句,“舍己救人”：须有饱食和休息需求。施法5秒，为半径3格内同阵营的其他伤员包扎，质量30%。成功包扎后一次性消耗饱食度和休息值各自上限的50%。,"“Self-Sacrifice”：After a 5-second cast, tend other injured faction members within 3 cells at 30% quality. Requires both food and rest needs. Tending at least one patient costs 50% each of maximum food and rest per cast.",
+B3,病娇,QING_BJ,1,statusDescription,statusDescription,保留原句,执念目标越近心情越好，越远越差。目标受伤时获得战斗加成。,Mood improves near the target and worsens farther away. Gain combat bonuses when the target is wounded.,
+B3,病娇,QING_BJ,2,statusDescription,statusDescription,保留原句,执念目标死亡时「崩溃」发狂行凶。,「Mental break」 The target's death triggers a murderous rage.,崩溃
+B3,病娇,QING_BJ,3,skillDescription,skillDescription,自动名，核短句,“病娇执念”：选定另一名尚未被执念锁定的角色。目标存活期间无法更换，目标死亡后刷新技能。,“Yandere Obsession”：Choose another pawn who is not already the target of an obsession. Cannot switch while the target lives. The ability resets on their death.,
+B3,超凡智能,QING_CFZN,1,description,description,保留原句,无法从事社交工作。,Incapable of social work.,
+B3,超凡智能,QING_CFZN,2,skillDescription,skillDescription,自动名，核短句,“数字分析”：使自己或另一名类人角色的远程暴击率提高100个百分点，持续200秒。冷却10天。,“Digital Analysis”：Increase ranged critical hit chance by 100 percentage points for yourself or another humanlike pawn for 200 seconds. Cooldown: 10 days.,
+B3,超载核心,QING_CZHX,1,statusDescription,羁绊,自动，核组别,「羁绊」机械师网络,「Bond」 Mechanitor Network,羁绊
+B3,超载核心,QING_CZHX,2,skillDescription,skillDescription,自动名，核短句,“极限超频”：使一台机械体超频，结束时对其造成重创。,"“Extreme Overclocking”：Overclocks a mechanoid, dealing severe damage to it when the effect ends.",
+B3,魂寄虚渊,QING_HJXY,1,statusDescription,statusDescription,按字段复核，未覆盖保留,每3秒恢复20%精神力。,Restores 20% psyfocus every 3 seconds.,
+B3,魂寄虚渊,QING_HJXY,2,skillDescription,skillDescription,自动名，核短句,“灵潜”：等概率获得四种赐福之一，持续7天。赐福期间不能再次灵潜，冷却20天。,“Spirit Dive”：Receive one of four equally likely blessings for 7 days. You cannot dive again while blessed. Cooldown: 20 days.,
+B3,铸山煮海,QING_ZSZH,1,skillDescription,skillDescription,自动名，核短句,“采矿命令”：提高周围角色的采矿速度，效果随施放者移动，持续24游戏小时（文化DLC）。,“Mining command”：Boost mining speed nearby for 24 in-game hours. The effect follows the caster（Ideology）.,
+B3,生命之籽,QING_SMZZ,1,statusDescription,羁绊,自动，核组别,「羁绊」自然之灵,「Bond」 Nature Spirit,羁绊
+B3,生命之籽,QING_SMZZ,2,skillDescription,skillDescription,自动名，核短句,“农耕命令”：提高周围角色的农耕能力，效果随施放者移动，持续24游戏小时（文化DLC）。,“Farming command”：Boost farming abilities nearby for 24 in-game hours. The effect follows the caster（Ideology）.,
+B3,笼禽牧兽,QING_LQMS,1,statusDescription,羁绊,自动，核组别,「羁绊」自然之灵,「Bond」 Nature Spirit,羁绊
+B3,笼禽牧兽,QING_LQMS,2,skillDescription,skillDescription,自动名，核短句,“安抚动物”：平息一只发狂动物的怒火（文化DLC）。,“Animal calm”：Calm a maddened animal（Ideology）.,
+C1,铅火风暴,QING_QHFB,1,statusDescription,羁绊,自动，核组别,「羁绊」交叉火力网,「Bond」 Crossfire Network,羁绊
+C1,铅火风暴,QING_QHFB,2,statusDescription,statusDescription,保留原句,贴近＜3，近＜12，中＜25，远＞40,"Shooting distances in cells — point-blank <3, short <12, medium <25, long >40.",
+C1,粗手粗脚,QING_CSCJ,1,statusDescription,羁绊,自动，核组别,「羁绊」匠师同盟,「Bond」 Craftsmen's Alliance,羁绊
+C1,粗手粗脚,QING_CSCJ,2,statusDescription,statusDescription,保留原句,修理失败时尝试回收本次消耗的材料，平均回收70%（消耗1件时有70%概率收回）。每轮损坏只有一次回收机会。,A failed repair recovers an average of 70% of the materials used in that attempt. There's a 70% chance of recovering the part if only 1 was used. Only one recovery attempt per breakdown.,
+C1,要塞协议,QING_YSXY,1,statusDescription,羁绊,自动，核组别,「羁绊」机械师网络,「Bond」 Mechanitor Network,羁绊
+C1,要塞协议,QING_YSXY,2,statusDescription,statusDescription,保留原句,需要机械师植入原版植入物“远程护盾模块”以启用被强化后的能力,The enhanced ability requires the mechanitor to have a “remote shielder” implant.,
+C1,医师学徒,QING_YSXT,1,statusDescription,计数＋效果,自动门槛，核奖效,「任务」累计照料患者300次后获得“医疗专精”，提高治疗速度、治疗质量和手术成功率。,"「Task」 Tend patients 300 times to gain “Medical Mastery”, improving tending speed, tend quality and surgery success chance.",任务
+C1,智力超群,QING_ZLCQ,1,statusDescription,计数＋效果,自动门槛，核奖效,「任务」研究项目完成时，当前地图上在场的自由殖民者各计一次。每完成5项研究，自身研究速度翻倍，持续12游戏小时。,"「Task」 Each free colonist present on the current map gets credit when a research project is completed. Every 5 projects, the bearer's research speed doubles for 12 in-game hours.",任务
+C1,掘金者,QING_JJZ,1,statusDescription,计数＋效果,自动门槛，核奖效,「任务」每完成一次采矿，额外获得1份黄金。,「Task」 Each completed mining action grants 1 extra gold.,任务
+C1,熟能生巧,QING_SNSQ,1,statusDescription,计数＋效果,自动门槛，核奖效,「任务」：每次制作物品额外获得50点手工经验。,「Task」 Each item crafted grants an extra 50 Crafting XP.,任务
+C1,烹龙绘凤,QING_PLHF,1,statusDescription,计数＋效果,自动门槛，核奖效,「任务」每完成12次烹饪，额外获得1份奢华餐。,「Task」 Gain 1 extra lavish meal for every 12 cooking tasks completed.,任务
+C1,赏金猎人,QING_SJLR,1,statusDescription,计数＋效果,自动门槛，核奖效,「任务」：每「击杀」1个非动物目标，获得50白银（不限敌我）。,"「Task」「Kill」 Earn 50 silver per non-animal kill, regardless of allegiance.",任务、击杀
+C1,血淬猎手,QING_XCLS,1,statusDescription,计数＋效果,自动门槛，核奖效,「任务」每「击杀」75个非动物目标，手中武器品质提高1级，最高为传奇。,"「Task」「Kill」 For every 75 non-animal kills, the equipped weapon improves by 1 quality level, up to legendary.",任务、击杀
+C1,超视距,QING_CSJ,1,statusDescription,计数＋效果,自动门槛，核奖效,「任务」：远程击杀一名敌人后，装填速度提高30%，持续5秒。再次远程击杀敌人刷新持续时间。,「Task」 Kill an enemy with a ranged attack to reload 30% faster for 5 seconds. Killing another enemy with a ranged attack refreshes the duration.,任务
+C1,无暇射手,QING_WXSS,1,statusDescription,计数＋效果,自动门槛，核奖效,「任务」累计「击杀」30个非动物目标后，本特性「升变」为“空白特性•史诗”。,"「Task」「Kill」 After 30 non-animal kills, 「Ascension」 turns this trait into “Blank Trait • Epic”.",任务、击杀、升变
+C1,万无一失,QING_WWYS,1,statusDescription,计数＋效果,自动门槛，核奖效,「任务」每「击杀」3个非动物目标，获得“精确射击”，提高射击精度。,"「Task」「Kill」 Every 3 non-animal kills, gain “Precision Shot”, increasing shooting accuracy.",任务、击杀
+C1,自然之友,QING_ZRZY,1,statusDescription,计数＋效果,自动门槛，核奖效,「任务」每采收35次，获得800点种植经验。,「Task」 Every 35 harvests grant 800 Plants XP.,任务
+C1,疫源体,QING_YYT,1,statusDescription,计数＋效果,自动门槛，核奖效,「任务」：每累计患病5次，随机获得1个非外貌基因。,「Task」 Every 5 illnesses grant 1 random non-cosmetic gene.,任务
+C1,疫源体,QING_YYT,2,statusDescription,平均患病间隔,新增通用模板,平均每20天随机患病一次。,Falls ill at random every 20 days on average.,
+D1,老饕,QING_LT,1,description,description,按字段复核，未覆盖保留,不会醉酒，且更会品味美酒。,Never gets drunk and appreciates fine wine all the more.,
+D1,老饕,QING_LT,2,description,description,按字段复核，未覆盖保留,「崩溃」暴饮暴食,「Mental break」 Food binge,崩溃
+D1,迟疑寡决,QING_CYGJ,1,description,description,按字段复核，未覆盖保留,「崩溃」紧张性木僵,「Mental break」 Catatonic Stupor,崩溃
+D1,行思坐想,QING_XSZX,1,description,description,按字段复核，未覆盖保留,「崩溃」悲伤徘徊,「Mental break」 Sad Wander,崩溃
+D1,行思坐想,QING_XSZX,2,description,description,按字段复核，未覆盖保留,「崩溃」后有75%概率获得创造灵感,75% chance to gain “Inspired creativity” after a 「Mental break」,崩溃
+D1,虚天同契,QING_XTTQ,1,statusDescription,statusDescription,按字段复核，未覆盖保留,征召时，15格内友方角色的心灵敏感度+50%。,"While drafted, grants allies within 15 cells +50% psychic sensitivity.",
+D1,虚天同契,QING_XTTQ,2,statusDescription,statusDescription,按字段复核，未覆盖保留,「光环」15格内的其他类人角色心情好转，无需征召，同类光环不叠加。,「Aura」 Improves the mood of other humanlikes within 15 cells even when undrafted. Multiple sources do not stack.,光环
+D1,虚天同契,QING_XTTQ,3,statusDescription,statusDescription,按字段复核，未覆盖保留,「崩溃」只会放弃殖民地。,「Mental break」 Giving up and leaving the colony is the only possible break.,崩溃
+D1,奇谈怪论,QING_QTGL,1,description,description,按字段复核，未覆盖保留,「崩溃」只会针对单个目标发起“侮辱纵乐”。,「Mental break」 Only targeted insulting sprees.,崩溃
+D1,强健体魄,QING_QJTP,1,description,免疫清单＋限制,核清单与例外,「免疫」常见疾病（流感/疟疾）,「Immunity」 Flu and malaria.,免疫
+D1,铁胃,QING_TW,1,description,免疫清单＋限制,核清单与例外,「免疫」食物中毒,「Immunity」 to food poisoning,免疫
+D1,异香,QING_YX,1,description,免疫清单＋限制,核清单与例外,「免疫」肠道蠕虫和肌肉寄生虫。,「Immunity」 to gut worms and muscle parasites.,免疫
+D1,创口抗菌,QING_CKKJ,1,description,免疫清单＋限制,核清单与例外,「免疫」伤口感染,「Immunity」 to wound infection,免疫
+D1,运动健将,QING_YDJJ,1,description,免疫清单＋限制,核清单与例外,「免疫」流感、疟疾、昏睡病、瘟疫、哮喘和肝硬化。,"「Immunity」 to flu, malaria, sleeping sickness, plague, asthma and cirrhosis.",免疫
+D1,心智堡垒,QING_XZBL,1,description,免疫清单＋限制,核清单与例外,「免疫」精神宿醉、心灵冲击、心灵休克和大脑休克。,"「Immunity」 to psychic hangover, psychic shock, psychic coma and brain shock.",免疫
+D1,心智堡垒,QING_XZBL,2,description,description,按字段复核，未覆盖保留,不受心灵低语、心灵抚慰、灵媒树尖啸等心情影响。,"Ignores mood effects from psychic drones, psychic soothes, anima screams and certain other psychic phenomena.",
+D1,心智堡垒,QING_XZBL,3,description,description,按字段复核，未覆盖保留,解锁虚空灵媒（异象DLC）。,Unlocks the void meditation focus（Anomaly）.,
+D1,爆免体质,QING_BMTZ,1,description,免疫清单＋限制,核清单与例外,「免疫」炸伤（不包括爆炸引起的烧伤等其他伤害）。,「Immunity」 to shredded wounds. Burns and other injuries from explosions can still occur.,免疫
+D2,擐甲执锐,QING_HJZR,1,description,免疫清单＋限制,核清单与例外,「免疫」失血状态（伤口仍会流血）。,「Immunity」 to the blood loss condition. Wounds still bleed.,免疫
+D2,钢铁意志,QING_GTYZ,1,description,description,按字段复核，未覆盖保留,对信仰类动摇效果免疫，实际效果接近死忠,Immune to effects that undermine faith. This works much like unwavering loyalty.,
+D2,钢铁意志,QING_GTYZ,2,description,description,按字段复核，未覆盖保留,「联动：异象DLC」：对金色魔方无动于衷,「Anomaly DLC synergy」 Unaffected by the golden cube.,联动：异象DLC
+D2,富血者,QING_FXZ,1,statusDescription,statusDescription,按字段复核，未覆盖保留,血液循环和血液过滤能力各+20%。,Blood pumping and blood filtration each increase by 20%.,
+D2,灵巧手腕,QING_LQSW,1,statusDescription,statusDescription,按字段复核，未覆盖保留,操作能力+10%,Manipulation +10%,
+D2,麻木,QING_MM,1,statusDescription,statusDescription,按字段复核，未覆盖保留,疼痛减半。,Pain halved.,
+D2,无痛症,QING_WTZ,1,statusDescription,statusDescription,按字段复核，未覆盖保留,感觉不到疼痛。,Feels no pain.,
+D2,火焰恐惧,QING_HYKJ,1,description,description,按字段复核，未覆盖保留,视线内约20格出现火焰时，有概率陷入恐慌,May panic when flames appear within sight (about 20 cells),
+D2,幽闭恐惧,QING_YBKJ,1,description,description,按字段复核，未覆盖保留,身处30格以内的封闭房间时，有概率陷入恐慌,May panic when inside an enclosed room of 30 cells or fewer.,
+D2,幽闭恐惧,QING_YBKJ,2,description,description,按字段复核，未覆盖保留,判定条件：四面围合、完全有屋顶，且房间格数不超过30格,"The room must be fully enclosed and roofed, with no more than 30 cells.",
+D2,实体恐惧,QING_STKJ,1,description,description,按字段复核，未覆盖保留,遇到10格内的异象实体时，有概率陷入恐慌。,May panic when an entity comes within 10 cells.,
+D2,动物恐惧,QING_DWKJ,1,description,description,按字段复核，未覆盖保留,遇到10格内的野生动物时，有概率陷入恐慌。,May panic when a wild animal comes within 10 cells.,
+D2,死境循环,QING_SJXH,1,statusDescription,statusDescription,按字段复核，未覆盖保留,「死亡」从可随机出现的特性中抽取一项，排除“死境循环”和空白特性。,"「Death」 Draws a random trait from those available for generation, excluding “Death's Edge Cycle” and blank traits.",死亡
+D2,死境循环,QING_SJXH,2,statusDescription,免疫清单＋限制,核清单与例外,「免疫」复活虚弱、复活精神混沌和复活昏迷（异象）。,"「Immunity」 to resurrection sickness, resurrection psychosis and resurrection coma（Anomaly）.",免疫
+E1,认同焦虑,QING_RTJL,1,description,description,按字段复核，未覆盖保留,「仪轨」仪式参与者心情-6，持续2天。,「Ritual」 Participants suffer −6 mood for 2 days.,仪轨
+E1,寡信,QING_GX,1,description,description,按字段复核，未覆盖保留,「仪轨」改变信仰获得高额心情加成,「Ritual」 Changing faith grants a large mood bonus.,仪轨
+E1,幸运儿,QING_XYR,1,description,description,按字段复核，未覆盖保留,「仪轨」获得200白银,「Ritual」 Grants 200 silver.,仪轨
+E1,使徒,QING_ST,1,description,description,按字段复核，未覆盖保留,「仪轨」有30%概率尝试触发流浪者加入事件。,「Ritual」 30% chance to attempt to trigger the “Wanderer joins” event.,仪轨
+E1,先知,QING_XZ,1,description,description,按字段复核，未覆盖保留,「仪轨」自身获得随机灵感。,「Ritual」 Grants the bearer a random inspiration.,仪轨
+E1,先知,QING_XZ,2,statusDescription,statusDescription,按字段复核，未覆盖保留,同地图其他角色更容易丧失信仰坚定度。,Other pawns on the map lose certainty more easily.,
+E1,牲祭,QING_SJ,1,description,description,按字段复核，未覆盖保留,自然生成时携带“幽魂脊椎”。,Spawns with a “revenant spine” when generated naturally.,
+E1,牲祭,QING_SJ,2,description,description,按字段复核，未覆盖保留,「祭牲」仪式执行者的所有技能等级+1。,「Sacrifice」 The ritual leader gains +1 level in every skill.,祭牲
+E1,牲祭,QING_SJ,3,statusDescription,statusDescription,按字段复核，未覆盖保留,「受击」单次伤害达到20点时激活临时「护盾」血灵护盾，最多触发3次。护盾受击后短暂延迟再充能，若被击穿，超出部分仍会穿透。,「Hit taken」 Taking at least 20 damage in one hit activates a temporary 「Shield」 (“Blood Soul Shield”) up to 3 times. It recharges shortly after a hit. Excess damage passes through if it breaks.,受击、护盾
+E1,餐桌礼仪,QING_CZLY,1,description,description,按字段复核，未覆盖保留,不在餐桌吃饭情绪减益翻五倍,Eating without a table incurs five times the usual mood penalty.,
+E1,情绪化,QING_QXH,1,description,description,按字段复核，未覆盖保留,所有情绪影响翻倍,All mood effects are doubled.,
+E1,美食鉴赏家,QING_MSJSJ,1,description,description,按字段复核，未覆盖保留,奢侈食物、精致食物、营养膏、生食和食尸带来的心情变化翻倍。,"Doubles mood effects from lavish meals, fine meals, nutrient paste, raw food and eating corpses.",
+E1,无情,QING_WQ,1,description,description,按字段复核，未覆盖保留,对大多数情绪漠不关心，所有情绪影响减半。,Most events leave this pawn indifferent. All mood effects are halved.,
+E1,享乐主义,QING_XLZY,1,description,description,按字段复核，未覆盖保留,娱乐需求、参加聚会和在豪华娱乐室娱乐带来的心情变化×1.5。,"Mood effects from the recreation need, attending parties and using an impressive rec room are multiplied by 1.5.",
+E1,刻骨铭心,QING_KGMX,1,description,description,按字段复核，未覆盖保留,所有记忆类情绪影响时长翻倍。,All memory-type mood effects last twice as long.,
+E2,先驱,QING_XQ,1,description,description,按字段复核，未覆盖保留,「仪轨」参与仪式后，直接补满本次文化改革所需的发展点数（仅演进模式生效）。,"「Ritual」 After participating in a ritual, gains all remaining development points needed for the next reform (fluid ideoligions only).",仪轨
+E2,先驱,QING_XQ,2,description,description,按字段复核，未覆盖保留,远程攻击每「命中」同一敌人8次，召来一道落雷，仅对该目标造成25点爆炸伤害。,"「Hit」 Every 8 ranged hits on the same enemy call down lightning, dealing 25 explosive damage to that enemy alone.",命中
+E2,殉爆,QING_XB,1,statusDescription,statusDescription,按字段复核，未覆盖保留,「死亡」对半径4.5格范围内造成伤害为50点的爆炸伤害,「Death」 Deals 50 explosive damage in a 4.5-cell radius.,死亡
+E2,尸爆鼠群,QING_SBSQ,1,statusDescription,statusDescription,按字段复核，未覆盖保留,「死亡」躯体炸裂，化作 10 只无阵营的狂暴老鼠，攻击视野内一切目标,"「Death」 The body bursts open, releasing 10 factionless rats driven mad by scaria. They attack everything in sight.",死亡
+E2,寄生虫宿主,QING_JSCSZ,1,statusDescription,statusDescription,按字段复核，未覆盖保留,「死亡」向半径3.5格内的其他有机生物传播肌肉寄生虫。,「Death」 spreads muscle parasites to other organic creatures within 3.5 cells.,死亡
+E2,寄生虫宿主,QING_JSCSZ,2,statusDescription,statusDescription,按字段复核，未覆盖保留,「崩溃」尸体迷恋。,「Mental break」 Corpse obsession.,崩溃
+E2,殉爆：高爆,QING_XB_GB,1,statusDescription,statusDescription,按字段复核，未覆盖保留,「死亡」对半径2.5格范围内造成伤害为120点的高额爆炸伤害,「Death」 deals 120 points of explosive damage within a 2.5-cell radius,死亡
+E2,殉爆：毒爆,QING_XB_DB,1,statusDescription,statusDescription,按字段复核，未覆盖保留,「死亡」对半径5格范围内造成伤害为5点的小额爆炸伤害，并释放大范围的毒气，造成一次性的毒气伤害,「Death」 Deals 5 explosive damage within a 5-cell radius and releases a large cloud of tox gas that deals a single burst of toxic damage.,死亡
+E2,死亡共鸣,QING_SWGM,1,statusDescription,statusDescription,按字段复核，未覆盖保留,「死亡」半径30格内的其他友方角色心情+50，持续10天。,「Death」 Other allies within 30 cells gain +50 mood for 10 days.,死亡
+E2,死亡共鸣,QING_SWGM,2,statusDescription,statusDescription,按字段复核，未覆盖保留,地图上的尸体越多，自身心情越好。,More corpses on the map improve the bearer’s mood.,
+E2,死亡共鸣,QING_SWGM,3,statusDescription,statusDescription,按字段复核，未覆盖保留,「崩溃」尸体迷恋。,「Mental break」 Corpse obsession.,崩溃
+E2,命不该绝,QING_MBGJ,1,statusDescription,statusDescription,按字段复核，未覆盖保留,「死亡」约 2 秒后原地复活，不留任何后遗症,"「Death」 resurrects in place about 2 seconds later, leaving no aftereffects",死亡
+E2,命不该绝,QING_MBGJ,2,statusDescription,statusDescription,按字段复核，未覆盖保留,触发后移除本状态与该特性,Revival removes both this condition and the trait.,
+E2,血肉裂变,QING_XRLB,1,statusDescription,statusDescription,按字段复核，未覆盖保留,「死亡」躯体炸裂，爬出1~2只血肉兽。,「Death」 The body bursts apart and 1-2 fleshbeasts crawl out.,死亡
+E2,尸变之躯,QING_SBZQ,1,statusDescription,statusDescription,按字段复核，未覆盖保留,「死亡」约5秒后，若原尸体仍可转化，将化为蹒跚怪。,"「Death」 After about 5 seconds, the original corpse rises as a shambler if it can still be transformed.",死亡
+E2,尸变之躯,QING_SBZQ,2,statusDescription,statusDescription,按字段复核，未覆盖保留,转化成功后移除此状态和特性。,A successful transformation removes both this status and the trait.,
+E2,名誉贵胄,QING_MYGZ,1,description,description,按字段复核，未覆盖保留,「晋衔」获得1500白银,「Promotion」 grants 1500 silver,晋衔
+E3,文书贵胄,QING_WSGZ,1,description,description,按字段复核，未覆盖保留,「晋衔」获得五本大师级别的书。,「Promotion」 grants five masterwork books.,晋衔
+E3,完美谢幕,QING_WMXM,1,description,description,按字段复核，未覆盖保留,「降衔」全技能+2。,「Demotion」 +2 to all skills.,降衔
+E3,军功贵胄,QING_JGGZ,1,description,description,按字段复核，未覆盖保留,「晋衔」获得2枚“反粒子弹头”,「Promotion」 grants 2 “antigrain warheads”,晋衔
+E3,金印紫绶,QING_JYZS,1,description,description,按字段复核，未覆盖保留,「晋衔」重置自身能力的冷却时间，补满精神力。,「Promotion」 Resets the bearer’s ability cooldowns and fully restores psyfocus.,晋衔
+E3,金印紫绶,QING_JYZS,2,description,description,按字段复核，未覆盖保留,角色交易价值提高。,Increases the pawn’s trade value.,
+E3,祭祀幸存者,QING_JSXCZ,1,description,description,按字段复核，未覆盖保留,「祭牲」异象基础研究点数+15。,「Sacrifice」 Gain 15 basic anomaly research points.,祭牲
+E3,罪孽祭品,QING_ZNJP,1,description,description,按字段复核，未覆盖保留,「祭牲」与可改善关系的阵营友好度+3（永久敌对阵营除外）。,"「Sacrifice」 Gain 3 goodwill with eligible factions, excluding permanent enemies.",祭牲
+E3,盛装祭品,QING_SZJP,1,description,description,按字段复核，未覆盖保留,「祭牲」参与者获得高额（+35）心情加成,「Sacrifice」 Participants gain +35 mood.,祭牲
+E3,禁忌文库,QING_JJWK,1,description,description,按字段复核，未覆盖保留,「祭牲」异象基础研究点数+25，高级异象研究点数+25,"「Sacrifice」 +25 basic anomaly research points, +25 advanced anomaly research points.",祭牲
+E3,丰饶祭品,QING_FRJP,1,description,description,按字段复核，未覆盖保留,「祭牲」催熟献祭点附近半径40格的所有作物,「Sacrifice」 Instantly ripens all crops within 40 cells of the sacrifice site.,祭牲
+E3,契约祭品,QING_QYJP,1,description,description,按字段复核，未覆盖保留,「祭牲」仪式参与者获得一层“死亡回避”,「Sacrifice」 Ritual participants gain one charge of “death refusal”.,祭牲
+E3,驻灵者,QING_ZLZ,1,description,description,按字段复核，未覆盖保留,「仪轨」参与者获得2天“器灵祝福”，每天修复武器和服装15%的耐久。,"「Ritual」 Ritual participants gain “Artifact Spirit Blessing” for 2 days, restoring 15% weapon and apparel durability per day.",仪轨
+E3,驻灵者,QING_ZLZ,2,statusDescription,statusDescription,按字段复核，未覆盖保留,「共鸣」自身拥有“器灵祝福”时获得“魂灵附身”，提高近战闪避和疼痛休克阈值。,"「Resonance」 While the Spirit-Keeper has “Artifact Spirit Blessing”, the trait grants “Soul Possession”, improving melee dodge and raising the pain shock threshold.",共鸣
+E3,驻灵者,QING_ZLZ,3,statusDescription,statusDescription,按字段复核，未覆盖保留,「共鸣奖励」「最大限伤」单次伤害上限为1点，超过上限才消耗次数，共10次。耗尽后失去祝福和附身效果，并陷入“魂灵消散”，暂时降低意识、移速、工作速度和近战伤害，受到的伤害和疼痛增加。,"「Resonance reward」「Damage cap」 Caps damage at 1 per hit for 10 uses. Only hits above the cap consume a charge. Using the last charge ends the blessing and possession and causes “Soul Dissipation”, temporarily reducing consciousness, move speed, work speed and melee damage while increasing pain and damage taken.",共鸣奖励、最大限伤
+F1,血之眷属,QING_XZJS,1,statusDescription,statusDescription,按字段复核，未覆盖保留,「光明」-15%意识,「Light」 -15% consciousness,光明
+F1,血之眷属,QING_XZJS,2,statusDescription,statusDescription,按字段复核，未覆盖保留,「黑暗」+10%意识,「Darkness」 +10% consciousness,黑暗
+F1,血之眷属,QING_XZJS,3,statusDescription,statusDescription,按字段复核，未覆盖保留,近战攻击「命中」敌人每次固定回复5点生命值。,「Hit」 Melee hits on enemies restore a flat 5 HP each time.,命中
+F1,硫磺水手,QING_LHSS,1,statusDescription,statusDescription,按字段复核，未覆盖保留,「受击」伤害≥8点时，以自身为中心引发半径1.5格、伤害10点的爆炸，并激发肾上腺素，冷却10秒。,"「Hit taken」 Taking at least 8 damage triggers an explosion centred on the bearer（1.5-cell radius, 10 damage） and an adrenaline rush. Cooldown: 10 seconds.",受击
+F1,无畏,QING_WW,1,statusDescription,statusDescription,按字段复核，未覆盖保留,「受击」单次受到20至50点伤害时激发肾上腺素，快速恢复伤口并提高疼痛休克阈值，持续5秒，冷却20秒。,"「Hit taken」 Taking 20 to 50 damage in one hit triggers an adrenaline rush for 5 seconds, rapidly healing wounds and raising the pain shock threshold. Cooldown: 20 seconds.",受击
+F1,阻燃体,QING_ZRT,1,statusDescription,statusDescription,按字段复核，未覆盖保留,「受击」≥1且为火焰伤害或者灼伤时加速自身恢复,「Hit taken」 Taking at least 1 point of flame or burn damage speeds up recovery.,受击
+F1,活体货舱,QING_HTHC,1,statusDescription,statusDescription,按字段复核，未覆盖保留,「受击」单次受到至少15点伤害时，恢复15点生命值并包扎伤口，随后虚弱5秒。冷却10秒。,"「Hit taken」 Taking at least 15 damage in one hit restores 15 health and tends wounds, followed by 5 seconds of weakness. Cooldown: 10 seconds.",受击
+F1,刚毅,QING_GY,1,statusDescription,statusDescription,按字段复核，未覆盖保留,「受击」单次受到至少10点伤害时，免疫伤害2秒，冷却10秒。,「Hit taken」 Taking at least 10 damage in one hit grants damage immunity for 2 seconds. Cooldown: 10 seconds.,受击
+F1,相位装甲,QING_XWZJ,1,statusDescription,statusDescription,按字段复核，未覆盖保留,「受击」单次受到至少15点伤害时开始自我修复。基础持续2秒，每点伤害额外延长1秒，冷却30秒。,「Hit taken」 Taking at least 15 damage in one hit starts self-repair for 2 seconds plus 1 second per point of damage. Cooldown: 30 seconds.,受击
+F1,酸血毒囊,QING_SXDN,1,statusDescription,statusDescription,按字段复核，未覆盖保留,「受击」时使有机攻击者的毒性累积增加5%，冷却3秒。,「Hit taken」 Organic attackers gain 5% toxic buildup. Cooldown: 3 seconds.,受击
+F1,铁鬃,QING_TZ,1,statusDescription,statusDescription,按字段复核，未覆盖保留,「受击」时向攻击者随机部位扎入豪猪刺，冷却3秒。,「Hit taken」 Lodges a porcupine quill in a random part of the attacker's body. Cooldown: 3 seconds.,受击
+F1,携盾者,QING_XDZ,1,statusDescription,statusDescription,按字段复核，未覆盖保留,「护盾」残晶屏障可吸收少量伤害，受击后很快开始充能。单次伤害超出剩余容量时，护盾破裂，超出部分仍会穿透。短暂冷却后重新充能。,「Shield」 Crystal Remnant Barrier absorbs a small amount of damage and starts recharging shortly after a hit. A hit exceeding its remaining capacity breaks it and lets excess damage through. Recharge resumes after a short cooldown.,护盾
+F1,帝国之御,QING_DGZY,1,description,description,按字段复核，未覆盖保留,无法从事大部分工作。,Most work types are disabled.,
+F1,帝国之御,QING_DGZY,2,statusDescription,statusDescription,按字段复核，未覆盖保留,「护盾」帝国之御能吸收大量伤害，停止受击一段时间后开始充能。单次伤害超出剩余容量时，护盾破裂，超出部分仍会穿透。破盾后需长时间冷却才能重新充能。,「Shield」 Imperial Aegis absorbs heavy damage and starts recharging after a period without taking hits. A hit exceeding its remaining capacity breaks it and lets excess damage through. Recharge resumes after a long cooldown.,护盾
+F1,无赖,QING_WL,1,description,description,按字段复核，未覆盖保留,近战「命中」时使目标受到“扬尘”影响，视觉减半，持续10秒。,"「Hit」 Melee hits inflict “Blown Sand”, halving sight for 10 seconds.",命中
+F1,瘟疫使者,QING_WYSZ,1,description,description,按字段复核，未覆盖保留,远程「命中」并造成伤害时，有70%概率同时尝试施加瘟疫、流感和疟疾。每种疾病分别检查免疫。首次感染时严重度为5%，已有疾病加重5个百分点。,"A ranged 「Hit」 that deals damage has a 70% chance to expose the target to plague, flu and malaria together. Immunity is checked separately for each disease. New infections start at 5% severity. Existing infections worsen by 5 percentage points.",命中
+F1,血猎者,QING_XLZ,1,description,description,按字段复核，未覆盖保留,攻击「命中」敌人造成伤害时回复伤害量10%的生命值。,「Hit」 Attacks that damage an enemy restore health equal to 10% of the damage dealt.,命中
+F1,自然调和,QING_ZRTH,1,description,description,按字段复核，未覆盖保留,「命中」敌人并造成伤害时，烧伤和冻伤各有70%概率触发，分别独立判定。,"「Hit」 Damaging hits on enemies roll independently for burns and frostbite, each with a 70% chance.",命中
+F2,缴械者,QING_JXZ,1,description,description,按字段复核，未覆盖保留,近战攻击「命中」敌人有15%概率击落敌人的武器。（目标必须为人类）,「Hit」 Melee hits against enemies have a 15% chance to disarm them.（Target must be human）,命中
+F2,没石饮羽,QING_MSYY,1,description,description,按字段复核，未覆盖保留,远程「命中」敌人并造成伤害时，使其钝器、利器和热能护甲均降低20%，持续10秒。,"A ranged 「Hit」 that damages an enemy reduces the target’s blunt, sharp and heat armor by 20% for 10 seconds.",命中
+F2,缴械大师,QING_JXDS,1,description,description,按字段复核，未覆盖保留,近战攻击「命中」敌人有15%概率击落敌人的武器或随机护甲。（必须为人类，且装备不能为锁定状态）,"「Hit」 Melee hits against enemies have a 15% chance to knock away their weapon or a random piece of armour.（Must be human, and the equipment must not be locked）",命中
+F2,重击手,QING_ZJS,1,description,description,按字段复核，未覆盖保留,近战攻击「命中」敌人有15%概率击退1格并眩晕1秒。,「Hit」 Melee hits on enemies have a 15% chance to knock them back 1 cell and stun them for 1 second.,命中
+F2,破袭者,QING_PXZ,1,description,description,按字段复核，未覆盖保留,近战「命中」敌人时，使其失血程度增加5个百分点（对同一目标冷却10秒）。,「Hit」 Melee hits on enemies increase blood loss by 5 percentage points. Cooldown of 10 seconds per target.,命中
+F2,寂灭之蚀,QING_JMZS,1,description,description,按字段复核，未覆盖保留,「命中」使目标受到“酸蚀”，持续受伤，衣物逐渐损坏。酸蚀越严重，护甲防护越弱，受到的伤害越高，严重时可致死。,"「Hit」 Inflicts “Acid Erosion”, causing ongoing damage and wearing down apparel. As it worsens, armor weakens and damage taken increases. Severe erosion can be fatal.",命中
+F2,异类摈斥,QING_YLBC,1,description,description,按字段复核，未覆盖保留,「命中」并造成伤害时，若双方均有信仰且信仰不同，对目标施加约27秒的“绝罚”：疼痛翻倍，意识−10个百分点，承伤系数+35%。,"A 「Hit」 that deals damage inflicts “Anathema” for about 27 seconds if both pawns have an ideoligion and their beliefs differ. Pain doubles, consciousness drops by 10 percentage points and the incoming damage factor rises by 35%.",命中
+F2,熔火之拳,QING_RHZQ,1,statusDescription,statusDescription,按字段复核，未覆盖保留,近战「命中」敌人时，有15%概率尝试点燃目标。,「Hit」 Melee hits on enemies have a 15% chance to attempt to set the target on fire.,命中
+F2,电荷立场,QING_DHLC,1,statusDescription,statusDescription,按字段复核，未覆盖保留,「护盾」离子电荷护盾受击后立即开始充能。单次伤害超出剩余容量时，护盾破裂，超出部分仍会穿透。破盾后需长时间冷却才能重新充能。,「Shield」 The Ion Charge Shield starts recharging immediately after a hit. A hit exceeding its remaining capacity breaks it and lets excess damage through. Recharge resumes after a long cooldown.,护盾
+F2,电荷立场,QING_DHLC,2,statusDescription,statusDescription,按字段复核，未覆盖保留,可缓慢恢复精神力（皇权）。,Slowly replenishes psyfocus for pawns who use it（Royalty）.,
+F2,易碎,QING_YS,1,statusDescription,statusDescription,按字段复核，未覆盖保留,「最小限伤」单次伤害不足3点时也按3点计算，不限次数。,"「Damage floor」 Each hit below 3 damage is raised to 3, with no limit on uses.",最小限伤
+F2,虫蜕,QING_CT,1,statusDescription,statusDescription,按字段复核，未覆盖保留,「最大限伤」单次伤害上限为3点，超过上限才消耗次数。每天重置为2次，未用完的次数不累积。,「Damage cap」 Caps damage at 3 per hit. Only hits above the cap consume a charge. Resets to 2 uses daily. Unused charges do not carry over.,最大限伤
+F2,虫蜕,QING_CT,2,statusDescription,statusDescription,按字段复核，未覆盖保留,「免疫」肌肉寄生虫。,「Immunity」 Muscle parasites.,免疫
+F2,甲质壳,QING_JZK,1,statusDescription,statusDescription,按字段复核，未覆盖保留,「最大限伤」指定的子弹和近战伤害单次最多6点。仅在超过上限时消耗次数，共5次，耗尽后冷却3天。,「Damage cap」 Caps eligible bullet and melee damage at 6 per hit for 5 uses. Only hits above the cap consume a charge. Cooldown after depletion: 3 days.,最大限伤
+F2,甲质壳,QING_JZK,2,statusDescription,statusDescription,按字段复核，未覆盖保留,「免疫」肌肉寄生虫。,「Immunity」 to muscle parasites.,免疫
+F2,符文之躯,QING_FWZQ,1,statusDescription,statusDescription,按字段复核，未覆盖保留,「最大限伤」单次伤害上限为7点，超过上限才消耗次数，最多6次。未耗尽时每2游戏小时恢复1次，耗尽后冷却5天。,「Damage cap」 Caps damage at 7 per hit for up to 6 charges. Only hits above the cap consume a charge. Restores 1 every 2 in-game hours while charges remain. Depletion starts a 5-day cooldown.,最大限伤
+F2,永耀星辉,QING_YYXH,1,statusDescription,statusDescription,按字段复核，未覆盖保留,「逐星」「最大限伤」在太空环境中，单次伤害上限为3点，不限次数。每次触发限伤获得1点“星尘”，最多25点。,"「Star-Chaser」「Damage cap」 In space, damage is capped at 3 per hit with unlimited uses. Each capped hit grants 1 point of stardust, up to 25 points.",逐星、最大限伤
+F2,永耀星辉,QING_YYXH,2,statusDescription,statusDescription,按字段复核，未覆盖保留,每5点星尘强化自身1层，最多5层。达到15点时获得“致命规避”，达到25点时获得持续10秒的“伤害免疫”。星尘消散殆尽前，每项奖励只触发一次。,"Every 5 points grant 1 stack, up to 5 stacks. At 15 points, gain “Fatal Avoidance”. At 25 points, gain “Damage Immunity” for 10 seconds. Each reward triggers only once until the stardust is gone.",
+F2,永耀星辉,QING_YYXH,3,statusDescription,statusDescription,按字段复核，未覆盖保留,每15秒消散1点星尘，点数增加时重新计时。,Lose 1 point of stardust every 15 seconds. The timer resets when the amount increases.,
+F2,颂火者,QING_SHZ,1,statusDescription,statusDescription,按字段复核，未覆盖保留,「最大限伤」指定的子弹和近战伤害单次最多12点，不限次数。触发时反灼攻击者，拦截的伤害越高，灼伤越重。,"「Damage cap」 Caps eligible bullet and melee damage at 12 per hit with unlimited uses. Blocking damage burns the attacker. The more damage blocked, the worse the burn.",最大限伤
+F2,颂火者,QING_SHZ,2,statusDescription,statusDescription,按字段复核，未覆盖保留,「命中」敌人时附加烧伤。,「Hit」 Hits on enemies inflict burns.,命中
+F2,颂火者,QING_SHZ,3,statusDescription,statusDescription,按字段复核，未覆盖保留,「崩溃」纵火。,「Mental break」 Fire starting spree.,崩溃
+G1,镂月裁云,QING_LYCY,1,statusDescription,statusDescription,按字段复核，未覆盖保留,自动修复身穿的服装，每天恢复10%耐久。,Equipped apparel automatically recovers 10% durability each day.,
+G1,调校师,QING_TJS,1,statusDescription,statusDescription,按字段复核，未覆盖保留,自动修复装备的武器，每天恢复5%耐久。,The equipped weapon automatically recovers 5% durability each day.,
+G1,胆小鬼,QING_DXG,1,statusDescription,statusDescription,按字段复核，未覆盖保留,征召时双腿发软，移速大幅下降。平时脚步轻快，移速提高。,Moves much slower while drafted and faster than usual when undrafted.,
+G1,机械恐惧,QING_JXKJ,1,statusDescription,statusDescription,按字段复核，未覆盖保留,15格内有机械体时，射击精度和近战命中各−2，工作速度−30%，移速+0.5。,"With a mechanoid within 15 cells: shooting accuracy and melee hit chance −2 each, work speed −30%, move speed +0.5.",
+G1,机械恐惧,QING_JXKJ,2,statusDescription,statusDescription,按字段复核，未覆盖保留,附近没有机械体时，工作速度+3%。,"Otherwise, work speed +3%.",
+G1,眷雨者,QING_JYZ,1,statusDescription,statusDescription,按字段复核，未覆盖保留,雨中移动和工作更快，伤口愈合加快。无雨时移速降低。,"Rain increases movement, work and healing speed. Movement slows without rain.",
+G1,眷雨者,QING_JYZ,2,statusDescription,statusDescription,按字段复核，未覆盖保留,下雨或下雪时心情好转。,Rain and snow improve mood.,
+G1,任性,QING_RX,1,statusDescription,statusDescription,按字段复核，未覆盖保留,心情好时提高工作速度（≥50）；心情差时降低工作速度,Works faster at 50 mood or above and slower otherwise.,
+G1,逆反,QING_NF,1,statusDescription,statusDescription,按字段复核，未覆盖保留,心情低于50时工作速度+15%，达到或超过50时工作速度-20%。,Work speed +15% below 50 mood and −20% at 50 or above.,
+G1,赤膊上阵,QING_CBSZ,1,statusDescription,statusDescription,按字段复核，未覆盖保留,脱下所有衣物（包括帽子）后，移速、近战闪避和近战伤害提高，受到的伤害降低。,"While wearing no apparel, including headgear, move speed, melee dodge chance and melee damage increase, and damage taken decreases.",
+G1,四季旅者,QING_SJLZ,1,statusDescription,statusDescription,按字段复核，未覆盖保留,春季提高种植速度、收获量和采集食物量。夏季提高工作速度和移速。,"Spring improves plant work speed, harvest yield and the amount of food foraged. Summer increases work and move speed.",
+G1,四季旅者,QING_SJLZ,2,statusDescription,statusDescription,按字段复核，未覆盖保留,秋季增强抗毒能力，加快免疫形成。冬季提高钝器和利器防护及疼痛休克阈值。,Autumn improves toxic resistance and immunity gain. Winter increases blunt and sharp armor and raises the pain shock threshold.,
+G1,四季旅者,QING_SJLZ,3,statusDescription,statusDescription,按字段复核，未覆盖保留,恒定季节地区不会随季节切换。,These effects do not rotate in regions with a permanent season.,
+G1,幸灾乐祸,QING_XZLH,1,statusDescription,statusDescription,按字段复核，未覆盖保留,同地图或同远行队中，其他自由殖民者处于精神状态时，每人提供心情+10。移速、工作速度及近战和远程伤害随人数提高，最多计入5人（心情+50）。,"Gain +10 mood for each other free colonist in a mental state on the same map or in the same caravan. Move speed, work speed and melee and ranged damage rise with the count. Up to 5 colonists count (+50 mood).",
+G1,幸灾乐祸,QING_XZLH,2,statusDescription,statusDescription,按字段复核，未覆盖保留,无人符合条件时，心情−10，移速和工作速度降低。,"With no qualifying colonists, mood drops by 10 and movement and work slow down.",
+G1,月影面纱,QING_YYMS,1,statusDescription,statusDescription,按字段复核，未覆盖保留,夜间（约23点至次日5点）心情+3，射击更准，近战更容易命中，移动和瞄准更快，近战伤害提高10%。,"At night (about 23:00 to 05:00), mood +3. Shooting accuracy, melee hit chance, move speed and aiming speed improve. Melee damage increases by 10%.",
+G1,月影面纱,QING_YYMS,2,statusDescription,statusDescription,按字段复核，未覆盖保留,其余时段心情−3，射击精度、近战命中和移速降低，普通工作速度减半。,"At other times, mood −3. Shooting accuracy, melee hit chance and move speed decrease, and general labor speed is halved.",
+G1,月影面纱,QING_YYMS,3,statusDescription,statusDescription,按字段复核，未覆盖保留,清醒时另计心情：11点至18点前−6，23点至次日6点前+6。,Additional mood while awake: −6 from 11:00 until 18:00 and +6 from 23:00 until 06:00.,
+G1,曦光之冕,QING_XGZM,1,statusDescription,statusDescription,按字段复核，未覆盖保留,夜间（约23点至次日5点）心情−3，射击精度、近战命中和移速降低。,"At night (about 23:00 to 05:00), mood −3. Shooting accuracy, melee hit chance and move speed decrease.",
+G1,曦光之冕,QING_XGZM,2,statusDescription,statusDescription,按字段复核，未覆盖保留,其余时段心情+3，更能忍受疼痛，伤口愈合更快，受到的伤害降低。,"At other times, mood +3. Pain shock threshold increases, wounds heal faster and damage taken is reduced.",
+G1,曦光之冕,QING_XGZM,3,statusDescription,statusDescription,按字段复核，未覆盖保留,清醒时另计心情：11点至18点前+6，23点至次日6点前−6。,Additional mood while awake: +6 from 11:00 until 18:00 and −6 from 23:00 until 06:00.,
+G1,永动机,QING_YDJ,1,statusDescription,statusDescription,按字段复核，未覆盖保留,执行玩家强制指定的工作时，工作速度降至原来的10%。,Work speed drops to 10% of normal during player-forced jobs.,
+G1,血仆,QING_XP,1,statusDescription,statusDescription,按字段复核，未覆盖保留,「光明」-15%意识,「Light」 -15% consciousness,光明
+G1,血仆,QING_XP,2,statusDescription,statusDescription,按字段复核，未覆盖保留,「黑暗」+10%意识,「Darkness」 +10% consciousness,黑暗
+G2,重力过敏,QING_ZLGM,1,statusDescription,statusDescription,按字段复核，未覆盖保留,「逐星」移速+0.35，工作速度+15%。,"「Star-Chaser」 move speed +0.35, work speed +15%.",逐星
+G2,重力过敏,QING_ZLGM,2,statusDescription,statusDescription,按字段复核，未覆盖保留,地表移速−0.3，工作速度−10%。,"On the surface: move speed −0.3, work speed −10%.",
+G2,共生虫巢,QING_GSCC,1,statusDescription,statusDescription,按字段复核，未覆盖保留,作为殖民者时，每天产生5份虫胶。,"While a colonist, produces 5 units of insect jelly per day.",
+G2,禁忌药研师,QING_JJYYS,1,statusDescription,statusDescription,按字段复核，未覆盖保留,每天为自己调配一种特殊药水以获得加成,Brews a special potion each day for a personal bonus.,
+G2,鳞皮,QING_LP,1,statusDescription,statusDescription,按字段复核，未覆盖保留,作为殖民者时，每3天蜕皮一次，产生10份蜥蜴皮。,"While a colonist, sheds skin every 3 days, yielding 10 lizardskin.",
+G2,慧心灵性,QING_HXLX,1,statusDescription,statusDescription,按字段复核，未覆盖保留,每天有3%概率获得一次“创造灵感”,3% chance per day to gain “Inspired creativity”,
+G2,交际花,QING_JJH,1,statusDescription,statusDescription,按字段复核，未覆盖保留,每8天尝试招来一批访客。,Attempts to attract visitors every 8 days.,
+G2,生体工厂,QING_STGC,1,statusDescription,statusDescription,按字段复核，未覆盖保留,「共鸣」殖民地内有“生体技师”“数字幽灵”或“技术融合”（文化）任一特性持有者。,"「Resonance」 Requires any colonist with “Bioencoding Technician”, “Digital Ghost” or “Technological Fusion”（Ideology）.",共鸣
+G2,生体工厂,QING_STGC,2,statusDescription,statusDescription,按字段复核，未覆盖保留,「共鸣奖励」作为殖民者时，每天随机产出100份人肉或50份人皮。,"「Resonance reward」 While a colonist, randomly produces 100 human meat or 50 human leather each day.",共鸣奖励
+G2,密文猎手,QING_MWLS,1,statusDescription,statusDescription,按字段复核，未覆盖保留,每10天译解一次密文，尝试生成随机任务。,Deciphers a message every 10 days to try to generate a random quest.,
+G2,灾星,QING_ZX,1,statusDescription,statusDescription,按字段复核，未覆盖保留,每8天尝试招引一次袭击，提前1天预警。,"Attempts to draw a raid every 8 days, with 1 day of warning.",
+G2,饲灵者,QING_SLZ,1,statusDescription,statusDescription,按字段复核，未覆盖保留,非人化。每10天为自己注射一次思滞血清，效果持续12游戏小时。,Inhumanized. Self-administers mind-numb serum every 10 days. The effect lasts 12 in-game hours.,
+G2,焕新,QING_HX,1,statusDescription,statusDescription,按字段复核，未覆盖保留,每15天将“死亡回避”重置为1层，替换已有层数。,"Every 15 days, replaces any existing “death refusal” charges with 1 charge.",
+G2,变异温床,QING_BYWC,1,statusDescription,statusDescription,按字段复核，未覆盖保留,成为殖民者后，每10天获得1个随机基因。,"While a colonist, gains 1 random gene every 10 days.",
+G2,耀斑导体,QING_YBDT,1,statusDescription,statusDescription,按字段复核，未覆盖保留,每3天触发一场太阳耀斑。,Triggers a solar flare every 3 days.,
+G3,逆重体,QING_NZT,1,statusDescription,statusDescription,按字段复核，未覆盖保留,作为殖民者时，每3天产生5块逆重板。,"While a colonist, produces 5 gravlite panels every 3 days.",
+G3,厌氧菌合体,QING_YYJHT,1,statusDescription,statusDescription,按字段复核，未覆盖保留,「逐星」每天恢复50%生命值,「Star-Chaser」 restores 50% health per day,逐星
+G3,星宇契约,QING_XYQY,1,statusDescription,statusDescription,按字段复核，未覆盖保留,每象获得3点荣誉点数（该点数用于爵位升级）,Gains 3 honour per quadrum（used for title promotion）,
+G3,休眠代谢,QING_XMDX,1,statusDescription,statusDescription,按字段复核，未覆盖保留,「共鸣」殖民地内有“亢进代谢”或“灵能代谢”（皇权）持有者。,「Resonance」 Colonists with “Hypermetabolism” or “Psychic Metabolism”（Royalty） each unlock the matching condition.,共鸣
+G3,休眠代谢,QING_XMDX,2,statusDescription,statusDescription,按字段复核，未覆盖保留,「共鸣奖励」分别获得同名状态，两项可同时生效。,「Resonance reward」 Both conditions can apply together.,共鸣奖励
+G3,亢进代谢,QING_KJDX,1,statusDescription,statusDescription,按字段复核，未覆盖保留,「共鸣」殖民地内有“休眠代谢”或“灵能代谢”（皇权）持有者。,「Resonance」 Colonists with “Dormant Metabolism” or “Psychic Metabolism”（Royalty） each unlock the matching condition.,共鸣
+G3,亢进代谢,QING_KJDX,2,statusDescription,statusDescription,按字段复核，未覆盖保留,「共鸣奖励」分别获得同名状态，两项可同时生效。,「Resonance reward」 Both conditions can apply together.,共鸣奖励
+G3,心灵超敏,QING_XLCM,1,statusDescription,statusDescription,按字段复核，未覆盖保留,约每33秒自然恢复0.5%精神力。,Passively recovers 0.5% psyfocus about every 33 seconds.,
+G3,灵能代谢,QING_LNDX,1,statusDescription,statusDescription,按字段复核，未覆盖保留,精神力低于15%时，每2秒恢复1%精神力。,"Below 15% psyfocus, recover 1% every 2 seconds.",
+G3,灵能代谢,QING_LNDX,2,statusDescription,statusDescription,按字段复核，未覆盖保留,「共鸣」殖民地内有“休眠代谢”或“亢进代谢”持有者。,「Resonance」 Colonists with “Dormant Metabolism” or “Hypermetabolism” each unlock the matching condition.,共鸣
+G3,灵能代谢,QING_LNDX,3,statusDescription,statusDescription,按字段复核，未覆盖保留,「共鸣奖励」分别获得同名状态，两项可同时生效。,「Resonance reward」 Both conditions can apply together.,共鸣奖励
+G3,冥魂使者,QING_MHSZ,1,statusDescription,statusDescription,按字段复核，未覆盖保留,半径30格内每有5具尸体，“死亡领域”就提升一级，最高五级。等级越高，移速和近战伤害越高，受到的伤害越低。,"“Realm of Death” rises by one rank for every 5 corpses within 30 cells, up to rank five. Higher ranks increase move speed and melee damage and reduce damage taken.",
+G3,冥河渡者,QING_MHDZ,1,statusDescription,statusDescription,按字段复核，未覆盖保留,30格内的尸体越多，意识越高。3具尸体提供1%意识加成，收益随数量增加而递减。,"Corpses within 30 cells increase consciousness. 3 corpses grant +1%, with diminishing returns as the count rises.",
+G3,先古遗血,QING_XGYX,1,statusDescription,statusDescription,按字段复核，未覆盖保留,半径10格内的敌人越多，近战伤害越高，受到的伤害和崩溃临界值越低，最高6级。,"More enemies within 10 cells increase melee damage and reduce damage taken and mental break threshold, up to rank 6.",
+G3,惧水,QING_JS,1,statusDescription,statusDescription,按字段复核，未覆盖保留,在浅水区域移动速度大幅下降，寻路时会主动绕开浅水。且依旧会受到湿身的影响。,Avoids shallow water when choosing a route and moves much more slowly through it. Still gets wet.,
+G3,踏波,QING_TB,1,statusDescription,statusDescription,按字段复核，未覆盖保留,在可通行的水域行走时不受水深减速，也不会获得“湿身”减益。,Ignores water movement penalties in passable water and avoids the “Soaking wet” debuff.,
+G3,踏波无痕,QING_TBWH,1,statusDescription,statusDescription,按字段复核，未覆盖保留,在任意水域移动的消耗几乎为零，比在陆地上更快，同时不会获得“湿身”减益。,"Moving through any water costs almost nothing, making travel faster than on land and preventing the “Soaking wet” mood penalty.",
+H1,目不识丁,QING_MBSD,1,statusDescription,statusDescription,保留原句,阅读时，智识有小火则心情−3，有大火则心情−5，无兴趣时不受影响。,"While reading, a minor passion for Intellectual gives −3 mood and a burning passion gives −5. No passion means no penalty.",
+H1,囚首垢面,QING_QSGM,1,statusDescription,statusDescription,保留原句,按耐久度最低的衣物计算，低于50%时心情+2，低于20%时改为+3。锁定或不计破损的衣物除外。,"Mood +2 if the item of apparel with the least durability remaining is below 50% durability, rising to +3 below 20%. Locked apparel and items whose condition does not matter are excluded.",
+H1,不修边幅,QING_BXBF,1,statusDescription,statusDescription,保留原句,按耐久度最低的衣物计算，低于50%时心情+2，低于20%时改为+3。锁定或不计破损的衣物除外。,"Mood +2 if the item of apparel with the least durability remaining is below 50% durability, rising to +3 below 20%. Locked apparel and items whose condition does not matter are excluded.",
+H1,痛不堪忍,QING_TBKR,1,description,description,保留原句,更容易因疼痛陷入休克。,Pain shock sets in more easily.,
+H1,痛不堪忍,QING_TBKR,2,description,description,保留原句,疼痛引起的心情惩罚随程度加重，依次为-12、-24、-36、-48。,"As pain increases, the mood penalty rises through four stages of -12, -24, -36 and -48.",
+H1,炎热适应,QING_YRSY,1,statusDescription,statusDescription,保留原句,环境温度低于−20°C或高于30°C时，同时获得心情+8和−6，合计+2。,"Below −20°C or above 30°C, two mood effects apply together (+8 and −6), for a net +2.",
+H1,玩世不恭,QING_WSBG,1,statusDescription,statusDescription,保留原句,夜间23点至次日6点前，清醒时心情+6。,"While awake from 23:00 until 06:00, mood +6.",
+H1,洁癖,QING_JP,1,statusDescription,statusDescription,保留原句,身处死灵尘中时，随浓度升高，心情依次为−3、−5、−7（异象DLC）。,"Exposure to deadlife dust gives −3, −5 or −7 mood as the concentration rises (Anomaly).",
+H1,轻断食,QING_QDS,1,description,description,保留原句,更少食物诉求，且对饥饿更敏感,"Needs less food, but is more sensitive to hunger",
+H1,热络,QING_RL,1,description,description,保留原句,闲下来时会频繁进行社交互动，并放大所有社交影响,Socializes frequently when idle. All social effects are amplified.,
+H1,不通情理,QING_BTQL,1,description,description,保留原句,对涉及人情世故相关内容不太关心,Cares little about matters of social obligation,
+H1,不通情理,QING_BTQL,2,description,description,保留原句,不会参加聚会或其他集体社交活动,Will not attend parties or other group social activities,
+H1,异类共情,QING_YLGQ,1,statusDescription,statusDescription,保留原句,所在地图发生袭击等威胁事件时，心情+8，操作能力和移动能力各−30%，持续12游戏小时。心情最多叠加5层。,Threats such as raids on the current map give +8 mood and −30% manipulation and moving for 12 in-game hours. Mood stacks up to 5 times.,
+H1,群居本能,QING_QJBN,1,description,description,保留原句,乐于在多人宿舍休息,Enjoys sleeping in barracks.,
+H1,独狼,QING_DL,1,description,description,保留原句,15格内没有其他自由殖民者时心情+15，反之心情-8。,"Mood +15 when no other free colonist is within 15 cells, otherwise −8.",
+H1,温吞,QING_WT,1,description,description,保留原句,他人对温吞角色看法不为负,Others' opinions of this pawn cannot fall below zero.,
+H1,物质主义,QING_WZZY,1,description,description,保留原句,享受交易与物质财富充盈时的愉悦,Trading and abundant wealth improve mood.,
+H2,毒舌,QING_DS,1,description,description,保留原句,嘲讽他人会让自己开心，却可能让对方心情变差。熟人对自己的看法也会降低。,Taunting others improves the bearer’s mood but can upset the target. Acquaintances also think less of the bearer.,
+H2,海洋亲和,QING_HYQH,1,statusDescription,statusDescription,保留原句,所在地图的海水和流动水域合计至少40格时，心情+5。,Mood +5 on a map with at least 40 cells of ocean or flowing water in total.,
+H2,海洋亲和,QING_HYQH,2,statusDescription,statusDescription,保留原句,5格内有海水或流动水域时，心情+8，可与上一项叠加。,Mood +8 within 5 cells of ocean or flowing water. Both bonuses can apply together.,
+H2,山脉亲和,QING_SMQH,1,statusDescription,statusDescription,保留原句,所在地图有至少100格厚岩顶时，心情+5。,Mood +5 on a map with at least 100 cells of overhead mountain.,
+H2,山脉亲和,QING_SMQH,2,statusDescription,statusDescription,保留原句,地图上的厚岩顶不足100格时，若5格内有厚岩顶，心情+8。,"On maps with fewer than 100 such cells, mood +8 within 5 cells of overhead mountain.",
+H2,素食主义,QING_SSZY,1,description,description,保留原句,食用素食时给予情绪增益，食用荤食给予情绪减益。,Vegetarian food improves mood. Meat lowers it.,
+H2,肉食主义,QING_RSZY,1,description,description,保留原句,食用荤食时给予情绪增益，食用素食给予情绪减益。,Meat improves mood. Vegetarian food lowers it.,
+H2,主流审美,QING_ZLSM,1,description,description,保留原句,服装平均品质越高，心情越好；品质越低，心情越差,Mood rises and falls with the average quality of worn apparel.,
+H2,非主流审美,QING_FZLSM,1,description,description,保留原句,服装平均品质越低，心情越好；品质越高，心情越差,Mood improves as average apparel quality falls and worsens as it rises.,
+H2,容貌至上,QING_RMZS,1,description,description,保留原句,面容是否完好会影响心情。,Mood depends on the condition of the face.,
+H2,猫奴,QING_MN,1,description,description,保留原句,同地图有己方猫咪或其他己方绮罗种时，心情+3。有自己的羁绊猫咪在同地图时改为+6，不叠加。,A cat or another Kiiro in the same faction on the same map grants +3 mood. This pawn's own bonded cat on the same map grants +6 instead. These effects do not stack.,
+H2,猫奴,QING_MN,2,description,description,保留原句,对相识的绮罗种好感+15，对方对自己的好感-5。,+15 opinion of familiar Kiiros. Their opinion of this person drops by 5.,
+H2,匿踪者,QING_NZZ,1,statusDescription,statusDescription,保留原句,清醒时，所在位置无屋顶或采用室外温度，心情+5。,"While awake, mood +5 in unroofed areas or areas that use the outdoor temperature.",
+H2,匿踪者,QING_NZZ,2,statusDescription,statusDescription,保留原句,受到阳光照射时，心情−3。,Mood −3 in direct sunlight.,
+H2,快枪手,QING_KQS,1,statusDescription,statusDescription,保留原句,主武器为远程武器时，心情+4。,Mood +4 while a ranged weapon is equipped as the primary weapon.,
+H2,嗜读者,QING_SDZ,1,description,description,保留原句,阅读时会感到开心，读书获得点数翻倍,Reading improves mood and grants double points.,
+H2,嗜读者,QING_SDZ,2,description,description,保留原句,每天累计读满 2 小时可得「精神食粮」,Reading for 2 hours in a day grants 「Intellectual Nourishment」,精神食粮
+H2,嗜读者,QING_SDZ,3,description,description,保留原句,连续 3 天几乎不读书则会「书瘾发作」,Going 3 consecutive days with almost no reading triggers 「Book Craving」,书瘾发作
+H2,满腔热忱,QING_MQRC,1,description,description,保留原句,获得所有技能热情（孩子成长时选择不会获得，孩子有自己的热情成长机制）,"Gains a passion for every skill. Choosing this trait during a child's growth moment grants no passions, as children develop them separately.",
+H2,灵体捕手,QING_LTBS,1,description,description,保留原句,「击杀」异象实体可提升心情。,「Kill」 Killing entities improves mood.,击杀
+H2,灵体捕手,QING_LTBS,2,description,description,保留原句,阻止金属怪形植入。,Blocks metalhorror implantation.,
+H2,灵体捕手,QING_LTBS,3,description,description,保留原句,可能陷入猎杀实体的精神状态（平均间隔60天）。,"May enter the entity slayer mental state, on average once every 60 days.",
+H2,环保主义者,QING_HBZY,1,description,description,保留原句,处于污染地貌降低心情，反之提高心情。,"Lowered mood on polluted terrain, raised mood otherwise.",
+H3,污骸血脉,QING_WHXM,1,description,description,保留原句,「击杀」恢复2%饱食度和休息值，每秒最多触发一次。,"「Kill」 Kills restore 2% food and rest, at most once per second.",击杀
+H3,污骸血脉,QING_WHXM,2,description,description,保留原句,身处污染地貌时心情提高，反之降低。,Polluted terrain improves mood. Clean terrain lowers it.,
+H3,血腥宽恕,QING_XXKS,1,description,description,保留原句,当成为血族时不再需求死眠,No longer requires deathrest as a sanguophage.,
+H3,晴空猎手,QING_QKLS,1,statusDescription,statusDescription,保留原句,白天11点至18点前，清醒时心情+6。,"While awake from 11:00 until 18:00, mood +6.",
+H3,晴空猎手,QING_QKLS,2,statusDescription,statusDescription,保留原句,夜间23点至次日6点前，清醒时心情−6。,"While awake from 23:00 until 06:00, mood −6.",
+H3,暗影舞者,QING_AYWZ,1,statusDescription,statusDescription,保留原句,夜间23点至次日6点前，清醒时心情+6。,"While awake from 23:00 until 06:00, mood +6.",
+H3,技术融合,QING_JSRH,1,description,description,保留原句,「免疫」EMP造成的眩晕和仿生体失效。,「Immunity」 EMP stuns and EMP-induced bionic shutdown.,免疫
+H3,深空眷恋,QING_SKJL,1,description,description,保留原句,「逐星」心情+30,「Star-Chaser」 +30 mood,逐星
+H3,领航员,QING_LHY,1,statusDescription,statusDescription,保留原句,身处太空地图时，心情+3。,Mood +3 on a space map.,
+H3,领航员,QING_LHY,2,statusDescription,statusDescription,保留原句,作为殖民者参与组建远行队满8小时后，心情+3，满16小时后改为+6。,"As a colonist, gains +3 mood after 8 hours spent forming a caravan, rising to +6 after 16 hours.",
+H3,破碎灵纹,QING_PSLW,1,statusDescription,statusDescription,保留原句,处于运转中的心灵放射器15格范围内时，心情+5。,Mood +5 within 15 cells of an active psychic emanator.,
+H3,破碎灵纹,QING_PSLW,2,statusDescription,statusDescription,保留原句,安抚结束后，获得持续1天的“抚慰余韵”，基础心情+3，随心灵敏感度变化。再次受到安抚时余韵消失。,"When the soothing effect ends, “Soothing Afterglow” grants a base +3 mood for 1 day, scaled by psychic sensitivity. Renewed soothing clears the afterglow.",
+H3,音乐共鸣,QING_YYGM,1,description,description,保留原句,听音乐会时获得高额心情加成,Large mood bonus from attending a concert.,
+H3,灵能容器,QING_LNRQ,1,statusDescription,statusDescription,保留原句,处于运转中的心灵放射器15格范围内时，心情+5。,Mood +5 within 15 cells of an active psychic emanator.,
+H3,灵能容器,QING_LNRQ,2,statusDescription,statusDescription,保留原句,安抚结束后，获得持续1天的“抚慰余韵”，基础心情+3，随心灵敏感度变化。再次受到安抚时余韵消失。,"When the soothing effect ends, “Soothing Afterglow” grants a base +3 mood for 1 day, scaled by psychic sensitivity. Renewed soothing clears the afterglow.",
+H3,虔信,QING_QX,1,description,description,保留原句,厌恶所有机械体，对机械师看法下降！,Detests all mechanoids and has a lower opinion of mechanitors.,
+H3,铸魂师,QING_ZHS,1,description,description,保留原句,解锁火焰灵媒。,Unlocks the flame meditation focus.,
+H3,铸魂师,QING_ZHS,2,statusDescription,statusDescription,保留原句,装备近战武器时获得“铸魂共鸣”，赋予武器1个随机人格特性，卸下后消失。,Equipping a melee weapon grants Soul resonance and awakens 1 random persona trait in the weapon until it is unequipped.,
+H3,铸魂师,QING_ZHS,3,statusDescription,statusDescription,保留原句,同一角色与同一武器唤醒的人格固定。,The same wielder and weapon awaken the same persona.,
+H3,诞资圣武,QING_DZSW,1,description,description,保留原句,超凡的领袖魅力，不会与任何人发生社交冲突,An exceptionally charismatic leader who never starts or joins social fights.,
+H3,弱智,QING_RZ,1,statusDescription,statusDescription,保留原句,痴呆,Dementia,
+H3,大话精,QING_DHJ,1,statusDescription,statusDescription,保留原句,每个有旧伤的身体部位使社交影响力提高5%，最高提高25%。,"Each body part with an old injury adds 5% social impact, up to 25%.",
+H3,大话精,QING_DHJ,2,statusDescription,statusDescription,保留原句,有旧伤的部位多了，心情也会变好。,Having several body parts with old injuries improves mood.,
+H3,大话精,QING_DHJ,3,statusDescription,statusDescription,保留原句,他人对自己的看法−20。,Others’ opinion of the bearer −20.,
+H4,肉畜,QING_RC,1,statusDescription,statusDescription,保留原句,每天尝试再生缺失的身体部位，不能直接治疗普通伤口。,Attempts to regrow missing body parts daily. Does not directly heal ordinary wounds.,
+H4,酷热适应,QING_KRSY,1,statusDescription,statusDescription,保留原句,在热浪时，感觉不到疲倦,Feels no fatigue during a heat wave,
+H4,极寒适应,QING_JHSY,1,statusDescription,statusDescription,保留原句,在寒流时，感觉不到疲倦,Feels no fatigue during a cold snap,
+H4,桃李不言,QING_TLBY,1,statusDescription,statusDescription,保留原句,殖民地儿童学习效率+30%,Colony children learn 30% faster,
+H4,宅居者,QING_ZJZ,1,statusDescription,statusDescription,保留原句,室内提供增益，室外提供减益,Grants a bonus indoors and a penalty outdoors,
+H4,宅居者,QING_ZJZ,2,statusDescription,statusDescription,保留原句,需连续在室内待 1.5 小时才进入「室内安心」，离开超过 30 分钟则重新计时,"After 1.5 continuous hours indoors, gain 「At Ease Indoors」. Leaving for over 30 minutes resets the timer.",室内安心
+H4,宅居者,QING_ZJZ,3,statusDescription,statusDescription,保留原句,但连续闷在室内 10 小时会进入「憋闷」，最好隔一阵出去走走,"Staying indoors for 10 hours straight brings on 「Stuffy」, so step outside now and then",憋闷
+H4,癫狂契护,QING_DKQH,1,statusDescription,statusDescription,保留原句,崩溃状态下承伤 ×15%,"During a mental break, takes only 15% of normal damage.",
+H4,癫狂契护,QING_DKQH,2,statusDescription,statusDescription,保留原句,每次从精神崩溃中清醒获得高额情绪减益。,Recovering from a mental break brings a large mood penalty each time.,
+H4,苦修者,QING_KXZ,1,statusDescription,statusDescription,保留原句,每道永久性疤痕使心情 +5，最高 +50。,"Each permanent scar grants +5 mood, up to +50.",
+H4,苦修者,QING_KXZ,2,statusDescription,statusDescription,保留原句,每道永久性疤痕使移动速度 +10%，最高 +100%。,"Each permanent scar grants +10% move speed, up to +100%.",
+H4,实用主义,QING_SYZY,1,statusDescription,statusDescription,保留原句,生病或受伤时大幅降低崩溃临界值,Illness or injury greatly lowers the mental break threshold,
+H4,实用主义,QING_SYZY,2,statusDescription,statusDescription,保留原句,忧心忡忡的同时对大量的情绪免疫,"Anxious, yet immune to many mood effects",
+H4,实用主义,QING_SYZY,3,statusDescription,statusDescription,保留原句,「崩溃」后行动狂热,Frenzied action after a 「Mental break」,崩溃
+H4,幽影猎手,QING_YYLS,1,statusDescription,statusDescription,保留原句,「黑暗」大幅降低远程武器冷却,「Darkness」 greatly reduces ranged weapon cooldown,黑暗
+H4,饕餮引擎,QING_TTYQ,1,statusDescription,statusDescription,保留原句,「共鸣」处于“狼吞虎咽”状态时生效。,「Resonance」 Active while “Wolfing Down”.,共鸣
+H4,饕餮引擎,QING_TTYQ,2,statusDescription,statusDescription,保留原句,「共鸣奖励」无需休息、舒适和娱乐，移速×1.75，承伤减半。,"「Resonance reward」 No need for rest, comfort or recreation. Move speed ×1.75 and damage taken halved.",共鸣奖励
+H4,天赋异禀,QING_TFYB,1,statusDescription,statusDescription,保留原句,心情≥90时不会遗忘技能。,Skills do not decay at 90 mood or above.,
+H4,探险家,QING_TXJ,1,statusDescription,statusDescription,保留原句,亲自进入非家园地图，凭探索履历获得“探索足迹”加成。每项心得只解锁一次，持有特性时累积生效。,Visiting non-home maps unlocks bonuses from past and present journeys. Each insight counts once. Bonuses stack while the trait is active.,
+H4,探险家,QING_TXJ,2,statusDescription,statusDescription,保留原句,每完成四分之一的可用心得，获得一个称号。前三阶依次叠加移动速度+5%、疲劳增长速率-10%、全局工作速度+10%。,"Earn a rank for each quarter of the available insights. The first three ranks grant +5% movement speed, -10% rest fall rate and +10% global work speed, respectively. These bonuses stack.",
+H4,探险家,QING_TXJ,3,statusDescription,statusDescription,保留原句,集齐心得成为“传奇探险家”，解锁“世界漫游者”。本人远行负重额外+30 kg，所在商队行进速度+50%（穿梭机除外），全队含动物食物消耗-25%。多人同行时团队效果不叠加。,"Earn every insight to become a legendary explorer. World Wanderer adds 30 kg to personal caravan capacity. The caravan moves 50% faster (except shuttles) and all members, including animals, consume 25% less food. Team bonuses do not stack.",
+H4,探险家,QING_TXJ,4,statusDescription,statusDescription,保留原句,选中角色即可打开“探索手记”，也可点击健康栏中的“探索足迹”查看。,"Select this colonist to open the explorer's journal, or click Exploration in the Health tab.",
+H4,荷负日月,QING_HFRY,1,statusDescription,statusDescription,保留原句,负重不足30公斤时移速−0.1。达到30、60、90公斤时，移速分别−0.15、−0.3、−0.45，近战伤害系数分别+15%、+30%、+45%，近战主攻击护甲穿透分别提高15、30、45个百分点，疼痛休克阈值分别提高10%、30%、50%。,"Below 30 kg, move speed −0.1. At 30, 60 and 90 kg, move speed falls by 0.15, 0.3 and 0.45 respectively. The melee damage factor rises by 15%, 30% and 45% respectively. Primary melee attacks gain 15, 30 and 45 percentage points of armor penetration respectively. Pain shock threshold increases by 10%, 30% and 50% respectively.",
+H4,合成代谢工艺,QING_HCDXGY,1,statusDescription,statusDescription,保留原句,心情≥90时，屠宰出肉效率变为原来的3倍。,"At 90 mood or above, butchery meat efficiency is multiplied by 3.",
+H4,空心人偶,QING_KXRO,1,statusDescription,statusDescription,保留原句,「免疫」精神崩溃,「Immunity」 to mental breaks.,免疫
+H4,空心人偶,QING_KXRO,2,statusDescription,statusDescription,保留原句,心情≤1时隐身。,Turns invisible at 1 mood or below.,
+H5,悬浮,QING_XF,1,statusDescription,statusDescription,保留原句,无视所有可通行地形的移动消耗（无法穿墙或跨越深水）。,Ignores the movement cost of all passable terrain（cannot pass through walls or deep water）.,
+H5,老而弥坚,QING_LEMJ,1,statusDescription,statusDescription,保留原句,随年龄增长，感官、操作能力和近战命中等逐步增强，但高龄时移速和伤口愈合速度下降，休息需求增加（部分种族可能不生效）。,"Senses, manipulation and melee accuracy improve with age. At advanced ages, movement and healing slow and rest is needed more often（may not apply to some races）.",
+H5,老而弥坚,QING_LEMJ,2,statusDescription,statusDescription,保留原句,闲聊对象与自己年龄越接近，心情越好，年龄相差越大，心情越差。,Chatting with someone close in age improves mood. A wide age gap worsens it.,
+H5,先古裔影,QING_XGYY,1,statusDescription,statusDescription,保留原句,「击杀」后强化5秒，提高移速、近战命中和射击精度，降低承伤和崩溃临界值。,"「Kill」 Kills grant 5 seconds of increased move speed, melee hit chance and shooting accuracy, with reduced damage taken and mental break threshold.",击杀
+H5,洞察,QING_DC,1,description,description,保留原句,能够看出“金属怪形”（异象DLC）,Can spot “metalhorrors” (Anomaly DLC).,
+H5,灵体化,QING_LTH,1,statusDescription,statusDescription,保留原句,身体会逐渐再生，愈合伤口，也能长回缺失的身体部位。,"Gradually regenerates, healing wounds and regrowing missing body parts.",
+H5,亵渎恩典,QING_XDED,1,statusDescription,statusDescription,保留原句,获得食尸鬼一般的再生能力,Gains ghoul-like regeneration.,
+H5,细胞失衡,QING_XBSH,1,statusDescription,statusDescription,保留原句,癌症发生率大幅提高。,Greatly increased cancer risk.,
+H5,细胞失衡,QING_XBSH,2,statusDescription,statusDescription,保留原句,随机身体部位可能出现癌症。,Carcinomas can develop in random body parts.,
+H5,奴隶主,QING_NLZ,1,statusDescription,statusDescription,保留原句,同地图每名奴隶主使奴隶工作速度提高20%，最多叠加5层。,"Each Slave Driver on the map increases slaves’ work speed by 20%, up to 5 stacks.",
+H5,裹甲衔枚,QING_GJXM,1,statusDescription,statusDescription,保留原句,「黑暗」禁用美观与舒适需求。,「Darkness」 Disables the beauty and comfort needs.,黑暗
+H5,繁星居者,QING_FXJZ,1,statusDescription,statusDescription,保留原句,「逐星」采矿效率+30%,「Star-Chaser」 +30% mining yield.,逐星
+H5,深空思维,QING_SKSW,1,statusDescription,statusDescription,保留原句,「逐星」不会遗忘知识,「Star-Chaser」 Skills do not decay.,逐星
+H5,空间技师,QING_KJJS,1,statusDescription,statusDescription,保留原句,「逐星」对机械体造成伤害+50%,「Star-Chaser」 +50% damage to mechanoids,逐星
+H5,星海之子,QING_XHZZ,1,statusDescription,statusDescription,保留原句,「逐星」「光环」自身及同地图友方角色意识+20%。,「Star-Chaser」「Aura」 Grants +20% consciousness to the bearer and allies across the map.,逐星、光环
+H5,先天盲视,QING_XTMS,1,statusDescription,statusDescription,保留原句,盲视：不受黑暗环境和部分外貌相关心情影响。,Blindsight negates the mood effects of darkness and some thoughts about appearance.,
+H5,先天盲视,QING_XTMS,2,statusDescription,statusDescription,保留原句,豁免部分与失明和致盲仪式有关的文化思想。,Unaffected by certain ideological thoughts about blindness and blinding rituals.,
+I1,肉仆,QING_RP,1,description,description,保留原句,产下活婴时，额外生下一个孩子。,Gives birth to one additional baby after a live birth.,
+I1,罐装实体,QING_GZST,1,description,description,保留原句,远程闪避率+100%，成功闪避时该次子弹伤害归零。,Ranged dodge chance +100%. Dodging a bullet reduces its damage to zero.,
+I1,激进思想,QING_JJSX,1,description,description,保留原句,每10天可能创造并转换为一个随机的新意识形态。,May create and convert to a random new ideoligion every 10 days.,
+I1,无信者,QING_WXZ,1,description,description,保留原句,每5天自动将文化转变为殖民地主流文化。,Automatically converts to the colony's primary ideoligion every 5 days.,
+I1,数字幽灵,QING_SZYL,1,description,description,保留原句,数字共鸣：每件仿生体，全局仿生体效率+2%，最高+40%，对大部分仿生体生效（有部分植入物并不视为仿生体但仍能受到加成）,"Digital resonance: +2% global bionic efficiency per bionic part, up to +40%. Applies to most bionics. Some implants benefit even though they don't count as bionics.",
+I1,反应迟钝,QING_FYCD,1,description,description,保留原句,不受在炎热或寒冷环境中睡眠的心情减益影响。,Ignores mood penalties for sleeping in the heat or cold.,
+I1,反应迟钝,QING_FYCD,2,description,description,保留原句,不受糟糕、乏味的演讲及部分麻醉相关心情影响。,Unaffected by terrible or uninspiring speeches and certain anesthesia-related thoughts.,
+I1,伤春悲秋,QING_SCBQ,1,description,description,保留原句,长期心情低落，建立新殖民地时也不会获得希望与乐观带来的心情加成。,Suffers a lasting mood penalty and gains no hope or optimism from starting a colony.,
+I1,伤春悲秋,QING_SCBQ,2,description,description,保留原句,部分与食人和穿戴人皮服装有关的文化观念不再影响心情。,Some precepts about cannibalism and wearing human leather no longer affect mood.,
+I1,吞咽障碍,QING_TYZA,1,description,description,保留原句,品尝食物味同嚼蜡，很难从食物中获得快感,Food tastes like wax and brings little pleasure.,
+I1,心慈手软,QING_XCSR,1,description,description,保留原句,「击杀」类人目标后心情下降，可叠加。最初的负罪感消退后，仍会留下阴影。,「Kill」 Killing a humanlike causes a stacking mood penalty. The memory lingers after the initial guilt fades.,击杀
+I1,手术恐惧,QING_SSKJ,1,description,description,保留原句,持有该特性的角色在接受手术或通过医疗账单接受喂药、输血、单独麻醉等处置后会感到恐惧。同地图的其他特性持有者也会受到影响，操作者除外。,"Trait holders feel fear after undergoing surgery or receiving treatment through a medical bill, such as drug administration, a blood transfusion, or standalone anesthesia. Other trait holders on the same map are also affected, except the person performing the procedure.",
+I1,创伤应激,QING_CSYJ,1,description,description,保留原句,距离有效攻击目标不足15格时，每次检查有10%概率陷入战斗恐慌。,"If a valid attack target is less than 15 cells away, there is a 10% chance of combat panic per check.",
+I1,盗窃癖,QING_DQP,1,description,description,保留原句,每天有3%概率偷走殖民地白银的20%（向上取整）。,"Each day, has a 3% chance to steal 20% of the colony’s silver, rounded up.",
+I2,眼高手低,QING_YGSD,1,description,description,保留原句,禁用简单劳动，允许专业工作,Cannot do dumb labor. Skilled labor is allowed.,
+I2,专勤务事,QING_ZQWS,1,description,description,保留原句,禁用专业工作，允许简单工作,Cannot do skilled labor. Dumb labor is allowed.,
+I2,不挑食,QING_BTS,1,description,description,保留原句,不介意没桌子吃饭，也不介意吃生食、粗饲料、尸体、虫肉等。,"Ignores mood penalties for eating without a table and for foods such as raw food, kibble, corpses and insect meat.",
+I2,情绪辐振,QING_QXFZ,1,description,description,保留原句,通过情绪辐振影响整个殖民地。同一时间只有一种辐振情绪生效，不叠加。多人拥有该特性时，以心情最低者为准。情绪辐振者之间互不影响。,"Radiates mood across the colony. The effect does not stack. If several pawns have this trait, only the lowest mood applies. They do not affect one another.",
+I2,深眠者,QING_SMZ,1,description,description,保留原句,不介意睡在地上、露天、合床、睡眠被打扰或睡觉时过冷过热。,"Ignores mood penalties for sleeping on the ground, outdoors, in a shared bed, in heat or cold, and for disturbed sleep.",
+I2,性瘾,QING_XY,1,description,description,保留原句,以三倍频率频繁求爱和分手，做爱冷却缩短,Three times as likely to attempt romance or initiate a breakup. Shorter cooldown between bouts of lovin'.,
+I2,性瘾,QING_XY,2,description,description,保留原句,双人床上可与同床的任何人亲密（不限于恋爱关系）,"May have lovin' with anyone sharing a double bed, even outside a romantic relationship.",
+I2,性冷淡,QING_XLD,1,description,description,保留原句,不会主动求爱，不会主动分手，只与配偶亲密。,"Will not initiate romance or a breakup, and is intimate only with a spouse.",
+I2,热心肠,QING_RXC,1,description,description,保留原句,每天自动寻找自己好感度最低的殖民者进行一次“深入交流”，并尝试建立友谊。,"Once a day, seeks out the colonist this pawn likes least for a “deep talk” and tries to make friends.",
+I2,坚壁,QING_JB,1,description,description,保留原句,“护盾能量倍率”仅适用于原版护盾以及本模组添加的特性护盾。,“Shield energy factor” applies only to vanilla shields and to the trait shields added by this mod.,
+I2,红颜薄命,QING_HYBM,1,description,description,保留原句,表白必定成功,Romance attempts always succeed.,
+I2,心态平和,QING_XTPH,1,description,description,保留原句,受辱和打架不会带来相应的心情变化，精神崩溃后也不会因宣泄而心情好转。,Insults and fights do not affect mood. Catharsis after a mental break grants no mood bonus.,
+I2,心态平和,QING_XTPH,2,description,description,保留原句,不受部分与囚室、处决囚犯及葬礼有关的心情影响。,"Ignores some mood effects from prison cells, prisoner executions and funerals.",
+I2,心态平和,QING_XTPH,3,description,description,保留原句,其他人对自己的看法更好。,Others have a higher opinion of this pawn.,
+I2,心态平和,QING_XTPH,4,description,description,保留原句,同时拥有“坚韧不拔”时，自己还会获得心情加成。,Having “Unyielding” as well grants a mood bonus.,
+I2,无神论,QING_WSL,1,description,description,保留原句,对大部分和信仰或其他超自然相关心情免疫，包括异象内容,"Immune to most mood effects tied to faith or the supernatural, including those from Anomaly.",
+I3,部落文化,QING_BLWH,1,description,description,保留原句,不介意食人,Does not mind cannibalism,
+I3,听天由命,QING_TTYM,1,description,description,保留原句,对一些苦难和命运馈赠无动于衷,Unmoved by certain hardships and by fate's gifts alike,
+I3,听天由命,QING_TTYM,2,description,description,保留原句,不会参与监狱暴动/奴隶越狱/越狱，且无需镇压，接受任何逮捕,"Never joins prison riots, slave escapes or prison breaks. Needs no suppression and always submits to arrest.",
+I3,佣工,QING_YG,1,description,description,保留原句,无法战斗或从事大部分专业工作，仍可照料病人、清洁和搬运。,"Cannot fight or perform most skilled work. Can still care for patients, clean and haul.",
+I3,佣工,QING_YG,2,description,description,保留原句,身体各部位的生命值上限提高。,Body parts have higher maximum health.,
+I3,群体意识,QING_QTYS,1,description,description,保留原句,殖民者中每有一名其他“群体意识”持有者，自身心情+5，最多叠加10次。,"Gains +5 mood per other colonist with “Hive Consciousness”, stacking up to 10 times.",
+I3,镀金血脉,QING_DJXM,1,description,description,保留原句,基础价值+200%,Base value +200%,
+I3,庸形碌貌,QING_YXLM,1,description,description,保留原句,极大降低人物价值,Greatly reduces pawn value,
+I3,饭桶,QING_FT,1,description,description,保留原句,进食期间无法被征召,Cannot be drafted while eating,
+I3,化学极乐,QING_HXJL,1,description,description,保留原句,免疫“药物成瘾”,Immune to “drug addiction”,
+I3,灵压,QING_LY,1,description,description,保留原句,同地图每名敌对的“灵压”持有者都会使角色心情−20，最多计入3人。“心智堡垒”可抵御此效果。,"Each hostile bearer of “Psychic Pressure” on the same map inflicts −20 mood, up to 3 bearers. “Mind Fortress” blocks this effect.",
+I3,生体技师,QING_STJS,1,description,description,保留原句,能够使用生物编码装备,Can use biocoded equipment,
+I3,元气,QING_YQ,1,description,description,保留原句,「光环」5格内的其他自由殖民者和殖民地囚犯心情+6。,「Aura」 Other free colonists and colony prisoners within 5 cells gain +6 mood.,光环
+I3,元气,QING_YQ,2,description,description,保留原句,他人对自己的看法+8。,Others’ opinion of the bearer increases by 8.,
+I3,量体裁衣,QING_LCTY,1,description,description,保留原句,可穿戴任何种族的服装（仍需拥有对应身体部位）,Can wear apparel of any race（still requires the matching body parts）,
+I4,震地者,QING_ZDZ,1,description,description,保留原句,跳跃落地时，对3格内除自身外的所有角色造成无视护甲的钝击伤害，不分敌我。,"Landing a jump deals armour-ignoring blunt damage to all other pawns within 3 cells, friend or foe.",
+I4,震地者,QING_ZDZ,2,description,description,保留原句,基础伤害为5点乘以目标当前健康百分比。未倒地的目标眩晕2秒。,Base damage equals 5 multiplied by the target's current health fraction. Targets still standing are stunned for 2 seconds.,
+I4,应急扩容,QING_YJKR,1,description,description,保留原句,护盾被击破时，立刻将护盾补满（冷却 2 小时）,A broken shield immediately returns to full charge（2-hour cooldown）,
+I4,应急扩容,QING_YJKR,2,description,description,保留原句,因此效果补满护盾时，获得 5 小时「加速」（仅对原版护盾与本模组特性护盾生效）,Refilling the shield this way grants 5 hours of 「Accelerate」（applies only to vanilla shields and trait shields added by this mod）,加速
+I4,异构体,QING_YGT,1,description,description,保留原句,具有极端环境抗性，如果你启用了奥德赛DLC同时具备真空环境抗性,"Resists extreme environments. With Odyssey enabled, also resists vacuum.",
+I4,隐入凡尘,QING_YRFC,1,description,description,保留原句,极大降低人物价值（价值影响需要打开角色详细信息面板或设置界面的价值影响页面获知）,Greatly reduces pawn value（value effects are visible in the character details panel or the value impact page in settings）,
+I4,谐振心智,QING_XZXZ,1,description,description,保留原句,禁用心情,Mood disabled,
+I4,弥达斯之心,QING_MDSZX,1,description,description,保留原句,根据黄金数量给予所有人心情惩罚和奖励（黄金需要以物品形式存在不能是建筑或者其他途径）,Everyone gains or loses mood based on the amount of gold in item form. Gold used in buildings or held in other forms does not count.,
+I4,触类旁通,QING_CLPT,1,description,description,保留原句,技能经验不再直接提升技能，其中80%存入经验池（从角色互动界面打开）。,"Skill XP no longer raises skills directly. Instead, 80% goes into a pool accessible from the pawn's interaction panel.",
+I4,触类旁通,QING_CLPT,2,description,description,保留原句,重置分配可返还已花费经验的 70%，但不会降低此前已获得的技能等级。,Resetting the allocation refunds 70% of spent experience but never lowers skill levels already gained.,
+I4,触类旁通,QING_CLPT,3,description,description,保留原句,失去特性后经验池消失，已获得的技能等级保留。,"Removing the trait removes the pool, but never removes levels already gained.",
+I4,巧夺天工,QING_QDTG,1,description,description,保留原句,物品制造品质偏移+1,Crafted item quality +1,
+I4,鸿图华构,QING_HTHG,1,description,description,保留原句,建筑制造品质偏移+1,Building quality +1,
+I4,通灵,QING_TL,1,description,description,保留原句,解锁自然、病态、简约和火焰灵媒。,"Unlocks natural, morbid, minimal and flame meditation focuses.",
+I4,通灵,QING_TL,2,description,description,保留原句,解锁虚空灵媒（异象DLC）。,Unlocks the void meditation focus（Anomaly）.,
+I4,通灵,QING_TL,3,description,description,保留原句,艺术灵媒仍受角色童年背景限制。,Access to the artistic focus still depends on childhood backstory.,
+I4,贵族子弟,QING_GZZD,1,description,description,保留原句,每次获得帝国荣誉时，额外获得2点。,Gain 2 extra honor each time Imperial honor is awarded.,
+J1,朽木生花,QING_XMSH,1,description,免疫清单＋限制,核清单与例外,「免疫」肺瘟。,「Immunity」 to lung rot.,免疫
+J1,朽木生花,QING_XMSH,2,description,羁绊,自动，核组别,「羁绊」自然之灵,「Bond」 Nature Spirit,羁绊
+J1,朽木生花,QING_XMSH,3,skillDescription,skillDescription,自动名，核短句,“朽壤催生”：使指定位置半径2.5格内的未成熟植物立即成熟。须有饱食需求。成功催生后消耗最大饱食度的80%，不按株数累加。冷却10天。,“Decayed Soil Quickening”：Instantly ripens immature plants within 2.5 cells of the chosen spot. Requires the food need. Ripening one or more plants costs 80% of maximum food per cast. Cooldown: 10 days.,
+J1,狂战士,QING_KZS,1,description,description,按字段复核，未覆盖保留,「崩溃」狂暴,「Mental break」 Berserk,崩溃
+J1,狂战士,QING_KZS,2,skillDescription,skillDescription,自动名，核短句,“战意激发”：近战伤害+50%。技能持续期间，自身受到的单次伤害受「最小限伤」影响，至少为4点，不限次数。,"“Battle Spirit Activation”：Gain +50% melee damage. 「Damage floor」 Each incoming hit deals at least 4 damage for the duration, with unlimited uses.",最小限伤
+J1,记仇,QING_JC,1,description,description,保留原句,好感变化放大：被人善待时好感 ×1.5，被人加害时好感 ×1.8,Opinion changes are amplified by ×1.5 for kindness and ×1.8 for harm.,
+J1,记仇,QING_JC,2,description,description,保留原句,悬浮特性说明可查看当前最恨/最感激的人。,Hover over the trait to see whom this pawn hates most and whom they feel most grateful to.,
+J1,无二挚友,QING_WEZY,1,description,description,保留原句,只与一只存活动物有羁绊时，会向它倾诉、照料它、道晚安，闲聊时也会炫耀它。别人如何对待它会影响好感。猫奴还有专属互动。,"With exactly one living bonded animal, this pawn may confide in it, groom it, say goodnight and brag about it. How others treat it affects their standing. Pawns with “At the Cat's Beck and Call” have special interactions.",
+J1,无二挚友,QING_WEZY,2,description,description,保留原句,唯一的羁绊动物死亡时「崩溃」狂暴，心情-30，持续12天，重复触发刷新时间。悲伤期间可能呼唤它、探望它的墓。原伙伴复活并恢复羁绊后解除对应悲伤，心情+12，持续3天。,"「Mental break」 If that sole companion dies, this pawn goes berserk and suffers -30 mood for 12 days. Further losses refresh the duration. While grieving, this pawn may call out or visit the grave. Restoring the bond after that animal is resurrected clears the pawn's grief over that loss and grants +12 mood for 3 days.",崩溃
+J1,无二挚友,QING_WEZY,3,statusDescription,statusDescription,保留原句,唯一存活的羁绊动物近战伤害和自然恢复速度翻倍，移动速度+30%，承伤和疼痛减半。跨地图生效，不叠加。,"The sole living companion deals double melee damage, heals naturally twice as fast, moves 30% faster, and takes half damage and pain. Works across maps and does not stack.",
+J1,傲娇,QING_AJ,1,description,description,保留原句,只对自己评价最高且不讨厌的一名自由殖民者嘴硬。独处时更坦率。,"Only puts on this act with the free colonist {PAWN_nameDef} likes best, provided the opinion is nonnegative. More candid in private.",
+J1,傲娇,QING_AJ,2,description,description,保留原句,有空时会去探病、安慰或送饭，每半天至多一次。对方负伤倒地再起身后，可能听到一句藏不住的真心话。,"When free, may visit, offer comfort or bring a meal, at most once every half day. When that colonist gets back up after being downed by an injury, a heartfelt confession may slip out.",
+J1,万象归墟,QING_WXGX,1,skillDescription,skills,专属技能拆卡,“星渊吞噬”：仅真身可用。引导15秒吞噬一具类人尸体，获得1点噬星点，成功后冷却1天。无法吞噬异常尸体、星骸化身或其他万象归墟持有者。若真身能使用死者最擅长的技能，还会获得该技能累计经验的5%。,"“Devour”：In your true body, channel for 15 seconds to consume a humanlike corpse and gain 1 star point. Cooldown on success: 1 day. Unnatural corpses, stellar avatars and other pawns with “Where All Forms Return” are ineligible. If your true body can use the deceased’s best skill, you also gain 5% of its total XP.",
+J1,万象归墟,QING_WXGX,2,skillDescription,skills,专属技能拆卡,“星骸化身”：在真身与当前化身之间切换。化身无法学习或遗忘技能。化身死亡时回归真身，失去该化身及其强化，10天内无法再次化形。,"“Assume avatar”：Switch between your true body and the current avatar. Avatars neither learn nor forget skills. If an avatar dies, you return to your true body and lose that avatar and its upgrades. You cannot transform again for 10 days.",
+J1,万象归墟,QING_WXGX,3,skillDescription,skills,专属技能拆卡,“万象星录”：除当前化身外，可永久保存1名角色，暂存3名角色。每消耗10点噬星点可强化当前化身一级，战斗、生存、生产各限5级。当前化身三系满级后，吞噬不再获得噬星点。,"“Stellar archive”：Keep 1 permanent and 3 temporary records in addition to the current avatar. Each upgrade costs 10 star points. Combat, survival and production each have 5 ranks. Devouring grants no star points while the current avatar has mastered all three branches.",
+J1,始祖末裔,QING_SZMY,1,description,description,按字段复核，未覆盖保留,近战「命中」敌人时，恢复3点生命值及本次伤害的25%，单次合计最多25点。,"「Hit」 Melee hits on enemies restore 3 health plus 25% of damage dealt, up to 25 health per hit.",命中
+J1,始祖末裔,QING_SZMY,2,description,description,按字段复核，未覆盖保留,若自身的血原质基因处于活跃状态，同时获得1点血原质。,An active hemogenic gene also grants 1 hemogen on these hits.,
+J1,冒险者,QING_MXZ,1,description,description,保留原句,任务成败会影响心情。选中角色可打开“冒险手记”。,Quest results affect mood. Select this colonist to open the Adventure Journal.,
+J1,冒险者,QING_MXZ,2,statusDescription,statusDescription,保留原句,获得特性后，殖民地每成功完成5项任务晋升一阶，共10阶，逐步提升学习、生产和战斗能力。抑制期间暂停，失去特性会清空进度和履历。,"Every 5 successful colony quests after gaining this trait earn a rank, up to 10 ranks with learning, work and combat bonuses. Suppression pauses progress. Losing the trait clears progress and history.",
+J1,超逸绝尘,QING_CYJC,1,statusDescription,statusDescription,保留原句,“完美循环”豁免食物、休息、舒适、室外、室内、娱乐及美观需求。其他需求仍可能存在。,"“Perfect cycle” removes the need for food, rest, comfort, time outdoors, time indoors, recreation and beauty. Other needs may still apply.",
+J1,超逸绝尘,QING_CYJC,2,statusDescription,statusDescription,保留原句,死亡后若遗体可用，满血复活并获得5秒伤害保护，冷却5天。每次随机永久失去一项豁免，最多7次。万象归墟的化身不触发。,"On death, if the body is available, revive at full health with 5 seconds of damage protection. Cooldown: 5 days. Each revival permanently removes a random exemption, up to 7 times. Avatars created by “Where All Forms Return” cannot trigger this effect.",
+J1,超逸绝尘,QING_CYJC,3,statusDescription,statusDescription,保留原句,每次重构从3项强化中保留1项。第7次重构且选完全部强化后，升变为“空白特性•异常”，获得永久状态“完整的人”，同时激活7项强化。,"Choose 1 of 3 enhancements per reconstruction. After the 7th reconstruction and the final choice, this trait becomes “Blank Trait • Anomalous”. Gain the permanent condition “A whole person”, which activates all 7 enhancements at once.",
+J1,全域感知,QING_QYGZ,1,statusDescription,statusDescription,保留原句,意识+100%,Consciousness +100%,
+J1,万机一枢,QING_WJYS,1,statusDescription,statusDescription,保留原句,由{PAWN_nameDef}控制的机械体无需补充能量且生命值翻倍。,Mechanoids controlled by {PAWN_nameDef} need no recharging and have double hit points.,
+J1,万机一枢,QING_WJYS,2,statusDescription,statusDescription,保留原句,需求能量而非饮食。,Requires energy instead of food.,
+J1,嗜杀,QING_SS,1,statusDescription,计数＋效果,自动门槛，核奖效,「任务」每「击杀」3个非动物目标，恢复10点生命值。,「Task」「Kill」 Every 3 non-animal kills restore 10 health.,任务、击杀
+J1,嗜杀,QING_SS,2,statusDescription,statusDescription,按字段复核，未覆盖保留,获得“杀欲”需求，只能靠杀戮维系。仅近战击杀能将其填满。,"Gains “kill thirst”. Only kills sustain it, and only melee kills can fill it completely.",
+J1,嗜杀,QING_SS,3,statusDescription,statusDescription,按字段复核，未覆盖保留,杀欲低于30%时，心情额外降低4至18点。,"Below 30% kill thirst, suffers an additional mood penalty of 4 to 18.",

@@ -1,0 +1,19 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!-- 1.7 中文来源 MoreTraits/1.7/Defs/HediffDefs/QING_PsychicRegen.xml -->
+
+	<!-- EN: 精神澄澈 -->
+	<QING_PsychicRegen.label>Clarity of Mind</QING_PsychicRegen.label>
+	<!-- EN: 精神与灵能产生共鸣，持续恢复精神力 -->
+	<QING_PsychicRegen.description>The mind resonates with psychic energy, steadily restoring psyfocus.</QING_PsychicRegen.description>
+
+	<!-- EN: 灵能代谢 -->
+	<QING_PsychicMetabolism.label>Psychic Metabolism</QING_PsychicMetabolism.label>
+	<!-- EN: 一种被压缩过的灵能阀，可以在低阈值下快速恢复 -->
+	<QING_PsychicMetabolism.description>A compressed psychic valve rapidly restores psyfocus when reserves run low.</QING_PsychicMetabolism.description>
+
+	<!-- EN: 魂寄此身 -->
+	<QING_Hediff_SoulDwells.label>Soul Dwells Within</QING_Hediff_SoulDwells.label>
+	<!-- EN: 双眼中跳动的紫色火焰，倒映出一个莫名的虚境存在潜藏其中，揭示着昭然的秘密、知识、谎言与疯狂的真相... -->
+	<QING_Hediff_SoulDwells.description>Violet flames flicker in the eyes. Behind them lurks a nameless presence from the void, whispering secrets, lies and maddening truths.</QING_Hediff_SoulDwells.description>
+</LanguageData>

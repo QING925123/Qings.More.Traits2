@@ -42,7 +42,9 @@ namespace QING_Traits.Patches
             float finalCapacity = originalCapacity * capacityFactor;
             
             // 更新结果
-            __result = finalCapacity;
+            // 探险家的远行负重是固定千克数，放在倍率之后，避免与手持件数混淆。
+            float extra = Hediff_Exploration.For(p)?.ExtraMass ?? 0f;
+            __result = finalCapacity + extra;
             
             // 处理解释
             if (explanation != null && capacityFactor != 1f)
@@ -58,6 +60,11 @@ namespace QING_Traits.Patches
                     capacityFactor.ToStringPercent(),
                     originalCapacity.ToStringMass(),
                     finalCapacity.ToStringMass()));
+            }
+            if (explanation != null && extra > 0)
+            {
+                if (explanation.Length > 0) explanation.AppendLine();
+                explanation.Append("QING_Explorer_Mass".Translate(extra.ToStringMass()).ToString());
             }
         }
     }

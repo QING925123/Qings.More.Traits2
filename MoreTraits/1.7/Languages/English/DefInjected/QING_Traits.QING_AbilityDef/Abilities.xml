@@ -1,0 +1,52 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<!-- MoreTraits/1.7/Defs/AbilityDefs/Abilities.xml -->
+	<!-- EN: 狼吞虎咽 -->
+	<Ability_Eat_efficiently.label>Wolfing Down</Ability_Eat_efficiently.label>
+	<!-- EN: 自身进食速度增加1000个百分点，意识降至原来的90%，持续300秒。\n\n施法3秒，冷却1天。 -->
+	<Ability_Eat_efficiently.description>For 300 seconds, your eating speed increases by 1000 percentage points and your consciousness falls to 90% of its usual level.\n\nCast time: 3 seconds. Cooldown: 1 day.</Ability_Eat_efficiently.description>
+	<!-- EN: 荒野祈灵 -->
+	<WildernessPrayer.label>Wilderness Prayer</WildernessPrayer.label>
+	<!-- EN: 接触一名需要治疗的非敌对目标，可对自己、动物或倒地者使用。以100%质量包扎需要处理的伤口，并从可治愈的疾病中随机移除1至3项。\n\n同时引发一场环境事件。闪电风暴持续2至6游戏小时，血雨、死亡阴霾或非自然黑暗持续6至12游戏小时，其余事件持续1至3天。没有可用事件时无法施法。\n\n施法50秒，冷却10天。 -->
+	<WildernessPrayer.description>Touch a non-hostile pawn in need of treatment, including yourself, animals or downed pawns. Tend wounds at 100% quality and cure 1 to 3 randomly chosen eligible conditions.\n\nAlso triggers an environmental event. Flashstorms last 2 to 6 in-game hours. Blood rain, death pall and unnatural darkness last 6 to 12 in-game hours. Other events last 1 to 3 days. Requires an available event.\n\nCast time: 50 seconds. Cooldown: 10 days.</WildernessPrayer.description>
+	<!-- EN: 舍己救人 -->
+	<QING_Ability_SelfSacrifice.label>Self-Sacrifice</QING_Ability_SelfSacrifice.label>
+	<!-- EN: 须有饱食和休息需求。为半径3格内同阵营的其他伤员紧急包扎，包扎质量为30%。成功包扎后一次性消耗饱食度和休息值各自上限的50%。\n\n施法5秒，冷却10天。 -->
+	<QING_Ability_SelfSacrifice.description>Tend other injured members of your faction within 3 cells at 30% quality. The caster must have both food and rest needs. If anyone is treated, the caster spends 50% of both maximum food and maximum rest, regardless of the number treated.\n\nCast time: 5 seconds. Cooldown: 10 days.</QING_Ability_SelfSacrifice.description>
+	<!-- EN: 召唤商队 -->
+	<QING_Ability_SummonCaravan.label>Summon Caravan</QING_Ability_SummonCaravan.label>
+	<!-- EN: 通过专属频段随机召来一支友好商队。商队从地图边缘出发，前往你的基地。\n\n冷却10天。 -->
+	<QING_Ability_SummonCaravan.description>Call a random friendly trade caravan over a private frequency. The caravan enters at the edge of the map and heads for your base.\n\nCooldown: 10 days.</QING_Ability_SummonCaravan.description>
+	<!-- EN: 镜影 -->
+	<QING_Ability_SelfClone.label>Mirror Image</QING_Ability_SelfClone.label>
+	<!-- EN: 创造一个持续6游戏小时的分身，复制自身技艺和装备，不继承主动能力。每人同时只能维持一个镜影。复制的武器和服装离开分身、分身死亡或消散时一同消失。\n\n施法2秒，冷却7天。 -->
+	<QING_Ability_SelfClone.description>Create a double with your skills and equipment for 6 in-game hours. It does not inherit active abilities. Only one double per caster can exist at a time. Copied weapons and apparel vanish when removed or when the double dies or fades.\n\nCast time: 2 seconds. Cooldown: 7 days.</QING_Ability_SelfClone.description>
+	<!-- EN: 加速 -->
+	<Ability_Accelerate.label>Accelerate</Ability_Accelerate.label>
+	<!-- EN: 自身移动能力变为原来的5倍，持续200秒。\n\n施法3秒，冷却2天。 -->
+	<Ability_Accelerate.description>Multiplies your Moving capacity by 5 for 200 seconds.\n\nCast time: 3 seconds. Cooldown: 2 days.</Ability_Accelerate.description>
+	<!-- EN: 凝神静气 -->
+	<QING_Ability_ConcentrateCalm.label>Concentrated Calm</QING_Ability_ConcentrateCalm.label>
+	<!-- EN: 自身近战击晕几率提高100个百分点，移动速度降低0.4格/秒，持续120秒。每次近战攻击造成实际伤害时只判定一次击晕。施法4秒，冷却5天。 -->
+	<QING_Ability_ConcentrateCalm.description>For 120 seconds, melee stun chance increases by 100 percentage points and movement speed drops by 0.4 cells per second. Each damaging melee attack rolls for stun once. Cast time 4 seconds. Cooldown 5 days.</QING_Ability_ConcentrateCalm.description>
+	<!-- EN: 基因剥离 -->
+	<QING_Ability_GeneStrip.label>Gene Strip</QING_Ability_GeneStrip.label>
+	<!-- EN: 从自身移除一个选定的基因。可以选择移除异种基因或内源基因。这是一个不可逆的操作，移除后基因将永久消失。 -->
+	<QING_Ability_GeneStrip.description>Permanently remove one of your xenogenes or endogenes. This cannot be undone.</QING_Ability_GeneStrip.description>
+	<!-- EN: 灵潜 -->
+	<QING_Ability_SpiritDive.label>Spirit Dive</QING_Ability_SpiritDive.label>
+	<!-- EN: 潜入虚境，随机接受一位超主的赐福与代价，持续7天。渴求之器具、生命之织缕、世界之喰煞和魂灵之月窠各有25%概率。赐福仍在时无法再次灵潜。\n\n施法60秒，冷却20天。 -->
+	<QING_Ability_SpiritDive.description>Dive into the void and receive a random overlord's blessing and its price for 7 days. Vessel of Craving, Weave of Life, Devourer of Worlds and Moon-Nest of Souls each have a 25% chance. You cannot dive again while blessed.\n\nCast time: 60 seconds. Cooldown: 20 days.</QING_Ability_SpiritDive.description>
+	<!-- EN: 战意激发 -->
+	<QING_Ability_BattleSpiritActivation.label>Battle Spirit Activation</QING_Ability_BattleSpiritActivation.label>
+	<!-- EN: 自身近战伤害提高50%，受到的单次伤害至少为4点，持续200秒。施放时尝试进入狂暴。冷却1天。 -->
+	<QING_Ability_BattleSpiritActivation.description>For 200 seconds, gain +50% melee damage and take at least 4 damage per hit. Casting attempts to send the caster berserk. Cooldown 1 day.</QING_Ability_BattleSpiritActivation.description>
+	<!-- EN: 工匠试炼 -->
+	<QING_Ability_CraftTrial.label>Craft Trial</QING_Ability_CraftTrial.label>
+	<!-- EN: 以"工匠试炼"的名义，将一件未完成的器物交到受术者手中。受术者将踏上"工匠之路"——在完成三十件作品之前，这条路的尽头不会向他显露。\n\n‹color=#00FF00›【状态】\n - 对目标施加"工匠之路"状态\n - 完成 30 次制作后晋升为"工匠专家"，再完成 60 次则成为"工匠大师"\n - 可对自己或友方角色释放‹/color› -->
+	<QING_Ability_CraftTrial.description>The trial begins with an unfinished piece in the apprentice's hands. Only after thirty finished pieces will the next step on the Artisan's Path become clear.\n\n&lt;color=#00FF00&gt;【Status】\n - Grants Artisan's Path to the target.\n - Craft 30 items to become a Crafting Expert, then 60 more to become a Master Craftsman.\n - Can target yourself or a friendly pawn.&lt;/color&gt;</QING_Ability_CraftTrial.description>
+	<!-- EN: 雷击 -->
+	<QING_Ability_LightningStrike.label>Lightning Strike</QING_Ability_LightningStrike.label>
+	<!-- EN: 向指定区域召唤连续的雷击。每一道雷都会在落点引发爆炸与烟雾，并对范围内的目标造成伤害。\n\n‹color=#00FF00›【技能】\n - 圈选落点，连落 5 道雷\n - 每道雷对范围内目标造成 12 点爆炸伤害\n - 冷却2天‹/color› -->
+	<QING_Ability_LightningStrike.description>Call down lightning over the selected area. Each bolt explodes on impact and leaves a cloud of smoke.\n\n&lt;color=#00FF00&gt;【Ability】\n - Strike the selected area with 5 bolts in succession.\n - Each bolt deals 12 explosive damage to targets in its blast radius.\n - Cooldown: 2 days.&lt;/color&gt;</QING_Ability_LightningStrike.description>
+</LanguageData>

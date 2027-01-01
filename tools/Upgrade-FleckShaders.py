@@ -7,7 +7,7 @@
 
 只做文本级结构化改编，**保留全部原有注释与时间参数**，不新增/删除 def。
 
-依据（全部来自 1.7 实测反编译与原版配方，见 1.7特效华丽化指南.md §3.5）：
+依据（1.7 程序集与原版配置）：
   · Verse.ShaderParameter.LoadDataFromXmlCustom → <shaderParameters> 是纯 XML 的 uniform 注入口
   · Verse.Graphic_FleckPulse.DrawFleck → 往 propertyBlock 塞 _AgeSecs / _RandomPerObject，
     是脉冲、色相漂移、序列帧的时间驱动源（所以这些 shader 必须配 Graphic_FleckPulse）

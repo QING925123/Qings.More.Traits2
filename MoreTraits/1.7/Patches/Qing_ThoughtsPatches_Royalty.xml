@@ -1,500 +1,179 @@
-<?xml version="1.0" encoding="utf-8" ?>
-<!--
-忽视特性：nullifyingTraits
-需求特性：requiredTraits
-架构说明：采用 PatchOperationSequence + 单层 PatchOperationConditional 模式
-与 Qing_IdeologyPatches.xml / Qing_ThoughtsPatches_Anomaly.xml / Qing_ThoughtsPatches_Odyssey.xml 保持统一架构
--->
-<!-- 注：根节点 MayRequire 对补丁文件【不生效】（Verse.ModContentPack.LoadPatches 只读 <Operation> 子节点，从不读根节点属性），
-     皇权 DLC 的条件化由下方 Sequence 的首个探针 + success=Always 完成 -->
-<Patch MayRequire="Ludeon.RimWorld.Royalty">
-	<Operation Class="PatchOperationSequence">
-		<success>Always</success>
-		<operations>
-			<!-- DLC存在性检测：仅当Royalty已安装时才执行后续所有操作 -->
-			<li Class="PatchOperationTest">
-				<xpath>/Defs/ThoughtDef[defName = "PsychicHarmonization"]</xpath>
-			</li>
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+	<!-- Royalty 心情。先给目标补齐免疫列表，再按特性追加缺项。
+	     每条 Add 独立允许零命中，目标缺失或条目已存在时继续处理后续规则。
+	     新增免疫目标时同步更新建表范围。requiredTraits 只扩展已有列表，不新增限制。 -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/TipSetDef[defName = "RoyaltyTips"]</xpath>
+		<match Class="PatchOperationSequence">
+			<operations>
 
-			<!--=============================================================== 皇权dlc ===============================================================-->
+				<!-- 补齐免疫列表 -->
+				<li Class="PatchOperationAdd">
+					<success>Always</success>
+					<xpath>/Defs/ThoughtDef[
+						defName = "PsychicHarmonization"
+						or defName = "OtherTravelerDied"
+						or defName = "AteFoodInappropriateForTitle"
+						or defName = "OtherTravelerArrested"
+						or defName = "OtherTravelerLeftBehind"
+						or defName = "OtherTravelerSurgicallyViolated"
+						or defName = "GrandioseBestowingCeremony"
+						or defName = "HonorableBestowingCeremony"
+						or defName = "TerribleBestowingCeremony"
+						or defName = "UnimpressiveBestowingCeremony"
+						or defName = "NeuroquakeEcho"
+						or defName = "ListeningToHarp"
+						or defName = "ListeningToHarpsichord"
+						or defName = "ListeningToPiano"
+						or defName = "TitleApparelMinQualityNotMet"
+						or defName = "TitleApparelRequirementNotMet"
+						or defName = "LostTitle"
+						or defName = "TitleNoPersonalBedroom"
+						or defName = "AnimaScream"
+						or defName = "PsychicEntropyOverloaded"
+						or defName = "BondedThoughtWailing"
+						or defName = "BondedThoughtMuttering"
+					][not(nullifyingTraits)]</xpath>
+					<value><nullifyingTraits /></value>
+				</li>
 
-			<!--=============================================================== BODY ===============================================================-->
+				<!-- 心智堡垒 · 免疫 -->
+				<li Class="PatchOperationAdd">
+					<success>Always</success>
+					<xpath>/Defs/ThoughtDef[
+						defName = "PsychicHarmonization"
+						or defName = "NeuroquakeEcho"
+						or defName = "AnimaScream"
+						or defName = "PsychicEntropyOverloaded"
+						or defName = "BondedThoughtWailing"
+						or defName = "BondedThoughtMuttering"
+					]/nullifyingTraits[not(li = "QING_XZBL")]</xpath>
+					<value><li>QING_XZBL</li></value>
+				</li>
 
-			<!--++++++++++++++++++++++++++++++++++++++++++++++++ 心灵同调 ++++++++++++++++++++++++++++++++++++++++++++++++-->
-			<li Class="PatchOperationConditional">
-				<xpath>/Defs/ThoughtDef[defName = "PsychicHarmonization"]/nullifyingTraits</xpath>
-				<match Class="PatchOperationAdd">
-					<xpath>/Defs/ThoughtDef[defName = "PsychicHarmonization"]/nullifyingTraits</xpath>
-					<value>
-						<li>QING_XZBL</li>
-						<!--心智堡垒-->
-					</value>
-				</match>
-				<nomatch Class="PatchOperationAdd">
-					<xpath>/Defs/ThoughtDef[defName = "PsychicHarmonization"]</xpath>
-					<value>
-						<nullifyingTraits>
-							<li>QING_XZBL</li>
-							<!--心智堡垒-->
-						</nullifyingTraits>
-					</value>
-				</nomatch>
-			</li>
+				<!-- 典狱长 · 免疫 -->
+				<li Class="PatchOperationAdd">
+					<success>Always</success>
+					<xpath>/Defs/ThoughtDef[defName = "OtherTravelerDied"]/nullifyingTraits[not(li = "QING_DYZ")]</xpath>
+					<value><li MayRequire="Ludeon.RimWorld.Ideology">QING_DYZ</li></value>
+				</li>
 
-			<!--=============================================================== Thoughts_Memory_Death ===============================================================-->
+				<!-- 不通情理 · 免疫 -->
+				<li Class="PatchOperationAdd">
+					<success>Always</success>
+					<xpath>/Defs/ThoughtDef[
+						defName = "OtherTravelerDied"
+						or defName = "GrandioseBestowingCeremony"
+						or defName = "HonorableBestowingCeremony"
+					]/nullifyingTraits[not(li = "QING_BTQL")]</xpath>
+					<value><li>QING_BTQL</li></value>
+				</li>
 
-			<!--++++++++++++++++++++++++++++++++++++++++++++++++ 旅行者死亡 ++++++++++++++++++++++++++++++++++++++++++++++++-->
-			<li Class="PatchOperationConditional">
-				<xpath>/Defs/ThoughtDef[defName = "OtherTravelerDied"]/nullifyingTraits</xpath>
-				<match Class="PatchOperationAdd">
-					<xpath>/Defs/ThoughtDef[defName = "OtherTravelerDied"]/nullifyingTraits</xpath>
-					<value>
-						<li MayRequire="Ludeon.RimWorld.Ideology">QING_DYZ</li>
-						<li>QING_BTQL</li>
-						<li MayRequire="Ludeon.RimWorld.Ideology">QING_NLZ</li>
-						<li>QING_WQ</li>
-					</value>
-				</match>
-				<nomatch Class="PatchOperationAdd">
-					<xpath>/Defs/ThoughtDef[defName = "OtherTravelerDied"]</xpath>
-					<value>
-						<nullifyingTraits>
-							<li MayRequire="Ludeon.RimWorld.Ideology">QING_DYZ</li>
-							<li MayRequire="Ludeon.RimWorld.Ideology">QING_NLZ</li>
-							<li>QING_BTQL</li>
-							<li>QING_WQ</li>
-						</nullifyingTraits>
-					</value>
-				</nomatch>
-			</li>
+				<!-- 奴隶主 · 免疫 -->
+				<li Class="PatchOperationAdd">
+					<success>Always</success>
+					<xpath>/Defs/ThoughtDef[defName = "OtherTravelerDied"]/nullifyingTraits[not(li = "QING_NLZ")]</xpath>
+					<value><li MayRequire="Ludeon.RimWorld.Ideology">QING_NLZ</li></value>
+				</li>
 
-			<!--=============================================================== Thoughts_Memory_Eating ===============================================================-->
+				<!-- 诞资圣武 · 免疫 -->
+				<li Class="PatchOperationAdd">
+					<success>Always</success>
+					<xpath>/Defs/ThoughtDef[
+						defName = "AteFoodInappropriateForTitle"
+						or defName = "TerribleBestowingCeremony"
+						or defName = "UnimpressiveBestowingCeremony"
+						or defName = "TitleApparelMinQualityNotMet"
+						or defName = "TitleApparelRequirementNotMet"
+						or defName = "LostTitle"
+					]/nullifyingTraits[not(li = "QING_DZSW")]</xpath>
+					<value><li>QING_DZSW</li></value>
+				</li>
 
-			<!--++++++++++++++++++++++++++++++++++++++++++++++++ 吃了下等食物 ++++++++++++++++++++++++++++++++++++++++++++++++-->
-			<li Class="PatchOperationConditional">
-				<xpath>/Defs/ThoughtDef[defName = "AteFoodInappropriateForTitle"]/nullifyingTraits</xpath>
-				<match Class="PatchOperationAdd">
-					<xpath>/Defs/ThoughtDef[defName = "AteFoodInappropriateForTitle"]/nullifyingTraits</xpath>
-					<value>
-						<li>QING_DZSW</li>
-						<li>QING_BTS</li>
-					</value>
-				</match>
-				<nomatch Class="PatchOperationAdd">
-					<xpath>/Defs/ThoughtDef[defName = "AteFoodInappropriateForTitle"]</xpath>
-					<value>
-						<nullifyingTraits>
-							<li>QING_DZSW</li>
-							<li>QING_BTS</li>
-						</nullifyingTraits>
-					</value>
-				</nomatch>
-			</li>
+				<!-- 不挑食 · 免疫 -->
+				<li Class="PatchOperationAdd">
+					<success>Always</success>
+					<xpath>/Defs/ThoughtDef[defName = "AteFoodInappropriateForTitle"]/nullifyingTraits[not(li = "QING_BTS")]</xpath>
+					<value><li>QING_BTS</li></value>
+				</li>
 
-			<!--=============================================================== Thoughts_Memory_Misc ===============================================================-->
+				<!-- 异类共情 · 免疫 -->
+				<li Class="PatchOperationAdd">
+					<success>Always</success>
+					<xpath>/Defs/ThoughtDef[
+						defName = "OtherTravelerArrested"
+						or defName = "OtherTravelerLeftBehind"
+						or defName = "OtherTravelerSurgicallyViolated"
+						or defName = "GrandioseBestowingCeremony"
+						or defName = "HonorableBestowingCeremony"
+					]/nullifyingTraits[not(li = "QING_YLGQ")]</xpath>
+					<value><li>QING_YLGQ</li></value>
+				</li>
 
-			<!--++++++++++++++++++++++++++++++++++++++++++++++++ 旅行者被捕 ++++++++++++++++++++++++++++++++++++++++++++++++-->
-			<li Class="PatchOperationConditional">
-				<xpath>/Defs/ThoughtDef[defName = "OtherTravelerArrested"]/nullifyingTraits</xpath>
-				<match Class="PatchOperationAdd">
-					<xpath>/Defs/ThoughtDef[defName = "OtherTravelerArrested"]/nullifyingTraits</xpath>
-					<value>
-						<li>QING_YLGQ</li>
-						<li>QING_WQ</li>
-					</value>
-				</match>
-				<nomatch Class="PatchOperationAdd">
-					<xpath>/Defs/ThoughtDef[defName = "OtherTravelerArrested"]</xpath>
-					<value>
-						<nullifyingTraits>
-							<li>QING_YLGQ</li>
-							<li>QING_WQ</li>
-						</nullifyingTraits>
-					</value>
-				</nomatch>
-			</li>
+				<!-- 无情 · 免疫 -->
+				<li Class="PatchOperationAdd">
+					<success>Always</success>
+					<xpath>/Defs/ThoughtDef[
+						defName = "OtherTravelerArrested"
+						or defName = "OtherTravelerLeftBehind"
+						or defName = "OtherTravelerSurgicallyViolated"
+					]/nullifyingTraits[not(li = "QING_WQ")]</xpath>
+					<value><li>QING_WQ</li></value>
+				</li>
 
-			<!--++++++++++++++++++++++++++++++++++++++++++++++++ 旅行者被遗弃 ++++++++++++++++++++++++++++++++++++++++++++++++-->
-			<li Class="PatchOperationConditional">
-				<xpath>/Defs/ThoughtDef[defName = "OtherTravelerLeftBehind"]/nullifyingTraits</xpath>
-				<match Class="PatchOperationAdd">
-					<xpath>/Defs/ThoughtDef[defName = "OtherTravelerLeftBehind"]/nullifyingTraits</xpath>
-					<value>
-						<li>QING_YLGQ</li>
-						<li>QING_WQ</li>
-					</value>
-				</match>
-				<nomatch Class="PatchOperationAdd">
-					<xpath>/Defs/ThoughtDef[defName = "OtherTravelerLeftBehind"]</xpath>
-					<value>
-						<nullifyingTraits>
-							<li>QING_YLGQ</li>
-							<li>QING_WQ</li>
-						</nullifyingTraits>
-					</value>
-				</nomatch>
-			</li>
+				<!-- 实用主义 · 免疫 -->
+				<li Class="PatchOperationAdd">
+					<success>Always</success>
+					<xpath>/Defs/ThoughtDef[
+						defName = "TerribleBestowingCeremony"
+						or defName = "UnimpressiveBestowingCeremony"
+						or defName = "TitleApparelMinQualityNotMet"
+						or defName = "TitleApparelRequirementNotMet"
+						or defName = "LostTitle"
+					]/nullifyingTraits[not(li = "QING_SYZY")]</xpath>
+					<value><li>QING_SYZY</li></value>
+				</li>
 
-			<!--++++++++++++++++++++++++++++++++++++++++++++++++ 旅行者被手术侵犯 ++++++++++++++++++++++++++++++++++++++++++++++++-->
-			<li Class="PatchOperationConditional">
-				<xpath>/Defs/ThoughtDef[defName = "OtherTravelerSurgicallyViolated"]/nullifyingTraits</xpath>
-				<match Class="PatchOperationAdd">
-					<xpath>/Defs/ThoughtDef[defName = "OtherTravelerSurgicallyViolated"]/nullifyingTraits</xpath>
-					<value>
-						<li>QING_YLGQ</li>
-						<li>QING_WQ</li>
-					</value>
-				</match>
-				<nomatch Class="PatchOperationAdd">
-					<xpath>/Defs/ThoughtDef[defName = "OtherTravelerSurgicallyViolated"]</xpath>
-					<value>
-						<nullifyingTraits>
-							<li>QING_YLGQ</li>
-							<li>QING_WQ</li>
-						</nullifyingTraits>
-					</value>
-				</nomatch>
-			</li>
+				<!-- 音乐共鸣 · 免疫 -->
+				<li Class="PatchOperationAdd">
+					<success>Always</success>
+					<xpath>/Defs/ThoughtDef[
+						defName = "ListeningToHarp"
+						or defName = "ListeningToHarpsichord"
+						or defName = "ListeningToPiano"
+					]/nullifyingTraits[not(li = "QING_YYGM")]</xpath>
+					<value><li>QING_YYGM</li></value>
+				</li>
 
-			<!--=============================================================== Thoughts_Memory_Rituals ===============================================================-->
+				<!-- 听天由命 · 免疫 -->
+				<li Class="PatchOperationAdd">
+					<success>Always</success>
+					<xpath>/Defs/ThoughtDef[defName = "LostTitle"]/nullifyingTraits[not(li = "QING_TTYM")]</xpath>
+					<value><li>QING_TTYM</li></value>
+				</li>
 
-			<!--++++++++++++++++++++++++++++++++++++++++++++++++ 隆重的授勋仪式 ++++++++++++++++++++++++++++++++++++++++++++++++-->
-			<li Class="PatchOperationConditional">
-				<xpath>/Defs/ThoughtDef[defName = "GrandioseBestowingCeremony"]/nullifyingTraits</xpath>
-				<match Class="PatchOperationAdd">
-					<xpath>/Defs/ThoughtDef[defName = "GrandioseBestowingCeremony"]/nullifyingTraits</xpath>
-					<value>
-						<li>QING_YLGQ</li>
-						<li>QING_BTQL</li>
-					</value>
-				</match>
-				<nomatch Class="PatchOperationAdd">
-					<xpath>/Defs/ThoughtDef[defName = "GrandioseBestowingCeremony"]</xpath>
-					<value>
-						<nullifyingTraits>
-							<li>QING_YLGQ</li>
-							<li>QING_BTQL</li>
-						</nullifyingTraits>
-					</value>
-				</nomatch>
-			</li>
+				<!-- 群体意识 · 免疫 -->
+				<li Class="PatchOperationAdd">
+					<success>Always</success>
+					<xpath>/Defs/ThoughtDef[defName = "TitleNoPersonalBedroom"]/nullifyingTraits[not(li = "QING_QTYS")]</xpath>
+					<value><li>QING_QTYS</li></value>
+				</li>
 
-			<!--++++++++++++++++++++++++++++++++++++++++++++++++ 荣耀的授勋仪式 ++++++++++++++++++++++++++++++++++++++++++++++++-->
-			<li Class="PatchOperationConditional">
-				<xpath>/Defs/ThoughtDef[defName = "HonorableBestowingCeremony"]/nullifyingTraits</xpath>
-				<match Class="PatchOperationAdd">
-					<xpath>/Defs/ThoughtDef[defName = "HonorableBestowingCeremony"]/nullifyingTraits</xpath>
-					<value>
-						<li>QING_YLGQ</li>
-						<li>QING_BTQL</li>
-					</value>
-				</match>
-				<nomatch Class="PatchOperationAdd">
-					<xpath>/Defs/ThoughtDef[defName = "HonorableBestowingCeremony"]</xpath>
-					<value>
-						<nullifyingTraits>
-							<li>QING_YLGQ</li>
-							<li>QING_BTQL</li>
-						</nullifyingTraits>
-					</value>
-				</nomatch>
-			</li>
+				<!-- 深眠者 · 免疫 -->
+				<li Class="PatchOperationAdd">
+					<success>Always</success>
+					<xpath>/Defs/ThoughtDef[defName = "TitleNoPersonalBedroom"]/nullifyingTraits[not(li = "QING_SMZ")]</xpath>
+					<value><li>QING_SMZ</li></value>
+				</li>
 
-			<!--++++++++++++++++++++++++++++++++++++++++++++++++ 糟糕的授勋仪式 ++++++++++++++++++++++++++++++++++++++++++++++++-->
-			<li Class="PatchOperationConditional">
-				<xpath>/Defs/ThoughtDef[defName = "TerribleBestowingCeremony"]/nullifyingTraits</xpath>
-				<match Class="PatchOperationAdd">
-					<xpath>/Defs/ThoughtDef[defName = "TerribleBestowingCeremony"]/nullifyingTraits</xpath>
-					<value>
-						<li>QING_DZSW</li>
-						<li>QING_SYZY</li>
-					</value>
-				</match>
-				<nomatch Class="PatchOperationAdd">
-					<xpath>/Defs/ThoughtDef[defName = "TerribleBestowingCeremony"]</xpath>
-					<value>
-						<nullifyingTraits>
-							<li>QING_DZSW</li>
-							<li>QING_SYZY</li>
-						</nullifyingTraits>
-					</value>
-				</nomatch>
-			</li>
-
-			<!--++++++++++++++++++++++++++++++++++++++++++++++++ 不起眼的授勋仪式 ++++++++++++++++++++++++++++++++++++++++++++++++-->
-			<li Class="PatchOperationConditional">
-				<xpath>/Defs/ThoughtDef[defName = "UnimpressiveBestowingCeremony"]/nullifyingTraits</xpath>
-				<match Class="PatchOperationAdd">
-					<xpath>/Defs/ThoughtDef[defName = "UnimpressiveBestowingCeremony"]/nullifyingTraits</xpath>
-					<value>
-						<li>QING_DZSW</li>
-						<li>QING_SYZY</li>
-					</value>
-				</match>
-				<nomatch Class="PatchOperationAdd">
-					<xpath>/Defs/ThoughtDef[defName = "UnimpressiveBestowingCeremony"]</xpath>
-					<value>
-						<nullifyingTraits>
-							<li>QING_DZSW</li>
-							<li>QING_SYZY</li>
-						</nullifyingTraits>
-					</value>
-				</nomatch>
-			</li>
-
-			<!--=============================================================== Thoughts_Memory_RoomStats ===============================================================-->
-			<!--=============================================================== Thoughts_Memory_Special ===============================================================-->
-
-			<!--++++++++++++++++++++++++++++++++++++++++++++++++ 灵魂震颤回响 ++++++++++++++++++++++++++++++++++++++++++++++++-->
-			<li Class="PatchOperationConditional">
-				<xpath>/Defs/ThoughtDef[defName = "NeuroquakeEcho"]/nullifyingTraits</xpath>
-				<match Class="PatchOperationAdd">
-					<xpath>/Defs/ThoughtDef[defName = "NeuroquakeEcho"]/nullifyingTraits</xpath>
-					<value>
-						<li>QING_XZBL</li>
-					</value>
-				</match>
-				<nomatch Class="PatchOperationAdd">
-					<xpath>/Defs/ThoughtDef[defName = "NeuroquakeEcho"]</xpath>
-					<value>
-						<nullifyingTraits>
-							<li>QING_XZBL</li>
-						</nullifyingTraits>
-					</value>
-				</nomatch>
-			</li>
-
-			<!--========================================================= Thoughts_Situation_MusicalInstruments =========================================================-->
-
-			<!--++++++++++++++++++++++++++++++++++++++++++++++++ 听竖琴 ++++++++++++++++++++++++++++++++++++++++++++++++-->
-			<li Class="PatchOperationConditional">
-				<xpath>/Defs/ThoughtDef[defName = "ListeningToHarp"]/nullifyingTraits</xpath>
-				<match Class="PatchOperationAdd">
-					<xpath>/Defs/ThoughtDef[defName = "ListeningToHarp"]/nullifyingTraits</xpath>
-					<value>
-						<li>QING_YYGM</li>
-						<!--音乐共鸣-->
-					</value>
-				</match>
-				<nomatch Class="PatchOperationAdd">
-					<xpath>/Defs/ThoughtDef[defName = "ListeningToHarp"]</xpath>
-					<value>
-						<nullifyingTraits>
-							<li>QING_YYGM</li>
-							<!--音乐共鸣-->
-						</nullifyingTraits>
-					</value>
-				</nomatch>
-			</li>
-
-			<!--++++++++++++++++++++++++++++++++++++++++++++++++ 听大键琴 ++++++++++++++++++++++++++++++++++++++++++++++++-->
-			<li Class="PatchOperationConditional">
-				<xpath>/Defs/ThoughtDef[defName = "ListeningToHarpsichord"]/nullifyingTraits</xpath>
-				<match Class="PatchOperationAdd">
-					<xpath>/Defs/ThoughtDef[defName = "ListeningToHarpsichord"]/nullifyingTraits</xpath>
-					<value>
-						<li>QING_YYGM</li>
-						<!--音乐共鸣-->
-					</value>
-				</match>
-				<nomatch Class="PatchOperationAdd">
-					<xpath>/Defs/ThoughtDef[defName = "ListeningToHarpsichord"]</xpath>
-					<value>
-						<nullifyingTraits>
-							<li>QING_YYGM</li>
-							<!--音乐共鸣-->
-						</nullifyingTraits>
-					</value>
-				</nomatch>
-			</li>
-
-			<!--++++++++++++++++++++++++++++++++++++++++++++++++ 听钢琴 ++++++++++++++++++++++++++++++++++++++++++++++++-->
-			<li Class="PatchOperationConditional">
-				<xpath>/Defs/ThoughtDef[defName = "ListeningToPiano"]/nullifyingTraits</xpath>
-				<match Class="PatchOperationAdd">
-					<xpath>/Defs/ThoughtDef[defName = "ListeningToPiano"]/nullifyingTraits</xpath>
-					<value>
-						<li>QING_YYGM</li>
-						<!--音乐共鸣-->
-					</value>
-				</match>
-				<nomatch Class="PatchOperationAdd">
-					<xpath>/Defs/ThoughtDef[defName = "ListeningToPiano"]</xpath>
-					<value>
-						<nullifyingTraits>
-							<li>QING_YYGM</li>
-							<!--音乐共鸣-->
-						</nullifyingTraits>
-					</value>
-				</nomatch>
-			</li>
-
-			<!--=============================================================== 其他 ===============================================================-->
-
-			<!--++++++++++++++++++++++++++++++++++++++++++++++++ 想要品质服装 ++++++++++++++++++++++++++++++++++++++++++++++++-->
-			<li Class="PatchOperationConditional">
-				<xpath>/Defs/ThoughtDef[defName = "TitleApparelMinQualityNotMet"]/nullifyingTraits</xpath>
-				<match Class="PatchOperationAdd">
-					<xpath>/Defs/ThoughtDef[defName = "TitleApparelMinQualityNotMet"]/nullifyingTraits</xpath>
-					<value>
-						<li>QING_DZSW</li>
-						<li>QING_SYZY</li>
-					</value>
-				</match>
-				<nomatch Class="PatchOperationAdd">
-					<xpath>/Defs/ThoughtDef[defName = "TitleApparelMinQualityNotMet"]</xpath>
-					<value>
-						<nullifyingTraits>
-							<li>QING_DZSW</li>
-							<li>QING_SYZY</li>
-						</nullifyingTraits>
-					</value>
-				</nomatch>
-			</li>
-
-			<!--++++++++++++++++++++++++++++++++++++++++++++++++ 想要专业服装 ++++++++++++++++++++++++++++++++++++++++++++++++-->
-			<li Class="PatchOperationConditional">
-				<xpath>/Defs/ThoughtDef[defName = "TitleApparelRequirementNotMet"]/nullifyingTraits</xpath>
-				<match Class="PatchOperationAdd">
-					<xpath>/Defs/ThoughtDef[defName = "TitleApparelRequirementNotMet"]/nullifyingTraits</xpath>
-					<value>
-						<li>QING_DZSW</li>
-						<li>QING_SYZY</li>
-					</value>
-				</match>
-				<nomatch Class="PatchOperationAdd">
-					<xpath>/Defs/ThoughtDef[defName = "TitleApparelRequirementNotMet"]</xpath>
-					<value>
-						<nullifyingTraits>
-							<li>QING_DZSW</li>
-							<li>QING_SYZY</li>
-						</nullifyingTraits>
-					</value>
-				</nomatch>
-			</li>
-
-			<!--++++++++++++++++++++++++++++++++++++++++++++++++ 失去头衔 ++++++++++++++++++++++++++++++++++++++++++++++++-->
-			<li Class="PatchOperationConditional">
-				<xpath>/Defs/ThoughtDef[defName = "LostTitle"]/nullifyingTraits</xpath>
-				<match Class="PatchOperationAdd">
-					<xpath>/Defs/ThoughtDef[defName = "LostTitle"]/nullifyingTraits</xpath>
-					<value>
-						<li>QING_DZSW</li>
-						<li>QING_SYZY</li>
-						<li>QING_TTYM</li>
-					</value>
-				</match>
-				<nomatch Class="PatchOperationAdd">
-					<xpath>/Defs/ThoughtDef[defName = "LostTitle"]</xpath>
-					<value>
-						<nullifyingTraits>
-							<li>QING_DZSW</li>
-							<li>QING_SYZY</li>
-							<li>QING_TTYM</li>
-						</nullifyingTraits>
-					</value>
-				</nomatch>
-			</li>
-
-			<!--++++++++++++++++++++++++++++++++++++++++++++++++ 没有私人卧室 ++++++++++++++++++++++++++++++++++++++++++++++++-->
-			<li Class="PatchOperationConditional">
-				<xpath>/Defs/ThoughtDef[defName = "TitleNoPersonalBedroom"]/nullifyingTraits</xpath>
-				<match Class="PatchOperationAdd">
-					<xpath>/Defs/ThoughtDef[defName = "TitleNoPersonalBedroom"]/nullifyingTraits</xpath>
-					<value>
-						<li>QING_QTYS</li>
-						<li>QING_SMZ</li>
-						<li>QING_QJBN</li>
-					</value>
-				</match>
-				<nomatch Class="PatchOperationAdd">
-					<xpath>/Defs/ThoughtDef[defName = "TitleNoPersonalBedroom"]</xpath>
-					<value>
-						<nullifyingTraits>
-							<li>QING_QTYS</li>
-							<li>QING_SMZ</li>
-							<li>QING_QJBN</li>
-						</nullifyingTraits>
-					</value>
-				</nomatch>
-			</li>
-
-			<!--++++++++++++++++++++++++++++++++++++++++++++++++ 灵魂回响 ++++++++++++++++++++++++++++++++++++++++++++++++-->
-			<li Class="PatchOperationConditional">
-				<xpath>/Defs/ThoughtDef[defName = "AnimaScream"]/nullifyingTraits</xpath>
-				<match Class="PatchOperationAdd">
-					<xpath>/Defs/ThoughtDef[defName = "AnimaScream"]/nullifyingTraits</xpath>
-					<value>
-						<li>QING_XZBL</li>
-					</value>
-				</match>
-				<nomatch Class="PatchOperationAdd">
-					<xpath>/Defs/ThoughtDef[defName = "AnimaScream"]</xpath>
-					<value>
-						<nullifyingTraits>
-							<li>QING_XZBL</li>
-						</nullifyingTraits>
-					</value>
-				</nomatch>
-			</li>
-
-			<!--++++++++++++++++++++++++++++++++++++++++++++++++ 心灵失衡 ++++++++++++++++++++++++++++++++++++++++++++++++-->
-			<li Class="PatchOperationConditional">
-				<xpath>/Defs/ThoughtDef[defName = "PsychicEntropyOverloaded"]/nullifyingTraits</xpath>
-				<match Class="PatchOperationAdd">
-					<xpath>/Defs/ThoughtDef[defName = "PsychicEntropyOverloaded"]/nullifyingTraits</xpath>
-					<value>
-						<li>QING_XZBL</li>
-					</value>
-				</match>
-				<nomatch Class="PatchOperationAdd">
-					<xpath>/Defs/ThoughtDef[defName = "PsychicEntropyOverloaded"]</xpath>
-					<value>
-						<nullifyingTraits>
-							<li>QING_XZBL</li>
-						</nullifyingTraits>
-					</value>
-				</nomatch>
-			</li>
-
-			<!--++++++++++++++++++++++++++++++++++++++++++++++++ 武器哀嚎 ++++++++++++++++++++++++++++++++++++++++++++++++-->
-			<li Class="PatchOperationConditional">
-				<xpath>/Defs/ThoughtDef[defName = "BondedThoughtWailing"]/nullifyingTraits</xpath>
-				<match Class="PatchOperationAdd">
-					<xpath>/Defs/ThoughtDef[defName = "BondedThoughtWailing"]/nullifyingTraits</xpath>
-					<value>
-						<li>QING_XZBL</li>
-					</value>
-				</match>
-				<nomatch Class="PatchOperationAdd">
-					<xpath>/Defs/ThoughtDef[defName = "BondedThoughtWailing"]</xpath>
-					<value>
-						<nullifyingTraits>
-							<li>QING_XZBL</li>
-						</nullifyingTraits>
-					</value>
-				</nomatch>
-			</li>
-
-			<!--++++++++++++++++++++++++++++++++++++++++++++++++ 武器嘀咕 ++++++++++++++++++++++++++++++++++++++++++++++++-->
-			<li Class="PatchOperationConditional">
-				<xpath>/Defs/ThoughtDef[defName = "BondedThoughtMuttering"]/nullifyingTraits</xpath>
-				<match Class="PatchOperationAdd">
-					<xpath>/Defs/ThoughtDef[defName = "BondedThoughtMuttering"]/nullifyingTraits</xpath>
-					<value>
-						<li>QING_XZBL</li>
-					</value>
-				</match>
-				<nomatch Class="PatchOperationAdd">
-					<xpath>/Defs/ThoughtDef[defName = "BondedThoughtMuttering"]</xpath>
-					<value>
-						<nullifyingTraits>
-							<li>QING_XZBL</li>
-						</nullifyingTraits>
-					</value>
-				</nomatch>
-			</li>
-
-		</operations>
+				<!-- 群居本能 · 免疫 -->
+				<li Class="PatchOperationAdd">
+					<success>Always</success>
+					<xpath>/Defs/ThoughtDef[defName = "TitleNoPersonalBedroom"]/nullifyingTraits[not(li = "QING_QJBN")]</xpath>
+					<value><li>QING_QJBN</li></value>
+				</li>
+			</operations>
+		</match>
 	</Operation>
 </Patch>

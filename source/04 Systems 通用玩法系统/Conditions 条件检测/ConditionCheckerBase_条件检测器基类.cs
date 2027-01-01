@@ -323,10 +323,7 @@ namespace QING_Traits.ConditionCheckers
         /// <summary>ClearAll 时递增，防止读档/开新档后 tick 归零撞上旧快路径。</summary>
         private static int cacheGeneration;
 
-        // 清理用静态复用容器：清理只在主线程串行触发，避免每次生成 ToList/List/HashSet。
-        private static readonly List<int> expiredCacheIds = [];
-        private static readonly List<string> emptyCheckerKeys = [];
-        private static readonly List<int> invalidCooldownPawnIds = [];
+        // 清理只在主线程执行。集合只存 ID，切档时释放大型殖民地留下的容量。
         private static readonly HashSet<int> validCooldownPawnIds = [];
 
         #region ICacheManager 桥接实现
@@ -406,6 +403,8 @@ namespace QING_Traits.ConditionCheckers
             // 而 IsInCooldown 的判定是「差值 < CooldownTicks」→ 恒为 true，
             // 结果就是读档后相关特性会一直卡在冷却里，直到新 tick 追上旧记录。
             cooldownRecords.Clear();
+            validCooldownPawnIds.Clear();
+            validCooldownPawnIds.TrimExcess();
         }
 
         /// <summary>
@@ -514,37 +513,15 @@ namespace QING_Traits.ConditionCheckers
 
         private static void PruneResults(int currentTick)
         {
-
-            // 清理所有过期的缓存条目（不分配 Key 快照与临时 List）
-            emptyCheckerKeys.Clear();
-            foreach (var kvChecker in resultCache)
+            // .NET 10 的 Dictionary 支持在枚举中 Remove。只删除，不向表中添加，也不调用外部回调。
+            int removed = 0;
+            foreach (var (key, entries) in resultCache)
             {
-                var pawnCache = kvChecker.Value;
-                expiredCacheIds.Clear();
-
-                foreach (var kv in pawnCache)
-                {
-                    if (currentTick - kv.Value.tick > 600)  // 超过10秒的缓存直接清理
-                    {
-                        expiredCacheIds.Add(kv.Key);
-                    }
-                }
-
-                for (int i = 0; i < expiredCacheIds.Count; i++)
-                {
-                    pawnCache.Remove(expiredCacheIds[i]);
-                }
-
-                if (pawnCache.Count == 0)
-                {
-                    emptyCheckerKeys.Add(kvChecker.Key);
-                }
+                foreach (var (id, entry) in entries)
+                    if (currentTick - entry.tick > 600 && entries.Remove(id)) removed++;
+                if (entries.Count == 0) resultCache.Remove(key);
             }
-
-            for (int i = 0; i < emptyCheckerKeys.Count; i++)
-            {
-                resultCache.Remove(emptyCheckerKeys[i]);
-            }
+            PerfMonitor.Add(PerfCounter.ResultsPruned, removed);
         }
 
         /// <summary>
@@ -587,13 +564,8 @@ namespace QING_Traits.ConditionCheckers
         }
 
         /// <summary>
-        /// 清理过期的冷却记录
-        /// 性能优化（V2）：
-        /// 1. 缩短清理窗口至7游戏天，避免长时间运行后字典膨胀
-        /// 2. 清理已死亡/销毁/离开地图的Pawn记录，防止内存泄漏
-        /// 3. 【关键优化】预先构建有效Pawn ID集合，将O(n×m×k)降为O(n+m)
-        ///    - 原方案：每条记录遍历所有地图的所有Pawn = 检测器数 × 记录数 × 地图数 × 地图Pawn数
-        ///    - 新方案：预先收集所有有效Pawn ID（1次遍历），后续查找为O(1)
+        /// 清理超过 600000 刻或不在任何地图名单中的冷却记录。
+        /// 先汇总一次所有地图上的角色 ID，再按检测器清理，保留恰好到期的边界。
         /// </summary>
         public static void CleanupCooldownRecords()
         {
@@ -603,9 +575,9 @@ namespace QING_Traits.ConditionCheckers
 
         private static void PruneCooldowns()
         {
-
+            using var sample = PerfMonitor.Measure(PerfModule.CooldownPrune);
             int currentTick = Find.TickManager.TicksGame;
-            int maxAge = 600000; // 最大保留时间：7游戏天
+            const int maxAge = 600000; // 沿用原来的 10 个游戏日。
 
             // ✅ 性能优化核心：预先构建当前所有有效Pawn的ID集合（复用容器，零分配）
             validCooldownPawnIds.Clear();
@@ -623,46 +595,17 @@ namespace QING_Traits.ConditionCheckers
                 }
             }
 
-            emptyCheckerKeys.Clear();
-            foreach (var kvChecker in cooldownRecords)
+            int removed = 0;
+            foreach (var (key, entries) in cooldownRecords)
             {
-                var pawnRecords = kvChecker.Value;
-                invalidCooldownPawnIds.Clear();
-
-                foreach (var kv in pawnRecords)
+                foreach (var (id, lastTick) in entries)
                 {
-                    int pawnId = kv.Key;
-                    int lastTick = kv.Value;
-
-                    // 条件1：记录超过最大保留时间
-                    bool isExpired = currentTick - lastTick > maxAge;
-
-                    // 条件2：✅ O(1)查找替代原来的O(地图数×地图Pawn数)嵌套遍历
-                    bool isPawnGone = !validCooldownPawnIds.Contains(pawnId);
-
-                    if (isExpired || isPawnGone)
-                    {
-                        invalidCooldownPawnIds.Add(pawnId);
-                    }
+                    if (currentTick - lastTick <= maxAge && validCooldownPawnIds.Contains(id)) continue;
+                    if (entries.Remove(id)) removed++;
                 }
-
-                // 批量移除无效记录
-                for (int i = 0; i < invalidCooldownPawnIds.Count; i++)
-                {
-                    pawnRecords.Remove(invalidCooldownPawnIds[i]);
-                }
-
-                // 如果该检测器的记录已清空，移除外层字典条目以释放内存
-                if (pawnRecords.Count == 0)
-                {
-                    emptyCheckerKeys.Add(kvChecker.Key);
-                }
+                if (entries.Count == 0) cooldownRecords.Remove(key);
             }
-
-            for (int i = 0; i < emptyCheckerKeys.Count; i++)
-            {
-                cooldownRecords.Remove(emptyCheckerKeys[i]);
-            }
+            PerfMonitor.Add(PerfCounter.CooldownsPruned, removed);
         }
 
         #endregion
@@ -895,11 +838,39 @@ namespace QING_Traits.ConditionCheckers
         /// </summary>
         public virtual IEnumerable<Pawn> GetTargetPawns()
         {
-            if (Current.Game == null || Find.Maps == null)
-                return [];
+            return FillTargets(new List<Pawn>());
+        }
 
-            // 所有分支都用单次遍历 + 显式列表，避免 LINQ Where 的委托/迭代器分配。
-            var filteredPawns = new List<Pawn>();
+        [ThreadStatic] private static List<Pawn> freeTargets;
+
+        // 内置检测器均使用基类过滤。外部实现可能重写目标顺序或延迟枚举，保留其虚调用。
+        // 仅内部批处理借用快照，公开 GetTargetPawns 的结果仍归调用者所有。
+        internal static void VisitTargets<T>(IConditionChecker checker, T state, Action<IConditionChecker, Pawn, T> visit)
+        {
+            if (checker is not ConditionCheckerBase builtIn || checker.GetType().Assembly != typeof(ConditionCheckerBase).Assembly)
+            {
+                foreach (var pawn in checker.GetTargetPawns()) visit(checker, pawn, state);
+                return;
+            }
+
+            var targets = freeTargets ?? new List<Pawn>();
+            freeTargets = null;
+            try
+            {
+                using (PerfMonitor.Measure(PerfModule.ConditionTargets))
+                    builtIn.FillTargets(targets);
+                foreach (var pawn in targets) visit(checker, pawn, state);
+            }
+            finally
+            {
+                targets.Clear();
+                if (targets.Capacity <= 8192) freeTargets = targets;
+            }
+        }
+
+        private List<Pawn> FillTargets(List<Pawn> filteredPawns)
+        {
+            if (Current.Game == null || Find.Maps == null) return filteredPawns;
 
             if (OnlyColonists)
             {

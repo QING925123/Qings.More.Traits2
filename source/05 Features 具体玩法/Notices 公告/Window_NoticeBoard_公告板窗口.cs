@@ -36,8 +36,9 @@ namespace QING_Traits
         // 尺寸常量
         // ═══════════════════════════════════════════════════════════
 
-        /// <summary>左栏宽度。300 是「标题一行放得下 12 个汉字 + 右侧未读点」的实测下限</summary>
+        /// <summary>左右并排时，列表和正文各自需要的空间。</summary>
         private const float ListWidth = 300f;
+        private const float MinDetailWidth = 380f;
 
         /// <summary>列表行高。66 = 标题 20 + 元信息 18 + 上下留白</summary>
         private const float RowHeight = 66f;
@@ -94,7 +95,10 @@ namespace QING_Traits
             // 基类已开 resizeable，玩家可以自己拖。
         }
 
-        public override Vector2 InitialSize => new(1040f, 700f);
+        // 窗口居中打开，顶部预留教学助手所在的 72 个界面单位。
+        public override Vector2 InitialSize => new(
+            Math.Min(1040f, UI.screenWidth - 16f),
+            Math.Min(700f, UI.screenHeight - 144f));
 
         public override string WindowTitle => "QING_Notice_WindowTitle".Translate();
 
@@ -124,63 +128,70 @@ namespace QING_Traits
             NoticeRepository.EnsureLoaded();
             EnsureSelection();
 
-            Rect headerRect = new(inRect.x, inRect.y, inRect.width, HeaderHeight);
-            DrawHeader(headerRect);
+            float bodyY = DrawHeader(new Rect(inRect.x, inRect.y, inRect.width, HeaderHeight)) + QingTheme.GapM;
+            // 原版关闭按钮绘制在内容区内，左右两栏都要避开它。
+            float footer = doCloseButton ? CloseButSize.y + QingTheme.GapM : 0f;
+            float bodyH = inRect.yMax - footer - bodyY;
+            if (bodyH <= HeaderHeight + QingTheme.GapM) return;
 
-            float bodyY = headerRect.yMax + QingTheme.GapM;
-            float bodyH = inRect.yMax - bodyY;
+            float detailWidth = inRect.width - ListWidth - QingTheme.GapM;
+            if (detailWidth >= MinDetailWidth)
+            {
+                DrawList(new Rect(inRect.x, bodyY, ListWidth, bodyH));
+                DrawDetail(new Rect(inRect.xMax - detailWidth, bodyY, detailWidth, bodyH));
+                return;
+            }
 
-            // 基类开了 doCloseButton，Window 会把按钮区让出来，
-            // 但为了保险（不同版本让出的量不同），这里再收 6 像素。
-            bodyH -= 6f;
-            if (bodyH <= 0f) return;
-
-            Rect listRect = new(inRect.x, bodyY, ListWidth, bodyH);
-            Rect detailRect = new(
-                listRect.xMax + QingTheme.GapM,
-                bodyY,
-                inRect.width - ListWidth - QingTheme.GapM,
-                bodyH);
-
-            DrawList(listRect);
-            DrawDetail(detailRect);
+            // 窄窗口把可滚动的列表放在上方，给正文保留整行宽度。
+            float listHeight = Mathf.Min(bodyH / 3f, 2f * RowHeight + QingTheme.LabelH
+                + QingTheme.GapXS + 2f * QingTheme.GapS);
+            DrawList(new Rect(inRect.x, bodyY, inRect.width, listHeight));
+            float detailY = bodyY + listHeight + QingTheme.GapM;
+            DrawDetail(new Rect(inRect.x, detailY, inRect.width, bodyH - listHeight - QingTheme.GapM));
         }
 
         /// <summary>
         /// 顶部标题带：左「更新与公告」+ 未读统计，右侧两个操作按钮。
         /// </summary>
-        private void DrawHeader(Rect rect)
+        private float DrawHeader(Rect rect)
         {
             string title = "QING_Notice_WindowTitle".Translate();
-            float titleW = Mathf.Min(rect.width * 0.4f, 260f);
-            QingUI.Label(new Rect(rect.x, rect.y, titleW, rect.height), title, QingTheme.AccentCyan, GameFont.Medium);
-
             int unread = NoticeRepository.UnreadCount;
             string stats = unread > 0
                 ? "QING_Notice_UnreadCount".Translate(unread).ToString()
                 : "QING_Notice_AllRead".Translate().ToString();
+            string reset = "QING_Notice_ResetRead".Translate();
+            string markAll = "QING_Notice_MarkAllRead".Translate();
+            float titleW, statsW, buttonW;
+            using (QingUI.WithFont(GameFont.Medium))
+                titleW = Text.CalcSize(title).x + QingTheme.GapM;
+            using (QingUI.WithFont(GameFont.Tiny))
+                statsW = Text.CalcSize(stats).x + QingTheme.GapM;
+            using (QingUI.WithFont(GameFont.Small))
+                buttonW = Mathf.Max(108f, Mathf.Max(Text.CalcSize(reset).x, Text.CalcSize(markAll).x) + 2f * QingTheme.GapM);
 
-            Rect statsRect = new(rect.x + titleW + QingTheme.GapM, rect.y, 200f, rect.height);
+            QingUI.Label(new Rect(rect.x, rect.y, titleW, rect.height), title, QingTheme.AccentCyan, GameFont.Medium);
+            Rect statsRect = new(rect.x + titleW + QingTheme.GapM, rect.y, statsW, rect.height);
             QingUI.Label(statsRect, stats, unread > 0 ? QingTheme.AccentAmber : QingTheme.TextMuted, GameFont.Tiny);
 
-            // ── 右侧按钮：从右往左排 ──
-            const float BtnW = 108f;
-            const float BtnGap = QingTheme.GapS;
-
-            Rect resetRect = new(rect.xMax - BtnW, rect.y + 3f, BtnW, rect.height - 6f);
-            if (QingUIControls.Button(resetRect, "QING_Notice_ResetRead".Translate(), false, false,
+            // 缩窄窗口时把两个操作一起移到第二行，返回实际占用的下边界。
+            if (statsRect.xMax + QingTheme.GapM + 2f * buttonW + QingTheme.GapS > rect.xMax)
+                rect.y = rect.yMax + QingTheme.GapS;
+            Rect resetRect = new(rect.xMax - buttonW, rect.y + 3f, buttonW, rect.height - 6f);
+            if (QingUIControls.Button(resetRect, reset, false, false,
                     "QING_Notice_ResetReadTip"))
             {
                 NoticeRepository.ResetReadState();
                 bodyScroll = Vector2.zero;
             }
 
-            Rect allRect = new(resetRect.x - BtnGap - BtnW, resetRect.y, BtnW, resetRect.height);
-            if (QingUIControls.Button(allRect, "QING_Notice_MarkAllRead".Translate(), false, false,
+            Rect allRect = new(resetRect.x - QingTheme.GapS - buttonW, resetRect.y, buttonW, resetRect.height);
+            if (QingUIControls.Button(allRect, markAll, false, false,
                     "QING_Notice_MarkAllReadTip"))
             {
                 NoticeRepository.MarkAllRead();
             }
+            return rect.yMax;
         }
 
         // ═══════════════════════════════════════════════════════════
@@ -334,10 +345,14 @@ namespace QING_Traits
             }
 
             // ── 标题 ──
-            Rect titleRect = new(inner.x, inner.y, inner.width, DetailTitleH);
+            string title = entry.Title ?? string.Empty;
+            float titleHeight;
+            using (QingUI.WithFont(GameFont.Medium))
+                titleHeight = Mathf.Max(DetailTitleH, Text.CalcHeight(title, inner.width));
+            Rect titleRect = new(inner.x, inner.y, inner.width, titleHeight);
             QingUI.Label(
                 titleRect,
-                entry.Title ?? string.Empty,
+                title,
                 QingTheme.TextMain,
                 GameFont.Medium);
 

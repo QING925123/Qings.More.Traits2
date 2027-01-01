@@ -1,0 +1,12 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<!-- MoreTraits/1.7/Defs/HediffDefs/QING_HealthRegen.xml -->
+	<!-- EN: 肾上腺素激发 -->
+	<QING_Hediff_AdrenalineStimulation.label>Adrenaline Surge</QING_Hediff_AdrenalineStimulation.label>
+	<!-- EN: 体内肾上腺素大量分泌，无惧伤痛，心跳加速，伤口愈合速度大幅提升。 -->
+	<QING_Hediff_AdrenalineStimulation.description>Adrenaline dulls pain, sets the heart racing and helps wounds close much faster.</QING_Hediff_AdrenalineStimulation.description>
+	<!-- EN: 生命之织缕 -->
+	<QING_Hediff_Composer_of_Strands.label>Weave of Life</QING_Hediff_Composer_of_Strands.label>
+	<!-- EN: 赐福持续7天。定期恢复需求、包扎和治疗伤口，生育能力变为原来的1.5倍。承受伤害变为原来的1.15倍，痛觉休克阈值变为原来的75%。 -->
+	<QING_Hediff_Composer_of_Strands.description>For 7 days, periodically replenish needs, tend wounds and heal injuries. Fertility is multiplied by 1.5 and incoming damage by 1.15. Pain shock threshold falls to 75% of normal.</QING_Hediff_Composer_of_Strands.description>
+</LanguageData>

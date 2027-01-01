@@ -1,0 +1,9 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!-- 1.7 中文来源 MoreTraits/1.7/Defs/HediffDefs/QING_Soulforger.xml -->
+
+	<!-- EN: 铸魂共鸣 -->
+	<QING_SoulResonance.label>soul resonance</QING_SoulResonance.label>
+	<!-- EN: 一缕灵魂寄宿于手中的兵器，赋予了它短暂的生命与独特的性情。 -->
+	<QING_SoulResonance.description>A sliver of soul lends the weapon in hand a brief life and a personality of its own.</QING_SoulResonance.description>
+</LanguageData>

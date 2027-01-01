@@ -358,6 +358,21 @@ function Copy-ModAssembly {
 
 Write-Host '======= 开始构建项目（Release 版本） =======' -ForegroundColor Cyan
 
+# 拒绝混装旧共享 XML，避免同一语言键被加载两次。旧版作者说明是 Markdown。
+$sourceMod = Join-Path $devPath 'MoreTraits'
+if (Get-ChildItem -LiteralPath (Join-Path $sourceMod 'Languages') -Recurse -File -Filter '*.xml' -ErrorAction SilentlyContinue) {
+    Fail '根目录仍有共享语言 XML，请先将其归入对应版本。'
+}
+foreach ($version in '1.6','1.7') {
+    foreach ($folder in 'English\DefInjected','English\Keyed','ChineseSimplified (简体中文)\Keyed') {
+        $languageDir = Join-Path $sourceMod "$version\Languages\$folder"
+        if (-not (Test-Path -LiteralPath $languageDir -PathType Container) -or
+            -not (Get-ChildItem -LiteralPath $languageDir -Filter '*.xml' -File -Recurse)) {
+            Fail "缺少版本译文：$languageDir"
+        }
+    }
+}
+
 # ---- 步骤 1：游戏运行检测 ----------------------------------------------------
 Confirm-GameNotRunning
 

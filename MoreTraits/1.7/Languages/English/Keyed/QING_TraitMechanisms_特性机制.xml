@@ -1,0 +1,148 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<!-- MoreTraits/1.7/Languages/ChineseSimplified (简体中文)/Keyed/QING_TraitMechanisms_特性机制.xml -->
+	<!-- EN: 悬停特性时自动展开机制面板 -->
+	<QING_Mech_Auto>Automatically expand trait mechanics on hover</QING_Mech_Auto>
+	<!-- EN: 在角色卡上停留片刻，自动展开已配置的特性。仍可按快捷键立即查看。 -->
+	<QING_Mech_AutoTip>Hover over a trait on the character card or in a trait list to see its mechanics. Hold the shortcut to open immediately.</QING_Mech_AutoTip>
+	<!-- EN: 修改机制面板快捷键    [ {0} ] -->
+	<QING_Mech_Bind>Inspect    [ {0} ]</QING_Mech_Bind>
+	<!-- EN: 自动展开延迟    {0} 秒 -->
+	<QING_Mech_Delay>Hover delay    {0} s</QING_Mech_Delay>
+	<!-- EN: 按住 [ {0} ] 查看特性机制 -->
+	<QING_Mech_Hint>Hold [ {0} ] to inspect trait mechanics</QING_Mech_Hint>
+	<!-- EN: 稍候展开 · 按住 [ {0} ] 立即查看 -->
+	<QING_Mech_Wait>Opening soon · Hold [ {0} ] to inspect now</QING_Mech_Wait>
+	<!-- EN: 稍候自动展开机制面板 -->
+	<QING_Mech_Soon>Mechanics will open shortly</QING_Mech_Soon>
+	<!-- EN: 未绑定 -->
+	<QING_Mech_None>Unbound</QING_Mech_None>
+	<!-- EN: 特性机制 -->
+	<QING_Mech_Title>TRAIT MECHANICS</QING_Mech_Title>
+	<!-- EN: 技能 -->
+	<QING_Mech_Action>ABILITY</QING_Mech_Action>
+	<!-- EN: 当前受抑制 -->
+	<QING_Mech_Suppressed>Suppressed</QING_Mech_Suppressed>
+	<!-- EN: 任务 -->
+	<QING_Mech_Quest>Quest</QING_Mech_Quest>
+	<!-- EN: 羁绊 -->
+	<QING_Mech_Bond>Bond</QING_Mech_Bond>
+	<!-- EN: 「任务」 -->
+	<QING_Mech_QuestHeading>"Quest"</QING_Mech_QuestHeading>
+	<!-- EN: 「羁绊」 -->
+	<QING_Mech_BondHeading>"Bond"</QING_Mech_BondHeading>
+	<!-- EN: 击杀非动物目标 -->
+	<QING_Mech_Kill>Non-animal kills</QING_Mech_Kill>
+	<!-- EN: 完成研究 -->
+	<QING_Mech_Research>Research projects</QING_Mech_Research>
+	<!-- EN: 进食 -->
+	<QING_Mech_Eat>Meals eaten</QING_Mech_Eat>
+	<!-- EN: 受击（护甲结算前） -->
+	<QING_Mech_Damage>Hits before armor</QING_Mech_Damage>
+	<!-- EN: 状态 -->
+	<QING_Mech_Passive>STATUS</QING_Mech_Passive>
+	<!-- EN: 查阅说明书 -->
+	<QING_Mech_Guide>Open manual</QING_Mech_Guide>
+	<!-- EN: 关闭 -->
+	<QING_Mech_Close>Close</QING_Mech_Close>
+	<!-- EN: 松开 {0} 收起 -->
+	<QING_Mech_Release>Release {0} to collapse</QING_Mech_Release>
+	<!-- EN: 照料患者 -->
+	<QING_Mech_Heal>Patients tended</QING_Mech_Heal>
+	<!-- EN: 完成采矿 -->
+	<QING_Mech_Mine>Mining actions</QING_Mech_Mine>
+	<!-- EN: 完成制作 -->
+	<QING_Mech_Craft>Items crafted</QING_Mech_Craft>
+	<!-- EN: 完成烹饪 -->
+	<QING_Mech_Cook>Cooking tasks</QING_Mech_Cook>
+	<!-- EN: 远程击杀敌人 -->
+	<QING_Mech_RangedHostileKill>Ranged enemy kills</QING_Mech_RangedHostileKill>
+	<!-- EN: 患病 -->
+	<QING_Mech_Sick>Illnesses</QING_Mech_Sick>
+	<!-- EN: 完成采收 -->
+	<QING_Mech_Harvest>Harvests</QING_Mech_Harvest>
+	<!-- EN: 平均每{0}天随机患病一次。 -->
+	<QING_Mech_Disease>Falls ill at random, on average once every {0} days.</QING_Mech_Disease>
+	<!-- EN: 免疫{0}。 -->
+	<QING_Mech_Immune>Immune to {0}.</QING_Mech_Immune>
+	<!-- EN: 、 -->
+	<QING_Mech_List>, </QING_Mech_List>
+	<!-- EN: 精神崩溃时只会出现「{0}」。 -->
+	<QING_Mech_Possessions>Possible starting items — {0}. If space remains, one 25% roll covers all active traits in order. Up to two stacks total, including other starting possessions.</QING_Mech_Possessions>
+	<QING_Mech_Breaks>Only possible mental break — {0}.</QING_Mech_Breaks>
+	<!-- EN: 痛觉 × {0} -->
+	<QING_Mech_Pain>Pain × {0}</QING_Mech_Pain>
+	<!-- EN: 各档所需的不同成员特性数  {0} -->
+	<QING_Mech_Distinct>Distinct member traits per tier  {0}</QING_Mech_Distinct>
+	<!-- EN: 各档所需的同特性持有者人数  {0} -->
+	<QING_Mech_Holders>Trait holders per tier  {0}</QING_Mech_Holders>
+	<QING_Mech_MoodSocial>Mood &amp; social</QING_Mech_MoodSocial>
+	<QING_Mech_MoodCombo>Trait combinations</QING_Mech_MoodCombo>
+	<QING_Mech_MoodPeers>Colony company</QING_Mech_MoodPeers>
+	<QING_Mech_MoodThreshold>Relationship mood</QING_Mech_MoodThreshold>
+	<QING_Mech_MoodOpinion>Social opinion</QING_Mech_MoodOpinion>
+	<QING_Mech_MoodGood>Negative moods ignored</QING_Mech_MoodGood>
+	<QING_Mech_MoodLost>Positive moods unavailable</QING_Mech_MoodLost>
+	<QING_Mech_MoodMixed>Other moods ignored</QING_Mech_MoodMixed>
+	<QING_Mech_MoodExempt>Opinions ignored</QING_Mech_MoodExempt>
+	<QING_Mech_MoodIncoming>Others’ opinion of this person {0}</QING_Mech_MoodIncoming>
+	<QING_Mech_MoodFrom>Opinion of this person from those with “{0}” {1}</QING_Mech_MoodFrom>
+	<QING_Mech_MoodTo>Opinion of those with “{0}” {1}</QING_Mech_MoodTo>
+	<QING_Mech_MoodWithout>Opinion of those with none of “{0}” {1}</QING_Mech_MoodWithout>
+	<QING_Mech_MoodExcept>Except observers with “{0}”</QING_Mech_MoodExcept>
+	<QING_Mech_MoodAvoid>Ignores the opinion modifier for “{0}” ({1})</QING_Mech_MoodAvoid>
+	<QING_Mech_MoodUnless>Unless the bearer also has “{0}”</QING_Mech_MoodUnless>
+	<QING_Mech_MoodFactor>Base value modified by “{0}”</QING_Mech_MoodFactor>
+	<QING_Mech_MoodWith>With “{0}”, mood {1}</QING_Mech_MoodWith>
+	<QING_Mech_MoodMissing>Without all of “{0}”, mood {1}</QING_Mech_MoodMissing>
+	<QING_Mech_MoodAnd>” and “</QING_Mech_MoodAnd>
+	<QING_Mech_MoodOr>” or “</QING_Mech_MoodOr>
+	<QING_Mech_MoodPeerCount>Free colonists with “{0}” on this map ({1}). Highest tier only.</QING_Mech_MoodPeerCount>
+	<QING_Mech_MoodSelf>including self</QING_Mech_MoodSelf>
+	<QING_Mech_MoodOthers>excluding self</QING_Mech_MoodOthers>
+	<QING_Mech_MoodTier>At least {0} → mood {1}</QING_Mech_MoodTier>
+	<QING_Mech_MoodLimit>When opinion of the other person is {0}, mood {1}</QING_Mech_MoodLimit>
+	<QING_Mech_MoodKnown>Additional opinion from acquaintances {0}</QING_Mech_MoodKnown>
+	<QING_Mech_MoodObsession>Opinion of the obsession target {0}</QING_Mech_MoodObsession>
+	<QING_Mech_MoodMech>Opinion of known mechanitors {0}</QING_Mech_MoodMech>
+	<QING_Mech_MoodCatIn>Known Kiiros’ opinion of this person {0}</QING_Mech_MoodCatIn>
+	<QING_Mech_MoodCatOut>Opinion of known Kiiros {0}</QING_Mech_MoodCatOut>
+	<QING_Mech_MoodMore>Show {0} more  ↓</QING_Mech_MoodMore>
+	<QING_Mech_MoodLess>Show less  ↑</QING_Mech_MoodLess>
+	<QING_Mech_MoodSummary>Mood &amp; social ({0} entries)</QING_Mech_MoodSummary>
+	<QING_Mech_MoodUnnamed>Conditional mood</QING_Mech_MoodUnnamed>
+	<QING_Mech_MoodNegated>Having this trait prevents “{0}” ({1})</QING_Mech_MoodNegated>
+	<QING_Mech_MoodCount>{0} ({1})</QING_Mech_MoodCount>
+	<QING_Mech_MoodBase>Base effects</QING_Mech_MoodBase>
+	<QING_Mech_MoodTab>Mechanics</QING_Mech_MoodTab>
+	<QING_Mech_MoodMutual>Mutual opinion with “{0}” {1}</QING_Mech_MoodMutual>
+  <QING_Mech_Pin>[ {0} ] Pin</QING_Mech_Pin>
+  <QING_Mech_Pinned>[ {0} ] Unpin</QING_Mech_Pinned>
+  <QING_Mech_Empty>None</QING_Mech_Empty>
+  <QING_Mech_Source>Source: {0}</QING_Mech_Source>
+  <QING_Mech_Unknown>Unknown</QING_Mech_Unknown>
+  <QING_Mech_MoodConstant>Ongoing mood</QING_Mech_MoodConstant>
+  <QING_Mech_MoodRelated>Conditional mood</QING_Mech_MoodRelated>
+  <QING_Mech_MoodRelatedOpinion>Conditional opinions</QING_Mech_MoodRelatedOpinion>
+  <QING_Mech_Preview>Preview · No live progress</QING_Mech_Preview>
+  <QING_Mech_GuideImmunity>"Immunity"</QING_Mech_GuideImmunity>
+  <QING_Mech_GuideDeath>"Death"</QING_Mech_GuideDeath>
+  <QING_Mech_GuideHit>"Being hit"</QING_Mech_GuideHit>
+  <QING_Mech_GuideAttack>"Hits"</QING_Mech_GuideAttack>
+  <QING_Mech_GuideKill>"Killing"</QING_Mech_GuideKill>
+  <QING_Mech_GuideAura>"Aura"</QING_Mech_GuideAura>
+  <QING_Mech_GuideMin>"Minimum damage limit"</QING_Mech_GuideMin>
+  <QING_Mech_GuideMax>"Max damage per hit"</QING_Mech_GuideMax>
+  <QING_Mech_ClickPin>Click lock to pin</QING_Mech_ClickPin>
+  <QING_Mech_ClickUnpin>Click lock to unpin</QING_Mech_ClickUnpin>
+  <QING_Mech_DefaultPin>Pin trait panels when opened</QING_Mech_DefaultPin>
+  <QING_Mech_DefaultPinTip>Pin both manual and automatic previews. Unpin to resume hover mode.</QING_Mech_DefaultPinTip>
+  <QING_Mech_BindPin>Pin / unpin    [ {0} ]</QING_Mech_BindPin>
+  <QING_Mech_BindSlot>Binding {0}    [ {1} ]</QING_Mech_BindSlot>
+  <QING_Mech_ClearBinding>Clear bindings</QING_Mech_ClearBinding>
+  <QING_Mech_ResetBinding>Restore default bindings</QING_Mech_ResetBinding>
+  <QING_Mech_KeyConflict>That key is already assigned to the other trait action. Choose another key.</QING_Mech_KeyConflict>
+  <QING_Mech_Middle>Middle mouse</QING_Mech_Middle>
+  <QING_Mech_GuideResonance>"Resonance"</QING_Mech_GuideResonance>
+  <QING_Mech_GuideResonanceEffect>"Resonance reward"</QING_Mech_GuideResonanceEffect>
+</LanguageData>

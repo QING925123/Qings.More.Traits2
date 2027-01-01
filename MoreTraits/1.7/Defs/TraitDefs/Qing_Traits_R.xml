@@ -11,7 +11,7 @@
 		<degreeDatas>
 			<li>
 				<label>红颜薄命</label>
-				<description>{PAWN_nameDef}的容颜如新月生辉，所到之处无不引人驻足。可这份美貌却似带刺的玫瑰——商队首领为{PAWN_pronoun}争风吃醋，嫉妒者暗中加害，连机械族都莫名地对{PAWN_possessive}面容多扫描几秒。{PAWN_nameDef}眼角那颗泪痣，仿佛注定要见证红颜劫数。\n\n&lt;color=#00FF00&gt; - 表白必定成功&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}的容颜如新月生辉，所到之处无不引人驻足。可这份美貌却似带刺的玫瑰——商队首领为{PAWN_pronoun}争风吃醋，嫉妒者暗中加害，连机械族都莫名地对{PAWN_possessive}面容多扫描几秒。{PAWN_nameDef}眼角那颗泪痣，仿佛注定要见证红颜劫数。</description>
 				<statOffsets>
 					<PawnBeauty>3</PawnBeauty>
 					<!--魅力-->
@@ -39,6 +39,11 @@
 		<requiredWorkTags>
 			<li>Social</li>
 		</requiredWorkTags>
+		<modExtensions>
+			<li Class="QING_Traits.TraitMechanismExtension">
+				<description>表白必定成功</description>
+			</li>
+		</modExtensions>
 	</TraitDef>
 	<TraitDef>
 		<defName>QING_JJYYS</defName>
@@ -50,7 +55,7 @@
 		<degreeDatas>
 			<li>
 				<label>禁忌药研师</label>
-				<description>{PAWN_nameDef}熟知各类精神活性物质的分子结构、植物提纯工艺与神经受体作用机制。{PAWN_pronoun}能通过微妙的种植调整提升作物有效成分含量，也能精准判断市场供需缺口，将成品以最高溢价流通至隐秘销售网络。\n\n&lt;color=#00FF00&gt;【状态】\n - 每天为自己调配一种特殊药水以获得加成&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}熟知各类精神活性物质的分子结构、植物提纯工艺与神经受体作用机制。{PAWN_pronoun}能通过微妙的种植调整提升作物有效成分含量，也能精准判断市场供需缺口，将成品以最高溢价流通至隐秘销售网络。</description>
 				<allowedMeditationFocusTypes>
 					<li>Morbid</li>
 				</allowedMeditationFocusTypes>
@@ -105,7 +110,7 @@
 		<degreeDatas>
 			<li>
 				<label>心态平和</label>
-				<description>{PAWN_nameDef}如同深潭般波澜不惊，{PAWN_pronoun}能在部落袭击的箭雨中淡定地泡茶。当其他殖民者陷入恐慌时，{PAWN_pronoun}只是轻轻整理着被爆炸气浪掀皱的衣角——这份超然的气度，让{PAWN_nameDef}成为危机中最稳定的精神支柱。\n\n&lt;color=#00FF00&gt; - 受辱和打架不会带来相应的心情变化，精神崩溃后也不会因宣泄而心情好转。\n - 不受部分与囚室、处决囚犯及葬礼有关的心情影响。\n - 其他人对自己的看法更好。\n - 同时拥有“坚韧不拔”时，自己还会获得心情加成。&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}如同深潭般波澜不惊，{PAWN_pronoun}能在部落袭击的箭雨中淡定地泡茶。当其他殖民者陷入恐慌时，{PAWN_pronoun}只是轻轻整理着被爆炸气浪掀皱的衣角——这份超然的气度，让{PAWN_nameDef}成为危机中最稳定的精神支柱。</description>
 				<randomMentalStateMtbDaysMoodCurve>
 					<points>
 						<li>(50, 10)</li>
@@ -123,7 +128,7 @@
 		<degreeDatas>
 			<li>
 				<label>老饕</label>
-				<description>{PAWN_nameDef}的味蕾能尝出雨水年份的差异，{PAWN_possessive}对美食的评断能让部落厨师羞愧流泪。可当{PAWN_pronoun}亲自下厨时，锅铲碰撞声总伴随着焦糊味——这份敏锐的品鉴天赋与糟糕的厨艺，构成了殖民地最可爱的矛盾体。\n\n&lt;color=#00FF00&gt; - 不会醉酒，且更会品味美酒。\n - 「崩溃」暴饮暴食&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}的味蕾能尝出雨水年份的差异，{PAWN_pronoun}对美食的评断能让部落厨师羞愧流泪。可当{PAWN_pronoun}亲自下厨时，锅铲碰撞声总伴随着焦糊味——这份敏锐的品鉴天赋与糟糕的厨艺，构成了殖民地最可爱的矛盾体。</description>
 				<theOnlyAllowedMentalBreaks>
 					<!--唯一允许精神崩溃-->
 					<li>Binging_Food</li>
@@ -152,6 +157,19 @@
 		<conflictingTraits>
 			<li>QING_QDS</li>
 		</conflictingTraits>
+		<modExtensions>
+			<li Class="QING_Traits.TraitMechanismExtension">
+				<showBreaks>true</showBreaks>
+				<description>不会醉酒，且更会品味美酒。</description>
+				<keywords>
+					<li>
+						<label>崩溃</label>
+						<page>ch3_common</page>
+						<heading>「崩溃」</heading>
+					</li>
+				</keywords>
+			</li>
+		</modExtensions>
 	</TraitDef>
 	<TraitDef>
 		<defName>QING_ZJYL</defName>
@@ -185,7 +203,7 @@
 		<degreeDatas>
 			<li>
 				<label>无神论</label>
-				<description>{PAWN_nameDef}拒绝任何形式的宗教仪式。每当有人提起神明，{PAWN_pronoun}就会指着满目疮痍的殖民地反问：“如果神灵存在，为什么我们还在为电路板和钢铁发愁？” {PAWN_nameDef}把祈祷的时间都用在了修理炮塔上——至少这些铁家伙真能防住强盗。\n\n&lt;color=#00FF00&gt; - 对大部分和信仰或其他超自然相关心情免疫，包括异象内容&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}拒绝任何形式的宗教仪式。每当有人提起神明，{PAWN_pronoun}就会指着满目疮痍的殖民地反问：“如果神灵存在，为什么我们还在为电路板和钢铁发愁？” {PAWN_nameDef}把祈祷的时间都用在了修理炮塔上——至少这些铁家伙真能防住强盗。</description>
 				<statOffsets>
 					<PsychicSensitivity>-1.0</PsychicSensitivity>
 					<!--心灵敏感度系数-->
@@ -195,6 +213,7 @@
 		<conflictingTraits>
 			<li MayRequire="Ludeon.RimWorld.Royalty">QING_QX</li>
 			<li MayRequire="Ludeon.RimWorld.Royalty">QING_TL</li>
+			<li MayRequire="Ludeon.RimWorld.Royalty">QING_ZHS</li>
 			<li MayRequire="Ludeon.RimWorld.Anomaly">QING_SJ</li>
 		</conflictingTraits>
 	</TraitDef>
@@ -203,7 +222,7 @@
 		<degreeDatas>
 			<li>
 				<label>无畏</label>
-				<description>有人问{PAWN_nameDef}如何能在枪林弹雨中保持镇定。{PAWN_pronoun}只是擦了擦染血的刀刃说：“死？我在机械族围城时被炸飞过半个脑袋，现在不还在这儿修空调？”比起恐惧，{PAWN_nameDef}更关心今晚的口粮配给够不够热。\n\n&lt;color=#00FF00&gt;【状态】\n - 「受击」单次受到20至50点伤害时激发肾上腺素，快速恢复伤口并提高疼痛休克阈值，持续5秒，冷却20秒。&lt;/color&gt;</description>
+				<description>有人问{PAWN_nameDef}如何能在枪林弹雨中保持镇定。{PAWN_pronoun}只是擦了擦染血的刀刃说：“死？我在机械族围城时被炸飞过半个脑袋，现在不还在这儿修空调？”比起恐惧，{PAWN_nameDef}更关心今晚的口粮配给够不够热。</description>
 				<statOffsets>
 					<MoveSpeed>0.2</MoveSpeed>
 					<!--移动速度格每秒-->
@@ -236,6 +255,15 @@
 					</li>
 				</hediffApplications>
 			</li>
+			<li Class="QING_Traits.TraitMechanismExtension">
+				<keywords>
+					<li>
+						<label>受击</label>
+						<page>ch3_common</page>
+						<heading>「受击」</heading>
+					</li>
+				</keywords>
+			</li>
 		</modExtensions>
 		<requiredWorkTags>
 			<li>Violent</li>
@@ -246,7 +274,7 @@
 		<degreeDatas>
 			<li>
 				<label>坚韧不拔</label>
-				<description>{PAWN_nameDef}的意志如同淬火后的精钢，{PAWN_possessive}能在绝境中持续奋战直到最后一刻。当其他人选择放弃时，{PAWN_pronoun}依然会咬紧牙关向前迈进——这份不屈的韧性，让{PAWN_nameDef}成为团队中最可靠的支柱。</description>
+				<description>{PAWN_nameDef}的意志如同淬火后的精钢，{PAWN_pronoun}能在绝境中持续奋战直到最后一刻。当其他人选择放弃时，{PAWN_pronoun}依然会咬紧牙关向前迈进——这份不屈的韧性，让{PAWN_nameDef}成为团队中最可靠的支柱。</description>
 				<allowedMeditationFocusTypes>
 					<!--冥想类型-->
 					<li>Minimal</li>
@@ -276,7 +304,7 @@
 		<degreeDatas>
 			<li>
 				<label>部落文化</label>
-				<description>{PAWN_nameDef}的皮肤上刻着古老的图腾。对{PAWN_pronoun}而言，钢铁的寒光远不如骨刃的纹路来得亲切。当殖民地的警报响起时，{PAWN_pronoun}总是第一个抄起石矛冲进黑暗的人——就像{PAWN_possessive}祖先在篝火边讲述的那样。\n\n&lt;color=#00FF00&gt; - 不介意食人&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}的皮肤上刻着古老的图腾。对{PAWN_pronoun}而言，钢铁的寒光远不如骨刃的纹路来得亲切。当殖民地的警报响起时，{PAWN_pronoun}总是第一个抄起石矛冲进黑暗的人——就像{PAWN_possessive}祖先在篝火边讲述的那样。</description>
 				<allowedMeditationFocusTypes>
 					<!--冥想类型-->
 					<li>Natural</li>
@@ -321,28 +349,33 @@
 		<requiredWorkTags>
 			<li>Violent</li>
 		</requiredWorkTags>
+		<modExtensions>
+			<li Class="QING_Traits.TraitMechanismExtension">
+				<description>不介意食人</description>
+			</li>
+		</modExtensions>
 	</TraitDef>
 	<TraitDef>
 		<defName>QING_CYFS</defName>
 		<degreeDatas>
 			<li>
 				<label>潮涌范式</label>
-				<description>"潮涌范式"一种把“先做完再完美”当成人生信条的生活生产哲学。这些被边缘世界的残酷折磨透了的可怜虫，包括{PAWN_nameDef}在内都认为只有活下去才是最重要的，速度优先于质量甚至只有速度才是最重要的，因为在边缘世界你不知道是不是下一刻灾难就会登门。\n\n在聚居地，他们最受不了集约范式的“化石”：那些蹲在地里数叶片、把肉牛的饲料配比写到小数点后三位的家伙，在潮涌人眼里是被算盘拴住脚踝的活标本\n\n&lt;color=#00FF00&gt;【状态】\n - 「羁绊」匠师同盟&lt;/color&gt;</description>
+				<description>“潮涌范式”是一种把“先做完再完美”当成人生信条的生活生产哲学。这些被边缘世界的残酷折磨透了的可怜虫，包括{PAWN_nameDef}在内，都认为只有活下去才是最重要的，速度优先于质量甚至只有速度才是最重要的，因为在边缘世界你不知道是不是下一刻灾难就会登门。\n\n在聚居地，他们最受不了集约范式的“化石”：那些蹲在地里数叶片、把肉牛的饲料配比写到小数点后三位的家伙，在潮涌人眼里是被算盘拴住脚踝的活标本。</description>
 				<statFactors>
 					<GlobalLearningFactor>0.9</GlobalLearningFactor>
 					<!--全局学习系数-->
 					<WorkSpeedGlobal>1.4</WorkSpeedGlobal>
 					<!--全局工作速度系数-->
+					<!-- 动物采集产量与其他产率同档。
+					     同名因子会连乘，只配置一次。
+					-->
 					<AnimalGatherYield>0.6</AnimalGatherYield>
-					<!--动物收集效率-->
 					<PlantHarvestYield>0.6</PlantHarvestYield>
 					<!-- 植物收获效率系数-->
 					<ButcheryMechanoidEfficiency>0.6</ButcheryMechanoidEfficiency>
 					<!--机械体拆解效率系数-->
 					<ButcheryFleshEfficiency>0.6</ButcheryFleshEfficiency>
 					<!--屠宰效率系数-->
-					<AnimalGatherYield>0.6</AnimalGatherYield>
-					<!--动物收集效率系数-->
 					<MiningYield>0.6</MiningYield>
 					<!--采矿效率系数-->
 				</statFactors>
@@ -368,7 +401,7 @@
 		<degreeDatas>
 			<li>
 				<label>鳞皮</label>
-				<description>{PAWN_nameDef}的皮肤覆盖着细密的鳞片，触感冰凉坚硬。这些鳞片能轻松弹开小刀划砍，在街斗中让{PAWN_objective}占尽便宜。不过约会时对方总被这非人特征吓到——没人想牵一条"人形鱼"的手。\n\n&lt;color=#00FF00&gt;【状态】\n - 作为殖民者时，每3天蜕皮一次，产生10份蜥蜴皮。&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}的皮肤覆盖着细密的鳞片，触感冰凉坚硬。这些鳞片能轻松弹开小刀划砍，在街斗中让{PAWN_objective}占尽便宜。不过约会时对方总被这非人特征吓到——没人想牵一条"人形鱼"的手。</description>
 				<statOffsets>
 					<ArmorRating_Blunt>0.03</ArmorRating_Blunt>
 					<!--护甲等级系数 钝器-->
@@ -412,7 +445,7 @@
 		<degreeDatas>
 			<li>
 				<label>晶蚀体</label>
-				<description>根扫描显示，{PAWN_nameDef}的神经与循环系统中共生着一种活性晶态纳米单元。这些单元能够响应其意志，通过接触或短距离投射，在其他生物体表构建临时性的共生晶化矩阵。该矩阵能记录宿主承受的每一次冲击，并在能量耗尽时，将最后的活性释放转化为一次定向的生物修复刺激，强制闭合目标所有开放创口。\n\n&lt;color=#00FF00&gt;【技能】\n - “晶化护盾”：赋予同阵营角色80点晶化值，不抵消伤害。受伤耗尽晶化值时治愈全部非永久性伤口，冷却10天。&lt;/color&gt;</description>
+				<description>扫描显示，{PAWN_nameDef}的神经与循环系统中共生着一种活性晶态纳米单元。这些单元能够响应其意志，通过接触或短距离投射，在其他生物体表构建临时性的共生晶化矩阵。该矩阵能记录宿主承受的每一次冲击，并在能量耗尽时，将最后的活性释放转化为一次定向的生物修复刺激，强制闭合目标所有开放创口。</description>
 				<statOffsets>
 					<ArmorRating_Blunt>-0.15</ArmorRating_Blunt>
 					<!--护甲等级系数 钝器-->
@@ -436,6 +469,9 @@
 					<li>QING_CrystalShield</li>
 				</abilities>
 			</li>
+			<li Class="QING_Traits.TraitMechanismExtension">
+				<skillDescription>赋予同阵营角色80点晶化值，不抵消伤害。受伤耗尽晶化值时治愈全部非永久性伤口，冷却10天。</skillDescription>
+			</li>
 		</modExtensions>
 		<requiredWorkTags>
 			<li>Violent</li>
@@ -452,7 +488,7 @@
 		<degreeDatas>
 			<li>
 				<label>甲质壳</label>
-				<description>{PAWN_nameDef}体表覆着一层软质虫类甲壳，厚实且粗糙，敲上去会发出闷闷的响声。刀刃劈上去，有时只留下一道白印。白印多了，壳也得缓上一阵子，才能重新硬起来。{PAWN_pronoun}这身壳比动力装甲还省心，就是夏天有点闷。\n\n&lt;color=#00FF00&gt;【状态】\n - 「最大限伤」指定的子弹和近战伤害单次最多6点。仅在超过上限时消耗次数，共5次，耗尽后冷却3天。\n - 「免疫」肌肉寄生虫。&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}体表覆着一层软质虫类甲壳，厚实且粗糙，敲上去会发出闷闷的响声。刀刃劈上去，有时只留下一道白印。白印多了，壳也得缓上一阵子，才能重新硬起来。{PAWN_pronoun}这身壳比动力装甲还省心，就是夏天有点闷。</description>
 				<statOffsets>
 					<ArmorRating_Blunt>0.07</ArmorRating_Blunt>
 					<!--护甲等级系数 钝器-->
@@ -478,6 +514,20 @@
 					</li>
 				</hediffApplications>
 			</li>
+			<li Class="QING_Traits.TraitMechanismExtension">
+				<keywords>
+					<li>
+						<label>最大限伤</label>
+						<page>ch3_common</page>
+						<heading>「最大限伤」</heading>
+					</li>
+					<li>
+						<label>免疫</label>
+						<page>ch3_common</page>
+						<heading>「免疫」</heading>
+					</li>
+				</keywords>
+			</li>
 		</modExtensions>
 		<conflictingTraits>
 			<li>QING_LP</li>
@@ -493,7 +543,7 @@
 		<degreeDatas>
 			<li>
 				<label>赤膊上阵</label>
-				<description>每当战斗爆发时，{PAWN_nameDef}就会疯狂撕扯自己的衣物，在高温蒸汽般的体表散热中发出野兽般的嚎叫。这种原始威慑能让敌人动摇，但{PAWN_possessive}裸露皮肤在流弹横飞的战场上就像活靶子。\n\n&lt;color=#00FF00&gt;【状态】\n - 脱下所有衣物（包括帽子）后，移速、近战闪避和近战伤害提高，受到的伤害降低。&lt;/color&gt;</description>
+				<description>每当战斗爆发时，{PAWN_nameDef}就会疯狂撕扯自己的衣物，在高温蒸汽般的体表散热中发出野兽般的嚎叫。这种原始威慑能让敌人动摇，但{PAWN_possessive}裸露皮肤在流弹横飞的战场上就像活靶子。</description>
 				<skillGains>
 					<Melee>2</Melee>
 				</skillGains>
@@ -521,7 +571,7 @@
 		<degreeDatas>
 			<li>
 				<label>匿踪者</label>
-				<description>{PAWN_nameDef}如同阴影般穿行在树海间，落叶的声响比{PAWN_possessive}脚步更清晰。那些机械蜈蚣的复眼扫描不到{PAWN_objective}，被狂暴症困扰的野兽也只能对空气中残留的金属气息困惑地低吼。\n\n&lt;color=#00FF00&gt;【状态】\n - 清醒时，所在位置无屋顶或采用室外温度，心情+5。\n - 受到阳光照射时，心情−3。&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}如同阴影般穿行在树海间，落叶的声响比{PAWN_possessive}脚步更清晰。那些机械蜈蚣的复眼扫描不到{PAWN_objective}，被狂暴症困扰的野兽也只能对空气中残留的金属气息困惑地低吼。</description>
 				<statOffsets>
 					<HuntingStealth>0.85</HuntingStealth>
 					<!--狩猎匿踪系数-->
@@ -582,7 +632,7 @@
 		<degreeDatas>
 			<li>
 				<label>阻燃体</label>
-				<description>{PAWN_nameDef}的皮肤具有天然的阻燃特性，即便直接接触火焰也不会燃烧。虽然不会像普通生物那样被火焰烧伤，但仍能感受到高温带来的灼痛——这意味着{PAWN_pronoun}在火灾中虽然不会着火受伤，却依然需要忍受剧烈的痛苦。\n\n&lt;color=#00FF00&gt;【状态】\n - 「受击」≥1且为火焰伤害或者灼伤时加速自身恢复&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}的皮肤具有天然的阻燃特性，即便直接接触火焰也不会燃烧。虽然不会像普通生物那样被火焰烧伤，但仍能感受到高温带来的灼痛——这意味着{PAWN_pronoun}在火灾中虽然不会着火受伤，却依然需要忍受剧烈的痛苦。</description>
 				<allowedMeditationFocusTypes>
 					<!--冥想类型-->
 					<li>Flame</li>
@@ -609,6 +659,15 @@
 					</li>
 				</hediffApplications>
 			</li>
+			<li Class="QING_Traits.TraitMechanismExtension">
+				<keywords>
+					<li>
+						<label>受击</label>
+						<page>ch3_common</page>
+						<heading>「受击」</heading>
+					</li>
+				</keywords>
+			</li>
 		</modExtensions>
 	</TraitDef>
 	<TraitDef>
@@ -620,7 +679,7 @@
 		<degreeDatas>
 			<li>
 				<label>肉畜</label>
-				<description>{PAWN_nameDef}的基因已被疯狂的科学家秘密调整——表面上毫无异常，但{PAWN_pronoun}的遗体将悄然产出远超常理的优质肉品。{PAWN_objective}本人对此一无所知，直到一切都为时已晚。\n\n&lt;color=#00FF00&gt;【状态】\n - 每天尝试再生缺失的身体部位，不能直接治疗普通伤口。&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}的基因已被疯狂的科学家秘密调整——表面上毫无异常，但{PAWN_possessive}遗体将悄然产出远超常理的优质肉品。{PAWN_pronoun}本人对此一无所知，直到一切都为时已晚。</description>
 				<statFactors>
 					<MeatAmount>5.0</MeatAmount>
 					<!--可获肉量系数-->
@@ -637,6 +696,9 @@
 						<hediffDef>QING_Hediff_OrganRegeneration</hediffDef>
 					</li>
 				</hediffApplications>
+			</li>
+			<li Class="QING_Traits.TraitMechanismExtension">
+				<statusDescription>每天尝试再生缺失的身体部位，不能直接治疗普通伤口。</statusDescription>
 			</li>
 		</modExtensions>
 		<conflictingTraits>
@@ -687,7 +749,7 @@
 		<degreeDatas>
 			<li>
 				<label>智力超群</label>
-				<description>{PAWN_nameDef}拥有杰出的科研天赋，能比其他殖民者更快速地破解科技难题。{PAWN_pronoun}的研究台总是堆满复杂的图表和精密的计算设备。\n\n&lt;color=#00FF00&gt;【状态】\n - 「任务」研究项目完成时，当前地图上在场的自由殖民者各计一次。每完成5项研究，自身研究速度翻倍，持续12游戏小时。&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}拥有杰出的科研天赋，能比其他殖民者更快速地破解科技难题。{PAWN_pronoun}的研究台总是堆满复杂的图表和精密的计算设备。</description>
 				<statOffsets>
 					<GlobalLearningFactor>0.1</GlobalLearningFactor>
 					<!--全局学习系数-->
@@ -712,6 +774,9 @@
 					</li>
 				</hediffApplications>
 			</li>
+			<li Class="QING_Traits.TraitMechanismExtension">
+				<statusDescription>研究项目完成时，当前地图上在场的自由殖民者各计一次。每完成{goal|5}项研究，自身研究速度翻倍，持续{hours|12}游戏小时。</statusDescription>
+			</li>
 		</modExtensions>
 		<requiredWorkTags>
 			<li>Intellectual</li>
@@ -725,7 +790,7 @@
 		<degreeDatas>
 			<li>
 				<label>运动健将</label>
-				<description>{PAWN_nameDef}的肌肉记忆堪称完美，{PAWN_possessive}能在完成三周空翻，或是徒手攀爬垂直的合金墙面。当其他人还在适应基础动作时，{PAWN_pronoun}已经将这项运动升华成了艺术表演。\n\n&lt;color=#00FF00&gt; - 「免疫」流感、疟疾、昏睡病、瘟疫、哮喘和肝硬化。&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}的肌肉记忆堪称完美，{PAWN_pronoun}能完成三周空翻，或是徒手攀爬垂直的合金墙面。当其他人还在适应基础动作时，{PAWN_pronoun}已经将这项运动升华成了艺术表演。</description>
 				<statOffsets>
 					<MoveSpeed>0.2</MoveSpeed>
 					<!--移动速度格每秒-->
@@ -757,6 +822,16 @@
 				</immuneHediffs>
 				<showImmunityNotification>true</showImmunityNotification>
 			</li>
+			<li Class="QING_Traits.TraitMechanismExtension">
+				<showImmunity>true</showImmunity>
+				<keywords>
+					<li>
+						<label>免疫</label>
+						<page>ch3_common</page>
+						<heading>「免疫」</heading>
+					</li>
+				</keywords>
+			</li>
 		</modExtensions>
 		<conflictingTraits>
 			<li>QING_XXYW</li>
@@ -767,7 +842,7 @@
 		<degreeDatas>
 			<li>
 				<label>细嚼慢咽</label>
-				<description>{PAWN_nameDef}将每餐都视为神圣仪式，{PAWN_possessive}咀嚼次数精确到令人发指的程度。那些被{PAWN_pronoun}反复研磨的食物，几乎以液态形式进入消化系统——这种极致的进食方式，让{PAWN_nameDef}能从最简陋的食材中榨取全部养分。</description>
+				<description>{PAWN_nameDef}将每餐都视为神圣仪式，{PAWN_possessive}咀嚼次数精确到令人发指的程度。那些被{PAWN_objective}反复研磨的食物，几乎以液态形式进入消化系统——这种极致的进食方式，让{PAWN_nameDef}能从最简陋的食材中榨取全部养分。</description>
 				<statOffsets>
 					<EatingSpeed>-0.5</EatingSpeed>
 					<!--进食速度系数-->
@@ -794,7 +869,7 @@
 		<degreeDatas>
 			<li>
 				<label>慧心灵性</label>
-				<description>{PAWN_nameDef}的双眼能捕捉晨露坠落的轨迹与月光流淌的韵律，{PAWN_possessive}灵魂似乎与世间所有灵动之美共鸣。当微风拂过时，{PAWN_pronoun}会不自觉地随之起舞——这种对飘逸之美的极致感知，让{PAWN_nameDef}仿佛来自另一个更优雅的维度。\n\n&lt;color=#00FF00&gt;【状态】\n - 每天有3%概率获得一次“创造灵感”&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}的双眼能捕捉晨露坠落的轨迹与月光流淌的韵律，{PAWN_possessive}灵魂似乎与世间所有灵动之美共鸣。当微风拂过时，{PAWN_pronoun}会不自觉地随之起舞——这种对飘逸之美的极致感知，让{PAWN_nameDef}仿佛来自另一个更优雅的维度。</description>
 				<statOffsets>
 					<PsychicSensitivity>0.1</PsychicSensitivity>
 					<!--心灵敏感度系数-->
@@ -830,7 +905,7 @@
 		<degreeDatas>
 			<li>
 				<label>水磨功夫</label>
-				<description>{PAWN_nameDef}对待烹饪如同进行宗教仪式，{PAWN_possessive}会为一道炖菜守候整整六个日出日落。每一粒盐的撒落都经过三次掂量，每片食材的厚度必须完全一致——这种偏执的完美主义，让{PAWN_nameDef}的菜肴散发着令人战栗的神圣感。</description>
+				<description>{PAWN_nameDef}对待烹饪如同进行宗教仪式，{PAWN_pronoun}会为一道炖菜守候整整六个日出日落。每一粒盐的撒落都经过三次掂量，每片食材的厚度必须完全一致——这种偏执的完美主义，让{PAWN_nameDef}的菜肴散发着令人战栗的神圣感。</description>
 				<statOffsets>
 					<FoodPoisonChance>-0.85</FoodPoisonChance>
 					<!--食物有毒几率-->
@@ -856,7 +931,7 @@
 		<degreeDatas>
 			<li>
 				<label>快枪手</label>
-				<description>{PAWN_nameDef}扣动扳机的手指总是快过瞄准的思维，{PAWN_possessive}射击时的狂热状态让枪管都发烫冒烟。那些从{PAWN_pronoun}枪口倾泻而出的弹雨，将平等的为每一个站在{PAWN_nameDef}枪口前不长眼的人带来死亡。\n\n&lt;color=#00FF00&gt;【状态】\n - 主武器为远程武器时，心情+4。&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}扣动扳机的手指总是快过瞄准的思维，{PAWN_possessive}射击时的狂热状态让枪管都发烫冒烟。那些从{PAWN_possessive}枪口倾泻而出的弹雨，将平等地为每一个站在{PAWN_nameDef}枪口前不长眼的人带来死亡。</description>
 				<statOffsets>
 					<ShootingAccuracyPawn>-2</ShootingAccuracyPawn>
 					<!--射击精度-->
@@ -886,7 +961,7 @@
 		<degreeDatas>
 			<li>
 				<label>神经过载</label>
-				<description>{PAWN_nameDef}的第一枪总是快若闪电，{PAWN_possessive}的反射神经在开火前会发出诡异的蓝光。随之而来的系统宕机期却让{PAWN_pronoun}连更换弹匣都变得像慢动作回放。</description>
+				<description>{PAWN_nameDef}的第一枪总是快若闪电，{PAWN_possessive}反射神经在开火前会发出诡异的蓝光。随之而来的系统宕机期却让{PAWN_objective}连换个弹匣都像在放慢动作。</description>
 				<statOffsets>
 					<ShootingAccuracyPawn>2</ShootingAccuracyPawn>
 					<!--射击精度-->
@@ -935,7 +1010,7 @@
 		<degreeDatas>
 			<li>
 				<label>荒祖巫医</label>
-				<description>出生自部落的{PAWN_pronoun}将生命视为生态循环的一部分，而创伤则是循环中“失衡”的显现。{PAWN_possessive}所施行的，是与周遭荒野意志的直接交涉——通过古老的吟唱与献祭性的仪式，从草木、岩石与气流中“借用”原始的生命力来填补伤口，强行恢复目标的生态位平衡。\n\n&lt;color=#00FF00&gt;【技能】\n - “荒野祈灵”：为非敌对目标包扎伤口并随机治愈1至3项符合条件的疾病，可用于倒地者。引发持续2游戏小时至3天的环境事件，冷却10天。&lt;/color&gt;</description>
+				<description>出生自部落的{PAWN_pronoun}将生命视为生态循环的一部分，而创伤则是循环中“失衡”的显现。{PAWN_pronoun}所施行的，是与周遭荒野意志的直接交涉——通过古老的吟唱与献祭性的仪式，从草木、岩石与气流中“借用”原始的生命力来填补伤口，强行恢复目标的生态位平衡。</description>
 				<statOffsets>
 					<MedicalSurgerySuccessChance>-0.5</MedicalSurgerySuccessChance>
 					<!--手术成功几率-->
@@ -959,6 +1034,9 @@
 					<li>WildernessPrayer</li>
 				</abilities>
 			</li>
+			<li Class="QING_Traits.TraitMechanismExtension">
+				<skillDescription>为非敌对目标包扎伤口并随机治愈1至3项符合条件的疾病，可用于倒地者。引发持续2游戏小时至3天的环境事件，冷却10天。</skillDescription>
+			</li>
 		</modExtensions>
 		<requiredWorkTags>
 			<!--需求工作标签b ;/b-->
@@ -978,11 +1056,14 @@
 					<li>QING_Crawl</li>
 				</abilities>
 			</li>
+			<li Class="QING_Traits.TraitMechanismExtension">
+				<skillDescription>可随时在直立行走和爬行之间切换。</skillDescription>
+			</li>
 		</modExtensions>
 		<degreeDatas>
 			<li>
 				<label>膝行曳尾</label>
-				<description>{PAWN_nameDef}坚持用四足行走的方式，{PAWN_possessive}脊椎弯曲的弧度完美复现了远古祖先的姿态。\n\n&lt;color=#00FF00&gt;【技能】\n - “膝行”：可随时在直立行走和爬行之间切换。&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}坚持用四足行走的方式，{PAWN_possessive}脊椎弯曲的弧度完美复现了远古祖先的姿态。</description>
 				<statOffsets>
 					<MoveSpeed>-0.3</MoveSpeed>
 					<!--移动速度格每秒-->
@@ -1006,7 +1087,7 @@
 		<degreeDatas>
 			<li>
 				<label>听天由命</label>
-				<description>{PAWN_nameDef}眼中已看不到任何希望的微光，{PAWN_possessive}如同行尸走肉般接受着命运的一切打击。鞭子落下时{PAWN_pronoun}不会闪躲，饥饿袭来时{PAWN_pronoun}也不会觅食——这种彻底的麻木，比任何惨叫都更令人心悸。\n\n&lt;color=#00FF00&gt; - 对一些苦难和命运馈赠无动于衷\n - 不会参与监狱暴动/奴隶越狱/越狱，且无需镇压，接受任何逮捕&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}眼中已看不到任何希望的微光，{PAWN_pronoun}如同行尸走肉般接受着命运的一切打击。鞭子落下时{PAWN_pronoun}不会闪躲，饥饿袭来时{PAWN_pronoun}也不会觅食——这种彻底的麻木，比任何惨叫都更令人心悸。</description>
 				<!-- 禁止精神状态 -->
 				<disallowedMentalStates>
 					<li>Jailbreaker</li>
@@ -1019,6 +1100,11 @@
 		<conflictingTraits>
 			<li MayRequire="Ludeon.RimWorld.Royalty">QING_DZSW</li>
 		</conflictingTraits>
+		<modExtensions>
+			<li Class="QING_Traits.TraitMechanismExtension">
+				<description>对一些苦难和命运馈赠无动于衷\n不会参与监狱暴动/奴隶越狱/越狱，且无需镇压，接受任何逮捕</description>
+			</li>
+		</modExtensions>
 	</TraitDef>
 	<TraitDef>
 		<defName>QING_YG</defName>
@@ -1045,7 +1131,7 @@
 		<degreeDatas>
 			<li>
 				<label>佣工</label>
-				<description>常年劳作练出了{PAWN_nameDef}的好身板。给{PAWN_objective}一把扳手，{PAWN_pronoun}能在三分钟内拧好一百个螺丝；递来一张电路图，{PAWN_pronoun}却连最简单的线路都接不对。那些不需要思考的体力活，才是{PAWN_nameDef}真正的舒适区。\n\n&lt;color=#00FF00&gt; - 无法战斗或从事大部分专业工作，仍可照料病人、清洁和搬运。\n - 身体各部位的生命值上限提高。&lt;/color&gt;</description>
+				<description>常年劳作练出了{PAWN_nameDef}的好身板。给{PAWN_objective}一把扳手，{PAWN_pronoun}能在三分钟内拧好一百个螺丝；递来一张电路图，{PAWN_pronoun}却连最简单的线路都接不对。那些不需要思考的体力活，才是{PAWN_nameDef}真正的舒适区。</description>
 				<statOffsets>
 					<WorkSpeedGlobal>1.65</WorkSpeedGlobal>
 					<!-- 全局工作速度 -->
@@ -1054,13 +1140,18 @@
 				</statOffsets>
 			</li>
 		</degreeDatas>
+		<modExtensions>
+			<li Class="QING_Traits.TraitMechanismExtension">
+				<description>无法战斗或从事大部分专业工作，仍可照料病人、清洁和搬运。\n身体各部位的生命值上限提高。</description>
+			</li>
+		</modExtensions>
 	</TraitDef>
 	<TraitDef>
 		<defName>QING_KRSY</defName>
 		<degreeDatas>
 			<li>
 				<label>酷热适应</label>
-				<description>长期生活在沙漠让{PAWN_nameDef}进化出特殊耐热性，{PAWN_possessive}只需少量饮水就能维持整天活动。那些会让普通人中暑的高温，对{PAWN_pronoun}来说反而是最舒适的环境。\n\n&lt;color=#00FF00&gt;【状态】\n - 在热浪时，感觉不到疲倦&lt;/color&gt;</description>
+				<description>长期生活在沙漠让{PAWN_nameDef}进化出特殊耐热性，{PAWN_pronoun}只需少量饮水就能维持整天活动。那些会让普通人中暑的高温，对{PAWN_pronoun}来说反而是最舒适的环境。</description>
 				<statOffsets>
 					<ComfyTemperatureMax>45</ComfyTemperatureMax>
 					<!--最高舒适温度-->
@@ -1098,7 +1189,7 @@
 		<degreeDatas>
 			<li>
 				<label>极寒适应</label>
-				<description>{PAWN_nameDef}的身体经过长期严寒环境的进化，{PAWN_possessive}能在暴风雪中自如活动而无需厚重保暖。{PAWN_possessive}的血液循环系统能有效防止四肢冻伤。在零下温度中，{PAWN_pronoun}反而比在常温环境下更加精力充沛.\n\n&lt;color=#00FF00&gt;【状态】\n - 在寒流时，感觉不到疲倦&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}的身体经过长期严寒环境的进化，{PAWN_pronoun}能在暴风雪中自如活动而无需厚重保暖。{PAWN_possessive}血液循环系统能有效防止四肢冻伤。在零下温度中，{PAWN_pronoun}反而比在常温环境下更加精力充沛。</description>
 				<statOffsets>
 					<ComfyTemperatureMax>-15</ComfyTemperatureMax>
 					<!--最高舒适温度-->
@@ -1136,7 +1227,7 @@
 		<degreeDatas>
 			<li>
 				<label>心智堡垒</label>
-				<description>某个黑暗超凡智能改造了{PAWN_nameDef}的意识，在{PAWN_possessive}思维深处筑起了一道屏障。那些令人彻夜难眠的心灵低语，听起来不过是遥远的白噪音。可当心灵抚慰让整座殖民地都安静下来时，{PAWN_nameDef}也没觉得有什么不同。\n\n&lt;color=#00FF00&gt; - 「免疫」精神宿醉、心灵冲击、心灵休克和大脑休克。\n - 不受心灵低语、心灵抚慰、灵媒树尖啸等心情影响。\n - 解锁虚空灵媒（异象DLC）。&lt;/color&gt;</description>
+				<description>某个黑暗超凡智能改造了{PAWN_nameDef}的意识，在{PAWN_possessive}思维深处筑起了一道屏障。那些令人彻夜难眠的心灵低语，听起来不过是遥远的白噪音。可当心灵抚慰让整座殖民地都安静下来时，{PAWN_nameDef}也没觉得有什么不同。</description>
 				<allowedMeditationFocusTypes>
 					<!--冥想类型-->
 					<li MayRequire="Ludeon.RimWorld.Anomaly">Void</li>
@@ -1158,6 +1249,17 @@
 				</immuneHediffs>
 				<showImmunityNotification>false</showImmunityNotification>
 			</li>
+			<li Class="QING_Traits.TraitMechanismExtension">
+				<showImmunity>true</showImmunity>
+				<description>解锁虚空灵媒（异象DLC）。</description>
+				<keywords>
+					<li>
+						<label>免疫</label>
+						<page>ch3_common</page>
+						<heading>「免疫」</heading>
+					</li>
+				</keywords>
+			</li>
 		</modExtensions>
 	</TraitDef>
 	<TraitDef>
@@ -1165,7 +1267,7 @@
 		<degreeDatas>
 			<li>
 				<label>群体意识</label>
-				<description>{PAWN_possessive}脑波会自动同步为虫族频率。这种天赋可以同时影响被虫巢改变心智的其他个体，当{PAWN_nameDef}发现志同道合的其他伙伴时，{PAWN_possessive}体内的内啡肽水平就会显著提升。研究显示这种"集体幸福感"最多可同时与10个其他个体产生共鸣。\n\n&lt;color=#00FF00&gt; - 殖民者中每拥有一个其他的“群体意识”特质的拥有者，所有该特质拥有者获得5心情加成，可叠加10次&lt;/color&gt;</description>
+				<description>{PAWN_possessive}脑波会自动同步为虫族频率。这种天赋可以同时影响被虫巢改变心智的其他个体，当{PAWN_nameDef}发现志同道合的其他伙伴时，{PAWN_possessive}体内的内啡肽水平就会显著提升。研究显示这种"集体幸福感"最多可同时与10个其他个体产生共鸣。</description>
 				<statOffsets>
 					<WorkSpeedGlobal>0.05</WorkSpeedGlobal>
 					<!-- 全局工作速度 -->
@@ -1175,13 +1277,18 @@
 		<conflictingTraits>
 			<li>QING_DL</li>
 		</conflictingTraits>
+		<modExtensions>
+			<li Class="QING_Traits.TraitMechanismExtension">
+				<description>殖民者中每有一名其他“群体意识”持有者，自身心情+5，最多叠加10次。</description>
+			</li>
+		</modExtensions>
 	</TraitDef>
 	<TraitDef>
 		<defName>QING_DJXM</defName>
 		<degreeDatas>
 			<li>
 				<label>镀金血脉</label>
-				<description>{PAWN_nameDef}的每滴血液都闪烁着黄金般的光泽，{PAWN_possessive}存在本身就是件奢侈品。奴隶商人愿意为{PAWN_pronoun}支付惊人高价——尽管他们都说不出这具身体到底有什么特殊之处。\n\n&lt;color=#00FF00&gt; - 基础价值+200%&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}的每滴血液都闪烁着黄金般的光泽，{PAWN_possessive}存在本身就是件奢侈品。奴隶商人愿意为{PAWN_pronoun}支付惊人高价——尽管他们都说不出这具身体到底有什么特殊之处。</description>
 				<marketValueFactorOffset>2</marketValueFactorOffset>
 			</li>
 		</degreeDatas>
@@ -1189,6 +1296,9 @@
 			<li Class="QING_Traits.TraitRaritySystem.TraitRarityExtension">
 				<rarity>R</rarity>
 				<applyMarketValue>false</applyMarketValue>
+			</li>
+			<li Class="QING_Traits.TraitMechanismExtension">
+				<description>基础价值+200%</description>
 			</li>
 		</modExtensions>
 		<conflictingTraits>
@@ -1205,7 +1315,7 @@
 		<degreeDatas>
 			<li>
 				<label>庸形碌貌</label>
-				<description>{PAWN_nameDef}具有某种难以言喻的平庸气质，{PAWN_possessive}存在感薄弱到连奴隶贩子都常常忽略其价值。账本上记载着"该个体交易时需额外花费额外时间议价"的备注。\n\n&lt;color=#00FF00&gt; - 极大降低人物价值&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}具有某种难以言喻的平庸气质，{PAWN_possessive}存在感薄弱到连奴隶贩子都常常忽略其价值。账本上记载着"该个体交易时需额外花费时间议价"的备注。</description>
 				<statOffsets>
 					<PawnBeauty>-2</PawnBeauty>
 					<!--魅力-->
@@ -1217,6 +1327,9 @@
 			<li Class="QING_Traits.TraitRaritySystem.TraitRarityExtension">
 				<rarity>R</rarity>
 				<applyMarketValue>false</applyMarketValue>
+			</li>
+			<li Class="QING_Traits.TraitMechanismExtension">
+				<description>极大降低人物价值</description>
 			</li>
 		</modExtensions>
 		<conflictingTraits>
@@ -1230,7 +1343,7 @@
 		<degreeDatas>
 			<li>
 				<label>死境循环</label>
-				<description>每当{PAWN_nameDef}达到生死边缘，{PAWN_possessive}身体就会发生不可思议的变化。可能觉醒新能力，也可能产生严重缺陷-没人知道这次濒死会让{PAWN_pronoun}变成什么样。机械族将其标记为"异常进化现象"。\n\n&lt;color=#00FF00&gt;【状态】\n - 「死亡」从可随机出现的特性中抽取一项，排除“死境循环”和空白特性。\n - 「免疫」复活病、复活精神病和复活昏迷（异象）。&lt;/color&gt;</description>
+				<description>每当{PAWN_nameDef}达到生死边缘，{PAWN_possessive}身体就会发生不可思议的变化。可能觉醒新能力，也可能产生严重缺陷——没人知道这次濒死会让{PAWN_pronoun}变成什么样。机械族将其标记为"异常进化现象"。</description>
 			</li>
 		</degreeDatas>
 		<modExtensions>
@@ -1260,6 +1373,21 @@
 					</li>
 				</hediffApplications>
 			</li>
+			<li Class="QING_Traits.TraitMechanismExtension">
+				<showImmunity>true</showImmunity>
+				<keywords>
+					<li>
+						<label>死亡</label>
+						<page>ch3_common</page>
+						<heading>「死亡」</heading>
+					</li>
+					<li>
+						<label>免疫</label>
+						<page>ch3_common</page>
+						<heading>「免疫」</heading>
+					</li>
+				</keywords>
+			</li>
 		</modExtensions>
 	</TraitDef>
 	<TraitDef>
@@ -1274,7 +1402,7 @@
 		<degreeDatas>
 			<li>
 				<label>桃李不言</label>
-				<description>殖民地的孩子们总爱围着{PAWN_nameDef}听故事。那些看似随意的寓言里，藏着{PAWN_possessive}从神秘故事书中获得的绚烂漫想\n\n&lt;color=#00FF00&gt;【状态】\n - 殖民地儿童学习效率+30%&lt;/color&gt;</description>
+				<description>殖民地的孩子们总爱围着{PAWN_nameDef}听故事。那些看似随意的寓言里，藏着{PAWN_pronoun}从神秘故事书中获得的绚烂漫想。</description>
 				<statOffsets>
 					<PawnBeauty>1</PawnBeauty>
 					<!--魅力-->
@@ -1320,7 +1448,7 @@
 		<degreeDatas>
 			<li>
 				<label>贯甲蓄击</label>
-				<description>当{PAWN_nameDef}的武器开始闪烁红光时，就连动力装甲里的家伙也会下意识地退上半步。为了把力气全压在这一击上，{PAWN_pronoun}得先稳住脚跟。要是对方扭头就跑，那就有些尴尬了。\n\n&lt;color=#00FF00&gt;【技能】\n - “凝神静气”：自身近战击晕几率提高100个百分点，移动速度-0.4格/秒，持续120秒。冷却5天。&lt;/color&gt;</description>
+				<description>当{PAWN_nameDef}的武器开始闪烁红光时，就连动力装甲里的家伙也会下意识地退上半步。为了把力气全压在这一击上，{PAWN_pronoun}得先稳住脚跟。要是对方扭头就跑，那就有些尴尬了。</description>
 				<statFactors>
 					<MeleeArmorPenetration>1.5</MeleeArmorPenetration>
 					<!-- 近战护甲穿透 -->
@@ -1347,7 +1475,7 @@
 		<degreeDatas>
 			<li>
 				<label>嗜读者</label>
-				<description>{PAWN_nameDef}享受独处与文字为伴的时光。只要有书籍在手，{PAWN_pronoun}便能沉浸在安静的精神世界里，不易因枯燥环境或漫长等待而产生烦躁。\n\n&lt;color=#00FF00&gt; - 阅读时会感到开心，读书获得点数翻倍\n - 每天累计读满 2 小时可得「精神食粮」\n - 连续 3 天几乎不读书则会「书瘾发作」&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}享受独处与文字为伴的时光。只要有书籍在手，{PAWN_pronoun}便能沉浸在安静的精神世界里，不易因枯燥环境或漫长等待而产生烦躁。</description>
 				<statOffsets>
 					<QING_SkillForgetRateFactor>-0.1</QING_SkillForgetRateFactor>
 					<!-- 技能遗忘速率 -->
@@ -1360,13 +1488,18 @@
 				</skillGains>
 			</li>
 		</degreeDatas>
+		<modExtensions>
+			<li Class="QING_Traits.TraitMechanismExtension">
+				<description>阅读时会感到开心，读书获得点数翻倍\n每天累计读满 2 小时可得「精神食粮」\n连续 3 天几乎不读书则会「书瘾发作」</description>
+			</li>
+		</modExtensions>
 	</TraitDef>
 	<TraitDef>
 		<defName>QING_XDZ</defName>
 		<degreeDatas>
 			<li>
 				<label>携盾者</label>
-				<description>{PAWN_nameDef}本是无名探索者中的一员，在一次深入远古机械族废墟的冒险中，从一具半掩于合金碎屑的遗骸臂弯里，撬下了一枚仍泛着微弱蓝光的护盾发生器。没有人知道它属于哪个陨落的文明，也没人说得清它为何仍在运转。{PAWN_pronoun}只是恰好是那个伸手的人。如今，这面护盾紧贴在{PAWN_possessive}小臂内侧，磕碰会裂、过载会熄，却总能在下一次威胁逼近时，顽强地重新亮起——像在等待一个真正配得上它的主人。\n\n&lt;color=#00FF00&gt;【状态】\n - 「护盾」残晶屏障可吸收少量伤害，受击后很快开始充能。单次伤害超出剩余容量时，护盾破裂，超出部分仍会穿透。短暂冷却后重新充能。&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}本是无名探索者中的一员，在一次深入远古机械族废墟的冒险中，从一具半掩于合金碎屑的遗骸臂弯里，撬下了一枚仍泛着微弱蓝光的护盾发生器。没有人知道它属于哪个陨落的文明，也没人说得清它为何仍在运转。{PAWN_pronoun}只是恰好是那个伸手的人。如今，这面护盾紧贴在{PAWN_possessive}小臂内侧，磕碰会裂、过载会熄，却总能在下一次威胁逼近时，顽强地重新亮起——像在等待一个真正配得上它的主人。</description>
 			</li>
 		</degreeDatas>
 		<modExtensions>
@@ -1402,7 +1535,7 @@
 		<degreeDatas>
 			<li>
 				<label>瘟疫使者</label>
-				<description>{PAWN_nameDef}的药箱里总有几只没贴标签的小罐。殖民地的医生找了很久，才发现{PAWN_pronoun}每次出门都把它们和弹药放在一起。难怪那些侥幸挨过枪伤的人，回去后还得再找一趟医生。\n\n&lt;color=#00FF00&gt; - 远程「命中」并造成伤害时，有70%概率同时尝试施加瘟疫、流感和疟疾。每种疾病分别检查免疫。首次感染时严重度为5%，已有疾病加重5个百分点。&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}的药箱里总有几只没贴标签的小罐。殖民地的医生找了很久，才发现{PAWN_pronoun}每次出门都把它们和弹药放在一起。难怪那些侥幸挨过枪伤的人，回去后还得再找一趟医生。</description>
 				<skillGains>
 					<Medicine>-4</Medicine>
 					<Intellectual>1</Intellectual>
@@ -1444,6 +1577,16 @@
 					</li>
 				</hediffEffects>
 			</li>
+			<li Class="QING_Traits.TraitMechanismExtension">
+				<description>远程「命中」并造成伤害时，有{hitChance|70}%概率同时尝试施加瘟疫、流感和疟疾。每种疾病分别检查免疫。首次感染时严重度为5%，已有疾病加重5个百分点。</description>
+				<keywords>
+					<li>
+						<label>命中</label>
+						<page>ch3_common</page>
+						<heading>「命中」</heading>
+					</li>
+				</keywords>
+			</li>
 		</modExtensions>
 	</TraitDef>
 	<TraitDef>
@@ -1451,7 +1594,7 @@
 		<degreeDatas>
 			<li>
 				<label>操虫师</label>
-				<description>{PAWN_nameDef}拥有与虫族心灵共鸣的罕见天赋。{PAWN_pronoun}能够通过某种生物信号与虫族交流，甚至驯服那些非敌对状态的虫族生物。这种能力让{PAWN_pronoun}在一些虫族领地中如鱼得水，但也让{PAWN_pronoun}对其他动物失去了耐心。\n\n&lt;color=#00FF00&gt;【技能】\n - “始源驯化”：驯服一只非敌对的虫族生物。&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}拥有与虫族心灵共鸣的罕见天赋。{PAWN_pronoun}能够通过某种生物信号与虫族交流，甚至驯服那些非敌对状态的虫族生物。这种能力让{PAWN_pronoun}在一些虫族领地中如鱼得水，但也让{PAWN_pronoun}对其他动物失去了耐心。</description>
 				<statFactors>
 					<TameAnimalChance>0.5</TameAnimalChance>
 					<!-- 驯兽成功率系数 -->
@@ -1475,6 +1618,9 @@
 					<li>QING_PrimalTaming</li>
 				</abilities>
 			</li>
+			<li Class="QING_Traits.TraitMechanismExtension">
+				<skillDescription>驯服一只非敌对的虫族生物。</skillDescription>
+			</li>
 		</modExtensions>
 	</TraitDef>
 	<TraitDef>
@@ -1485,7 +1631,7 @@
 		<degreeDatas>
 			<li>
 				<label>掘金者</label>
-				<description>{PAWN_nameDef}对黄金有着近乎痴迷的执着。{PAWN_pronoun}总能从矿石中发现黄金——但这份专注也让{PAWN_pronoun}对普通矿石兴趣寥寥\n\n&lt;color=#00FF00&gt;【状态】\n - 「任务」每完成一次采矿，额外获得1份黄金。&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}对黄金有着近乎痴迷的执着。{PAWN_pronoun}总能从矿石中发现黄金——但这份专注也让{PAWN_pronoun}对普通矿石兴趣寥寥</description>
 				<statFactors>
 					<MiningYield>0.6</MiningYield>
 					<!--采矿效率系数-->
@@ -1559,7 +1705,7 @@
 		<degreeDatas>
 			<li>
 				<label>交际花</label>
-				<description>{PAWN_nameDef}是那种走到哪里都认识几个人、几句话就能交到朋友的人。{PAWN_possessive}的社交网络像蛛网一样四通八达，朋友们总会找机会来拜访——哪怕只是路过，也要停下来打个招呼。\n\n&lt;color=#00FF00&gt;【状态】\n - 每8天尝试招来一批访客。&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}是那种走到哪里都认识几个人、几句话就能交到朋友的人。{PAWN_possessive}社交网络像蛛网一样四通八达，朋友们总会找机会来拜访——哪怕只是路过，也要停下来打个招呼。</description>
 				<statOffsets>
 					<NegotiationAbility>-0.05</NegotiationAbility>
 					<!--谈判能力系数-->
@@ -1588,7 +1734,7 @@
 		<degreeDatas>
 			<li>
 				<label>寄生虫宿主</label>
-				<description>{PAWN_nameDef}的体内寄居着大量的肌肉寄生虫。活着时寄生虫处于休眠状态，但一旦宿主死亡，寄生虫会迅速繁殖并向外传播，感染附近的所有生物。\n\n&lt;color=#00FF00&gt;【状态】\n - 「死亡」向半径3.5格内的其他有机生物传播肌肉寄生虫。\n - 「崩溃」尸体迷恋。&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}的体内寄居着大量的肌肉寄生虫。活着时寄生虫处于休眠状态，但一旦宿主死亡，寄生虫会迅速繁殖并向外传播，感染附近的所有生物。</description>
 				<theOnlyAllowedMentalBreaks>
 					<li>CorpseObsession</li>
 					<!-- 尸体迷恋 -->
@@ -1618,6 +1764,21 @@
 				<priority>180</priority>
 				<pulse>true</pulse>
 			</li>
+			<li Class="QING_Traits.TraitMechanismExtension">
+				<statusDescription>「崩溃」尸体迷恋。</statusDescription>
+				<keywords>
+					<li>
+						<label>死亡</label>
+						<page>ch3_common</page>
+						<heading>「死亡」</heading>
+					</li>
+					<li>
+						<label>崩溃</label>
+						<page>ch3_common</page>
+						<heading>「崩溃」</heading>
+					</li>
+				</keywords>
+			</li>
 		</modExtensions>
 	</TraitDef>
 	<TraitDef>
@@ -1625,7 +1786,7 @@
 		<degreeDatas>
 			<li>
 				<label>殉爆：高爆</label>
-				<description>{PAWN_nameDef}在体内植入了高浓度的高爆炸药。这些炸药在{PAWN_pronoun}死亡时能够得到充分释放并对一定范围内的角色造成极为高额的爆炸伤害，所有人都对{PAWN_pronoun}避之不及...\n\n&lt;color=#00FF00&gt;【状态】\n - 「死亡」对半径2.5格范围内造成伤害为120点的高额爆炸伤害&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}在体内植入了高浓度的高爆炸药。这些炸药在{PAWN_pronoun}死亡时能够得到充分释放并对一定范围内的角色造成极为高额的爆炸伤害，所有人都对{PAWN_objective}避之不及...</description>
 				<statOffsets>
 					<MoveSpeed>0.15</MoveSpeed>
 					<!-- 移动速度(格/秒) -->
@@ -1652,6 +1813,15 @@
 				<iconPath>UI/TraitMarkers/BombHigh</iconPath>
 				<priority>120</priority>
 			</li>
+			<li Class="QING_Traits.TraitMechanismExtension">
+				<keywords>
+					<li>
+						<label>死亡</label>
+						<page>ch3_common</page>
+						<heading>「死亡」</heading>
+					</li>
+				</keywords>
+			</li>
 		</modExtensions>
 	</TraitDef>
 	<TraitDef>
@@ -1659,7 +1829,7 @@
 		<degreeDatas>
 			<li>
 				<label>殉爆：毒爆</label>
-				<description>{PAWN_nameDef}在体内植入了一种特殊的毒气弹。这些毒气弹能够在爆炸中完整的被释放释放出来，尽管很难造成有效的伤害，但对于哪些没有防毒面具的殖民者而言这类人是最危险的。\n\n&lt;color=#00FF00&gt;【状态】\n - 「死亡」对半径5格范围内造成伤害为5点的小额爆炸伤害，并释放大范围的毒气，造成一次性的毒气伤害&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}在体内植入了一种特殊的毒气弹。这些毒气弹能够在爆炸中释放出全部毒气，尽管很难造成有效的伤害，但对于那些没有防毒面具的殖民者而言，这类人是最危险的。</description>
 				<statOffsets>
 					<MoveSpeed>0.15</MoveSpeed>
 					<!-- 移动速度(格/秒) -->
@@ -1686,6 +1856,15 @@
 				<iconPath>UI/TraitMarkers/BombToxic</iconPath>
 				<priority>110</priority>
 			</li>
+			<li Class="QING_Traits.TraitMechanismExtension">
+				<keywords>
+					<li>
+						<label>死亡</label>
+						<page>ch3_common</page>
+						<heading>「死亡」</heading>
+					</li>
+				</keywords>
+			</li>
 		</modExtensions>
 	</TraitDef>
 	<TraitDef>
@@ -1693,7 +1872,7 @@
 		<degreeDatas>
 			<li>
 				<label>宅居者</label>
-				<description>{PAWN_nameDef}深信四面墙壁之内藏着宇宙的全部温柔。{PAWN_pronoun}最大的幸福就是能在昏暗的灯光下把一本旧书翻出来看，只要在家即便是简陋的食物也能吃出家的味道。\n\n&lt;color=#00FF00&gt;【状态】\n - 室内提供增益，室外提供减益\n - 需连续在室内待 1.5 小时才进入「室内安心」，离开超过 30 分钟则重新计时\n - 但连续闷在室内 10 小时会进入「憋闷」，最好隔一阵出去走走&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}深信四面墙壁之内藏着宇宙的全部温柔。{PAWN_possessive}最大幸福就是能在昏暗的灯光下把一本旧书翻出来看，只要在家即便是简陋的食物也能吃出家的味道。</description>
 			</li>
 		</degreeDatas>
 		<modExtensions>
@@ -1712,7 +1891,7 @@
 		<degreeDatas>
 			<li>
 				<label>四季旅者</label>
-				<description>{PAWN_nameDef}的脉搏似乎与这颗星球的同步。{PAWN_pronoun}能感知到风中第一缕春意，也能听见冬雪落下的叹息。四季的流转对{PAWN_pronoun}而言是一首唯美的长诗——{PAWN_nameDef}随万物生长而振奋，随草木凋零而忧伤。\n\n&lt;color=#00FF00&gt;【状态】\n - 春季提高种植速度、收获量和采集食物量。夏季提高工作速度和移速。\n - 秋季增强抗毒能力，加快免疫形成。冬季提高钝器和利器防护及疼痛休克阈值。\n - 恒定季节地区不会随季节切换。&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}的脉搏似乎与这颗星球同步。{PAWN_pronoun}能感知到风中第一缕春意，也能听见冬雪落下的叹息。四季的流转对{PAWN_pronoun}而言是一首唯美的长诗——{PAWN_nameDef}随万物生长而振奋，随草木凋零而忧伤。</description>
 			</li>
 		</degreeDatas>
 		<modExtensions>
@@ -1724,6 +1903,9 @@
 					</li>
 				</hediffApplications>
 			</li>
+			<li Class="QING_Traits.TraitMechanismExtension">
+				<statusDescription>恒定季节地区不会随季节切换。</statusDescription>
+			</li>
 		</modExtensions>
 	</TraitDef>
 	<TraitDef>
@@ -1731,7 +1913,7 @@
 		<degreeDatas>
 			<li>
 				<label>无情</label>
-				<description>{PAWN_nameDef}的情感中枢如同被切除的肿瘤，{PAWN_possessive}目睹死亡时的平静比任何惨叫都可怕。在这残酷的环世界里，{PAWN_pronoun}的冷漠反而成了最完美的生存策略。\n\n&lt;color=#00FF00&gt; - 对大多数情绪漠不关心，所有情绪影响减半。&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}的情感中枢如同被切除的肿瘤，{PAWN_pronoun}目睹死亡时的平静比任何惨叫都可怕。在这残酷的环世界里，{PAWN_pronoun}的冷漠反而成了最完美的生存策略。</description>
 				<statOffsets>
 					<PsychicSensitivity>-0.85</PsychicSensitivity>
 					<!--心灵敏感度系数-->
@@ -1742,6 +1924,9 @@
 			<li Class="QING_Traits.ModExtension_TraitMoodModifier">
 				<mode>Global</mode>
 				<multiplier>0.5</multiplier>
+			</li>
+			<li Class="QING_Traits.TraitMechanismExtension">
+				<description>对大多数情绪漠不关心，所有情绪影响 × {mood|0.5}。</description>
 			</li>
 		</modExtensions>
 		<conflictingTraits>
@@ -1756,7 +1941,7 @@
 		<degreeDatas>
 			<li>
 				<label>享乐主义</label>
-				<description>{PAWN_nameDef}将追求快乐和避免痛苦为人生目标的哲学思想。\n\n&lt;color=#00FF00&gt; - 娱乐需求、参加聚会和在豪华娱乐室娱乐带来的心情变化×1.5。&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}将追求快乐和避免痛苦为人生目标的哲学思想。</description>
 			</li>
 		</degreeDatas>
 		<modExtensions>
@@ -1777,6 +1962,9 @@
 					</li>
 				</perThoughtEntries>
 			</li>
+			<li Class="QING_Traits.TraitMechanismExtension">
+				<description>娱乐需求、参加聚会和在豪华娱乐室娱乐带来的心情变化×{selectedMood|1.5}。</description>
+			</li>
 		</modExtensions>
 	</TraitDef>
 	<TraitDef>
@@ -1784,13 +1972,16 @@
 		<degreeDatas>
 			<li>
 				<label>刻骨铭心</label>
-				<description>{PAWN_nameDef}的心里对有所难忘的以及都刻骨铭心。所有的思绪和情感都在胸口堆积，发酵成更浓烈的东西。\n\n&lt;color=#00FF00&gt; - 所有记忆类情绪影响时长翻倍。&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}的心里对有所难忘的以及都刻骨铭心。所有的思绪和情感都在胸口堆积，发酵成更浓烈的东西。</description>
 			</li>
 		</degreeDatas>
 		<modExtensions>
 			<li Class="QING_Traits.ModExtension_TraitMoodModifier">
 				<mode>Global</mode>
 				<durationMultiplier>2.0</durationMultiplier>
+			</li>
+			<li Class="QING_Traits.TraitMechanismExtension">
+				<description>所有记忆类情绪影响时长 × {memory|2}。</description>
 			</li>
 		</modExtensions>
 	</TraitDef>
@@ -1803,7 +1994,7 @@
 		<degreeDatas>
 			<li>
 				<label>血猎者</label>
-				<description>{PAWN_nameDef}的存在只有一个目的——猎杀血族。{PAWN_pronoun}的血液经过某种古老的仪式改造，对血族来说既是致命的毒药，也是无法抗拒的诱惑。每一次与血族近身交战，{PAWN_possessive}的攻击都能撕裂那些不死的躯体，从他们的伤口中汲取力量反哺自身。\n\n&lt;color=#00FF00&gt; - 攻击「命中」敌人造成伤害时回复伤害量10%的生命值。&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}的存在只有一个目的——猎杀血族。{PAWN_pronoun}的血液经过某种古老的仪式改造，对血族来说既是致命的毒药，也是无法抗拒的诱惑。每一次与血族近身交战，{PAWN_possessive}攻击都能撕裂那些不死的躯体，从他们的伤口中汲取力量反哺自身。</description>
 				<statOffsets>
 					<AimingDelayFactor>-0.05</AimingDelayFactor>
 					<!--瞄准延迟系数-->
@@ -1825,6 +2016,15 @@
 					</li>
 				</hediffEffects>
 			</li>
+			<li Class="QING_Traits.TraitMechanismExtension">
+				<keywords>
+					<li>
+						<label>命中</label>
+						<page>ch3_common</page>
+						<heading>「命中」</heading>
+					</li>
+				</keywords>
+			</li>
 		</modExtensions>
 		<requiredWorkTags>
 			<li>Violent</li>
@@ -1835,7 +2035,7 @@
 		<degreeDatas>
 			<li>
 				<label>幸灾乐祸</label>
-				<description>{PAWN_nameDef}总是用别人的痛苦来填补自己内心的空虚。每当周围有人精神崩溃，{PAWN_pronoun}就会感到由衷的愉悦。但当一切平静时，反而会让{PAWN_nameDef}感到索然无味。\n\n&lt;color=#00FF00&gt;【状态】\n - 同地图或同远行队中，其他自由殖民者处于精神状态时，每人提供心情+10。移速、工作速度及近战和远程伤害随人数提高，最多计入5人（心情+50）。\n - 无人符合条件时，心情−10，移速和工作速度降低。&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}总是用别人的痛苦来填补自己内心的空虚。每当周围有人精神崩溃，{PAWN_pronoun}就会感到由衷的愉悦。但当一切平静时，反而会让{PAWN_nameDef}感到索然无味。</description>
 				<statOffsets>
 					<MoveSpeed>-0.3</MoveSpeed>
 				</statOffsets>
@@ -1863,7 +2063,7 @@
 		<degreeDatas>
 			<li>
 				<label>熟能生巧</label>
-				<description>相同的事情，{PAWN_nameDef}每做一遍就能咂摸出新味道。成品刚落地，{PAWN_pronoun}脑子里就会自动冒出好几个改进方案，手艺蹭蹭往上涨，拦都拦不住。\n\n&lt;color=#00FF00&gt;【状态】\n - 「任务」：每次制作物品额外获得50点手工经验。&lt;/color&gt;</description>
+				<description>相同的事情，{PAWN_nameDef}每做一遍就能咂摸出新味道。成品刚落地，{PAWN_pronoun}脑子里就会自动冒出好几个改进方案，手艺蹭蹭往上涨，拦都拦不住。</description>
 				<statOffsets>
 					<GeneralLaborSpeed>0.05</GeneralLaborSpeed>
 					<!--普通工作速度-->
@@ -1892,7 +2092,7 @@
 		<degreeDatas>
 			<li>
 				<label>爆免体质</label>
-				<description>{PAWN_nameDef}的身体组织有种奇怪的韧性，能抵御爆炸冲击造成的撕裂伤。可惜这种本事平时派不上什么用场。一次寻常的磕碰，反倒能在{PAWN_pronoun}身上留下一大片淤青。\n\n&lt;color=#00FF00&gt; - 「免疫」炸伤（不包括爆炸引起的烧伤等其他伤害）。&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}的身体组织有种奇怪的韧性，能抵御爆炸冲击造成的撕裂伤。可惜这种本事平时派不上什么用场。一次寻常的磕碰，反倒能在{PAWN_pronoun}身上留下一大片淤青。</description>
 				<statFactors>
 					<IncomingDamageFactor>1.2</IncomingDamageFactor>
 					<!--受到伤害乘数-->
@@ -1908,6 +2108,17 @@
 				</immuneHediffs>
 				<showImmunityNotification>true</showImmunityNotification>
 			</li>
+			<li Class="QING_Traits.TraitMechanismExtension">
+				<showImmunity>true</showImmunity>
+				<statusDescription>爆炸引起的烧伤等其他伤害仍然有效。</statusDescription>
+				<keywords>
+					<li>
+						<label>免疫</label>
+						<page>ch3_common</page>
+						<heading>「免疫」</heading>
+					</li>
+				</keywords>
+			</li>
 		</modExtensions>
 	</TraitDef>
 	<TraitDef>
@@ -1915,7 +2126,7 @@
 		<degreeDatas>
 			<li>
 				<label>踏波</label>
-				<description>{PAWN_nameDef}踏进水里的时候，水面的波纹会从{PAWN_pronoun}脚边散开，像在给{PAWN_pronoun}让路。水没到膝盖，{PAWN_pronoun}照样大步流星；水漫过腰际，{PAWN_pronoun}的动作也只是稍微放慢了一点。\n\n&lt;color=#00FF00&gt;【状态】\n - 在可通行的水域行走时不受水深减速，也不会获得“湿身”减益。&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}踏进水里的时候，水面的波纹会从{PAWN_pronoun}脚边散开，像在给{PAWN_pronoun}让路。水没到膝盖，{PAWN_pronoun}照样大步流星；水漫过腰际，{PAWN_pronoun}的动作也只是稍微放慢了一点。</description>
 				<statOffsets>
 					<MoveSpeed>-0.1</MoveSpeed>
 					<!-- 移动速度（格/秒） -->
@@ -1942,7 +2153,7 @@
 		<degreeDatas>
 			<li>
 				<label>无痛症</label>
-				<description>{PAWN_nameDef}在成长过程中得到了一种奇特的疾病“无痛症”，从此{PAWN_nameDef}的身体是一座没有警报器的堡垒。好处是{PAWN_pronoun}永远不会因为疼痛而倒下；坏处是{PAWN_pronoun}也永远不会因为疼痛而停手。\n\n&lt;color=#00FF00&gt;【状态】\n - 感觉不到疼痛。&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}在成长过程中得到了一种奇特的疾病“无痛症”，从此{PAWN_nameDef}的身体是一座没有警报器的堡垒。好处是{PAWN_pronoun}永远不会因为疼痛而倒下；坏处是{PAWN_pronoun}也永远不会因为疼痛而停手。</description>
 			</li>
 		</degreeDatas>
 		<conflictingTraits>
@@ -1958,6 +2169,9 @@
 					</li>
 				</hediffApplications>
 			</li>
+			<li Class="QING_Traits.TraitMechanismExtension">
+				<showStage>true</showStage>
+			</li>
 		</modExtensions>
 	</TraitDef>
 
@@ -1966,7 +2180,7 @@
 		<degreeDatas>
 			<li>
 				<label>记仇</label>
-				<description>{PAWN_nameDef}睚眦必报，记得每一个伤害过{PAWN_possessive}的人直到付出代价，同时也对帮助过{PAWN_possessive}的人感恩戴德，会尽可能的回报对方。\n\n&lt;color=#00FF00&gt; - 好感变化放大：被人善待时好感 ×1.5，被人加害时好感 ×1.8\n - 悬浮特性说明可查看当前最恨/最感激的人。&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}睚眦必报，记得每一个伤害过{PAWN_objective}的人，直到对方付出代价，同时也对帮助过{PAWN_objective}的人感恩戴德，会尽可能地回报对方。</description>
 			</li>
 		</degreeDatas>
 		<conflictingTraits>
@@ -1981,7 +2195,7 @@
 		<degreeDatas>
 			<li>
 				<label>饭桶</label>
-				<description>{PAWN_nameDef}非常乐于吃下更多的食物，没人能打断{PAWN_nameDef}的进食。{PAWN_pronoun}认为，被打断进食比被刀子捅还难以忍受。\n\n&lt;color=#00FF00&gt; - 进食期间无法被征召&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}非常乐于吃下更多的食物，没人能打断{PAWN_nameDef}的进食。{PAWN_pronoun}认为，被打断进食比被刀子捅还难以忍受。</description>
 				<statFactors>
 					<QING_BodyPartMaxHealthFactor>1.5</QING_BodyPartMaxHealthFactor>
 					<!-- 肢体血量 -->
@@ -2017,7 +2231,7 @@
 		<degreeDatas>
 			<li>
 				<label>癫狂契护</label>
-				<description>{PAWN_nameDef}的脑海里住着黑暗超凡智能霍拉克斯留下的低语。这让{PAWN_nameDef}的理智比常人更脆弱，更容易跌进精神崩溃；可一旦陷入疯狂，霍拉克斯的赐福会让刀剑与火焰反而难以伤及{PAWN_pronoun}半分。但每次从癫狂中清醒，回响都会把{PAWN_nameDef}再次推向崩溃的边缘。\n\n&lt;color=#00FF00&gt;【状态】\n - 崩溃状态下承伤 ×15%\n - 每次从精神崩溃中清醒获得高额情绪减益。&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}的脑海里住着黑暗超凡智能霍拉克斯留下的低语。这让{PAWN_nameDef}的理智比常人更脆弱，更容易跌进精神崩溃；可一旦陷入疯狂，霍拉克斯的赐福会让刀剑与火焰反而难以伤及{PAWN_pronoun}半分。但每次从癫狂中清醒，回响都会把{PAWN_nameDef}再次推向崩溃的边缘。</description>
 				<statOffsets>
 					<MentalBreakThreshold>0.25</MentalBreakThreshold>
 					<!--崩溃阈值：+25%-->
@@ -2044,7 +2258,7 @@
 		<degreeDatas>
 			<li>
 				<label>苦修者</label>
-				<description>{PAWN_nameDef}坚信，肉体的苦难能够洗涤灵魂。每一道留在身上的疤痕，都是一次修行的见证。\n\n&lt;color=#00FF00&gt;【状态】\n - 每道永久性疤痕使心情 +5，最高 +50。\n - 每道永久性疤痕使移动速度 +10%，最高 +100%。&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}坚信，肉体的苦难能够洗涤灵魂。每一道留在身上的疤痕，都是一次修行的见证。</description>
 			</li>
 		</degreeDatas>
 		<modExtensions>
@@ -2150,6 +2364,28 @@
 						</checkerParameters>
 					</li>
 				</hediffApplications>
+			</li>
+		</modExtensions>
+	</TraitDef>
+	<TraitDef Abstract="False">
+		<defName>QING_WEZY</defName>
+		<degreeDatas>
+			<li>
+				<label>无二挚友</label>
+				<description>{PAWN_nameDef}有个习惯，遇上拿不定主意的事，就去找最信任的朋友商量。朋友从没说过一句有用的话，也从没把秘密告诉过别人。至于那位朋友有几条腿，{PAWN_pronoun}觉得这并不重要。</description>
+			</li>
+		</degreeDatas>
+		<modExtensions>
+			<li Class="QING_Traits.TraitMechanismExtension">
+				<description>只与一只存活动物有羁绊时，会向它倾诉、照料它、道晚安，闲聊时也会炫耀它。别人如何对待它会影响好感。猫奴还有专属互动。\n唯一的羁绊动物死亡时「崩溃」狂暴，心情-30，持续12天，重复触发刷新时间。悲伤期间可能呼唤它、探望它的墓。原伙伴复活并恢复羁绊后解除对应悲伤，心情+12，持续3天。</description>
+				<statusDescription>唯一存活的羁绊动物近战伤害和自然恢复速度翻倍，移动速度+30%，承伤和疼痛减半。跨地图生效，不叠加。</statusDescription>
+				<keywords>
+					<li>
+						<label>崩溃</label>
+						<page>ch3_common</page>
+						<heading>「崩溃」</heading>
+					</li>
+				</keywords>
 			</li>
 		</modExtensions>
 	</TraitDef>

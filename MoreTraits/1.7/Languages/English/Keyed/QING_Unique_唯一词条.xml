@@ -1,0 +1,7 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <QING_Unique_Tip>[Unique]</QING_Unique_Tip>
+  <QING_Unique_Detail>Trait copiers and neural interface slots cannot copy this trait. Resonance field generators cannot broadcast it. Extraction and implantation follow the usual rules. Multiple pawns can have this trait.</QING_Unique_Detail>
+  <QING_Mech_GuideUnique>"Unique"</QING_Mech_GuideUnique>
+  <QING_Unique_NoCopy>Unique traits cannot be copied or broadcast.</QING_Unique_NoCopy>
+</LanguageData>

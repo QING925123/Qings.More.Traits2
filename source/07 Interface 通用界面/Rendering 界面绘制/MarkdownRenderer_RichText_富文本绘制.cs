@@ -48,7 +48,7 @@ namespace QING_Traits
                     else if (part.IsLink)
                     {
                         // 链接使用固定颜色
-                        richText.Append("<color=#4D9AFF>");
+                        richText.Append(Palette == MarkdownPalette.Paper ? "<color=#255A79>" : "<color=#4D9AFF>");
                     }
 
                     // 添加样式
@@ -325,7 +325,7 @@ namespace QING_Traits
                 else if (part.IsLink)
                 {
                     // 链接使用固定颜色
-                    sb.Append("<color=#4D9AFF>");
+                    sb.Append(Palette == MarkdownPalette.Paper ? "<color=#255A79>" : "<color=#4D9AFF>");
                 }
 
                 // 添加样式

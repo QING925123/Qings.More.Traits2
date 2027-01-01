@@ -14,12 +14,15 @@ internal sealed class PawnTraitHistory : IExposable
 {
     internal Footprints All = new();
     internal Footprints? Away;
+    internal Dictionary<string, ExplorationOrigin>? Origins;
     internal Dictionary<int, BondRecord>? Bonds;
     internal int BondVersion; // 仅用于本局内的聚合缓存失效，不写入存档。
 
     public void ExposeData()
     {
         Scribe_Deep.Look(ref All, "visits");
+        if (Scribe.mode != LoadSaveMode.Saving || Origins is { Count: > 0 })
+            Scribe_Collections.Look(ref Origins, "explorationOrigins", LookMode.Value, LookMode.Deep);
         if (Scribe.mode != LoadSaveMode.Saving || Away != null)
             Scribe_Deep.Look(ref Away, "away");
         if (Scribe.mode != LoadSaveMode.Saving || Bonds is { Count: > 0 })
@@ -104,6 +107,23 @@ internal sealed class PawnTraitHistory : IExposable
             Bonds[animal.thingIDNumber] = row = new BondRecord { Race = animal.def.defName, Kind = animal.kindDef.defName };
         }
         return row;
+    }
+}
+
+/// <summary>每条探索心得最多存一次来源。任务地图消失、卸载 DLC 后仍可读，不持有地图引用。</summary>
+internal sealed class ExplorationOrigin : IExposable
+{
+    internal int mapId, ticks, layer = -1, tile = -1;
+    internal string place = "", biome = "";
+
+    public void ExposeData()
+    {
+        Scribe_Values.Look(ref mapId, "mapId");
+        Scribe_Values.Look(ref ticks, "ticks");
+        Scribe_Values.Look(ref layer, "layer", -1);
+        Scribe_Values.Look(ref tile, "tile", -1);
+        Scribe_Values.Look(ref place, "place", "");
+        Scribe_Values.Look(ref biome, "biome", "");
     }
 }
 

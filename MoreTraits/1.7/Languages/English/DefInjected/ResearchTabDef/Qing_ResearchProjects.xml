@@ -1,0 +1,11 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!-- 1.7 中文来源 MoreTraits/1.7/Defs/ResearchProjectDefs/Qing_ResearchProjects.xml -->
+
+	<!-- EN: 特性修饰 -->
+	<QING_TraitModificationTab.label>Trait Modification</QING_TraitModificationTab.label>
+	<!-- EN: 特性修饰研究 -->
+	<QING_TraitModificationTab.generalTitle>Trait Modification Research</QING_TraitModificationTab.generalTitle>
+	<!-- EN: 深入研究特性修饰技术，解锁更多与特性相关的道具、建筑和装备。 -->
+	<QING_TraitModificationTab.generalDescription>Study trait modification technology in depth to unlock more trait-related items, buildings and equipment.</QING_TraitModificationTab.generalDescription>
+</LanguageData>

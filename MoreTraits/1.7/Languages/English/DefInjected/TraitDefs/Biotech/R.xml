@@ -1,0 +1,67 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<!-- MoreTraits/1.7/Defs/TraitDefs/Biotech/R.xml -->
+	<!-- EN: 血仆 -->
+	<QING_XP.degreeDatas.0.label>Blood Thrall</QING_XP.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}是一名发育不全的血族后裔，血液需求较弱但仍需定期补充。
+                白天行动迟缓，夜晚稍显活跃，对阳光有轻微不适。 -->
+	<QING_XP.degreeDatas.0.description>{PAWN_nameDef} inherited only a trace of sanguophage blood. The thirst is mild, but {PAWN_pronoun} still needs to drink blood regularly. Sunlight stings a little. By day {PAWN_pronoun} moves sluggishly, perking up as night falls.</QING_XP.degreeDatas.0.description>
+	<!-- EN: 光明 -->
+	<QING_XP.modExtensions.1.keywords.0.label>Light</QING_XP.modExtensions.1.keywords.0.label>
+	<!-- EN: 「光明」 -->
+	<QING_XP.modExtensions.1.keywords.0.heading>"Light"</QING_XP.modExtensions.1.keywords.0.heading>
+	<!-- EN: 黑暗 -->
+	<QING_XP.modExtensions.1.keywords.1.label>Darkness</QING_XP.modExtensions.1.keywords.1.label>
+	<!-- EN: 「黑暗」 -->
+	<QING_XP.modExtensions.1.keywords.1.heading>"Darkness"</QING_XP.modExtensions.1.keywords.1.heading>
+	<!-- EN: 分控核心 -->
+	<QING_FKHX.degreeDatas.0.label>Split Control Core</QING_FKHX.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}的机械控制单元分裂出多个子处理器，{PAWN_pronoun}能同时驾驭更多机械体，但每个指令都要经过冗长的分频传输。 -->
+	<QING_FKHX.degreeDatas.0.description>{PAWN_nameDef}'s mech control unit has split into several smaller processors. Now {PAWN_pronoun} can control more mechs at once, but each command takes longer to send as the signal splits across multiple frequencies.</QING_FKHX.degreeDatas.0.description>
+	<!-- EN: 巢都意识 -->
+	<QING_CDYS.degreeDatas.0.label>Machine Hive Mind</QING_CDYS.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}的大脑能并行处理多个机械体的数据流，{PAWN_pronoun}操控的机械群会展现出诡异的协同性。那些本该有的指令传输损耗，在{PAWN_pronoun}这里就像被某种群体智能抹除了。 -->
+	<QING_CDYS.degreeDatas.0.description>{PAWN_nameDef}'s brain processes data from several mechs at once. The swarm {PAWN_pronoun} commands moves with uncanny precision, as if a single mind had eliminated every trace of signal loss.</QING_CDYS.degreeDatas.0.description>
+	<!-- EN: 肉仆 -->
+	<QING_RP.degreeDatas.0.label>Flesh Servant</QING_RP.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}曾经只是个普通人，直到被基因走私集团捕获。{PAWN_possessive}身体被改造成了高效孕育的活体容器。 -->
+	<QING_RP.degreeDatas.0.description>{PAWN_nameDef} once led an ordinary life. Then a ring of gene smugglers took {PAWN_nameDef} captive and turned {PAWN_possessive} body into a highly efficient living incubator.</QING_RP.degreeDatas.0.description>
+	<!-- EN: 产下活婴时，额外生下一个孩子。 -->
+	<QING_RP.modExtensions.0.description>Gives birth to one additional baby after a live birth.</QING_RP.modExtensions.0.description>
+	<!-- EN: 细胞失衡 -->
+	<QING_XBSH.degreeDatas.0.label>Cellular Imbalance</QING_XBSH.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}体内的细胞分裂与代谢速度远超常人，旺盛的生理活动让{PAWN_pronoun}干起活来格外利索。然而，这些细胞似乎并不总能听从身体的指挥。每次例行体检，医生都要格外留意那些不该出现的组织增生。 -->
+	<QING_XBSH.degreeDatas.0.description>{PAWN_nameDef}’s cells divide and burn through nutrients at a remarkable rate. It makes for a productive day at work, but those cells have a habit of ignoring orders. At every checkup, the doctor takes extra care to look for growths where none should be.</QING_XBSH.degreeDatas.0.description>
+	<!-- EN: 癌症发生率大幅提高。\n随机身体部位可能出现癌症。 -->
+	<QING_XBSH.modExtensions.1.statusDescription>Greatly increased cancer risk.\nCarcinomas can develop in random body parts.</QING_XBSH.modExtensions.1.statusDescription>
+	<!-- EN: 罐装实体 -->
+	<QING_GZST.degreeDatas.0.label>Canned Entity</QING_GZST.degreeDatas.0.label>
+	<!-- EN: 在某个隐秘实验室的惨白灯光下，{PAWN_nameDef}的脑组织被完整提取，悬浮在营养液中，被完全改造为格式塔型的控制枢纽。如今{PAWN_possessive}机械躯壳由计算阵列驱动，并非自由意志。 -->
+	<QING_GZST.degreeDatas.0.description>Under the stark lights of a secret laboratory, surgeons removed {PAWN_nameDef}'s brain intact, suspended it in nutrient fluid and converted it into a gestalt control hub. A computing array now dictates every move of {PAWN_possessive} mechanical shell. Free will has no part in it.</QING_GZST.degreeDatas.0.description>
+	<!-- EN: 远程闪避率+100%，成功闪避时该次子弹伤害归零。 -->
+	<QING_GZST.modExtensions.0.description>Ranged dodge chance +100%. Dodging a bullet reduces its damage to zero.</QING_GZST.modExtensions.0.description>
+	<!-- EN: 污骸血脉 -->
+	<QING_WHXM.degreeDatas.0.label>Waste-Blooded</QING_WHXM.degreeDatas.0.label>
+	<!-- EN: 在垃圾山与化学废料池之间长大的{PAWN_nameDef}，其代谢系统早已被严酷环境重塑。{PAWN_possessive}的肺叶内壁覆着增生的滤膜组织，肝脏能分解大多数合成毒素——毒雾对{PAWN_pronoun}而言不过是略带刺激的空气。更异质的是，当{PAWN_nameDef}终结一个生命时，某种原始的掠夺本能会被触发，从其肾上腺与神经末梢榨取出短暂的满足感，转化为维持生存所需的生理回馈 -->
+	<QING_WHXM.degreeDatas.0.description>Growing up among mountains of garbage and pools of chemical waste reshaped {PAWN_nameDef}'s metabolism. Thick filtering membranes line {PAWN_possessive} lungs, and {PAWN_possessive} liver breaks down most synthetic toxins. Even toxic smog barely tickles. Stranger still, taking a life awakens a primal hunger in {PAWN_nameDef}. For a moment the adrenal glands flood the body with a rush of satisfaction that leaves {PAWN_nameDef} a little less hungry and a little less tired.</QING_WHXM.degreeDatas.0.description>
+	<!-- EN: 「击杀」恢复2%饱食度和休息值，每秒最多触发一次。\n身处污染地貌时心情提高，反之降低。 -->
+	<QING_WHXM.modExtensions.0.description>「Kill」 Kills restore 2% food and rest, at most once per second.\nPolluted terrain improves mood. Clean terrain lowers it.</QING_WHXM.modExtensions.0.description>
+	<!-- EN: 击杀 -->
+	<QING_WHXM.modExtensions.0.keywords.0.label>Killing</QING_WHXM.modExtensions.0.keywords.0.label>
+	<!-- EN: 「击杀」 -->
+	<QING_WHXM.modExtensions.0.keywords.0.heading>"Killing"</QING_WHXM.modExtensions.0.keywords.0.heading>
+	<!-- EN: 变异温床 -->
+	<QING_BYWC.degreeDatas.0.label>Mutation Breeding Ground</QING_BYWC.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}体内的基因序列不稳定，每隔一阵就会漏出一点随机的东西。有时候是好事，有时候是坏事，唯一确定的是——{PAWN_pronoun}永远不知道自己明天会变成什么。 -->
+	<QING_BYWC.degreeDatas.0.description>Every so often, {PAWN_nameDef}'s unstable genes spring a surprise. Sometimes it's a blessing, sometimes a curse. All {PAWN_pronoun} knows for sure is that there's no telling what tomorrow's reflection will look like.</QING_BYWC.degreeDatas.0.description>
+	<!-- EN: 嗜杀 -->
+	<QING_SS.degreeDatas.0.label>Killer Instinct</QING_SS.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}的脑子里住着一头野兽。它不挑剔理由，也不在乎是非，只认得刀刃划开皮肉的那一声轻响。每一次心跳都在催促：再杀一个，就一个。 -->
+	<QING_SS.degreeDatas.0.description>There's a beast in {PAWN_nameDef}'s head. It cares nothing for motives or morals. All it knows is the soft sound of a blade parting flesh. Every heartbeat urges another kill. One more. Just one more.</QING_SS.degreeDatas.0.description>
+	<!-- EN: 获得“杀欲”需求，只能靠杀戮维系。仅近战击杀能将其填满。\n杀欲低于30%时，心情额外降低4至18点。 -->
+	<QING_SS.modExtensions.1.statusDescription>Gains “kill thirst”. Only kills sustain it, and only melee kills can fill it completely.\nBelow 30% kill thirst, suffers an additional mood penalty of 4 to 18.</QING_SS.modExtensions.1.statusDescription>
+	<!-- EN: 击杀 -->
+	<QING_SS.modExtensions.1.keywords.0.label>Killing</QING_SS.modExtensions.1.keywords.0.label>
+	<!-- EN: 「击杀」 -->
+	<QING_SS.modExtensions.1.keywords.0.heading>"Killing"</QING_SS.modExtensions.1.keywords.0.heading>
+</LanguageData>

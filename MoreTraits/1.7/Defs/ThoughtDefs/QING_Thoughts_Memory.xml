@@ -255,7 +255,7 @@
 		<stages>
 			<li>
 				<label>被人侮辱嘲讽</label>
-				<description>被人侮辱嘲讽让我感到很非常难受。</description>
+				<description>被人侮辱嘲讽让我感到非常难受。</description>
 				<baseOpinionOffset>-5</baseOpinionOffset>
 				<!-- 好感度降低5 -->
 			</li>

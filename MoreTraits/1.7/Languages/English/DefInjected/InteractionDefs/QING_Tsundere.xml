@@ -1,19 +1,44 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="UTF-8"?>
 <LanguageData>
-    <QING_Tsundere_Talk.label>Mixed signals</QING_Tsundere_Talk.label>
-    <QING_Tsundere_Talk.logRulesInitiator.rulesStrings.0>r_logentry-&gt;[INITIATOR_nameDef] held back a smile until [RECIPIENT_nameDef] looked away.</QING_Tsundere_Talk.logRulesInitiator.rulesStrings.0>
-    <QING_Tsundere_BedPublic.label>Just passing by</QING_Tsundere_BedPublic.label>
-    <QING_Tsundere_BedPublic.logRulesInitiator.rulesStrings.0>r_logentry-&gt;[INITIATOR_nameDef] made a detour to visit [RECIPIENT_nameDef] and insisted it was on the way.</QING_Tsundere_BedPublic.logRulesInitiator.rulesStrings.0>
-    <QING_Tsundere_BedPrivate.label>At the bedside</QING_Tsundere_BedPrivate.label>
-    <QING_Tsundere_BedPrivate.logRulesInitiator.rulesStrings.0>r_logentry-&gt;[INITIATOR_nameDef] stayed by [RECIPIENT_nameDef]’s bed and quietly asked if it still hurt.</QING_Tsundere_BedPrivate.logRulesInitiator.rulesStrings.0>
-    <QING_Tsundere_ComfortPublic.label>Awkward comfort</QING_Tsundere_ComfortPublic.label>
-    <QING_Tsundere_ComfortPublic.logRulesInitiator.rulesStrings.0>r_logentry-&gt;[INITIATOR_nameDef] grumbled about [RECIPIENT_nameDef] looking glum, then stayed to keep [RECIPIENT_nameDef] company.</QING_Tsundere_ComfortPublic.logRulesInitiator.rulesStrings.0>
-    <QING_Tsundere_ComfortPrivate.label>Quiet company</QING_Tsundere_ComfortPrivate.label>
-    <QING_Tsundere_ComfortPrivate.logRulesInitiator.rulesStrings.0>r_logentry-&gt;[INITIATOR_nameDef] quietly kept [RECIPIENT_nameDef] company.</QING_Tsundere_ComfortPrivate.logRulesInitiator.rulesStrings.0>
-    <QING_Tsundere_MealPublic.label>A spare meal</QING_Tsundere_MealPublic.label>
-    <QING_Tsundere_MealPublic.logRulesInitiator.rulesStrings.0>r_logentry-&gt;[INITIATOR_nameDef] brought [RECIPIENT_nameDef] a meal and claimed the kitchen had made too much.</QING_Tsundere_MealPublic.logRulesInitiator.rulesStrings.0>
-    <QING_Tsundere_MealPrivate.label>Saved for you</QING_Tsundere_MealPrivate.label>
-    <QING_Tsundere_MealPrivate.logRulesInitiator.rulesStrings.0>r_logentry-&gt;[INITIATOR_nameDef] handed [RECIPIENT_nameDef] a meal with a gentle reminder to eat.</QING_Tsundere_MealPrivate.logRulesInitiator.rulesStrings.0>
-    <QING_Tsundere_Safe.label>The truth slips out</QING_Tsundere_Safe.label>
-    <QING_Tsundere_Safe.logRulesInitiator.rulesStrings.0>r_logentry-&gt;Seeing [RECIPIENT_nameDef] back on foot, [INITIATOR_nameDef] finally admitted how worried they had been.</QING_Tsundere_Safe.logRulesInitiator.rulesStrings.0>
+	<!-- 1.7 中文来源 MoreTraits/1.7/Defs/InteractionDefs/QING_Tsundere.xml -->
+
+	<!-- EN: 口是心非 -->
+	<QING_Tsundere_Talk.label>Mixed signals</QING_Tsundere_Talk.label>
+	<!-- EN: r_logentry-›[INITIATOR_nameDef]跟[RECIPIENT_nameDef]聊了几句，转身时才忍不住笑了。 -->
+	<QING_Tsundere_Talk.logRulesInitiator.rulesStrings.0>r_logentry-&gt;[INITIATOR_nameDef] chatted with [RECIPIENT_nameDef] for a moment, then turned away to hide a smile.</QING_Tsundere_Talk.logRulesInitiator.rulesStrings.0>
+
+	<!-- EN: 顺路探病 -->
+	<QING_Tsundere_BedPublic.label>Just passing by</QING_Tsundere_BedPublic.label>
+	<!-- EN: r_logentry-›[INITIATOR_nameDef]特意绕路来探望[RECIPIENT_nameDef]，却坚持说只是路过。 -->
+	<QING_Tsundere_BedPublic.logRulesInitiator.rulesStrings.0>r_logentry-&gt;[INITIATOR_nameDef] made a detour to visit [RECIPIENT_nameDef] and insisted it was on the way.</QING_Tsundere_BedPublic.logRulesInitiator.rulesStrings.0>
+
+	<!-- EN: 床边的悄悄话 -->
+	<QING_Tsundere_BedPrivate.label>At the bedside</QING_Tsundere_BedPrivate.label>
+	<!-- EN: r_logentry-›[INITIATOR_nameDef]在[RECIPIENT_nameDef]床边坐了一会儿，轻声问还疼不疼。 -->
+	<QING_Tsundere_BedPrivate.logRulesInitiator.rulesStrings.0>r_logentry-&gt;[INITIATOR_nameDef] stayed by [RECIPIENT_nameDef]’s bed and quietly asked if it still hurt.</QING_Tsundere_BedPrivate.logRulesInitiator.rulesStrings.0>
+
+	<!-- EN: 笨拙的安慰 -->
+	<QING_Tsundere_ComfortPublic.label>Awkward comfort</QING_Tsundere_ComfortPublic.label>
+	<!-- EN: r_logentry-›[INITIATOR_nameDef]嘴上嫌[RECIPIENT_nameDef]愁眉苦脸，却留下来陪了[RECIPIENT_nameDef]一会儿。 -->
+	<QING_Tsundere_ComfortPublic.logRulesInitiator.rulesStrings.0>r_logentry-&gt;[INITIATOR_nameDef] grumbled about [RECIPIENT_nameDef] looking glum, then stayed to keep [RECIPIENT_nameDef] company.</QING_Tsundere_ComfortPublic.logRulesInitiator.rulesStrings.0>
+
+	<!-- EN: 安静的陪伴 -->
+	<QING_Tsundere_ComfortPrivate.label>Quiet company</QING_Tsundere_ComfortPrivate.label>
+	<!-- EN: r_logentry-›[INITIATOR_nameDef]陪在[RECIPIENT_nameDef]身边，直到[RECIPIENT_nameDef]愿意开口。 -->
+	<QING_Tsundere_ComfortPrivate.logRulesInitiator.rulesStrings.0>r_logentry-&gt;[INITIATOR_nameDef] sat quietly beside [RECIPIENT_nameDef] until [RECIPIENT_nameDef] was ready to talk.</QING_Tsundere_ComfortPrivate.logRulesInitiator.rulesStrings.0>
+
+	<!-- EN: 多出来的一份 -->
+	<QING_Tsundere_MealPublic.label>A spare meal</QING_Tsundere_MealPublic.label>
+	<!-- EN: r_logentry-›[INITIATOR_nameDef]把特意拿来的饭递给[RECIPIENT_nameDef]，坚称是厨房做多了。 -->
+	<QING_Tsundere_MealPublic.logRulesInitiator.rulesStrings.0>r_logentry-&gt;[INITIATOR_nameDef] brought [RECIPIENT_nameDef] a meal and claimed the kitchen had made too much.</QING_Tsundere_MealPublic.logRulesInitiator.rulesStrings.0>
+
+	<!-- EN: 留给你的饭 -->
+	<QING_Tsundere_MealPrivate.label>Saved for you</QING_Tsundere_MealPrivate.label>
+	<!-- EN: r_logentry-›[INITIATOR_nameDef]把一份饭交给[RECIPIENT_nameDef]，小声叮嘱别再饿着了。 -->
+	<QING_Tsundere_MealPrivate.logRulesInitiator.rulesStrings.0>r_logentry-&gt;[INITIATOR_nameDef] handed [RECIPIENT_nameDef] a meal and murmured, “Don't go hungry again.”</QING_Tsundere_MealPrivate.logRulesInitiator.rulesStrings.0>
+
+	<!-- EN: 终于说出口 -->
+	<QING_Tsundere_Safe.label>The truth slips out</QING_Tsundere_Safe.label>
+	<!-- EN: r_logentry-›看到[RECIPIENT_nameDef]重新站了起来，[INITIATOR_nameDef]终于承认自己有多担心。 -->
+	<QING_Tsundere_Safe.logRulesInitiator.rulesStrings.0>r_logentry-&gt;Seeing [RECIPIENT_nameDef] standing again, [INITIATOR_nameDef] finally admitted how worried they had been.</QING_Tsundere_Safe.logRulesInitiator.rulesStrings.0>
 </LanguageData>

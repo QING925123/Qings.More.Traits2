@@ -143,13 +143,12 @@ namespace QING_Traits.ConditionCheckers
 
         /// <summary>
         /// 由 UnifiedTickScheduler 每2500tick（约1游戏小时）调用
-        /// 负责：冷却记录清理 + 事件记录清理 + 结果缓存清理
+        /// 负责：冷却与受伤记录清理。只读一刻的结果缓存由调度器另行错峰清理。
         /// </summary>
         public static void DoTick2500()
         {
             ConditionCheckerRegistry.CleanupCooldownRecords();
             PawnRecentlyDamagedChecker.CleanupExpiredRecords();
-            ConditionCheckerBase.CleanupResultCache();
         }
 
         /// <summary>
@@ -202,8 +201,7 @@ namespace QING_Traits.ConditionCheckers
                 if (!checker.IsEnabled)
                     continue;
 
-                var results = ConditionCheckerRegistry.CheckForAllPawns(checker.CheckerId);
-                CacheResults(results);
+                RunBatch(null, checker.CheckerId);
             }
         }
 
@@ -232,8 +230,7 @@ namespace QING_Traits.ConditionCheckers
 
             lastDailyCheckTick = currentTick;
 
-            var results = ConditionCheckerRegistry.CheckAll(CheckFrequency.Daily);
-            CacheResults(results);
+            RunBatch(CheckFrequency.Daily, null);
         }
 
         /// <summary>
@@ -247,8 +244,7 @@ namespace QING_Traits.ConditionCheckers
 
             lastMonthlyCheckTick = currentTick;
 
-            var results = ConditionCheckerRegistry.CheckAll(CheckFrequency.Monthly);
-            CacheResults(results);
+            RunBatch(CheckFrequency.Monthly, null);
         }
 
         /// <summary>
@@ -262,8 +258,7 @@ namespace QING_Traits.ConditionCheckers
 
             lastQuarterlyCheckTick = currentTick;
 
-            var results = ConditionCheckerRegistry.CheckAll(CheckFrequency.Quarterly);
-            CacheResults(results);
+            RunBatch(CheckFrequency.Quarterly, null);
         }
 
         /// <summary>
@@ -292,9 +287,27 @@ namespace QING_Traits.ConditionCheckers
                 {
                     customCheckTicks[checker.CheckerId] = currentTick;
 
-                    var results = ConditionCheckerRegistry.CheckForAllPawns(checker.CheckerId);
-                    CacheResults(results);
+                    RunBatch(null, checker.CheckerId);
                 }
+            }
+        }
+
+        private List<CheckResult> freeResults;
+
+        // 回调可嵌套触发另一批检测。完成整批后才写入历史队列，异常时不发布部分结果。
+        private void RunBatch(CheckFrequency? frequency, string checkerId)
+        {
+            var results = freeResults ?? new List<CheckResult>();
+            freeResults = null;
+            try
+            {
+                ConditionCheckerRegistry.CollectBatch(frequency, checkerId, results);
+                CacheResults(results);
+            }
+            finally
+            {
+                results.Clear();
+                if (results.Capacity <= 8192) freeResults = results;
             }
         }
 

@@ -1,4 +1,9 @@
-﻿<LanguageData>
-  <QING_SupplyCabinet.label>supply cabinet</QING_SupplyCabinet.label>
-  <QING_SupplyCabinet.description>A compact cabinet for trait-processing materials with space for 50 stacks. Inside the cabinet, trait modification data and advanced data records stack up to 500. It boosts the work speed of nearby trait modification workbenches and data pack encapsulators by 15%. Each workbench can use one supply cabinet.</QING_SupplyCabinet.description>
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!-- 1.7 中文来源 MoreTraits/1.7/Defs/Buildings/Qing_SupplyCabinet_备料柜.xml -->
+
+	<!-- EN: 备料柜 -->
+	<QING_SupplyCabinet.label>supply cabinet</QING_SupplyCabinet.label>
+	<!-- EN: 专门存放特性实验材料的高密度储柜。整柜可放置50堆物品，特性修饰数据和高级数据记录在柜内每堆可存500件。附近的特性修饰工作台和数据包封装机可获得15%工作速度加成，每台工作台最多使用一个备料柜。 -->
+	<QING_SupplyCabinet.description>A compact cabinet for trait-processing materials with space for 50 stacks. Inside the cabinet, trait modification data and advanced data records stack up to 500. It boosts the work speed of nearby trait modification workbenches and data pack encapsulators by 15%. Each workbench can use one supply cabinet.</QING_SupplyCabinet.description>
 </LanguageData>

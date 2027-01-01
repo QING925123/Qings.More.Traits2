@@ -1,0 +1,9 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!-- 1.7 中文来源 MoreTraits/1.7/Defs/DamageDefs/QING_DamageDefs.xml -->
+
+	<!-- EN: 酸蚀 -->
+	<QING_AcidDamage.label>Acid Erosion</QING_AcidDamage.label>
+	<!-- EN: {0}已被酸液腐蚀至死。 -->
+	<QING_AcidDamage.deathMessage>{0} was corroded to death by acid.</QING_AcidDamage.deathMessage>
+</LanguageData>

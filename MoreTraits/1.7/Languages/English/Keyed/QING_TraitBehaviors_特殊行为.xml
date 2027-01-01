@@ -1,0 +1,286 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <QING_Behavior_Title>Special mechanics</QING_Behavior_Title>
+  <QING_Behavior_Fight>Social fight chance as the recipient × {0}</QING_Behavior_Fight>
+  <QING_Behavior_Days>{0} d</QING_Behavior_Days>
+  <QING_Behavior_Hours>{0} in-game h</QING_Behavior_Hours>
+  <QING_Behavior_Seconds>{0} s</QING_Behavior_Seconds>
+  <QING_Behavior_Remain>Remaining {0}</QING_Behavior_Remain>
+  <QING_Behavior_Charges>Charges left {0}</QING_Behavior_Charges>
+  <QING_Behavior_Energy>Shield energy {0}</QING_Behavior_Energy>
+  <QING_Behavior_Cool>Cooldown {0}</QING_Behavior_Cool>
+  <QING_Behavior_Theft>Silver theft</QING_Behavior_Theft>
+  <QING_Behavior_Steal>Each day, a {0} chance to steal {1} of colony silver, rounded up.</QING_Behavior_Steal>
+  <QING_Behavior_Majority>Adopt the colony’s dominant ideoligion.</QING_Behavior_Majority>
+  <QING_Behavior_Ideo>Create and adopt a random new ideoligion.</QING_Behavior_Ideo>
+  <QING_Behavior_Combat>Combat panic</QING_Behavior_Combat>
+  <QING_Behavior_CombatCheck>Checked every {2} ticks (about {3}). A spawned player-faction pawn who is neither downed nor in a mental state has a {1} chance to attempt combat panic if a valid attack target is visible less than {0} cells away.</QING_Behavior_CombatCheck>
+  <QING_Behavior_Pet>Time with a bonded animal</QING_Behavior_Pet>
+  <QING_Behavior_Favorite>Favorite colonist</QING_Behavior_Favorite>
+  <QING_Behavior_Loss>Loss and reunion</QING_Behavior_Loss>
+  <QING_Behavior_Care>Awkward affection</QING_Behavior_Care>
+  <QING_Behavior_Leisure>Confiding and pet care</QING_Behavior_Leisure>
+  <QING_Behavior_LeisureLimit>Once per day for each activity. Requires leisure time and a reachable, awake animal that does not need tending, among other conditions.</QING_Behavior_LeisureLimit>
+  <QING_Behavior_Talk>When eligible, chance to confide is {1} below {0} mood, otherwise {2}.</QING_Behavior_Talk>
+  <QING_Behavior_Groom>If not confiding and recreation is below {0}, {1} chance to attempt care.</QING_Behavior_Groom>
+  <QING_Behavior_Visit>Visits and meals</QING_Behavior_Visit>
+  <QING_Behavior_VisitRule>Prioritizes a visit after recovery from being downed, while unwell in bed or below {0} mood. Otherwise may bring an available meal below {1} food. Both pawns must be reachable on the same map.</QING_Behavior_VisitRule>
+  <QING_Behavior_Equipment>Equipping and unequipping</QING_Behavior_Equipment>
+  <QING_Behavior_Obsession>Obsession and loss</QING_Behavior_Obsession>
+  <QING_Behavior_Romance>Romance and intimacy</QING_Behavior_Romance>
+  <QING_Behavior_RomanceOdds>Romance weight ×{0}, breakup weight ×{1}, lovin’ cooldown ÷{2}.</QING_Behavior_RomanceOdds>
+  <QING_Behavior_Landing>On landing</QING_Behavior_Landing>
+  <QING_Behavior_Quake>All other pawns within {0} cells, friend or foe, take armor-ignoring blunt damage equal to {1} times their health fraction. Standing targets are stunned for {2}.</QING_Behavior_Quake>
+  <QING_Behavior_Conversation>Seeking conversation</QING_Behavior_Conversation>
+  <QING_Behavior_Deep>Each day, try a deep talk with the least liked eligible faction member. If successful and not already close, try to build rapport below {0} opinion.</QING_Behavior_Deep>
+  <QING_Behavior_Taunt>Taunting</QING_Behavior_Taunt>
+  <QING_Behavior_TauntWeight>Acquaintances only. Selection weight is {1} below {0} opinion of the recipient, otherwise {2}.</QING_Behavior_TauntWeight>
+  <QING_Behavior_Birth>Childbirth</QING_Behavior_Birth>
+  <QING_Behavior_Social>Social activities</QING_Behavior_Social>
+  <QING_Behavior_Off>Inactive</QING_Behavior_Off>
+  <QING_Behavior_MoodPoint>Mood {0} → {1}</QING_Behavior_MoodPoint>
+  <QING_Behavior_Spontaneous>Spontaneous behavior · {0}</QING_Behavior_Spontaneous>
+  <QING_Behavior_Average>Mean interval between attempts. State requirements still apply.</QING_Behavior_Average>
+  <QING_Behavior_Animal>Wild animal within {0} cells</QING_Behavior_Animal>
+  <QING_Behavior_Fire>Visible fire within about {0} cells</QING_Behavior_Fire>
+  <QING_Behavior_Entity>Anomaly entity within {0} cells</QING_Behavior_Entity>
+  <QING_Behavior_Attempt>One attempt every {0} on average, subject to state requirements.</QING_Behavior_Attempt>
+  <QING_Behavior_Exclude>Excluded from standard mental breaks</QING_Behavior_Exclude>
+  <QING_Behavior_Inspire>After a mood-induced mental break</QING_Behavior_Inspire>
+  <QING_Behavior_InspireTry>{0} chance to try to gain one inspiration — {1}</QING_Behavior_InspireTry>
+  <QING_Behavior_Lock>Draft restriction</QING_Behavior_Lock>
+  <QING_Behavior_Eating>Cannot be drafted while eating food.</QING_Behavior_Eating>
+  <QING_Behavior_Human>Human meat</QING_Behavior_Human>
+  <QING_Behavior_Eat>Eating</QING_Behavior_Eat>
+  <QING_Behavior_Direct>Eaten directly</QING_Behavior_Direct>
+  <QING_Behavior_Ingredient>As an ingredient</QING_Behavior_Ingredient>
+  <QING_Behavior_Extra>Additional thoughts — {0}</QING_Behavior_Extra>
+  <QING_Behavior_Skip>Excluded thoughts — {0}</QING_Behavior_Skip>
+  <QING_Behavior_Goal>{1} × {0} · Reward</QING_Behavior_Goal>
+  <QING_Behavior_Once>Counter removed on completion</QING_Behavior_Once>
+  <QING_Behavior_Loop>Count restarts on completion</QING_Behavior_Loop>
+  <QING_Behavior_Hit>Taking damage</QING_Behavior_Hit>
+  <QING_Behavior_Min>Damage ≥ {0}</QING_Behavior_Min>
+  <QING_Behavior_Max>Damage ≤ {0}</QING_Behavior_Max>
+  <QING_Behavior_Times>Up to {0} times</QING_Behavior_Times>
+  <QING_Behavior_Death>On death</QING_Behavior_Death>
+  <QING_Behavior_Consume>Remove the source trait</QING_Behavior_Consume>
+  <QING_Behavior_Deferred>The following removals require successful reanimation.</QING_Behavior_Deferred>
+  <QING_Behavior_Choose>Selection chances before condition checks</QING_Behavior_Choose>
+  <QING_Behavior_Colonist>Colonists only</QING_Behavior_Colonist>
+  <QING_Behavior_Player>Player faction only</QING_Behavior_Player>
+  <QING_Behavior_Warning>Warning {0} in advance</QING_Behavior_Warning>
+  <QING_Behavior_Daily>Daily</QING_Behavior_Daily>
+  <QING_Behavior_Cycle>Attempt every {0}</QING_Behavior_Cycle>
+  <QING_Behavior_Options>One random outcome ({0} options)</QING_Behavior_Options>
+  <QING_Behavior_Ritual>Ritual outcome</QING_Behavior_Ritual>
+  <QING_Behavior_OrgOnly>Organizer only</QING_Behavior_OrgOnly>
+  <QING_Behavior_Quality>Minimum quality {0}</QING_Behavior_Quality>
+  <QING_Behavior_Sacrifice>As a sacrifice</QING_Behavior_Sacrifice>
+  <QING_Behavior_Down>On demotion</QING_Behavior_Down>
+  <QING_Behavior_Up>On promotion</QING_Behavior_Up>
+  <QING_Behavior_Drop>Disarm</QING_Behavior_Drop>
+  <QING_Behavior_RandomDrop>Drop one random item from the primary weapon and unlocked apparel, including ordinary clothing</QING_Behavior_RandomDrop>
+  <QING_Behavior_Ignite>Ignite</QING_Behavior_Ignite>
+  <QING_Behavior_Push>Knock back {0} cells</QING_Behavior_Push>
+  <QING_Behavior_Leech>Life steal</QING_Behavior_Leech>
+  <QING_Behavior_Portion>{0} of damage</QING_Behavior_Portion>
+  <QING_Behavior_Cap>Cap per hit {0}</QING_Behavior_Cap>
+  <QING_Behavior_Melee>Melee</QING_Behavior_Melee>
+  <QING_Behavior_Ranged>Ranged</QING_Behavior_Ranged>
+  <QING_Behavior_Different>Different ideoligion</QING_Behavior_Different>
+  <QING_Behavior_Part>Random body part</QING_Behavior_Part>
+  <QING_Behavior_CheckImmune>Checks immunity</QING_Behavior_CheckImmune>
+  <QING_Behavior_Threshold>{1} damage at {0} hits</QING_Behavior_Threshold>
+  <QING_Behavior_Separate>Roll each effect independently</QING_Behavior_Separate>
+  <QING_Behavior_Shared>Effects share one probability roll</QING_Behavior_Shared>
+  <QING_Behavior_Attack>On a damaging hit</QING_Behavior_Attack>
+  <QING_Behavior_Self>Self</QING_Behavior_Self>
+  <QING_Behavior_Attacker>Attacker</QING_Behavior_Attacker>
+  <QING_Behavior_Organizer>Organizer</QING_Behavior_Organizer>
+  <QING_Behavior_Participants>All participants</QING_Behavior_Participants>
+  <QING_Behavior_Severity>Severity {0}</QING_Behavior_Severity>
+  <QING_Behavior_PerDmg>Extra {0} per damage</QING_Behavior_PerDmg>
+  <QING_Behavior_Replace>Replaces previous effect</QING_Behavior_Replace>
+  <QING_Behavior_Remove>Remove {0}</QING_Behavior_Remove>
+  <QING_Behavior_Heal>Heal {0}</QING_Behavior_Heal>
+  <QING_Behavior_Tend>Tend wounds</QING_Behavior_Tend>
+  <QING_Behavior_Explosion>Explosion within {0} cells, base damage {1}</QING_Behavior_Explosion>
+  <QING_Behavior_Genes>Random genes × {0}</QING_Behavior_Genes>
+  <QING_Behavior_NoAppearance> (excluding appearance)</QING_Behavior_NoAppearance>
+  <QING_Behavior_Traits>Random traits × {0}</QING_Behavior_Traits>
+  <QING_Behavior_Change>Change to {0}</QING_Behavior_Change>
+  <QING_Behavior_Incident>Attempt {0}</QING_Behavior_Incident>
+  <QING_Behavior_Honor>Honor {0}</QING_Behavior_Honor>
+  <QING_Behavior_XP>Skill XP +{0}</QING_Behavior_XP>
+  <QING_Behavior_Level>Skill level +{0}</QING_Behavior_Level>
+  <QING_Behavior_Divide>Offspring {0}</QING_Behavior_Divide>
+  <QING_Behavior_Rise>Resurrection delay {0}</QING_Behavior_Rise>
+  <QING_Behavior_Shambler>Reanimation delay {0}</QING_Behavior_Shambler>
+  <QING_Behavior_Research>Anomaly research +{0}</QING_Behavior_Research>
+  <QING_Behavior_Advanced> (advanced)</QING_Behavior_Advanced>
+  <QING_Behavior_Basic> (basic)</QING_Behavior_Basic>
+  <QING_Behavior_Dev>Fluid ideoligion — up to {0} points, capped at the next reform</QING_Behavior_Dev>
+  <QING_Behavior_Will>Goodwill change {0}</QING_Behavior_Will>
+  <QING_Behavior_Grow>Mature plants within {0} cells</QING_Behavior_Grow>
+  <QING_Behavior_Refresh>Refresh ability cooldowns</QING_Behavior_Refresh>
+  <QING_Behavior_Focus>Restore psyfocus</QING_Behavior_Focus>
+  <QING_Behavior_Weapon>Improve weapon quality</QING_Behavior_Weapon>
+  <QING_Behavior_Quest>Attempt to generate a random quest</QING_Behavior_Quest>
+  <QING_Behavior_Convert>Adopt the ritual’s ideoligion</QING_Behavior_Convert>
+  <QING_Behavior_Inspiration>Try to gain a random inspiration</QING_Behavior_Inspiration>
+  <QING_Behavior_Allies>Allies</QING_Behavior_Allies>
+  <QING_Behavior_Enemies>Enemies</QING_Behavior_Enemies>
+  <QING_Behavior_Organic>Organic only</QING_Behavior_Organic>
+  <QING_Behavior_Visitors>a visitor group</QING_Behavior_Visitors>
+  <QING_Behavior_Raid>an enemy raid</QING_Behavior_Raid>
+  <QING_Behavior_Flare>a solar flare</QING_Behavior_Flare>
+  <QING_Behavior_Join>a wanderer joining</QING_Behavior_Join>
+  <QING_Behavior_Radius>Radius {0} cells</QING_Behavior_Radius>
+  <QING_Behavior_Space>In space</QING_Behavior_Space>
+  <QING_Behavior_Mental>In a mental state</QING_Behavior_Mental>
+  <QING_Behavior_Scars>Count distinct body parts with old injuries</QING_Behavior_Scars>
+  <QING_Behavior_Permanent>Count each permanent scar</QING_Behavior_Permanent>
+  <QING_Behavior_Naked>No apparel worn</QING_Behavior_Naked>
+  <QING_Behavior_Drafted>Drafted</QING_Behavior_Drafted>
+  <QING_Behavior_Dark>In darkness</QING_Behavior_Dark>
+  <QING_Behavior_Rain>Rain</QING_Behavior_Rain>
+  <QING_Behavior_Mood>Mood ≥ {0}</QING_Behavior_Mood>
+  <QING_Behavior_Season>Changes with season</QING_Behavior_Season>
+  <QING_Behavior_Hour>Local time {0}:00–{1}:00</QING_Behavior_Hour>
+  <QING_Behavior_CountMental>Based on companions in mental states</QING_Behavior_CountMental>
+  <QING_Behavior_Job>Doing a player-forced job</QING_Behavior_Job>
+  <QING_Behavior_Nearby>Mechanoid within {0} cells</QING_Behavior_Nearby>
+  <QING_Behavior_Sick>Sick or injured</QING_Behavior_Sick>
+  <QING_Behavior_Kill>After a kill</QING_Behavior_Kill>
+  <QING_Behavior_Duration>Configured duration {0}</QING_Behavior_Duration>
+  <QING_Behavior_Low>Mood ≤ {0}</QING_Behavior_Low>
+  <QING_Behavior_Colony>Colony traits — {0}</QING_Behavior_Colony>
+  <QING_Behavior_Map>Same map</QING_Behavior_Map>
+  <QING_Behavior_Everyone>Any faction</QING_Behavior_Everyone>
+  <QING_Behavior_Slaves>Slaves only</QING_Behavior_Slaves>
+  <QING_Behavior_OwnMech>Controlled mechanoids</QING_Behavior_OwnMech>
+  <QING_Behavior_Mechs>Mechanoids</QING_Behavior_Mechs>
+  <QING_Behavior_Child>Children</QING_Behavior_Child>
+  <QING_Behavior_Include>Includes self</QING_Behavior_Include>
+  <QING_Behavior_Other>Excludes self</QING_Behavior_Other>
+  <QING_Behavior_Condition>Activation conditions</QING_Behavior_Condition>
+  <QING_Behavior_Dynamic>State change</QING_Behavior_Dynamic>
+  <QING_Behavior_Invert>When false — {0}</QING_Behavior_Invert>
+  <QING_Behavior_Stages>{0} stages</QING_Behavior_Stages>
+  <QING_Behavior_Corpses>Corpses</QING_Behavior_Corpses>
+  <QING_Behavior_Range>Nearby targets</QING_Behavior_Range>
+  <QING_Behavior_Limit>Damage limits per hit</QING_Behavior_Limit>
+  <QING_Behavior_Floor>Minimum incoming damage per hit {0}</QING_Behavior_Floor>
+  <QING_Behavior_Ceiling>Ceiling {0}</QING_Behavior_Ceiling>
+  <QING_Behavior_Restricted>Restricted damage types</QING_Behavior_Restricted>
+  <QING_Behavior_Recover>Recovery interval {0}</QING_Behavior_Recover>
+  <QING_Behavior_Reset>Reset charges every {0}</QING_Behavior_Reset>
+  <QING_Behavior_Exhaust>Cooldown after depletion {0}</QING_Behavior_Exhaust>
+  <QING_Behavior_Shield>Shield recharge</QING_Behavior_Shield>
+  <QING_Behavior_ShieldStats>Base capacity {0} · {1} per second</QING_Behavior_ShieldStats>
+  <QING_Behavior_ShieldWait>Recharge delay {0} · Break cooldown {1}</QING_Behavior_ShieldWait>
+  <QING_Behavior_Psy>Psyfocus regeneration</QING_Behavior_Psy>
+  <QING_Behavior_Below>Below {0} psyfocus</QING_Behavior_Below>
+  <QING_Behavior_Rate>Restore {1} every {0}</QING_Behavior_Rate>
+  <QING_Behavior_Repair>Auto repair</QING_Behavior_Repair>
+  <QING_Behavior_Weapons>Weapons</QING_Behavior_Weapons>
+  <QING_Behavior_Clothes>Apparel</QING_Behavior_Clothes>
+  <QING_Behavior_Healing>Self-healing</QING_Behavior_Healing>
+  <QING_Behavior_Regrow>Part regrowth interval {0}</QING_Behavior_Regrow>
+  <QING_Behavior_Hover>Hovering</QING_Behavior_Hover>
+  <QING_Behavior_Move>Movement cost on passable terrain {0}</QING_Behavior_Move>
+  <QING_Behavior_Water>Water movement</QING_Behavior_Water>
+  <QING_Behavior_Shallow>Shallow water only</QING_Behavior_Shallow>
+  <QING_Behavior_Dry>Ignores soaking wet</QING_Behavior_Dry>
+  <QING_Behavior_Habit>Habit accumulation</QING_Behavior_Habit>
+  <QING_Behavior_Grace>Grace period {0}</QING_Behavior_Grace>
+  <QING_Mech_MoodBehavior>Social behavior</QING_Mech_MoodBehavior>
+  <QING_Mech_MoodFood>Food thoughts</QING_Mech_MoodFood>
+  <QING_Behavior_DeathRise>On death · Resurrection or reanimation</QING_Behavior_DeathRise>
+  <QING_Behavior_DeathWhen>Triggers when the bearer dies with the source trait active and a valid map and position.</QING_Behavior_DeathWhen>
+  <QING_Behavior_Active>Active now</QING_Behavior_Active>
+  <QING_Behavior_Inactive>Inactive now</QING_Behavior_Inactive>
+  <QING_Behavior_UsesLeft>Uses left {0}</QING_Behavior_UsesLeft>
+  <QING_Behavior_ImmuneList>Health immunities ({0})</QING_Behavior_ImmuneList>
+  <QING_Behavior_While>While affected by {0}</QING_Behavior_While>
+  <QING_Behavior_StageNumber>Stage {0}</QING_Behavior_StageNumber>
+  <QING_Behavior_MentalShield>Mental state immunity</QING_Behavior_MentalShield>
+  <QING_Behavior_AllStates>All mental states</QING_Behavior_AllStates>
+  <QING_Behavior_Ignition>Fire chance {0}</QING_Behavior_Ignition>
+  <QING_Behavior_WeatherChange>Weather changes to {0}</QING_Behavior_WeatherChange>
+  <QING_Behavior_NextEffect>Next stage · {0}</QING_Behavior_NextEffect>
+  <QING_Behavior_Transform>Transformation delay {0}</QING_Behavior_Transform>
+  <QING_Behavior_Humanlike>Humanlike targets</QING_Behavior_Humanlike>
+  <QING_Behavior_Animals>Animals</QING_Behavior_Animals>
+  <QING_Behavior_Aura>Aura</QING_Behavior_Aura>
+  <QING_Behavior_Allowed>Only {0}</QING_Behavior_Allowed>
+  <QING_Behavior_Blocked>Excludes {0}</QING_Behavior_Blocked>
+  <QING_Behavior_Absorption>Each point of energy absorbs {0} damage</QING_Behavior_Absorption>
+  <QING_Behavior_BreakEffect>When the shield breaks\n{0}</QING_Behavior_BreakEffect>
+  <QING_Behavior_DisableNeed>Disables the {0} need</QING_Behavior_DisableNeed>
+  <QING_Behavior_Attached>Associated health condition</QING_Behavior_Attached>
+  <QING_Behavior_Either> or </QING_Behavior_Either>
+  <QING_Behavior_Resonance>Resonance</QING_Behavior_Resonance>
+  <QING_Behavior_ResonanceEffect>Resonance effect</QING_Behavior_ResonanceEffect>
+  <QING_Behavior_HitEffect>Effect on taking damage</QING_Behavior_HitEffect>
+  <QING_Behavior_AfterDamage>Uses actual damage dealt by one hit. The bearer must be spawned and alive.</QING_Behavior_AfterDamage>
+  <QING_Behavior_AnyHit>No additional damage threshold</QING_Behavior_AnyHit>
+  <QING_Behavior_DefaultStage>Inactive</QING_Behavior_DefaultStage>
+  <QING_Behavior_TriggeredStage>Active</QING_Behavior_TriggeredStage>
+  <QING_Behavior_Window>Activation window {0}</QING_Behavior_Window>
+  <QING_Behavior_Needs>Need recovery</QING_Behavior_Needs>
+  <QING_Behavior_OneWound>Every {0}, attempts to heal one wound. Base healing {1}</QING_Behavior_OneWound>
+  <QING_Behavior_AllWounds>Every {0}, attempts to heal each eligible wound. Base healing {1}</QING_Behavior_AllWounds>
+  <QING_Behavior_TendAt>Also tends eligible wounds at {0} quality</QING_Behavior_TendAt>
+  <QING_Behavior_TendHit>Attempts to tend wounds after damage at {0} quality</QING_Behavior_TendHit>
+  <QING_Behavior_AboveCap>Only hits above the cap spend a charge</QING_Behavior_AboveCap>
+  <QING_Behavior_Unlimited>Unlimited uses</QING_Behavior_Unlimited>
+  <QING_Behavior_Overflow>Damage beyond the remaining shield capacity passes through</QING_Behavior_Overflow>
+  <QING_Behavior_Reflect>Per damage prevented, applies {0} to the attacker at {1} severity</QING_Behavior_Reflect>
+  <QING_Behavior_OnLimit>On activation, gain {0} × {1}</QING_Behavior_OnLimit>
+  <QING_Behavior_RemoveOnEnd>Remove {0} on depletion</QING_Behavior_RemoveOnEnd>
+  <QING_Behavior_OnEnd>On depletion\n{0}</QING_Behavior_OnEnd>
+  <QING_Behavior_Regeneration>Regeneration {0}, including wounds and missing parts</QING_Behavior_Regeneration>
+  <QING_Behavior_SameTarget>Counted per target</QING_Behavior_SameTarget>
+  <QING_Behavior_Strike>Lightning strike</QING_Behavior_Strike>
+  <QING_Behavior_Single>Single target</QING_Behavior_Single>
+  <QING_Behavior_Stun>Stun for {0}</QING_Behavior_Stun>
+  <QING_Behavior_Hemogen>Gain {0} hemogen with an active hemogenic gene</QING_Behavior_Hemogen>
+  <QING_Behavior_MoodDelta>Base mood {0}</QING_Behavior_MoodDelta>
+  <QING_Behavior_AllSkills>All skills</QING_Behavior_AllSkills>
+  <QING_Behavior_DestroyCorpse>Destroy corpse</QING_Behavior_DestroyCorpse>
+  <QING_Behavior_Factionless>No faction</QING_Behavior_Factionless>
+  <QING_Behavior_Manhunter>Attempt to enter a manhunter state</QING_Behavior_Manhunter>
+  <QING_Behavior_Upgrade>Upgrade weapon by {0} quality levels, up to {1}</QING_Behavior_Upgrade>
+  <QING_Behavior_CountCap>Count up to {0}</QING_Behavior_CountCap>
+  <QING_Behavior_CountFrom>Count ≥ {0}</QING_Behavior_CountFrom>
+  <QING_Behavior_CheckEvery>Check every {0}</QING_Behavior_CheckEvery>
+  <QING_Behavior_LevelStep>Per check, gain up to {0} levels or lose up to {1}</QING_Behavior_LevelStep>
+  <QING_Behavior_Fade>Severity drops by at most {0} per check</QING_Behavior_Fade>
+  <QING_Behavior_Load>Gear and inventory mass</QING_Behavior_Load>
+  <QING_Behavior_Kilograms>Mass ≥ {0} kg</QING_Behavior_Kilograms>
+  <QING_Behavior_Penetration>Primary melee armor penetration +{0}</QING_Behavior_Penetration>
+  <QING_Behavior_Masters>Slave masters on this map</QING_Behavior_Masters>
+  <QING_Behavior_Indoors>Time indoors resets after {0} outside</QING_Behavior_Indoors>
+  <QING_Behavior_FromTime>Elapsed ≥ {0}</QING_Behavior_FromTime>
+  <QING_Behavior_Decay>Point decay</QING_Behavior_Decay>
+  <QING_Behavior_LoseOne>Lose one point every {0}</QING_Behavior_LoseOne>
+  <QING_Behavior_ResetGain>Gaining points restarts the timer</QING_Behavior_ResetGain>
+  <QING_Behavior_Reach>{0} reaches {1} points</QING_Behavior_Reach>
+  <QING_Behavior_OncePerStatus>Once until this status ends</QING_Behavior_OncePerStatus>
+  <QING_Behavior_BlankTraits>Blank traits</QING_Behavior_BlankTraits>
+  <QING_Behavior_Accumulate>Reapplying adds severity without refreshing duration</QING_Behavior_Accumulate>
+  <QING_Behavior_RefreshDuration>Reapplying refreshes duration</QING_Behavior_RefreshDuration>
+  <QING_Behavior_Grudge>Grudges in combat</QING_Behavior_Grudge>
+  <QING_Behavior_SocialScale>Opinion changes from positive social memories ×{0}, negative ones ×{1}. Excludes betrayal.</QING_Behavior_SocialScale>
+  <QING_Behavior_GrudgeEffect>If this pawn’s opinion of someone is {0} or lower, damage dealt to them is multiplied by {1} and base tending quality by {2}. Hover to see whom this pawn hates most and appreciates most.</QING_Behavior_GrudgeEffect>
+  <QING_Behavior_Radiate>Mood radiation</QING_Behavior_Radiate>
+  <QING_Behavior_RadiateScope>Spawned free colonists affect player-faction pawns on the same map. Bearers are exempt. Only the worst tier applies.</QING_Behavior_RadiateScope>
+  <QING_Behavior_RadiateStages>A mental state takes priority and gives {7} mood. Otherwise use the source’s mood.\nAbove {0} gives {3}\nAbove {1} through {0} gives {4}\nAbove {2} through {1} gives {5}\nAt or below {2} gives {6}</QING_Behavior_RadiateStages>
+  <QING_Behavior_AgeTalk>Age and conversation</QING_Behavior_AgeTalk>
+  <QING_Behavior_LifeGap>Chitchat compares each pawn’s progress from adulthood to life expectancy. Matching progress gives +{0} mood. A wider gap lowers it to a minimum of −{0}. Lasts {1} and refreshes on repeat.</QING_Behavior_LifeGap>
+  <QING_Behavior_RiseCost>The trait is spent on activation. Resurrection can fail, for example if the corpse is destroyed. The trait is not refunded.</QING_Behavior_RiseCost>
+  <QING_Behavior_StunRule>When melee deals damage, roll for stun once per attack.</QING_Behavior_StunRule>
+  <QING_Behavior_SelfMental>Attempts to enter {0}</QING_Behavior_SelfMental>
+</LanguageData>

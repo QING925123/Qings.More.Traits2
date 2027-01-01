@@ -32,7 +32,7 @@ namespace QING_Traits
             {
                 defaultLabel = "QING_GlossaryBook_ReadLabel".Translate(),
                 defaultDesc = "QING_GlossaryBook_ReadDesc".Translate(),
-                icon = TexButton.Search,
+                icon = BookArt.Read ?? BookArt.Cover ?? TexButton.Search,
                 action = () =>
                 {
                     Find.WindowStack.Add(new Window_GlossaryBook());

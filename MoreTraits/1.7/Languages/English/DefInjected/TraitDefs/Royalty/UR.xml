@@ -1,0 +1,20 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<!-- MoreTraits/1.7/Defs/TraitDefs/Royalty/UR.xml -->
+	<!-- EN: 魂寄虚渊 -->
+	<QING_HJXY.degreeDatas.0.label>Voidbound Soul</QING_HJXY.degreeDatas.0.label>
+	<!-- EN: 虚境裂隙曾毫无征兆地在{PAWN_nameDef}的世界上撕开一道裂口。当大多数人在尖叫与混乱中逃离时，{PAWN_nameDef}却鬼使神差地将手伸进了那道紫色的深渊，裂隙在那一瞬间闭合了。再次醒来时，{PAWN_nameDef}的瞳孔深处多了一抹永不熄灭的紫色微光。一个来自虚境的古老的不羁魂灵寄居在了{PAWN_possessive}体内。但凡人血肉之躯太脆弱了，根本承受不住虚境无穷无尽的力量。每一次心跳都在灼烧神经，每一次呼吸都在透支生命。 -->
+	<QING_HJXY.degreeDatas.0.description>Without warning, a rift into the void tore open on {PAWN_nameDef}'s world. While everyone else ran screaming, some strange impulse made {PAWN_objective} reach into the violet abyss. The rift snapped shut. When {PAWN_nameDef} woke, a faint violet light burned deep in {PAWN_possessive} eyes. It has never gone out. An ancient, unruly spirit from the void now shares {PAWN_possessive} body. Mortal flesh was never meant to hold such limitless power. Every heartbeat sears {PAWN_possessive} nerves. Every breath costs {PAWN_objective} a little more of {PAWN_possessive} life.</QING_HJXY.degreeDatas.0.description>
+	<!-- EN: 一名被放逐的流浪者"{PAWN}"前来，让几乎所有殖民者都感到内心悸动... -->
+	<QING_HJXY.modExtensions.0.messageText>An exiled wanderer named "{PAWN}" has arrived. Nearly every colonist feels a strange stirring within...</QING_HJXY.modExtensions.0.messageText>
+	<!-- EN: 等概率获得四种赐福之一，持续7天。赐福期间不能再次灵潜，冷却20天。 -->
+	<QING_HJXY.modExtensions.3.skillDescription>Receive one of four equally likely blessings for 7 days. You cannot dive again while blessed. Cooldown: 20 days.</QING_HJXY.modExtensions.3.skillDescription>
+	<!-- EN: 诞资圣武 -->
+	<QING_DZSW.degreeDatas.0.label>Born to Command</QING_DZSW.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}是陨落的闪耀世界的遗腹子，身为帝国那宏大遗产的一部分{PAWN_nameDef}本身就是其文明巅峰时期关于“卓越人类”理念的结晶。{PAWN_pronoun}在诞生前就接受了最精密的胚胎优化与神经潜能开发，其基因序列中编译了超越常人的学习适应性与生理协调基准。流亡至边缘世界，对{PAWN_pronoun}而言就是一场对“天授”实质极端现实的压力测试。 -->
+	<QING_DZSW.degreeDatas.0.description>Born after the fall of a glitterworld, {PAWN_nameDef} embodies the Empire's ideal of the “exceptional human” at the height of its civilisation. Before birth, {PAWN_pronoun} underwent painstaking genetic and neural refinement. The ability to learn and adapt at extraordinary speed, along with exceptional physical coordination, is written into {PAWN_possessive} genes. Exile on the rim will put those “divine gifts” to the harshest possible test.</QING_DZSW.degreeDatas.0.description>
+	<!-- EN: 伴随着一些流言蜚语，曾经闪耀世界的遗腹子"{PAWN}"决定到你的殖民地观摩一番 -->
+	<QING_DZSW.modExtensions.0.messageText>Rumours abound as "{PAWN}", a child born after the fall of a glitterworld, arrives to take a look around your colony.</QING_DZSW.modExtensions.0.messageText>
+	<!-- EN: 超凡的领袖魅力，不会与任何人发生社交冲突 -->
+	<QING_DZSW.modExtensions.1.description>An exceptionally charismatic leader.</QING_DZSW.modExtensions.1.description>
+</LanguageData>

@@ -1,0 +1,7 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!-- 1.7 中文来源 MoreTraits/1.7/Defs/TraderKindDefs/QING_TraderKinds.xml -->
+
+	<!-- EN: 特性贸易商 -->
+	<QING_Orbital_TraitTrader.label>trait trader</QING_Orbital_TraitTrader.label>
+</LanguageData>

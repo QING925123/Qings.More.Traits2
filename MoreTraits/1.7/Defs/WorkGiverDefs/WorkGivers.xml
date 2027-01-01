@@ -1,15 +1,16 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <Defs>
+  <!-- 两台设备的订单都归入研究，优先级略高于原版科研（100），避免持续科研时订单长期搁置。 -->
 
   <WorkGiverDef>
     <defName>QING_DoBillsTraitModificationWorkbench</defName>
     <label>在特性修饰工作台工作</label>
     <giverClass>WorkGiver_DoBill</giverClass>
-    <workType>Crafting</workType>
+    <workType>Research</workType>
     <workTags>
       <li>Intellectual</li>
     </workTags>
-    <priorityInType>95</priorityInType>
+    <priorityInType>105</priorityInType>
     <fixedBillGiverDefs>
       <li>QING_TraitModificationWorkbench</li>
     </fixedBillGiverDefs>
@@ -26,11 +27,11 @@
     <defName>QING_DoBillsTraitDataPackEncapsulator</defName>
     <label>在数据包封装机工作</label>
     <giverClass>WorkGiver_DoBill</giverClass>
-    <workType>Crafting</workType>
+    <workType>Research</workType>
     <workTags>
       <li>Intellectual</li>
     </workTags>
-    <priorityInType>95</priorityInType>
+    <priorityInType>105</priorityInType>
     <fixedBillGiverDefs>
       <li>QING_TraitDataPackEncapsulator</li>
     </fixedBillGiverDefs>

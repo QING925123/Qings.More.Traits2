@@ -1,0 +1,10 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <QING_EventTags_Auto>自动</QING_EventTags_Auto>
+  <QING_EventTags_Default>恢复此位默认</QING_EventTags_Default>
+  <QING_EventTags_Reset>重置本行</QING_EventTags_Reset>
+  <QING_EventTags_Help>候选位偏好为「{0}」。点击可指定标签。自动会根据灵感类型或战斗经历选择标签。候选不足时先从本行标签补齐，再从原事件池补齐。</QING_EventTags_Help>
+  <QING_EventTags_Other>其他</QING_EventTags_Other>
+  <QING_EventTags_Mech>机械集群</QING_EventTags_Mech>
+  <QING_EventTags_Hive>虫巢</QING_EventTags_Hive>
+</LanguageData>

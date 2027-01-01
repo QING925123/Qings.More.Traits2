@@ -182,7 +182,7 @@
 	<HediffDef>
 		<defName>QING_EnergyShield_RemnantCrystalBarrier</defName>
 		<label>残晶屏障</label>
-		<description>一面从远古遗迹深处剥离的半成品护盾发生器，外壳还残留着未被完全打磨的矿物结晶纹路。它的储能容量仅有制式护盾的五分之一，薄得让人缺乏安全感，却拥着某种违背现代工程学的异常特性——每次过载崩解后，那些破碎的能量晶格会以惊人的速度自我重组，在数秒内重新撑起那片脆弱却固执的微光。</description>
+		<description>一面从远古遗迹深处剥离的半成品护盾发生器，外壳还残留着未被完全打磨的矿物结晶纹路。它的储能容量仅有制式护盾的五分之一，薄得让人缺乏安全感，却拥有某种违背现代工程学的异常特性——每次过载崩解后，那些破碎的能量晶格会以惊人的速度自我重组，在数秒内重新撑起那片脆弱却固执的微光。</description>
 		<hediffClass>QING_Traits.Hediff_Shield</hediffClass>
 		<defaultLabelColor>(0.5, 0.8, 1.0)</defaultLabelColor>
 		<isBad>false</isBad>
@@ -206,6 +206,7 @@
 				<!-- 破损冷却（秒） -->
 				<!-- 视觉效果配置 -->
 				<shieldGraphicPath>Things/Mote/RemnantCrystalBarrier</shieldGraphicPath>
+                <useCrystalShader>true</useCrystalShader>
 				<showOnlyWhenDrafted>true</showOnlyWhenDrafted>
 				<uiBackgroundColor>(0.2, 0.4, 0.8, 0.8)</uiBackgroundColor>
 				<!-- 盾条背景色：深蓝 -->
@@ -356,7 +357,7 @@
 				<damageAbsorbFactor>4</damageAbsorbFactor>
 				<!-- 伤害吸收因子 -->
 				<brokenCooldownSeconds>12000</brokenCooldownSeconds>
-				<shieldGraphicPath>Things/Mote/BloodSoulArmor</shieldGraphicPath>
+				<shieldGraphicPath>QingEffects/Rings/QING_BloodRing</shieldGraphicPath>
 				<showOnlyWhenDrafted>true</showOnlyWhenDrafted>
 				<uiBackgroundColor>(0.2, 0.4, 0.8, 0.8)</uiBackgroundColor>
 				<uiFillColor>(1, 0, 0, 1.0)</uiFillColor>

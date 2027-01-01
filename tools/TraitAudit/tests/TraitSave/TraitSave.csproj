@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <Lib>../../../../参考文档/gamedll_1.7</Lib>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="QING_Traits" HintPath="../../../../source/bin/Release/QING_Traits.dll" />
+    <Reference Include="0Harmony" HintPath="$(Lib)/0Harmony.dll" />
+    <Reference Include="Assembly-CSharp" HintPath="$(Lib)/Assembly-CSharp.dll" Private="false" />
+    <Reference Include="UnityStubs" HintPath="$(Lib)/UnityStubs.dll" Private="false" />
+    <Reference Include="Waylith" HintPath="$(Lib)/Waylith.dll" Private="false" />
+  </ItemGroup>
+</Project>

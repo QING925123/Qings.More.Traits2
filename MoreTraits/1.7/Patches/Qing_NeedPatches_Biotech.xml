@@ -19,25 +19,11 @@
 	  3. 只有本文件显式声明的充电站才生效，其他模组的充电站完全不受影响。
 	================================================================================
 	-->
-	<!--============================= 小型机械充电站（轻型机械体） =============================-->
+	<!-- 两种原版充电站分别检查，保留已有扩展。 -->
 	<Operation Class="PatchOperationConditional">
-		<xpath>Defs/ThingDef[defName="BasicRecharger"]</xpath>
+		<xpath>Defs/ThingDef[defName="BasicRecharger" or defName="StandardRecharger"][not(modExtensions/li[@Class="QING_Traits.ModExtension_QING_MechCharger"])]</xpath>
 		<match Class="PatchOperationAddModExtension">
-			<xpath>Defs/ThingDef[defName="BasicRecharger"]</xpath>
-			<value>
-				<li Class="QING_Traits.ModExtension_QING_MechCharger">
-					<!-- 允许非机械体种族使用本充电站 -->
-					<allowNonMechanoid>true</allowNonMechanoid>
-				</li>
-			</value>
-		</match>
-	</Operation>
-
-	<!--============================= 大型机械充电站（中/重/超重型机械体） =============================-->
-	<Operation Class="PatchOperationConditional">
-		<xpath>Defs/ThingDef[defName="StandardRecharger"]</xpath>
-		<match Class="PatchOperationAddModExtension">
-			<xpath>Defs/ThingDef[defName="StandardRecharger"]</xpath>
+			<xpath>Defs/ThingDef[defName="BasicRecharger" or defName="StandardRecharger"][not(modExtensions/li[@Class="QING_Traits.ModExtension_QING_MechCharger"])]</xpath>
 			<value>
 				<li Class="QING_Traits.ModExtension_QING_MechCharger">
 					<!-- 允许非机械体种族使用本充电站 -->
