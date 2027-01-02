@@ -185,8 +185,8 @@
 		<size>(2,2)</size>
 		<!-- 地形要求：重型（与矿物扫描仪一致） -->
 		<terrainAffordanceNeeded>Heavy</terrainAffordanceNeeded>
-		<!-- 必须在户外运行（与矿物扫描仪一致） -->
-		<canBeUsedUnderRoof>false</canBeUsedUnderRoof>
+		<!-- 扫描不依赖露天环境，室内外均可运行。 -->
+		<canBeUsedUnderRoof>true</canBeUsedUnderRoof>
 		<!-- 分类与交互设置 -->
 		<designationCategory>QING_TraitFacilities</designationCategory>
 		<passability>Impassable</passability>
@@ -197,10 +197,6 @@
 		<researchPrerequisites>
 			<li>QING_TraitTech_T2</li>
 		</researchPrerequisites>
-		<!-- 放置限制：不可在屋顶下建造 -->
-		<placeWorkers>
-			<li>PlaceWorker_NotUnderRoof</li>
-		</placeWorkers>
 		<!-- 不可搬运（无minifiedDef），只能拆除 -->
 		<!-- 组件设置 -->
 		<comps>

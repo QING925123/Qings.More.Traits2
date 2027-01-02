@@ -12,11 +12,11 @@ namespace QING_Traits.PatchSystem.Event
     using EventCounterPatches = QING_Traits.PatchSystem.Event.PatchManager_Event_事件管理.EventCounterPatches;
 
     // ══════════════════════════════════════════════════════════════════════════
-    // 事件计数器补丁：13 条，一条一个 [HarmonyPatch] 类
+    // 事件计数器补丁：一条一个 [HarmonyPatch] 类
     //
-    // 【为什么一条一个类，而不是一个类装 13 条】
+    // 【为什么一条一个类，而不是一个类装全部补丁】
     // PatchAssembler 的隔离粒度是「类」——逐类 try/catch，一类装配失败不影响其他类。
-    // 若把 13 条塞进一个类，PatchClassProcessor 会在一次 Patch() 里处理全部方法，
+    // 若把全部补丁塞进一个类，PatchClassProcessor 会在一次 Patch() 里处理全部方法，
     // 任一方法的目标解析失败就会拖垮整类，隔离粒度退化成「批」。
     //
     // 【为什么方法体只有一行转发】
@@ -29,7 +29,6 @@ namespace QING_Traits.PatchSystem.Event
     // 程序化注册，Patch 与 Unpatch 各写一遍目标（40 个 AccessTools.Method 表达式）。
     // 改为特性类后：目标由 [HarmonyPatch] 声明、由 PatchAssembler 逐类装配，
     // 不再有手写卸载清单，也就没有「装了却卸不掉」的可能。
-    // 补丁内容逐字未变，签名与原 handler 完全一致。
     // ══════════════════════════════════════════════════════════════════════════
 
     /// <summary>伤害结算前：记录攻击来源，供后续计数判定</summary>
@@ -59,9 +58,10 @@ namespace QING_Traits.PatchSystem.Event
     internal static class Patch_EventCounter_PawnKill
     {
         [HarmonyPostfix]
-        public static void Postfix(Pawn __instance, DamageInfo? dinfo)
+        public static void Postfix(Pawn __instance, DamageInfo? dinfo, bool __runOriginal)
         {
-            EventCounterPatches.Pawn_Kill_Postfix(__instance, dinfo);
+            if (__runOriginal && __instance.Dead)
+                EventCounterPatches.Pawn_Kill_Postfix(__instance, dinfo);
         }
     }
 
@@ -99,18 +99,6 @@ namespace QING_Traits.PatchSystem.Event
         }
     }
 
-    /// <summary>治疗工作：记录医疗行为</summary>
-    [HarmonyPatch(typeof(JobDriver_TendPatient), "MakeNewToils")]
-    [QingPatchOwner("Event")]
-    internal static class Patch_EventCounter_TendPatient
-    {
-        [HarmonyPostfix]
-        public static void Postfix(JobDriver_TendPatient __instance, ref IEnumerable<Toil> __result)
-        {
-            EventCounterPatches.JobDriver_TendPatient_MakeNewToils_Postfix(__instance, ref __result);
-        }
-    }
-
     /// <summary>建造完成：记录建造事件</summary>
     [HarmonyPatch(typeof(Frame), nameof(Frame.CompleteConstruction))]
     [QingPatchOwner("Event")]
@@ -123,15 +111,16 @@ namespace QING_Traits.PatchSystem.Event
         }
     }
 
-    /// <summary>种植工作：记录采集/耕作事件</summary>
-    [HarmonyPatch(typeof(JobDriver_PlantWork), "MakeNewToils")]
+    // 只在原版已生成收获物时计数，跳转、空割和失败均不发事件。
+    [HarmonyPatch(typeof(QuestManager), nameof(QuestManager.Notify_PlantHarvested))]
     [QingPatchOwner("Event")]
-    internal static class Patch_EventCounter_PlantWork
+    internal static class Patch_EventCounter_PlantHarvested
     {
         [HarmonyPostfix]
-        public static void Postfix(JobDriver_PlantWork __instance, ref IEnumerable<Toil> __result)
+        public static void Postfix(Pawn worker, Thing harvested, bool __runOriginal)
         {
-            EventCounterPatches.JobDriver_PlantWork_MakeNewToils_Postfix(__instance, ref __result);
+            if (__runOriginal && harvested?.stackCount > 0)
+                EventCounterPatches.HarvestCompleted(worker);
         }
     }
 
@@ -144,21 +133,22 @@ namespace QING_Traits.PatchSystem.Event
         public static void Postfix(ResearchManager __instance, ResearchProjectDef proj, Pawn researcher, bool __runOriginal)
         {
             ConditionCheckers.ResearchProgressChecker.Invalidate();
-            EventCounterPatches.ResearchManager_FinishProject_Postfix(__instance, proj);
-            if (__runOriginal && researcher != null && proj?.IsFinished == true)
+            if (!__runOriginal || proj?.IsFinished != true) return;
+            EventCounterPatches.ResearchCompleted();
+            if (researcher != null)
                 PatchManager_EventTriggerNodes.TriggerSingle(QING_EventTriggerNodeType.ResearchCompleted, researcher);
         }
     }
 
-    /// <summary>工作结束：记录工作完成事件</summary>
-    [HarmonyPatch(typeof(JobDriver), nameof(JobDriver.Cleanup))]
+    [HarmonyPatch(typeof(RecordsUtility), nameof(RecordsUtility.Notify_BillDone))]
     [QingPatchOwner("Event")]
-    internal static class Patch_EventCounter_JobCleanup
+    internal static class Patch_EventCounter_BillDone
     {
         [HarmonyPostfix]
-        public static void Postfix(JobDriver __instance, JobCondition condition)
+        public static void Postfix(Pawn billDoer, bool __runOriginal)
         {
-            EventCounterPatches.JobDriver_Cleanup_Postfix(__instance, condition);
+            if (__runOriginal && billDoer?.jobs?.curDriver is JobDriver_DoBill)
+                EventCounterPatches.BillCompleted(billDoer, billDoer.CurJob?.bill?.recipe);
         }
     }
 
@@ -176,27 +166,16 @@ namespace QING_Traits.PatchSystem.Event
         }
     }
 
-    /// <summary>物件销毁：记录物品损失/损毁事件</summary>
-    [HarmonyPatch(typeof(Thing), nameof(Thing.Destroy), [typeof(DestroyMode)])]
+    /// <summary>只有实际完成开采的角色获得计数，普通岩石与矿石遵循相同规则。</summary>
+    [HarmonyPatch(typeof(Mineable), nameof(Mineable.DestroyMined), [typeof(Pawn)])]
     [QingPatchOwner("Event")]
-    internal static class Patch_EventCounter_ThingDestroy
+    internal static class Patch_EventCounter_DestroyMined
     {
         [HarmonyPostfix]
-        public static void Postfix(Thing __instance)
+        public static void Postfix(Mineable __instance, Pawn pawn, bool __runOriginal)
         {
-            EventCounterPatches.Thing_Destroy_Postfix(__instance);
-        }
-    }
-
-    /// <summary>物件受伤：记录建筑/物品受损事件</summary>
-    [HarmonyPatch(typeof(Thing), nameof(Thing.TakeDamage), [typeof(DamageInfo)])]
-    [QingPatchOwner("Event")]
-    internal static class Patch_EventCounter_ThingTakeDamage
-    {
-        [HarmonyPrefix]
-        public static void Prefix(Thing __instance, DamageInfo dinfo)
-        {
-            EventCounterPatches.Thing_TakeDamage_Prefix(__instance, dinfo);
+            if (__runOriginal && __instance.Destroyed)
+                EventCounterPatches.MineCompleted(pawn);
         }
     }
 }

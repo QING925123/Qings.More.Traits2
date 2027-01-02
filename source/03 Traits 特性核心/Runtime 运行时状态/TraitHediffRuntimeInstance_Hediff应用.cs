@@ -135,6 +135,14 @@ namespace QING_Traits
             ownedInstances.Add(h);
         }
 
+        // 旧档只保留状态自身来源时，补回反向引用，确保再次保存和离开范围时能正确释放。
+        internal void RestoreOwnership(Hediff effect, HediffApplicationConfig config)
+        {
+            // 常规读档已按引用重建范围目标，避免逐个目标重复线性查找。
+            if (config.IsRadiusEffect && !GetAffectedPawnsSet(effect.def).Add(effect.pawn)) return;
+            if (ownedInstances?.Contains(effect) != true) (ownedInstances ??= []).Add(effect);
+        }
+
         private void ExposeOwned()
         {
             if (Scribe.mode == LoadSaveMode.Saving)
@@ -161,9 +169,9 @@ namespace QING_Traits
             }
         }
 
-        private void AttachSource(HediffWithComps hediff, Pawn target, HediffApplicationConfig config)
+        // 工作器在通用调度前自行创建状态时，也要留下同样的来源证据。禁止凭同名认领已有状态。
+        internal static void MarkCreatedEffect(HediffWithComps hediff, Pawn pawn, TraitDef traitDef)
         {
-            using var sample = PerfMonitor.Measure(PerfModule.HediffSource);
             hediff.comps ??= [];
             var source = hediff.TryGetComp<HediffComp_TraitSource>();
             if (source == null)
@@ -172,6 +180,12 @@ namespace QING_Traits
                 hediff.comps.Add(source);
             }
             source.AddSource(pawn, traitDef);
+        }
+
+        private void AttachSource(HediffWithComps hediff, Pawn target, HediffApplicationConfig config)
+        {
+            using var sample = PerfMonitor.Measure(PerfModule.HediffSource);
+            MarkCreatedEffect(hediff, pawn, traitDef);
 
             // 动态组件不会由原版 InitializeComps 恢复。读档重扫时也要给实际施放者补回视觉组件。
             if (target != pawn || config.effectRadius <= 0f) return;
@@ -318,7 +332,7 @@ namespace QING_Traits
             if (hediff == null) return;
 
             var sourceComp = hediff.TryGetComp<HediffComp_TraitSource>();
-            if (sourceComp == null || sourceComp.sourcePawn != pawn) return;
+            if (sourceComp?.HasSource(pawn, traitDef) != true) return;
 
             var disappearsComp = hediff.TryGetComp<HediffComp_Disappears>();
             if (disappearsComp != null)

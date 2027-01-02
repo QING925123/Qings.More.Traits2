@@ -2030,7 +2030,7 @@
       "code": [
         "source/00 Bootstrap 启动入口/PatchModules 补丁模块装配/PatchManager_Trait_特性管理.cs:160",
         "source/03 Traits 特性核心/Availability 可用性/TraitUniqueExtension_唯一词条.cs:11",
-        "source/03 Traits 特性核心/Bonds 羁绊/HediffComp_TraitSource_来源标记.cs:116",
+        "source/03 Traits 特性核心/Bonds 羁绊/HediffComp_TraitSource_来源标记.cs:118",
         "source/03 Traits 特性核心/DefExtensions Def扩展/ModExtension_TraitHediff_特性健康状态扩展.cs:55",
         "source/03 Traits 特性核心/DefExtensions Def扩展/TraitMechanismExtension_机制面板.cs:11",
         "source/05 Features 具体玩法/TraitFeatures 特性专属机制/超逸绝尘/Hediff_PerfectCycle_完美循环.cs:13",
@@ -11682,7 +11682,7 @@
         "source/04 Systems 通用玩法系统/VisualEffects 视觉特效/AbilityAudio_技能音效.cs:18",
         "source/06 Content 游戏内容/Abilities 技能/Ability_FireLane_火力封锁.cs:10",
         "source/06 Content 游戏内容/Abilities 技能/Ability_FireLane_火力封锁.cs:112",
-        "source/08 Settings 模组设置/Pages 设置页面/ModSettings_Visuals_视觉特效.cs:36"
+        "source/08 Settings 模组设置/Pages 设置页面/ModSettings_Visuals_视觉特效.cs:42"
       ],
       "missing": [],
       "files": [
@@ -18741,7 +18741,7 @@
         "source/04 Systems 通用玩法系统/VisualEffects 视觉特效/AbilityAudio_技能音效.cs:18",
         "source/06 Content 游戏内容/Abilities 技能/Ability_SwiftStep_瞬步.cs:61",
         "source/06 Content 游戏内容/Abilities 技能/Ability_SwiftStep_瞬步.cs:8",
-        "source/08 Settings 模组设置/Pages 设置页面/ModSettings_Visuals_视觉特效.cs:36"
+        "source/08 Settings 模组设置/Pages 设置页面/ModSettings_Visuals_视觉特效.cs:42"
       ],
       "missing": [],
       "files": [
@@ -23827,6 +23827,7 @@
     "AttackRoll",
     "AttackSequence",
     "Batch",
+    "BatchField",
     "BeautyResourceStrategy",
     "BestFriend",
     "Bill_ResurrectMech_CreateProducts_Patch",
@@ -24337,6 +24338,7 @@
     "NutrientTankRecipeDef",
     "NutrientTankStatus",
     "ObsessionLink",
+    "Overrides",
     "Pack",
     "PageLayout",
     "PanelEntry",
@@ -24383,16 +24385,14 @@
     "Patch_CrawlDrawing",
     "Patch_CrawlMovement",
     "Patch_EventCounter_AddHediff",
+    "Patch_EventCounter_BillDone",
+    "Patch_EventCounter_DestroyMined",
     "Patch_EventCounter_FinishProject",
     "Patch_EventCounter_FrameCompleteConstruction",
     "Patch_EventCounter_Ingested",
-    "Patch_EventCounter_JobCleanup",
     "Patch_EventCounter_PawnKill",
-    "Patch_EventCounter_PlantWork",
+    "Patch_EventCounter_PlantHarvested",
     "Patch_EventCounter_PreApplyDamage",
-    "Patch_EventCounter_TendPatient",
-    "Patch_EventCounter_ThingDestroy",
-    "Patch_EventCounter_ThingTakeDamage",
     "Patch_EventCounter_TryInteractWith",
     "Patch_EventSystem_AddHediff",
     "Patch_EventSystem_IncidentTryExecute",
@@ -24429,6 +24429,7 @@
     "Patch_Pthing_DeSpawn_Postfix",
     "Patch_Pthing_SpawnSetup_Postfix",
     "Patch_QuestEnd",
+    "Patch_RestoreTraitSource",
     "Patch_SoulforgerEquipment",
     "Patch_StunHandler_StunFor_YWZ",
     "Patch_Thing_Position_YWZ",
@@ -24725,6 +24726,7 @@
     "RoomCheckMode",
     "Route",
     "Row",
+    "RowEdit",
     "Rule",
     "RuleArgs",
     "RuleChecker",

@@ -1,4 +1,6 @@
 using System.Collections.Generic;
+using HarmonyLib;
+using QING_Traits.PatchSystem;
 using RimWorld;
 using Verse;
 
@@ -118,6 +120,35 @@ namespace QING_Traits
         public HediffCompProperties_TraitSource()
         {
             compClass = typeof(HediffComp_TraitSource);
+        }
+    }
+
+    /// <summary>
+    /// 原版 LoadingVars 只重建 Def 声明的组件。旧档可能已丢失运行实例，
+    /// 仍可从状态自身恢复动态来源。仅识别明确配置为此特性授予的状态。
+    /// </summary>
+    [HarmonyPatch(typeof(HediffWithComps), nameof(HediffWithComps.ExposeData))]
+    [QingPatchOwner("Trait")]
+    internal static class Patch_RestoreTraitSource
+    {
+        [HarmonyPostfix]
+        internal static void Postfix(HediffWithComps __instance)
+        {
+            if (Scribe.mode != LoadSaveMode.LoadingVars || __instance.def == null) return;
+            var node = Scribe.loader.curXmlParent;
+            var name = node?["sourceTraitDef"]?.InnerText;
+            if (string.IsNullOrEmpty(name) || name == "null" ||
+                node["sourcePawn"]?.InnerText is null or "" or "null" ||
+                __instance.TryGetComp<HediffComp_TraitSource>() != null) return;
+
+            var trait = DefDatabase<TraitDef>.GetNamedSilentFail(name);
+            var apps = trait?.GetModExtension<TraitHediffExtension>()?.hediffApplications;
+            if (apps == null || !apps.Exists(app => app?.hediffDef == __instance.def)) return;
+
+            // 本轮原版组件循环已结束，只补读一次；交叉引用及后续阶段由原版继续调用。
+            var source = new HediffComp_TraitSource { parent = __instance };
+            (__instance.comps ??= []).Add(source);
+            source.CompExposeData();
         }
     }
 }

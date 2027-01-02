@@ -148,9 +148,7 @@ namespace QING_Traits
                         if (pawn.abilities?.abilities == null) continue;
                         if (pawn.abilities.GetAbility(abilityDef) == null)
                         {
-                            Qing_TraitManager.IncrementAbilityRefCount(pawn, abilityDef);
-                            pawn.abilities.GainAbility(abilityDef);
-                            QING_Traits.PerfMonitor.Add(QING_Traits.PerfCounter.AbilityGranted);
+                            TraitAbilityUtility.GiveAbility(pawn, abilityDef, grantPsylink: false);
                         }
                     }
                     catch (System.NullReferenceException ex)

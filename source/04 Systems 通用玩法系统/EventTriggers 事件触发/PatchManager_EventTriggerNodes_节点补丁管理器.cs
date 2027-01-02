@@ -53,14 +53,17 @@ namespace QING_Traits.EventSystem
         {
             public static void Prefix(Pawn doctor, Pawn patient, out int __state)
             {
-                __state = doctor != patient && doctor?.IsFreeColonist == true && doctor.records != null
+                __state = doctor?.records != null
                     ? doctor.records.GetAsInt(RecordDefOf.TimesTendedOther) : -1;
             }
 
-            public static void Postfix(Pawn doctor, Pawn patient, int __state)
+            public static void Postfix(Pawn doctor, Pawn patient, int __state, bool __runOriginal)
             {
-                if (__state >= 0 && doctor?.records?.GetAsInt(RecordDefOf.TimesTendedOther) > __state)
+                if (__runOriginal && __state >= 0 && doctor?.records?.GetAsInt(RecordDefOf.TimesTendedOther) > __state)
                 {
+                    // 治疗计数按实际完成的治疗批次结算。见证和人物事件仍只接受殖民者治疗他人。
+                    Qing_EventDispatch.NotifyCounter(doctor, CounterType.Heal);
+                    if (doctor == patient || !doctor.IsFreeColonist) return;
                     BestFriend.Witness(patient, doctor, "Tended");
                     TriggerSingle(QING_EventTriggerNodeType.PatientTended, doctor);
                 }

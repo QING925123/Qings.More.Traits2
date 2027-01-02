@@ -34,12 +34,12 @@ namespace QING_Traits.PatchSystem.Event
         /// 原实现用 harmony.Patch + AccessTools.Method 程序化注册 20 条补丁，
         /// 且 Patch 与 Unpatch 各写一遍目标（共 40 个 AccessTools.Method 表达式）。
         /// 2026-11 起这 20 条已全部迁到特性类：
-        ///   Patches 补丁集/Patch_EventCounter_事件计数器补丁.cs（13 条）
+        ///   Patches 补丁集/Patch_EventCounter_事件计数器补丁.cs
         ///   Patches 补丁集/Patch_EventSystem_事件系统补丁.cs（7 条）
         /// 由 PatchAssembler 逐类装配、逐类隔离；卸载由 Harmony 随 PatchRegistry 统一处理。
         ///
         /// 本类保留 IPatchModule 身份的唯一理由：ModuleName "Event" 是
-        /// [QingPatchOwner("Event")] 归属标签的合法目标，删掉接口会让这 20 个
+        /// [QingPatchOwner("Event")] 归属标签的合法目标，删掉接口会让这些
         /// 补丁类的归属标注全部变成 Dangling（审计器会判为悬空标签）。
         /// </summary>
         public void Patch(Harmony harmony)
@@ -221,40 +221,11 @@ namespace QING_Traits.PatchSystem.Event
                 // 只计算真正的疾病类健康状态（会引发生病想法的）
                 // 原实现使用 isBad 判断范围过宽（包括伤口、毒素、成瘾等）
                 // 现改用 makesSickThought，与 RimWorld 原版 ThoughtWorker_Sick 保持一致
-                if (!hediff.def.makesSickThought)
+                if (!hediff.def.makesSickThought || !pawn.health.hediffSet.hediffs.Contains(hediff))
                     return;
 
                 // 派发到语义事件总线
                 Qing_EventDispatch.NotifyCounter(pawn, CounterType.Sick);
-            }
-
-            /// <summary>
-            /// JobDriver_TendPatient.MakeNewToils方法的后缀补丁
-            /// 在完成医疗工作时递增治疗计数器
-            /// </summary>
-            public static void JobDriver_TendPatient_MakeNewToils_Postfix(JobDriver_TendPatient __instance, ref IEnumerable<Toil> __result)
-            {
-                if (__instance == null || __result == null)
-                    return;
-
-                // 获取工作Pawn
-                Pawn worker = __instance.pawn;
-                if (worker == null || worker.health?.hediffSet == null)
-                    return;
-
-                // 在最后一个Toil添加完成回调
-                var toils = __result.ToList();
-                if (toils.Count > 0)
-                {
-                    var lastToil = toils[toils.Count - 1];
-                    lastToil.AddFinishAction(() =>
-                    {
-                        // 派发到语义事件总线（延迟到 toil 结束、治疗真正生效之后才计数）
-                        Qing_EventDispatch.NotifyCounter(worker, CounterType.Heal);
-                    });
-                }
-
-                __result = toils;
             }
 
             /// <summary>
@@ -270,106 +241,34 @@ namespace QING_Traits.PatchSystem.Event
                 Qing_EventDispatch.NotifyCounter(worker, CounterType.Build);
             }
 
-            /// <summary>
-            /// JobDriver_PlantWork.MakeNewToils方法的后缀补丁
-            /// 在采集完成时递增采集计数器
-            /// </summary>
-            public static void JobDriver_PlantWork_MakeNewToils_Postfix(JobDriver_PlantWork __instance, ref IEnumerable<Toil> __result)
+            internal static void HarvestCompleted(Pawn worker)
             {
-                if (__instance == null || __result == null)
-                    return;
-
-                // 获取工作Pawn
-                Pawn worker = __instance.pawn;
-                if (worker == null || worker.health?.hediffSet == null)
-                    return;
-
-                // 在最后一个Toil添加完成回调
-                var toils = __result.ToList();
-                if (toils.Count > 0)
-                {
-                    var lastToil = toils[toils.Count - 1];
-                    lastToil.AddFinishAction(() =>
-                    {
-                        // 派发到语义事件总线（延迟到 toil 结束、采集真正生效之后才计数）
-                        Qing_EventDispatch.NotifyCounter(worker, CounterType.Harvest);
-                    });
-                }
-
-                __result = toils;
+                if (worker?.health?.hediffSet != null)
+                    Qing_EventDispatch.NotifyCounter(worker, CounterType.Harvest);
             }
 
-            /// <summary>
-            /// ResearchManager.FinishProject方法的后缀补丁
-            /// 在完成研究时递增研究计数器
-            /// </summary>
-            public static void ResearchManager_FinishProject_Postfix(ResearchManager __instance, ResearchProjectDef proj)
+            // 科研进度属于整个殖民地，切换镜头不应改变受益人。先拍快照，避免奖励改变在场名单。
+            internal static void ResearchCompleted()
             {
-                if (__instance == null || proj == null)
-                    return;
-
-                // 获取当前地图的所有殖民者
-                var map = Find.CurrentMap;
-                if (map == null)
-                    return;
-
-                // 【防御性修复】创建副本列表再遍历，防止研究完成时触发特性效果（如添加/移除hediff）
-                // 导致 FreeColonistsSpawned 集合被修改而抛出 InvalidOperationException
-                var colonists = map.mapPawns.FreeColonistsSpawned.ToList();
+                var colonists = new List<Pawn>();
+                foreach (var map in Find.Maps)
+                    colonists.AddRange(map.mapPawns.FreeColonistsSpawned);
                 foreach (var pawn in colonists)
-                {
-                    if (pawn.health?.hediffSet == null)
-                        continue;
-
-                    // 派发到语义事件总线：研究完成视为全体殖民者各自的研究事件
-                    Qing_EventDispatch.NotifyCounter(pawn, CounterType.Research);
-                }
+                    if (pawn.health?.hediffSet != null)
+                        Qing_EventDispatch.NotifyCounter(pawn, CounterType.Research);
             }
 
-            /// <summary>
-            /// JobDriver.Cleanup方法的后缀补丁
-            /// 在DoBill类工作（制作/烹饪/修理/屠宰/采矿）完成时递增相应计数器
-            /// 注意：睡眠（Sleep）不在此处处理，由 HediffComp_QING_EventCounter 在组件侧检测"入睡"上升沿，
-            /// 因为原版 JobDriver_LayDown 的任务永远不会以 JobCondition.Succeeded 结束
-            /// </summary>
-            public static void JobDriver_Cleanup_Postfix(JobDriver __instance, JobCondition condition)
+            // 原版完成一次配方时只结算一次。工作台队首可能被暂停，或不是本次实际执行的订单。
+            internal static void BillCompleted(Pawn worker, RecipeDef recipe)
             {
-                if (__instance == null || condition != JobCondition.Succeeded)
-                    return;
-
-                // 获取Pawn
-                Pawn pawn = __instance.pawn;
-                if (pawn == null || pawn.health?.hediffSet == null)
-                    return;
-
-                // 先解析出本次 DoBill 工作对应的计数器类型（无法归类则为 null）
-                CounterType? resolvedType = ResolveDoBillCounterType(__instance);
-                if (!resolvedType.HasValue)
-                    return;
-
-                // 派发到语义事件总线
-                Qing_EventDispatch.NotifyCounter(pawn, resolvedType.Value);
+                if (worker?.health?.hediffSet != null && recipe != null && ResolveDoBillCounterType(recipe) is { } type)
+                    Qing_EventDispatch.NotifyCounter(worker, type);
             }
 
-            /// <summary>
-            /// 解析 DoBill 类工作（制作 / 烹饪 / 修理 / 屠宰 / 采矿）对应的计数器类型。
-            /// 判定规则与改造前逐条保持一致：
-            /// 仅当 bill 与 recipe 均存在时才归类；Crafting 技能 → 制作、Cooking 技能 → 烹饪、
-            /// 配方名含 repair → 修理、含 butcher/slaughter → 屠宰、Mining 技能或配方名含 mine → 采矿。
-            /// 睡眠（Sleep）不在此处处理，由 HediffComp_QING_EventCounter 在组件侧检测「入睡」上升沿，
-            /// 因为原版 JobDriver_LayDown 的任务永远不会以 JobCondition.Succeeded 结束。
-            /// </summary>
-            private static CounterType? ResolveDoBillCounterType(JobDriver jobDriver)
+            private static CounterType? ResolveDoBillCounterType(RecipeDef recipe)
             {
-                if (jobDriver is not JobDriver_DoBill doBillDriver)
-                    return null;
-
-                var bill = doBillDriver.BillGiver?.BillStack?.Bills?.FirstOrDefault();
-                if (bill?.recipe == null)
-                    return null;
-
-                var workSkill = bill.recipe.workSkill;
-                string recipeDefName = bill.recipe.defName.ToLower();
+                var workSkill = recipe.workSkill;
+                string recipeDefName = recipe.defName.ToLowerInvariant();
 
                 if (workSkill != null && workSkill.defName == "Crafting")
                     return CounterType.Craft;
@@ -382,9 +281,6 @@ namespace QING_Traits.PatchSystem.Event
 
                 if (recipeDefName.Contains("butcher") || recipeDefName.Contains("slaughter"))
                     return CounterType.Butcher;
-
-                if ((workSkill != null && workSkill.defName == "Mining") || recipeDefName.Contains("mine"))
-                    return CounterType.Mine;
 
                 return null;
             }
@@ -409,105 +305,11 @@ namespace QING_Traits.PatchSystem.Event
                 Qing_EventDispatch.NotifyCounter(initiator, CounterType.Social);
             }
 
-            /// <summary>
-            /// 静态字典：记录可矿物最后受到的伤害信息
-            /// </summary>
-            private static readonly Dictionary<Thing, DamageInfo> lastDamageInfo = [];
-
-            #region ICacheManager 桥接实现
-
-            /// <summary>
-            /// ICacheManager 接口实现的嵌套类
-            /// 让采矿伤害记录接入 CacheRegistry 的统一生命周期（读档 / 开新档时清空）
-            ///
-            /// 为什么必须清：字典键是 Thing 引用，残留会让整个旧地图无法被 GC 回收
-            /// （读档丢弃地图时不会触发 Thing.Destroy，补丁本身的清理只能覆盖「被摧毁」这一条路径）。
-            /// </summary>
-            private sealed class CacheManagerImpl : QingCacheManagerBase
+            // 原版最后一镐直接调用 DestroyMined，上一击的伤害来源可能是另一名角色。
+            public static void MineCompleted(Pawn miner)
             {
-                /// <summary>
-                /// ICacheManager 单例实例（必须在嵌套类自身，供 CacheRegistry 反射发现）
-                /// </summary>
-                public static CacheManagerImpl Instance { get; } = new CacheManagerImpl();
-
-                public override string CacheName => "MiningDamageRecord";
-
-                public override int ItemCount => lastDamageInfo.Count;
-
-                /// <summary>
-                /// 作用域：GameState —— 记录的是本存档内矿物最后被谁打过
-                /// </summary>
-                public override CacheScope Scope => CacheScope.GameState;
-
-                /// <summary>
-                /// 清理优先级：132 —— 记录型字典，无依赖
-                /// </summary>
-                public override int ClearPriority => 132;
-
-                /// <summary>
-                /// 状态存储型缓存：只记录「谁被我挖过」，没有命中率概念
-                /// </summary>
-                public override bool TracksStatistics => false;
-
-                public override void Clear()
-                {
-                    lastDamageInfo.Clear();
-                }
-            }
-
-            #endregion
-
-            /// <summary>
-            /// Thing.Destroy方法的后缀补丁
-            /// 在可矿物被销毁时递增采矿计数器
-            /// </summary>
-            public static void Thing_Destroy_Postfix(Thing __instance)
-            {
-                if (__instance == null)
-                    return;
-
-                // 先把记录摘掉，再判其它条件
-                // 原因：字典是 static，不随存档释放；而下面任何一个 return 都会让记录永久残留。
-                // 地图卸载 / 读档丢弃旧地图时并不一定触发 Thing.Destroy，
-                // 残留的 Thing 引用会一直阻止整个旧地图对象被 GC 回收（这就是真实的内存泄漏路径）
-                bool hadRecord = lastDamageInfo.TryGetValue(__instance, out DamageInfo dinfo);
-                if (hadRecord)
-                {
-                    lastDamageInfo.Remove(__instance);
-                }
-
-                // 检查是否为可矿物
-                if (!__instance.def.mineable)
-                    return;
-
-                // 没有记录则无从判断攻击者
-                if (!hadRecord)
-                    return;
-
-                // 获取攻击者
-                if (dinfo.Instigator is not Pawn miner || miner.health?.hediffSet == null)
-                    return;
-
-                // 派发到语义事件总线
-                Qing_EventDispatch.NotifyCounter(miner, CounterType.Mine);
-            }
-
-            /// <summary>
-            /// Thing.TakeDamage方法的前缀补丁
-            /// 记录可矿物受到的伤害信息（用于采矿计数）
-            /// </summary>
-            public static void Thing_TakeDamage_Prefix(Thing __instance, DamageInfo dinfo)
-            {
-                // 只记录可矿物受到的伤害
-                if (__instance == null || !__instance.def.mineable)
-                    return;
-
-                // 只记录由Pawn造成的伤害
-                if (dinfo.Instigator is not Verse.Pawn)
-                    return;
-
-                // 记录或更新伤害信息
-                lastDamageInfo[__instance] = dinfo;
+                if (miner?.health?.hediffSet != null)
+                    Qing_EventDispatch.NotifyCounter(miner, CounterType.Mine);
             }
         }
 
@@ -559,7 +361,7 @@ namespace QING_Traits.PatchSystem.Event
                 public override CacheScope Scope => CacheScope.GameState;
 
                 /// <summary>
-                /// 清理优先级：133 —— 紧跟采矿记录之后
+                /// 清理优先级：133 —— 心情特性缓存
                 /// </summary>
                 public override int ClearPriority => 133;
 

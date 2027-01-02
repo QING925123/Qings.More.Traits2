@@ -273,7 +273,7 @@ namespace QING_Traits
         /// 原理：所有通过 TraitHediffExtension 赋予的 Hediff 都会附加 HediffComp_TraitSource 组件，
         ///       记录 sourceTraitDef = 来源特性定义，这里按此标记扫描并清理
         /// </summary>
-        private static void CleanupHediffsBySourceTrait(Pawn pawn, TraitDef traitDef)
+        internal static void CleanupHediffsBySourceTrait(Pawn pawn, TraitDef traitDef)
         {
             if (pawn?.health?.hediffSet == null || traitDef == null) return;
 

@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Runtime.CompilerServices;
 using QING_Traits.Utilities;
 using QING_Traits.CacheSystem;
 using RimWorld;
@@ -193,12 +194,55 @@ namespace QING_Traits
         public static void ClearPendingAbilities()
         {
             pendingAbilityPawns.Clear();
+            legacyCandidates = null;
         }
 
-        /// <summary>
-        /// 清理孤儿技能：没有对应特性但由本mod添加的技能
-        /// 只在遇到本模组管理的非灵能候选后反查来源；残留引用计数不是有效来源。
-        /// </summary>
+        // 只标记本框架实际创建的技能实例。替换成同名技能后不会继承标记，跨档也不依赖引用计数。
+        private static readonly ConditionalWeakTable<Ability, object> granted = new();
+        private static readonly object marker = new();
+
+        // 旧档没有授予标记，仅接受本模组定义、明确由特性提供的普通技能。
+        // 原版角色能力、第三方能力和可独立学习的灵能不能据此推断来源。
+        private static HashSet<AbilityDef> legacyCandidates;
+
+        private static bool LegacyCandidate(AbilityDef def)
+        {
+            if (def.IsPsycast || def.modContentPack == null) return false;
+            if (legacyCandidates == null)
+            {
+                legacyCandidates = [];
+                foreach (var trait in DefDatabase<TraitDef>.AllDefsListForReading)
+                {
+                    if (!string.Equals(trait.modContentPack?.PackageIdPlayerFacing, "Qing.More.Traits2",
+                        System.StringComparison.OrdinalIgnoreCase)) continue;
+                    var abilities = trait.GetModExtension<TraitAbilityExtension>()?.abilities;
+                    if (abilities == null) continue;
+                    foreach (var ability in abilities)
+                        if (ability != null && ability.modContentPack == trait.modContentPack && !ability.IsPsycast)
+                            legacyCandidates.Add(ability);
+                }
+            }
+            return legacyCandidates.Contains(def);
+        }
+
+        internal static void ExposeGrant(Ability ability)
+        {
+            if (ability.def == null || Scribe.mode is not (LoadSaveMode.Saving or LoadSaveMode.LoadingVars)) return;
+            bool owned = granted.TryGetValue(ability, out _);
+            bool legacy = LegacyCandidate(ability.def);
+            // 无关技能不读写额外字段。灵能等非旧档候选只认显式记录。
+            if (!legacy && !owned && (Scribe.mode == LoadSaveMode.Saving ||
+                Scribe.loader?.curXmlParent?["qingTraitGranted"] == null)) return;
+            // 显式保存旧档候选的 false，避免下次读档把外部授予的同名技能当成特性技能。
+            Scribe_Values.Look(ref owned, "qingTraitGranted", legacy, forceSave: owned || legacy);
+            if (Scribe.mode == LoadSaveMode.LoadingVars && owned)
+                granted.GetValue(ability, static _ => marker);
+        }
+
+        private static bool IsManaged(Ability ability) =>
+            ability.sourcePrecept == null && granted.TryGetValue(ability, out _);
+
+        /// <summary>核对实际技能实例和全部现存来源，不按名称前缀清除。</summary>
         public static void CleanupOrphanedAbilities(Pawn pawn)
         {
             using var sample = PerfMonitor.Measure(PerfModule.AbilityCleanup);
@@ -210,9 +254,8 @@ namespace QING_Traits
             foreach (var ability in abilitiesToCheck)
             {
                 var def = ability?.def;
-                if (def == null || def.IsPsycast) continue;
+                if (def == null || !IsManaged(ability)) continue;
                 int refCount = Qing_TraitManager.GetAbilityRefCount(pawn, def);
-                if (refCount <= 0 && def.defName?.StartsWith("QING_") != true) continue;
 
                 if (IsProvidedByActiveTraits(pawn, def) || IsProvidedByActiveGenes(pawn, def) || AdventurerAbilityUtility.Provides(pawn, def)) continue;
 
@@ -260,7 +303,7 @@ namespace QING_Traits
         /// 修复说明：
         /// - 增加防御性检查：在赋予技能前验证Pawn状态是否正常
         /// </summary>
-        internal static void GiveAbility(Pawn pawn, AbilityDef ability)
+        internal static void GiveAbility(Pawn pawn, AbilityDef ability, bool grantPsylink = true)
         {
             if (ability == null) return;
 
@@ -271,7 +314,7 @@ namespace QING_Traits
             if (pawn.story?.traits == null) return;
 
             // 皇权 DLC 适配：如果技能是灵能，且目标没有启灵神经，则赋予 1 级
-            if (ModDetectionUtility.IsRoyaltyActive && ability.IsPsycast)
+            if (grantPsylink && ModDetectionUtility.IsRoyaltyActive && ability.IsPsycast)
             {
                 if (pawn.GetPsylinkLevel() <= 0)
                 {
@@ -286,6 +329,9 @@ namespace QING_Traits
             if (pawn.abilities.GetAbility(ability) == null)
             {
                 pawn.abilities.GainAbility(ability);
+                var created = pawn.abilities.GetAbility(ability);
+                if (created == null) return;
+                granted.GetValue(created, static _ => marker);
                 PerfMonitor.Add(PerfCounter.AbilityGranted);
             }
         }
@@ -308,18 +354,8 @@ namespace QING_Traits
                     return;
                 }
 
-                // 安全检查：如果是灵能，通常不应由特性移除逻辑直接删除（除非该特性是唯一来源）
-                if (ability.IsPsycast)
-                {
-                    // 灵能通常是永久获得的，除非有特殊逻辑。
-                    // 此处我们保守处理：如果计数归零，暂时不强行移除灵能，除非它是专门绑定的非永久技能。
-                    // 如果你希望强行移除，请取消下面代码的注释：
-                    // pawn.abilities.RemoveAbility(ability);
-                    return;
-                }
-
                 var abilityInstance = pawn.abilities.GetAbility(ability);
-                if (abilityInstance != null)
+                if (abilityInstance != null && IsManaged(abilityInstance))
                 {
                     pawn.abilities.RemoveAbility(ability);
                     PerfMonitor.Add(PerfCounter.AbilityRemoved);

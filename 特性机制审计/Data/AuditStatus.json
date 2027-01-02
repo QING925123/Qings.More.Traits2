@@ -35,15 +35,15 @@
     "members": [],
     "locations": [
       "source/03 Traits 特性核心/Effects 特性效果/TraitAbilityUtility_特性能力工具.cs:107",
-      "source/03 Traits 特性核心/Effects 特性效果/TraitAbilityUtility_特性能力工具.cs:250",
-      "source/03 Traits 特性核心/Effects 特性效果/TraitAbilityUtility_特性能力工具.cs:312"
+      "source/03 Traits 特性核心/Effects 特性效果/TraitAbilityUtility_特性能力工具.cs:293",
+      "source/03 Traits 特性核心/Effects 特性效果/TraitAbilityUtility_特性能力工具.cs:358"
     ],
     "dimensions": [
       "A06",
       "A07",
       "A10"
     ],
-    "observation": "能力回收检查引用计数、活跃基因与灵能保护，校验跳过受抑制特性。",
+    "observation": "按技能实例记录特性授予来源，回收时核对其他有效特性、活跃基因、信条和冒险者能力。旧档中缺少来源的灵能保留。",
     "expected": "只撤销最后一个有效来源且不吞掉基因能力",
     "test": "构造两个来源授予同一能力，先撤特性再撤基因，反序重复，记录每步能力数及冷却。",
     "findings": [],
@@ -189,9 +189,9 @@
       "MoreTraits/1.7/Defs/TraitDefs/Qing_Traits_SSR.xml:1270",
       "MoreTraits/1.7/Defs/ThoughtDefs/QING_Thoughts_Memory.xml:795",
       "MoreTraits/1.7/Defs/HediffDefs/QING_LevelStack.xml:239",
-      "source/05 Features 具体玩法/TraitFeatures 特性专属机制/Trait_老而弥坚.cs:140",
-      "source/05 Features 具体玩法/TraitFeatures 特性专属机制/Trait_老而弥坚.cs:181",
-      "source/05 Features 具体玩法/TraitFeatures 特性专属机制/Trait_老而弥坚.cs:235",
+      "source/05 Features 具体玩法/TraitFeatures 特性专属机制/Trait_老而弥坚.cs:141",
+      "source/05 Features 具体玩法/TraitFeatures 特性专属机制/Trait_老而弥坚.cs:182",
+      "source/05 Features 具体玩法/TraitFeatures 特性专属机制/Trait_老而弥坚.cs:236",
       "source/03 Traits 特性核心/DefExtensions Def扩展/TraitBehaviorProviders_专属行为.cs:49"
     ],
     "dimensions": [
@@ -234,7 +234,7 @@
       "MoreTraits/1.7/Defs/HediffDefs/Hediffs.xml:633",
       "source/06 Content 游戏内容/Abilities 技能/AbilityExtension_Hediff_状态效果.cs:268",
       "source/00 Bootstrap 启动入口/PatchModules 补丁模块装配/PatchManager_Combat_战斗管理.cs:312",
-      "source/03 Traits 特性核心/Effects 特性效果/TraitAbilityUtility_特性能力工具.cs:312",
+      "source/03 Traits 特性核心/Effects 特性效果/TraitAbilityUtility_特性能力工具.cs:358",
       "source/00 Bootstrap 启动入口/PatchModules 补丁模块装配/PatchManager_Combat_战斗管理.cs:193",
       "source/00 Bootstrap 启动入口/PatchModules 补丁模块装配/PatchManager_Combat_战斗管理.cs:307",
       "tools/TraitAudit/tests/probe_armor_penetration.py:133",

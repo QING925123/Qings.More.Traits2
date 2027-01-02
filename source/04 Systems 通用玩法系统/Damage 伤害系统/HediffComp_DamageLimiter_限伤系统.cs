@@ -658,18 +658,11 @@ namespace QING_Traits
             if (p?.story?.traits == null) return;
             if (Props.traitDefNamesToRemove == null) return;
 
-            for (int i = p.story.traits.allTraits.Count - 1; i >= 0; i--)
-            {
-                Trait t = p.story.traits.allTraits[i];
-                foreach (string name in Props.traitDefNamesToRemove)
-                {
-                    if (t.def.defName == name)
-                    {
-                        p.story.traits.allTraits.RemoveAt(i);
-                        break;
-                    }
-                }
-            }
+            // 走原版入口，让特性事件、冲突恢复与来源清理同时生效。回调可能改变列表。
+            var traits = p.story.traits;
+            foreach (var trait in traits.allTraits.ToArray())
+                if (trait?.def != null && Props.traitDefNamesToRemove.Contains(trait.def.defName))
+                    traits.RemoveTrait(trait);
         }
 
         private void DoGiveExpireHediffs()

@@ -25,6 +25,7 @@ effects = read("效果处理器")
 remove = read("Hediff移除与事件")
 validate = read("目标验证与校验")
 source = read_source("HediffComp_TraitSource_*.cs")
+manager = read_source("GameComponent_HediffExtension_实例管理与清理.cs")
 assert "SelfManaged" not in "".join(p.read_text(encoding="utf-8") for p in runtime.glob("*.cs"))
 assert 'Scribe_Collections.Look(ref appliedOnceHediffs, "appliedOnceHediffs", LookMode.Def)' in main
 assert "CleanupAffectedPawns(config, config.hediffAutoDisappearTicks > 0 ? null : valid)" in apply
@@ -50,7 +51,11 @@ class Pawn {
     public bool HasHediff(HediffDef d) => SafeGetFirstHediffOfDef(d)!=null;
     public void RemoveHediff(Hediff h) => hediffs.Remove(h);
 }
-class TraitDef {}
+class TraitDef {
+    public string defName="test";
+    public T GetModExtension<T>() where T:class => null;
+}
+class TraitHediffExtension { public List<HediffApplicationConfig> hediffApplications; }
 class HediffDef { public string defName="test"; }
 class Hediff {
     public Pawn pawn;
@@ -134,8 +139,27 @@ class Probe {
     }
 """ + section(remove, "private bool RemoveHediffFromPawn(", "#endregion") + section(
     validate, "public int ValidateConditionalHediffs(", "#endregion") + """
+""" + section(manager, "internal static void CleanupHediffsBySourceTrait(", "            if (LogUtil.IsDebugEnabled && hediffsToRemove").replace("TraitHediffRuntimeInstance.", "Probe.") + """
+    }
     static void Require(bool ok,string label) {if(!ok)throw new Exception(label);}
     static void Main() {
+        // 旧档仅剩自身来源时，定向清理不得按同名误删外部状态，也不能清除另一来源。
+        Pawn legacy=new();
+        HediffApplicationConfig bounty=new(), unrelated=new();
+        Probe hunter=new(legacy,bounty,unrelated), shared=new(legacy,bounty);
+        hunter.Refresh(); shared.Refresh();
+        var foreign=new HediffWithComps {pawn=legacy,def=bounty.hediffDef};
+        legacy.hediffs.Add(foreign);
+        var saved=legacy.hediffs[0];
+        hunter.ownedInstances.Clear();
+        hunter.RestoreOwnership(saved,bounty);
+        hunter.RestoreOwnership(saved,bounty);
+        Require(hunter.ownedInstances.Single()==saved,"restore once");
+        CleanupHediffsBySourceTrait(legacy,hunter.traitDef);
+        Require(legacy.hediffs.Count==2 && FindTraitSource(saved).HasSource(legacy,shared.traitDef) &&
+            !legacy.HasHediff(unrelated.hediffDef),"retain second source");
+        CleanupHediffsBySourceTrait(legacy,shared.traitDef);
+        Require(legacy.hediffs.Single()==foreign,"expired owner");
         Pawn p=new();
         HediffApplicationConfig c=new();
         Probe a=new(p,c), b=new(p,c);

@@ -17,6 +17,7 @@ internal static class Patch_AbilityVerbBinding
     [HarmonyPostfix]
     public static void Postfix(Ability __instance)
     {
+        TraitAbilityUtility.ExposeGrant(__instance);
         if (Scribe.mode != LoadSaveMode.PostLoadInit ||
             __instance.def?.verbProperties?.verbClass != typeof(Verb_RecheckTraitAbility))
             return;

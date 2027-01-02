@@ -429,60 +429,21 @@ namespace QING_Traits.PatchSystem.Trait
             /// </summary>
             private static void CleanupOrphanedHediffs(Pawn pawn)
             {
-                // 收集所有需要移除的 hediff
-                var hediffsToRemove = new List<Hediff>();
-
-                foreach (var hediff in pawn.health.hediffSet.hediffs)
+                // 槽位修复与正常移除使用相同的释放规则，不能直接删除其他来源仍在提供的状态。
+                HashSet<TraitDef> missing = null;
+                foreach (var effect in pawn.health.hediffSet.hediffs)
                 {
-                    // 检查是否是本mod添加的 hediff
-                    var sourceComp = hediff.TryGetComp<HediffComp_TraitSource>();
-                    if (sourceComp != null && sourceComp.sourcePawn != null && sourceComp.sourcePawn == pawn)
-                    {
-                        // 检查这个 hediff 是否还有对应的特性
-                        bool hasCorrespondingTrait = false;
-
-                        // 遍历当前所有特性，检查是否有特性会添加这个 hediff
-                        foreach (var trait in pawn.story.traits.allTraits)
-                        {
-                            var hediffExtension = trait.def.GetModExtension<TraitHediffExtension>();
-                            if (hediffExtension?.hediffApplications != null)
-                            {
-                                foreach (var app in hediffExtension.hediffApplications)
-                                {
-                                    if (app.hediffDef == hediff.def)
-                                    {
-                                        hasCorrespondingTrait = true;
-                                        break;
-                                    }
-                                }
-                            }
-                            if (hasCorrespondingTrait) break;
-                        }
-
-                        // 如果没有对应的特性，标记为需要移除
-                        if (!hasCorrespondingTrait)
-                        {
-                            hediffsToRemove.Add(hediff);
-                        }
-                    }
+                    var source = TraitHediffRuntimeInstance.FindTraitSource(effect);
+                    if (source?.sourcePawn == pawn && source.sourceTraitDef is { } trait &&
+                        !pawn.story.traits.allTraits.Exists(t => t?.def == trait))
+                        (missing ??= []).Add(trait);
                 }
-
-                // 移除所有孤儿 hediff
-                foreach (var hediff in hediffsToRemove)
-                {
-                    pawn.health.RemoveHediff(hediff);
-                }
-
-                // 记录清理日志
-                if (hediffsToRemove.Count > 0 && Qing_Mod.Settings.ShowDebugLog)
-                {
-                    LogUtil.Message($"[特性槽位修复] 清理了 {pawn.LabelShort} 的 {hediffsToRemove.Count} 个孤儿 hediff");
-                }
+                if (missing != null)
+                    foreach (var trait in missing)
+                        GameComponent_HediffExtension.CleanupHediffsBySourceTrait(pawn, trait);
             }
 
-            /// <summary>
-            /// 清理孤儿技能
-            /// </summary>
+            /// <summary>清理失去授予来源的技能。</summary>
             private static void CleanupOrphanedAbilities(Pawn pawn)
             {
                 // 调用公共的清理方法，确保逻辑一致性

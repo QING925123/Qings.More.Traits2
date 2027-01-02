@@ -64,7 +64,7 @@ namespace QING_Traits
         /// </summary>
         private static void RefreshTier(Pawn pawn)
         {
-            if (pawn?.health?.hediffSet == null)
+            if (pawn?.health?.hediffSet == null || pawn.story?.traits?.HasTrait(TraitDefCache) != true)
             {
                 return;
             }
@@ -88,6 +88,7 @@ namespace QING_Traits
                     {
                         return;
                     }
+                    TraitHediffRuntimeInstance.MarkCreatedEffect(tier, pawn, TraitDefCache);
                 }
 
                 int target = CalculateTier(pawn);
