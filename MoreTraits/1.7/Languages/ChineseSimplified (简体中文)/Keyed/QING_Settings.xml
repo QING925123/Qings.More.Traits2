@@ -48,7 +48,7 @@
 	<QING_Settings_Btn_PastePrice_Tooltip>从剪贴板粘贴价格偏移值。\n&lt;color=#88ff88&gt;(支持点击并拖动以批量粘贴)&lt;/color&gt;</QING_Settings_Btn_PastePrice_Tooltip>
 	<QING_Settings_Msg_Copied>已复制富文本到剪贴板。</QING_Settings_Msg_Copied>
 	<QING_Settings_Msg_Pasted>颜色已成功粘贴！</QING_Settings_Msg_Pasted>
-	<QING_Settings_Msg_PasteInvalid>剪贴板中未检测到有效的颜色标签。</QING_Settings_Msg_PasteInvalid>
+	<QING_Settings_Msg_PasteInvalid>剪贴板内容不适用于当前设置，请重新复制。</QING_Settings_Msg_PasteInvalid>
 	<QING_ColorPicker_Title>调整特性颜色 - {0}</QING_ColorPicker_Title>
 	<QING_ColorPicker_Preview>效果预览</QING_ColorPicker_Preview>
 	<QING_ColorPicker_Brightness>亮度 (明度)</QING_ColorPicker_Brightness>
@@ -385,4 +385,11 @@
 	<!-- ========== 缓存作用域 ========== -->
 
 	<!-- ========== 缓存统计：无命中率语义的行 ========== -->
+	<QING_Batch_Tip>粘贴所有。将剪贴板内容应用到全部筛选结果，点击后需确认。</QING_Batch_Tip>
+	<QING_Batch_Undo>撤销批量修改</QING_Batch_Undo>
+	<QING_Batch_Same>筛选结果中没有需要更改的项目。</QING_Batch_Same>
+	<QING_Batch_Confirm>确认粘贴所有？\n\n{0}\n筛选结果共 {1} 项，将覆盖其中 {2} 项。\n关闭设置前可撤销。</QING_Batch_Confirm>
+	<QING_Batch_Linked>更改等级也会更新几率、价格和颜色。</QING_Batch_Linked>
+	<QING_Batch_Tags>标签（{0} 个）  {1}</QING_Batch_Tags>
+	<QING_Batch_Shared>将替换原有标签。同一特性的所有档位共享标签，每个特性只计一次。</QING_Batch_Shared>
 </LanguageData>

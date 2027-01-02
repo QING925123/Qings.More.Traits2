@@ -172,9 +172,40 @@ namespace QING_Traits.ConditionCheckers
             if (Mode == BodyPartCheckMode.HasOldInjury && PermanentOnly && !FreshOnly && !NaturalOnly &&
                 targets == null && types == null && MinInjurySeverity == 0 && MaxInjurySeverity == float.MaxValue)
                 return CheckOldInjuries(context, set);
+            var matched = RequireAllParts && targets != null ? freeMatched ?? [] : null;
+            if (matched != null) freeMatched = null;
+            var seen = CountDistinctParts && Mode is not (BodyPartCheckMode.MissingBodyPart
+                or BodyPartCheckMode.BodyPartPresent or BodyPartCheckMode.NaturalBodyPart
+                or BodyPartCheckMode.BodyPartHealthy or BodyPartCheckMode.BodyPartHealthPercentage)
+                ? freeParts ?? [] : null;
+            if (seen != null) freeParts = null;
+            try
+            {
+                return CountMatches(pawn, set, matched, seen);
+            }
+            finally
+            {
+                if (matched != null)
+                {
+                    matched.Clear();
+                    freeMatched = matched;
+                }
+                if (seen != null)
+                {
+                    seen.Clear();
+                    freeParts = seen;
+                }
+            }
+        }
+
+        [ThreadStatic] private static HashSet<BodyPartDef> freeMatched;
+
+        private bool CountMatches(Pawn pawn, HediffSet set, HashSet<BodyPartDef> matched, HashSet<BodyPartRecord> seen)
+        {
             int count = 0;
-            HashSet<BodyPartDef> matched = RequireAllParts && targets != null ? [] : null;
             bool wholeBodyHealthy = Mode == BodyPartCheckMode.BodyPartHealthy && targets == null;
+            bool canStopAtMinimum = MaxCount == int.MaxValue && matched == null && !wholeBodyHealthy;
+            if (canStopAtMinimum && MinCount == 0) return true;
             bool structural = Mode is BodyPartCheckMode.MissingBodyPart or BodyPartCheckMode.BodyPartPresent
                 or BodyPartCheckMode.NaturalBodyPart or BodyPartCheckMode.BodyPartHealthy
                 or BodyPartCheckMode.BodyPartHealthPercentage;
@@ -189,11 +220,11 @@ namespace QING_Traits.ConditionCheckers
                     if (!hit) continue;
                     Mark(part, matched);
                     if (++count > MaxCount) return false;
+                    if (canStopAtMinimum && count >= MinCount) return true;
                 }
             }
             else
             {
-                HashSet<BodyPartRecord> seen = CountDistinctParts ? [] : null;
                 foreach (var h in set.hediffs)
                 {
                     if (!Selected(h.Part) || (types != null && !types.Contains(h.def))) continue;
@@ -203,6 +234,7 @@ namespace QING_Traits.ConditionCheckers
                     if (seen != null && (h.Part == null || !seen.Add(h.Part))) continue;
                     Mark(h.Part, matched);
                     if (++count > MaxCount) return false;
+                    if (canStopAtMinimum && count >= MinCount) return true;
                 }
             }
             return count >= MinCount && (matched == null || matched.Count == targets.Count);

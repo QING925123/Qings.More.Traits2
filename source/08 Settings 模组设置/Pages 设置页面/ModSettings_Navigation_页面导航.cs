@@ -8,7 +8,17 @@ namespace QING_Traits
     /// <summary>处理窗口绘制、快捷键和主次标签分派。任务与事件列表共享行布局常量。</summary>
     public partial class Qing_Mod
     {
+        private bool drawingSettings;
+
         public override void DoSettingsWindowContents(Rect inRect)
+        {
+            // 控件即时保存也会调 WriteSettings，只有离开设置才释放撤销栈和页面状态。
+            drawingSettings = true;
+            try { DrawSettingsContents(inRect); }
+            finally { drawingSettings = false; }
+        }
+
+        private void DrawSettingsContents(Rect inRect)
         {
             Qing_ModSettings.EnsureInitialized();
 
@@ -17,8 +27,6 @@ namespace QING_Traits
             QingUIAnim.Enabled = Settings.EnableUIAnimations;
 
             // 快捷键先处理：它可能改 currentTab，改完下面那段检测才能正确清理状态。
-            // 必须放在 EnsureTabLabels 之前 —— 快捷键里可能调 WriteSettings()，
-            // 而 WriteSettings 会清空标签文本缓存；顺序反了的话本帧标签栏会空白一下。
             HandleShortcuts();
 
             EnsureTabLabels();

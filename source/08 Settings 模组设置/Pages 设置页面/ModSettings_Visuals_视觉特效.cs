@@ -12,7 +12,11 @@ public partial class Qing_Mod
     private readonly List<(string Id, string Label)> passiveRows = new();
     private readonly List<AbilityDef> activeRows = new();
     private readonly Vector2[] visualScroll = new Vector2[3];
-    private readonly float[] visualHeight = [680f, 2200f, 1800f];
+    private const float DisplayPanelHeight = 20f + 16 * QingTheme.RowH + 14 * QingTheme.GapS + QingTheme.GapM;
+    private const float ColorPanelHeight = QingTheme.RowH + 20f;
+    private const float DisplayHeight = DisplayPanelHeight + ColorPanelHeight + 30f
+        + 2 * (QingTheme.TitleH + QingTheme.GapM) + QingTheme.GapM;
+    private readonly float[] visualHeight = [DisplayHeight, 2200f, 1800f];
     private int visualPage;
 
     private void DoVisualSettings(Rect rect)
@@ -22,8 +26,10 @@ public partial class Qing_Mod
             visualTabs.Add("QING_Settings_Display".Translate());
             visualTabs.Add("QING_Settings_Effects".Translate());
             visualTabs.Add("QING_Audio_Tab".Translate().ToString());
+            audioRows.Clear();
+            HashSet<string> seen = new();
             foreach (var def in DefDatabase<AbilityDef>.AllDefsListForReading)
-                if (def.GetModExtension<QING_AbilityAudio>() != null) audioRows.Add(def);
+                if (def.GetModExtension<QING_AbilityAudio>() != null && seen.Add(def.defName)) audioRows.Add(def);
             audioRows.Sort((a, b) => string.Compare(a.label, b.label, System.StringComparison.CurrentCulture));
             foreach (var id in QingPassiveFxAPI.Visuals.Keys)
             {
@@ -64,7 +70,7 @@ public partial class Qing_Mod
             "QING_Audio_Volume", Settings.SkillAudioVolume, 0, 100, QingTheme.Success, 17840);
         Settings.SkillChargeVolume = DrawLabeledIntSlider(NextBlock(listing, QingTheme.SliderH),
             "QING_Audio_Charge", Settings.SkillChargeVolume, 0, 100, QingTheme.Success, 17842);
-        DrawSectionHeader(listing, "QING_Audio_Individual".Translate());
+        DrawSectionHeader(NextBlock(listing, QingTheme.TitleH + QingTheme.GapM), "QING_Audio_Individual".Translate());
         string finish = "QING_Audio_Finish".Translate().ToString();
         string on = "QING_Audio_On".Translate().ToString();
         string off = "QING_Audio_Off".Translate().ToString();
@@ -114,7 +120,7 @@ public partial class Qing_Mod
             0 => "QING_Settings_FxLow", 2 => "QING_Settings_FxHigh",
             3 => "QING_Settings_FxUltra", _ => "QING_Settings_FxStandard"
         };
-        if (Widgets.ButtonText(NextBlock(listing, QingTheme.RowH),
+        if (QingUIControls.Button(NextBlock(listing, QingTheme.RowH),
             "QING_Settings_FxQuality".Translate(qualityKey.Translate().ToString()).ToString()))
         {
             Settings.FxQuality = (level + 1) % 4;
@@ -127,15 +133,15 @@ public partial class Qing_Mod
         changed |= QingUIControls.Toggle(NextBlock(listing, QingTheme.RowH),
             "QING_Settings_DeathFx".Translate(), ref Settings.ShowDeathFx);
         listing.Gap(QingTheme.GapM);
-        DrawSectionHeader(listing, "QING_Settings_DeathFx".Translate());
+        DrawSectionHeader(NextBlock(listing, QingTheme.TitleH + QingTheme.GapM), "QING_Settings_DeathFx".Translate());
         foreach (var def in DefDatabase<QING_DeathFxDef>.AllDefsListForReading)
             changed |= DrawEffectChoice(listing, def.defName, def.label);
         listing.Gap(QingTheme.GapM);
-        DrawSectionHeader(listing, "QING_Settings_PassiveFx".Translate());
+        DrawSectionHeader(NextBlock(listing, QingTheme.TitleH + QingTheme.GapM), "QING_Settings_PassiveFx".Translate());
         foreach (var row in passiveRows)
             changed |= DrawEffectChoice(listing, row.Id, row.Label);
         listing.Gap(QingTheme.GapM);
-        DrawSectionHeader(listing, "QING_Settings_ActiveFx".Translate());
+        DrawSectionHeader(NextBlock(listing, QingTheme.TitleH + QingTheme.GapM), "QING_Settings_ActiveFx".Translate());
         foreach (var def in activeRows)
             changed |= DrawEffectChoice(listing, def.defName, def.label);
         if (changed)
@@ -210,11 +216,11 @@ public partial class Qing_Mod
     private void DrawDisplayOptions(Listing_Standard listing)
     {
         // ========== UI显示设置 ==========
-        DrawSectionHeader(listing, "QING_Settings_UI_Title".Translate());
+        DrawSectionHeader(NextBlock(listing, QingTheme.TitleH + QingTheme.GapM), "QING_Settings_UI_Title".Translate());
 
-        // 使用菜单区域包裹UI显示设置
+        // 固定单列，避免 Listing.GetRect 在滚动高度不足时换列，将下方染色面板叠到第一行。
         // 两项快捷键各占一行，窄窗口也能显示第二个绑定。
-        Rect uiSettingsRect = NextBlock(listing, 538f + 3 * (QingTheme.RowH + QingTheme.GapS));
+        Rect uiSettingsRect = NextBlock(listing, DisplayPanelHeight);
         QingUI.Panel(uiSettingsRect);
         Rect innerUIRect = uiSettingsRect.ContractedBy(15f, 10f);
 
@@ -223,7 +229,7 @@ public partial class Qing_Mod
 
         // 1. 显示附加热情
         bool showPassions = Settings.ShowForcedPassions;
-        QingUIControls.Toggle(uiListing.GetRect(QingTheme.RowH),
+        QingUIControls.Toggle(NextBlock(uiListing, QingTheme.RowH),
             "QING_Settings_UI_ShowForcedPassions".Translate(), ref Settings.ShowForcedPassions,
             "QING_Settings_UI_ShowForcedPassions_Tooltip");
         if (Settings.ShowForcedPassions != showPassions)
@@ -234,7 +240,7 @@ public partial class Qing_Mod
 
         // 2. 显示禁用工作
         bool showWorkTags = Settings.ShowDisabledWorkTags;
-        QingUIControls.Toggle(uiListing.GetRect(QingTheme.RowH),
+        QingUIControls.Toggle(NextBlock(uiListing, QingTheme.RowH),
             "QING_Settings_UI_ShowDisabledWorkTags".Translate(), ref Settings.ShowDisabledWorkTags,
             "QING_Settings_UI_ShowDisabledWorkTags_Tooltip");
         if (Settings.ShowDisabledWorkTags != showWorkTags)
@@ -245,7 +251,7 @@ public partial class Qing_Mod
 
         // 3. 显示免疫健康状态
         bool showImmuneHediffs = Settings.ShowImmuneHediffs;
-        QingUIControls.Toggle(uiListing.GetRect(QingTheme.RowH),
+        QingUIControls.Toggle(NextBlock(uiListing, QingTheme.RowH),
             "QING_Settings_UI_ShowImmuneHediffs".Translate(), ref Settings.ShowImmuneHediffs,
             "QING_Settings_UI_ShowImmuneHediffs_Tooltip");
         if (Settings.ShowImmuneHediffs != showImmuneHediffs)
@@ -256,7 +262,7 @@ public partial class Qing_Mod
 
         // 4. 显示互斥特性
         bool showConflictingTraits = Settings.ShowConflictingTraits;
-        QingUIControls.Toggle(uiListing.GetRect(QingTheme.RowH),
+        QingUIControls.Toggle(NextBlock(uiListing, QingTheme.RowH),
             "QING_Settings_UI_ShowConflictingTraits".Translate(), ref Settings.ShowConflictingTraits,
             "QING_Settings_UI_ShowConflictingTraits_Tooltip");
         if (Settings.ShowConflictingTraits != showConflictingTraits)
@@ -267,7 +273,7 @@ public partial class Qing_Mod
 
         // 5. 显示技能遗忘速度
         bool showSkillForgetRate = Settings.ShowSkillForgetRate;
-        QingUIControls.Toggle(uiListing.GetRect(QingTheme.RowH),
+        QingUIControls.Toggle(NextBlock(uiListing, QingTheme.RowH),
             "QING_Settings_UI_ShowSkillForgetRate".Translate(), ref Settings.ShowSkillForgetRate,
             "QING_Settings_UI_ShowSkillForgetRate_Tooltip");
         if (Settings.ShowSkillForgetRate != showSkillForgetRate)
@@ -278,7 +284,7 @@ public partial class Qing_Mod
 
         // 6. 显示特性排序按钮
         bool showTraitSortButton = Settings.showTraitSortButton;
-        QingUIControls.Toggle(uiListing.GetRect(QingTheme.RowH),
+        QingUIControls.Toggle(NextBlock(uiListing, QingTheme.RowH),
             "QING_Settings_UI_ShowTraitSortButton".Translate(), ref Settings.showTraitSortButton,
             "QING_Settings_UI_ShowTraitSortButton_Tooltip");
         if (Settings.showTraitSortButton != showTraitSortButton)
@@ -289,7 +295,7 @@ public partial class Qing_Mod
 
         // 7. 显示联动解锁标签（DLC/联动Mod 归属标签，切换后即时生效）
         bool showCompatTags = Settings.ShowTraitCompatTags;
-        QingUIControls.Toggle(uiListing.GetRect(QingTheme.RowH),
+        QingUIControls.Toggle(NextBlock(uiListing, QingTheme.RowH),
             "QING_Settings_UI_ShowCompatTags".Translate(), ref Settings.ShowTraitCompatTags,
             "QING_Settings_UI_ShowCompatTags_Tooltip");
         if (Settings.ShowTraitCompatTags != showCompatTags)
@@ -302,7 +308,7 @@ public partial class Qing_Mod
 
         // 7.5 显示特性池标签（注入式：特性自身不带标签，显示时才补「特性池：xxx」一行）
         bool showTraitPoolTags = Settings.ShowTraitPoolTags;
-        QingUIControls.Toggle(uiListing.GetRect(QingTheme.RowH),
+        QingUIControls.Toggle(NextBlock(uiListing, QingTheme.RowH),
             "QING_Settings_UI_ShowTraitPoolTags".Translate(), ref Settings.ShowTraitPoolTags,
             "QING_Settings_UI_ShowTraitPoolTags_Tooltip");
         if (Settings.ShowTraitPoolTags != showTraitPoolTags)
@@ -315,7 +321,7 @@ public partial class Qing_Mod
         // 默认关 —— 纯装饰性动效，不该在玩家只想改个设置时挡路；
         // 低配机与晕动症玩家也默认不受影响，想要科技感的人自己打开。
         bool enableUIAnimations = Settings.EnableUIAnimations;
-        QingUIControls.Toggle(uiListing.GetRect(QingTheme.RowH),
+        QingUIControls.Toggle(NextBlock(uiListing, QingTheme.RowH),
             "QING_Settings_UI_Animations".Translate(), ref Settings.EnableUIAnimations,
             "QING_Settings_UI_Animations_Desc");
         if (Settings.EnableUIAnimations != enableUIAnimations)
@@ -324,14 +330,14 @@ public partial class Qing_Mod
         }
         uiListing.Gap(QingTheme.GapM);
 
-        if (QingUIControls.Toggle(uiListing.GetRect(QingTheme.RowH),
+        if (QingUIControls.Toggle(NextBlock(uiListing, QingTheme.RowH),
             "QING_Settings_BioChamber".Translate(), ref Settings.ShowBioChamberOccupants,
             "QING_Settings_BioChamber_Desc"))
             WriteSettings();
         uiListing.Gap(QingTheme.GapS);
 
         bool showLimitMote = Settings.ShowLimitDamageMote;
-        QingUIControls.Toggle(uiListing.GetRect(QingTheme.RowH),
+        QingUIControls.Toggle(NextBlock(uiListing, QingTheme.RowH),
             "QING_Settings_ShowLimitDamageMote".Translate(),
             ref Settings.ShowLimitDamageMote,
             "QING_Settings_ShowLimitDamageMote_Desc");
@@ -341,19 +347,19 @@ public partial class Qing_Mod
         }
 
         uiListing.Gap(QingTheme.GapS);
-        if (QingUIControls.Toggle(uiListing.GetRect(QingTheme.RowH),
+        if (QingUIControls.Toggle(NextBlock(uiListing, QingTheme.RowH),
             "QING_Mech_Auto".Translate(), ref Settings.ExpandTraitMechanisms, "QING_Mech_AutoTip"))
             WriteSettings();
         uiListing.Gap(QingTheme.GapS);
-        if (QingUIControls.Toggle(uiListing.GetRect(QingTheme.RowH),
+        if (QingUIControls.Toggle(NextBlock(uiListing, QingTheme.RowH),
             "QING_Mech_DefaultPin".Translate(), ref Settings.PinTraitMechanismsByDefault, "QING_Mech_DefaultPinTip"))
             WriteSettings();
         uiListing.Gap(QingTheme.GapS);
-        MechanismBindingButton(uiListing.GetRect(QingTheme.RowH), TraitMechanismHover.Key, "QING_Mech_Bind");
+        MechanismBindingButton(NextBlock(uiListing, QingTheme.RowH), TraitMechanismHover.Key, "QING_Mech_Bind");
         uiListing.Gap(QingTheme.GapS);
-        MechanismBindingButton(uiListing.GetRect(QingTheme.RowH), TraitMechanismHover.PinKey, "QING_Mech_BindPin");
+        MechanismBindingButton(NextBlock(uiListing, QingTheme.RowH), TraitMechanismHover.PinKey, "QING_Mech_BindPin");
         uiListing.Gap(QingTheme.GapS);
-        Settings.MechanismDelay = Widgets.HorizontalSlider(uiListing.GetRect(QingTheme.RowH),
+        Settings.MechanismDelay = Widgets.HorizontalSlider(NextBlock(uiListing, QingTheme.RowH),
             Settings.MechanismDelay, 0.2f, 1.5f, true,
             "QING_Mech_Delay".Translate(Settings.MechanismDelay.ToString("0.00")), roundTo: 0.05f);
         uiListing.End();
@@ -361,11 +367,11 @@ public partial class Qing_Mod
         listing.Gap(30f);
 
         // ========== 染色覆盖设置 ==========
-        DrawSectionHeader(listing, "QING_Settings_ColorOverride_Title".Translate());
+        DrawSectionHeader(NextBlock(listing, QingTheme.TitleH + QingTheme.GapM), "QING_Settings_ColorOverride_Title".Translate());
 
         // 使用菜单区域包裹染色覆盖设置
         // 高度 = 1 行 RowH 34 + 上下内边距 20（说明小字已撤除）
-        Rect colorOverrideRect = NextBlock(listing, 64f);
+        Rect colorOverrideRect = NextBlock(listing, ColorPanelHeight);
         QingUI.Panel(colorOverrideRect);
         Rect innerColorOverrideRect = colorOverrideRect.ContractedBy(15f, 10f);
 
@@ -374,7 +380,7 @@ public partial class Qing_Mod
 
         // 强制特性染色开关
         bool forceColorOverride = Settings.ForceColorOverride;
-        QingUIControls.Toggle(colorOverrideListing.GetRect(QingTheme.RowH),
+        QingUIControls.Toggle(NextBlock(colorOverrideListing, QingTheme.RowH),
             "QING_Settings_ForceColorOverride".Translate(), ref Settings.ForceColorOverride,
             "QING_Settings_ForceColorOverride_Tooltip");
         if (Settings.ForceColorOverride != forceColorOverride)

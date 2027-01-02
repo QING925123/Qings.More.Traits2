@@ -245,20 +245,12 @@ namespace QING_Traits
                 var rarityDef = TraitRaritySystem.TraitRarityDefCache.GetRarityDef(rarityType);
                 if (rarityDef == null) return;
 
-                // 获取稀有度自定义设置
-                var rarityCustomSettings = Settings.RarityCustomSettingsList.FirstOrDefault(r => r.rarityType == rarityType);
-
-                // 应用概率
-                float commonality = rarityCustomSettings?.customCommonality ?? rarityDef.commonality;
-                Settings.SetCommonality(traitDef, traitDef.degreeDatas.First(d => d.degree == degree), commonality, notify: true);
-
-                // 应用市场价值偏移
-                float marketValueOffset = rarityCustomSettings?.customMarketValueOffset ?? rarityDef.marketValueFactorOffset;
-                Settings.TraitMarketValues[key] = marketValueOffset;
+                // 单行与批量共用玩家配置的等级数值。
+                var defaults = LevelDefaults(rarityType);
+                Settings.SetCommonality(traitDef, traitDef.degreeDatas.First(d => d.degree == degree), defaults.Chance.Value, notify: true);
+                Settings.TraitMarketValues[key] = defaults.Price.Value;
                 Settings.ApplyPriceSettings();
-
-                // 应用颜色：使用新稀有度的颜色（包括自定义颜色）
-                Color color = rarityCustomSettings?.customColor ?? rarityDef.GetColor();
+                Color color = defaults.Tint.Value;
                 Settings.CustomTraitColors[key] = color;
 
                 // 清除特性标签颜色缓存，确保颜色变更能立即反映到UI中
@@ -302,7 +294,7 @@ namespace QING_Traits
                 return;
             }
 
-            if (float.TryParse(input, out float newVal))
+            if (float.TryParse(input, out float newVal) && float.IsFinite(newVal))
             {
                 if (newVal < 0f)
                 {
@@ -341,34 +333,24 @@ namespace QING_Traits
                 return;
             }
 
-            var match = System.Text.RegularExpressions.Regex.Match(input, @"<color=#([A-Fa-f0-9]{6})>");
-            if (match.Success)
-            {
-                string hexStr = match.Groups[1].Value;
-                if (ColorUtility.TryParseHtmlString("#" + hexStr, out Color newCol))
-                {
-                    // 检查是否已有颜色且颜色是否相同
-                    if (Settings.CustomTraitColors.TryGetValue(key, out Color existing))
-                    {
-                        string existingHex = ColorUtility.ToHtmlStringRGB(existing);
-                        if (existingHex.Equals(hexStr, StringComparison.OrdinalIgnoreCase))
-                        {
-                            return; // 完全一致，直接返回，不触发音效或设置逻辑
-                        }
-                    }
-
-                    Settings.CustomTraitColors[key] = newCol;
-                    // 清除特性标签颜色缓存，确保颜色变更能立即反映到UI中
-                    Qing_PatchManager.TraitDegreeData_LabelCap_Patch.ClearColorCache();
-                    // 立即应用颜色设置到 degreeData.label，确保游戏内即时生效
-                    Settings.ApplyColorSettings();
-                    SoundDefOf.Click.PlayOneShotOnCamera();
-                }
-            }
-            else
+            if (!TryPasteColor(input, out Color newCol))
             {
                 if (showFailureMessage) Messages.Message("QING_Settings_Msg_PasteInvalid".Translate(), MessageTypeDefOf.RejectInput, false);
+                return;
             }
+            if (Settings.CustomTraitColors.TryGetValue(key, out Color existing) &&
+                ColorUtility.ToHtmlStringRGB(existing) == ColorUtility.ToHtmlStringRGB(newCol)) return;
+            Settings.CustomTraitColors[key] = newCol;
+            Qing_PatchManager.TraitDegreeData_LabelCap_Patch.ClearColorCache();
+            Settings.ApplyColorSettings();
+            SoundDefOf.Click.PlayOneShotOnCamera();
+        }
+
+        private static bool TryPasteColor(string input, out Color color)
+        {
+            color = default;
+            var match = System.Text.RegularExpressions.Regex.Match(input, @"<color=#([A-Fa-f0-9]{6})>");
+            return match.Success && ColorUtility.TryParseHtmlString("#" + match.Groups[1].Value, out color);
         }
 
         /// <summary>
@@ -386,23 +368,9 @@ namespace QING_Traits
                 return;
             }
 
-            if (float.TryParse(input, out float newVal))
+            if (float.TryParse(input, out float newVal) && float.IsFinite(newVal))
             {
-                float currentVal = 0f;
-                if (Settings.TraitMarketValues.TryGetValue(key, out float val))
-                {
-                    currentVal = val;
-                }
-                else
-                {
-                    var fieldMarketValueFactorOffset = HarmonyLib.AccessTools.Field(typeof(TraitDegreeData), "marketValueFactorOffset");
-                    object priceValue = fieldMarketValueFactorOffset.GetValue(row.Data);
-                    if (priceValue != null)
-                    {
-                        currentVal = (float)priceValue;
-                    }
-                }
-
+                float currentVal = GetDisplayPrice(row, key);
                 if (Math.Abs(currentVal - newVal) < 0.001f)
                 {
                     return; // 完全一致，直接返回

@@ -233,6 +233,10 @@ namespace QING_Traits
             QING_Traits.CacheSystem.CacheRegistry.EnsureInitialized();
             QING_Traits.CacheSystem.CacheRegistry.ClearByScope(QING_Traits.CacheSystem.CacheScope.Settings);
 
+            if (drawingSettings) return;
+            batchHistory.Clear();
+            audioRows.Clear();
+
             // 关窗时清掉自绘标签栏的文本缓存与悬停记录：
             //   1. 玩家可能在两次打开之间切换了语言，缓存不清就会一直显示旧语言；
             //   2. 悬停记录不清的话，下次打开时鼠标若正好停在第一段上，不会响悬停音效。

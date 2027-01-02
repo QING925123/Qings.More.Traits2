@@ -69,7 +69,7 @@ namespace QING_Traits
                     {
                         // 分组标题（来源Mod名称）
                         Rect headerRect = new(0f, y, viewRect.width, headerHeight);
-                        using (QingUI.With(Color.grey, GameFont.Tiny, TextAnchor.MiddleCenter))
+                        using (QingUI.With(QingTheme.TextDim, GameFont.Tiny, TextAnchor.MiddleCenter))
                         {
                             Widgets.Label(headerRect, modName);
                         }
@@ -110,7 +110,7 @@ namespace QING_Traits
             // 背景
             if (Mouse.IsOver(rowRect))
             {
-                Widgets.DrawHighlight(rowRect);
+                Widgets.DrawBoxSolid(rowRect, QingTheme.RowHoverBg);
             }
 
             // 整行悬停说明（2026-10：每个可选项都要有说明）
@@ -141,7 +141,7 @@ namespace QING_Traits
             {
                 Rect descRect = new(rowRect.x + TaskLabelOffset, rowRect.y + 30f,
                     rowRect.width - TaskLabelOffset - 5f, rowRect.height - 35f - tagsHeight);
-                using (QingUI.WithColor(Color.grey))
+                using (QingUI.WithColor(QingTheme.TextDim))
                 {
                     Widgets.Label(descRect, eventDef.description);
                 }
@@ -201,7 +201,7 @@ namespace QING_Traits
                     }
                     TooltipHandler.TipRegion(button, tip);
                 }
-                if (!Widgets.ButtonText(button, $"{i + 1} · {label}")) continue;
+                if (!QingUIControls.Button(button, $"{i + 1} · {label}")) continue;
                 List<FloatMenuOption> options = [
                     new FloatMenuOption("QING_EventTags_Default".Translate(), () => overrides.Remove(key))
                 ];
@@ -213,7 +213,7 @@ namespace QING_Traits
                 }
                 Find.WindowStack.Add(new FloatMenu(options));
             }
-            if (Widgets.ButtonText(new Rect(rect.x + rect.width - 90f, rect.y, 90f, rect.height),
+            if (QingUIControls.Button(new Rect(rect.x + rect.width - 90f, rect.y, 90f, rect.height),
                 "QING_EventTags_Reset".Translate()))
                 for (int i = 0; i < slots.Length; i++)
                     overrides.Remove(Qing_EventTraitChoicesHelper.SlotKey(def, i));
@@ -227,7 +227,7 @@ namespace QING_Traits
             // 背景
             if (Mouse.IsOver(rowRect))
             {
-                Widgets.DrawHighlight(rowRect);
+                Widgets.DrawBoxSolid(rowRect, QingTheme.RowHoverBg);
             }
 
             // 整行悬停说明（2026-10：每个可选项都要有说明）
@@ -253,7 +253,7 @@ namespace QING_Traits
             {
                 Rect descRect = new(rowRect.x + TaskLabelOffset, rowRect.y + 28f,
                     rowRect.width - TaskLabelOffset - 5f, 15f);
-                using (QingUI.WithColor(Color.grey))
+                using (QingUI.WithColor(QingTheme.TextDim))
                 {
                     Widgets.Label(descRect, incidentDef.description);
                 }

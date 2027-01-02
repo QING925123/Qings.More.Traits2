@@ -395,10 +395,11 @@ namespace QING_Traits.ConditionCheckers
                         return true;
                     }
                     return false;
-                case NearbyLivingThingCheckMode.HasHostileTarget when target.HostileTo(context.Pawn):
+                case NearbyLivingThingCheckMode.HasHostileTarget when HostileMode == HostileFilterMode.HostileOnly || target.HostileTo(context.Pawn):
                     key = "QING_NearbyLivingThing_HasHostileTarget";
                     break;
-                case NearbyLivingThingCheckMode.HasFriendlyTarget when target.Faction == context.Pawn.Faction && !target.HostileTo(context.Pawn):
+                case NearbyLivingThingCheckMode.HasFriendlyTarget when target.Faction == context.Pawn.Faction &&
+                    (HostileMode is HostileFilterMode.NonHostile or HostileFilterMode.SameFactionOnly || !target.HostileTo(context.Pawn)):
                     key = "QING_NearbyLivingThing_HasFriendlyTarget";
                     break;
                 case NearbyLivingThingCheckMode.HasWildTarget when IsWildAnimal(target):
@@ -452,7 +453,7 @@ namespace QING_Traits.ConditionCheckers
                 HostileFilterMode.Any => true,
                 HostileFilterMode.HostileOnly => target.HostileTo(source),
                 HostileFilterMode.NonHostile => !target.HostileTo(source),
-                HostileFilterMode.SameFactionOnly => !target.HostileTo(source) && target.Faction == source.Faction,
+                HostileFilterMode.SameFactionOnly => target.Faction == source.Faction && !target.HostileTo(source),
                 _ => true,
             };
         }

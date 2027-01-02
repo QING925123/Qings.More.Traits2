@@ -723,6 +723,7 @@
     <Compile Include="08 Settings 模组设置\Traits 特性设置\ModSettings_Traits_Data_特性设置数据类.cs" />
     <Compile Include="08 Settings 模组设置\Traits 特性设置\ModSettings_Traits_Main_特性设置主方法.cs" />
     <Compile Include="08 Settings 模组设置\Traits 特性设置\ModSettings_Traits_Operations_特性设置操作.cs" />
+    <Compile Include="08 Settings 模组设置\Traits 特性设置\ModSettings_BatchPaste_批量粘贴.cs" />
     <Compile Include="08 Settings 模组设置\Traits 特性设置\ModSettings_Traits_Row_特性设置行绘制.cs" />
     <Compile Include="08 Settings 模组设置\Traits 特性设置\ModSettings_TraitMarkers_特性标记设置.cs" />
     <Compile Include="08 Settings 模组设置\Traits 特性设置\ModSettings_TraitTags_标签管理页.cs" />

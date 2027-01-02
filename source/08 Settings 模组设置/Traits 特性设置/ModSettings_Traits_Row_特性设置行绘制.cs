@@ -227,7 +227,7 @@ namespace QING_Traits
                 // 6. 复制粘贴按钮
                 float iconW = 22f;
                 float gap = 2f;
-                float copyPasteWidth = iconW * 2 + gap * 2;
+                float copyPasteWidth = (iconW + gap) * 3;
 
                 Rect copyRect = new(cursorX, rect.y + 6f, iconW, iconW);
                 Rect pasteRect = new(copyRect.xMax + gap, copyRect.y, iconW, iconW);
@@ -262,6 +262,7 @@ namespace QING_Traits
                     PasteCommonality(row, key, true);
                 }
 
+                DrawBatchButton(pasteRect, gap, BatchField.Chance);
                 cursorX += copyPasteWidth;
 
                 // 7. 重置按钮
@@ -309,7 +310,7 @@ namespace QING_Traits
                 // 复制粘贴按钮
                 float iconW = 22f;
                 float gap = 2f;
-                float copyPasteWidth = iconW * 2 + gap * 2;
+                float copyPasteWidth = (iconW + gap) * 3;
 
                 Rect copyRect = new(cursorX, rect.y + 6f, iconW, iconW);
                 Rect pasteRect = new(copyRect.xMax + gap, copyRect.y, iconW, iconW);
@@ -355,6 +356,7 @@ namespace QING_Traits
                     PasteColor(key, true);
                 }
 
+                DrawBatchButton(pasteRect, gap, BatchField.Color);
                 cursorX += copyPasteWidth;
 
                 // 重置按钮
@@ -402,7 +404,7 @@ namespace QING_Traits
                 // 复制粘贴按钮
                 float iconW = 22f;
                 float gap = 2f;
-                float copyPasteWidth = iconW * 2 + gap * 2;
+                float copyPasteWidth = (iconW + gap) * 3;
 
                 Rect copyRect = new(cursorX, rect.y + 6f, iconW, iconW);
                 Rect pasteRect = new(copyRect.xMax + gap, copyRect.y, iconW, iconW);
@@ -439,6 +441,7 @@ namespace QING_Traits
                     PastePrice(row, key, true);
                 }
 
+                DrawBatchButton(pasteRect, gap, BatchField.Price);
                 cursorX += copyPasteWidth;
 
                 // 重置按钮
@@ -479,7 +482,7 @@ namespace QING_Traits
             else if (Settings.RaritySettingEnabled)
             {
                 // 稀有度设置模式：只显示稀有度设置
-                float rarityTotalWidth = 120f + 60f + 40f + 40f + 15f;
+                float rarityTotalWidth = 120f + 60f + 3 * 18f + 5 * 4f + 24f;
                 Rect rarityRect = new(cursorX, rect.y + 2f, rarityTotalWidth, rect.height - 4f);
                 DrawRaritySetting(rarityRect, row);
                 cursorX += rarityTotalWidth;
@@ -849,6 +852,8 @@ namespace QING_Traits
             {
                 PasteRarity(row, key, true);
             }
+            DrawBatchButton(pasteButtonRect, gap, BatchField.Level);
+            cursorX += colCopyWidth + gap;
             cursorX += colCopyWidth + gap;
 
             // 重置按钮

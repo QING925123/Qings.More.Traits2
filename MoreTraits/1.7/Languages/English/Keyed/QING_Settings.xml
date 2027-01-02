@@ -48,7 +48,7 @@
 	<QING_Settings_Btn_PastePrice_Tooltip>Paste a price offset from the clipboard.\n&lt;color=#88ff88&gt;(Click and drag to paste across multiple rows)&lt;/color&gt;</QING_Settings_Btn_PastePrice_Tooltip>
 	<QING_Settings_Msg_Copied>Rich text copied to clipboard.</QING_Settings_Msg_Copied>
 	<QING_Settings_Msg_Pasted>Color successfully pasted!</QING_Settings_Msg_Pasted>
-	<QING_Settings_Msg_PasteInvalid>No valid color tag found on the clipboard.</QING_Settings_Msg_PasteInvalid>
+	<QING_Settings_Msg_PasteInvalid>The clipboard value is invalid for this setting. Copy a compatible value first.</QING_Settings_Msg_PasteInvalid>
 	<QING_ColorPicker_Title>Adjust Trait Color - {0}</QING_ColorPicker_Title>
 	<QING_ColorPicker_Preview>Preview</QING_ColorPicker_Preview>
 	<QING_ColorPicker_Brightness>Brightness (Value)</QING_ColorPicker_Brightness>
@@ -385,4 +385,11 @@ The following notifications will be hidden:
 	<!-- ========== Cache scopes ========== -->
 
 	<!-- ========== Cache statistics: rows without hit-rate semantics ========== -->
+	<QING_Batch_Tip>Paste to all filtered results. You will be asked to confirm.</QING_Batch_Tip>
+	<QING_Batch_Undo>Undo batch edit</QING_Batch_Undo>
+	<QING_Batch_Same>No filtered entries need changing.</QING_Batch_Same>
+	<QING_Batch_Confirm>Paste to all filtered results?\n\n{0}\nThis will overwrite {2} of {1} matching entries.\nYou can undo this before closing settings.</QING_Batch_Confirm>
+	<QING_Batch_Linked>Changing rarity also updates chance, price and color.</QING_Batch_Linked>
+	<QING_Batch_Tags>Tags ({0})  {1}</QING_Batch_Tags>
+	<QING_Batch_Shared>Existing tags will be replaced. All degrees of a trait share tags. Each trait counts once.</QING_Batch_Shared>
 </LanguageData>

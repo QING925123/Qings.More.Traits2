@@ -39,69 +39,26 @@ namespace QING_Traits.ConditionCheckers
 
         protected override bool DoCheck(ConditionCheckContext context)
         {
-            if (context.Pawn?.Map == null)
-                return false;
+            var manager = context.Pawn?.Map?.gameConditionManager;
+            if (manager == null) return false;
 
-            // 优先使用 RequiredGameConditionDefs
-            if (RequiredGameConditionDefs != null && RequiredGameConditionDefs.Count > 0)
+            if (RequiredGameConditionDefs is { Count: > 0 } defs)
             {
-                List<string> activeConditions = [];
-
-                foreach (var conditionDef in RequiredGameConditionDefs)
-                {
-                    if (conditionDef != null && context.Pawn.Map.gameConditionManager.ConditionIsActive(conditionDef))
-                    {
-                        activeConditions.Add(conditionDef.label);
-
-                        if (!RequireAll)
-                        {
-                            return true;
-                        }
-                    }
-                    else if (RequireAll)
-                    {
-                        return false;
-                    }
-                }
-
-                if (RequireAll && activeConditions.Count == RequiredGameConditionDefs.Count)
-                {
-                    return true;
-                }
-
-                return false;
+                foreach (var def in defs)
+                    if ((def != null && manager.ConditionIsActive(def)) != RequireAll)
+                        return !RequireAll;
+                return RequireAll;
             }
 
-            // 使用 RequiredGameConditions (defName形式)
-            if (RequiredGameConditions == null || RequiredGameConditions.Count == 0)
-                return false;
+            if (RequiredGameConditions is not { Count: > 0 } names) return false;
 
-            List<string> activeConditions2 = [];
-
-            foreach (var conditionDefName in RequiredGameConditions)
+            foreach (var name in names)
             {
-                GameConditionDef conditionDef = DefDatabase<GameConditionDef>.GetNamed(conditionDefName, false);
-                if (conditionDef != null && context.Pawn.Map.gameConditionManager.ConditionIsActive(conditionDef))
-                {
-                    activeConditions2.Add(conditionDef.label);
-
-                    if (!RequireAll)
-                    {
-                        return true;
-                    }
-                }
-                else if (RequireAll)
-                {
-                    return false;
-                }
+                var def = DefDatabase<GameConditionDef>.GetNamed(name, false);
+                if ((def != null && manager.ConditionIsActive(def)) != RequireAll)
+                    return !RequireAll;
             }
-
-            if (RequireAll && activeConditions2.Count == RequiredGameConditions.Count)
-            {
-                return true;
-            }
-
-            return false;
+            return RequireAll;
         }
     }
 }

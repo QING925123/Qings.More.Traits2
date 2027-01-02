@@ -108,6 +108,11 @@ namespace QING_Traits
                 + (allTags.Count == 0 ? TraitTagRowHeight : 30f + pickerTraits.Count * TagAssignRowHeight);
             float totalHeight = rowCount * TraitTagRowHeight + 20f + tagAssignHeight;
 
+            if (batchHistory.Count > 0)
+            {
+                DrawBatchUndo(new Rect(inRect.xMax - 148f, inRect.y, 148f, 28f));
+                inRect.yMin += 32f;
+            }
             Rect viewRect = new(0f, 0f, inRect.width - 20f, totalHeight);
             Widgets.BeginScrollView(inRect, ref scrollPositionTraitTags, viewRect);
 
@@ -717,7 +722,7 @@ namespace QING_Traits
             const float tagButtonWidth = 110f;
 
             // ── 右侧控件从右往左摆：粘贴 → 复制 → 设置标签 ──
-            float bx = rowRect.xMax;
+            float bx = rowRect.xMax - icon - iconGap;
 
             Rect pasteRect = new(bx - icon, rowRect.y + 3f, icon, icon);
             bx -= icon + iconGap;
@@ -771,6 +776,7 @@ namespace QING_Traits
             }
 
             // ── 粘贴（支持按住拖动批量套用） ──
+            DrawBatchButton(pasteRect, iconGap, BatchField.Tags);
             TooltipHandler.TipRegion(pasteRect, "QING_TraitTag_PasteTooltip".Translate());
             if (Widgets.ButtonImage(pasteRect, TexButton.Paste))
             {
@@ -851,13 +857,17 @@ namespace QING_Traits
                 return;
             }
 
-            string buffer = GUIUtility.systemCopyBuffer ?? string.Empty;
-            if (buffer.Trim().Length == 0)
+            var tags = ParsePasteTags(GUIUtility.systemCopyBuffer ?? string.Empty);
+            if (tags.Count == 0)
             {
                 Messages.Message("QING_TraitTag_MsgPasteInvalid".Translate(), MessageTypeDefOf.RejectInput, false);
                 return;
             }
+            TraitPool.TraitPoolUserTags.SetAssignedTags(def.defName, tags);
+        }
 
+        private static HashSet<string> ParsePasteTags(string buffer)
+        {
             HashSet<string> parsed = new(StringComparer.Ordinal);
             string[] parts = buffer.Split(',');
             for (int i = 0; i < parts.Length; i++)
@@ -877,13 +887,7 @@ namespace QING_Traits
                 parsed.Add(key);
             }
 
-            if (parsed.Count == 0)
-            {
-                Messages.Message("QING_TraitTag_MsgPasteInvalid".Translate(), MessageTypeDefOf.RejectInput, false);
-                return;
-            }
-
-            TraitPool.TraitPoolUserTags.SetAssignedTags(def.defName, parsed);
+            return parsed;
         }
 
         /// <summary>画一个 16×16 的标签色块。</summary>

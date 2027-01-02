@@ -69,13 +69,17 @@ namespace QING_Traits
                 return;
             }
 
-            // 性能优化：连接线维护无需每 tick 执行，每 10 tick 刷新一次（与原版节流惯例一致，
-            // 视觉上无明显差别，但把每 tick 的全图扫描降到 1/10）
-            if (!this.Pawn.IsHashIntervalTick(10))
+            if (this.Pawn.IsHashIntervalTick(10))
+            {
+                MaintainConnectionMotes();
                 return;
+            }
 
-            // 维护连接线
-            MaintainConnectionMotes();
+            // 目标集合低频刷新，已生成的 Mote 每刻续期。
+            foreach (var (target, mote) in connectionMotes)
+                if (mote != null && !mote.Destroyed && !target.Dead &&
+                    target.Spawned && target.Map == Pawn.Map)
+                    mote.Maintain();
         }
 
         /// <summary>
@@ -116,7 +120,7 @@ namespace QING_Traits
             }
 
             // 检查是否需要绘制连接线
-            if (!ShouldDrawConnectionLines())
+            if (ThingDefOf.Mote_PsychicLinkLine == null || !ShouldDrawConnectionLines())
             {
                 CleanupMotes();
                 return;
@@ -282,7 +286,9 @@ namespace QING_Traits
                 if (target.Faction == this.Pawn.Faction)
                     return true;
 
-                if (this.Pawn.Faction != null && !target.HostileTo(this.Pawn.Faction))
+                // 同时接受盟友和敌人时，任一敌对结果都能命中。
+                if (this.Pawn.Faction != null &&
+                    (this.Props.affectEnemies || !target.HostileTo(this.Pawn.Faction)))
                     return true;
             }
 
@@ -322,6 +328,7 @@ namespace QING_Traits
 
                 if (mote != null)
                 {
+                    mote.Maintain();
                     connectionMotes[target] = mote;
                 }
             }

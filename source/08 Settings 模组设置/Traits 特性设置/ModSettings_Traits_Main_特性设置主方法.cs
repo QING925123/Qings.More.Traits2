@@ -435,6 +435,7 @@ namespace QING_Traits
             int activeEditMode = Settings.ColorSettingEnabled ? 3
                 : (Settings.PriceSettingEnabled ? 2
                 : (Settings.RaritySettingEnabled ? 1 : 0));
+            if (batchHistory.Count > 0) DrawBatchUndo(flowC.Left(148f));
             Rect editModeRect = flowC.Right(Mathf.Min(360f, Mathf.Max(0f, flowC.RemainingLeft)));
             if (editModeRect.width > 0f)
             {
@@ -531,33 +532,19 @@ namespace QING_Traits
                 colPriceWidth = 0f;
             }
 
-            // 计算复制粘贴按钮宽度
-            float copyPasteWidth = 10f;
-            float iconW = 18f;
-            float gap = 4f;
-            copyPasteWidth = iconW * 2 + gap * 2;
-
-            // 计算名称列宽度
-            float colNameWidth = colNameBaseWidth;
-
-            // 计算所有列的总宽度
-            float totalWidth = colResetWidth + colValueWidth + colInputWidth + colNumWidth + colSourceWidth + colCheckboxWidth + colColorWidth + colPriceWidth + colNameWidth + copyPasteWidth + 20f;
-
-            // 确保总宽度不超过窗口宽度
-            if (totalWidth > titleRect.width)
-            {
-                // 如果总宽度超过窗口，按比例缩小所有列
-                float scaleFactor = titleRect.width / totalWidth;
-                colResetWidth *= scaleFactor;
-                colValueWidth *= scaleFactor;
-                colInputWidth *= scaleFactor;
-                colNumWidth *= scaleFactor;
-                colSourceWidth *= scaleFactor;
-                colColorWidth *= scaleFactor;
-                colPriceWidth *= scaleFactor;
-                colNameWidth *= scaleFactor;
-                if (copyPasteWidth > 0) copyPasteWidth *= scaleFactor;
-            }
+            // 操作区图标保持原尺寸，只压缩文字与数值列。
+            float fixedWidth = colCheckboxWidth + 20f + (Settings.RaritySettingEnabled
+                ? 278f : colResetWidth + 3 * (22f + 2f));
+            float flexibleWidth = colNameBaseWidth + colSourceWidth + (Settings.ColorSettingEnabled
+                ? colColorWidth : Settings.PriceSettingEnabled ? colPriceWidth : colValueWidth + colInputWidth + colNumWidth);
+            float scaleFactor = Mathf.Clamp01((titleRect.width - fixedWidth) / flexibleWidth);
+            float colNameWidth = colNameBaseWidth * scaleFactor;
+            colValueWidth *= scaleFactor;
+            colInputWidth *= scaleFactor;
+            colNumWidth *= scaleFactor;
+            colSourceWidth *= scaleFactor;
+            colColorWidth *= scaleFactor;
+            colPriceWidth *= scaleFactor;
 
             float cursorX = titleRect.x + 4f;
 
